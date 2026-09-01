@@ -1,3 +1,7 @@
 apps-script/.clasp.json
 apps-script/Code.js
 logo-berelovitz-new-orig.png
+
+# גיבויי קוד מקומיים
+apps-script/*.bak*
+app.html.bak*
