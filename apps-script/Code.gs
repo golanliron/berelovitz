@@ -92,18 +92,96 @@ function _amountRange(a){
   if (a < 50000) return '₪25,000–50,000';
   return '₪50,000 ומעלה';
 }
+/* ---------- מוטבים: טבלה ידנית מאומתת ----------
+   שדה beneficiaries הוא טקסט חופשי, וחילוץ אוטומטי טעה שיטתית
+   (לקח גיל, שנה, או מספר מדריכים במקום מוטבים).
+   כל ערך כאן נקרא ידנית מול הטקסט המקורי ב-1.9.2026.
+   kind: people = בני אדם | events = אירועים/פניות | animals = בעלי חיים
+   ערך null = אין מספר שמיש, לא נספר.
+   כשעמותה תעדכן דרך הטופס, הערך החדש גובר על הטבלה.        */
+var BENEF_MANUAL = [
+  ['בייסקאמפ',                   300,   'people'],
+  ['קיבוץ דפנה',                 111,   'people'],
+  ['כפר הנוער הדסה נעורים',       20,    'people'],
+  ['סה״ר',                     11700, 'events'],
+  ['נירים',                      30,    'people'],
+  ['אקדמיית מצמיחים',             280,   'people'],
+  ['בית השם',                    78,    'people'],
+  ['אור שמחה',                   30,    'people'],
+  ['המדרשה למנהיגות',             120,   'people'],
+  ['עמותת בית לצפון',             350,   'people'],
+  ['פלא יועץ',                   100,   'people'],
+  ['אלומה',                      500,   'people'],
+  ['מגן המשפחה',                 20,    'people'],
+  ['תשתית',                      200,   'people'],
+  ['אגודת הידידים בני ציון',       20,    'people'],
+  ['עמותת ורטיגו',               136,   'people'],
+  ['שינוע חברתי',                15000, 'people'],
+  ['ידידים',                     17000, 'events'],
+  ['אגודת צער בעלי חיים',         80,    'animals'],
+  ['האגודה הישראלית לכפרי ילדים',  150,   'people'],
+  ['עמותת פטריציו פאולטי',        50,    'people'],
+  ['planetherapy',               477,   'people'],
+  ['יום אחד תיקון עולם',          2165,  'people'],
+  ['ווסטה צגה',                  100,   'people'],
+  ['בית לחם יהודה',              10,    'people'],
+  ['פורום נראות',                1000,  'people'],
+  ['קיבוץ ניר יצחק',             130,   'people'],
+  ['בומרנג',                     null,  ''],
+  ['קיבוץ מנרה',                 null,  ''],
+  ['הקרן לפיתוח לוד',             null,  ''],
+  ['עמותת קווים ומחשבות',         null,  ''],
+  ['לשנות עולם',                 null,  ''],
+  ['עמותת 121',                  null,  ''],
+  ['תבונה',                      null,  '']
+];
+
+// מחזיר {n, kind} או null
+function _benefRow(r){
+  var org = String(r.org || '');
+  // 1) אם העמותה עדכנה דרך הטופס — הפורמט אחיד ומנצח את הטבלה
+  var raw = String(r.beneficiaries || '');
+  var direct = raw.match(/^\s*([0-9][0-9,]*)\s*מוטבים ישירים/);
+  if (direct) return { n: parseInt(direct[1].replace(/,/g,''),10), kind:'people' };
+  // 2) אחרת — הטבלה הידנית. המפתח הארוך ביותר מנצח,
+  //    כדי ש"אגודת הידידים בני ציון" לא ייתפס ע"י "ידידים".
+  var best = -1, bestLen = 0;
+  for (var i = 0; i < BENEF_MANUAL.length; i++){
+    var key = BENEF_MANUAL[i][0];
+    if (org.indexOf(key) >= 0 && key.length > bestLen){ best = i; bestLen = key.length; }
+  }
+  if (best < 0) return null;
+  var n = BENEF_MANUAL[best][1];
+  return n === null ? null : { n: n, kind: BENEF_MANUAL[best][2], key: BENEF_MANUAL[best][0] };
+}
+
+function _benefOf(r){
+  var x = _benefRow(r);
+  return x ? x.n : null;
+}
+
 function _stats(rows){
   var total = 0, benef = 0, benefCount = 0;
+  var benefPeople = 0, benefEvents = 0, benefAnimals = 0;
+  var benefSeen = {};
   var byTrack = {}, byApproval = {}, byAmount = {}, byTeam = {};
   var statusCounts = {approved:0, sent:0, pending:0};
   rows.forEach(function(r){
     var a = parseFloat(String(r.amount).replace(/[^\d.]/g,''));
     if (isNaN(a)) a = 0;
     total += a;
-    // beneficiaries is free-text ("כ-1000 צעירים") — extract the FIRST number when present.
-    var braw = String(r.beneficiaries || '').replace(/,/g,'');
-    var bm = braw.match(/\d+/);
-    if (bm) { benef += parseInt(bm[0],10); benefCount++; }
+    // מוטבים: השדה טקסט חופשי, ולכן יש טבלה ידנית מאומתת (ראו BENEF_MANUAL).
+    // כל ערך נקרא ואומת מול הטקסט; null = אין מספר שמיש.
+    var bx = _benefRow(r);
+    // עמותה שקיבלה כמה מענקים מופיעה בכמה שורות — נספרת פעם אחת בלבד
+    var bkey = bx ? (bx.key || String(r.org||'')) : '';
+    if (bx && !benefSeen[bkey]) {
+      benefSeen[bkey] = 1;
+      benef += bx.n; benefCount++;
+      if (bx.kind === 'people')  benefPeople += bx.n;
+      if (bx.kind === 'events')  benefEvents += bx.n;
+      if (bx.kind === 'animals') benefAnimals += bx.n;
+    }
     // breakdowns
     var t = r.track || 'ללא מסלול';
     byTrack[t] = (byTrack[t] || 0) + 1;
@@ -123,8 +201,11 @@ function _stats(rows){
   return {
     count: rows.length,
     totalAmount: total,
-    totalBeneficiaries: benef,       // sum of first-number-in-each-field
-    beneficiariesReported: benefCount, // how many of the orgs reported a countable number
+    totalBeneficiaries: benef,          // הכל יחד (אנשים + אירועים + בע"ח)
+    beneficiariesPeople: benefPeople,   // בני אדם בלבד — המספר להצגה
+    beneficiariesEvents: benefEvents,   // אירועים/פניות (סה"ר, ידידים)
+    beneficiariesAnimals: benefAnimals,
+    beneficiariesReported: benefCount,
     tracks: byTrack,
     trackCount: Object.keys(byTrack).length,
     byApproval: byApproval,
@@ -138,6 +219,9 @@ function _stats(rows){
 
 function doGet(e){
   var action = (e && e.parameter && e.parameter.action) || 'list';
+
+  // ---- עדכון פרטים ע"י העמותות ----
+  if (action === 'gaplookup'){ return _handleGapLookup(e); }
 
   // ---- auth: בדיקה אם ת.ז מורשית להיכנס ----
   if (action === 'auth'){
@@ -360,5 +444,274 @@ function doPost(e){
     return _json({ ok:true });
   }
 
+  if (action === 'gapsubmit'){ return _handleGapSubmit(body); }
+
   return _json({ ok:false, error:'unknown action' });
 }
+
+
+/* ============================================================
+   עדכון פרטים על ידי העמותות — לינק אחיד + זיהוי
+   נוסף 1.9.2026. לא משנה שום פונקציה קיימת.
+
+   לינק אחד לכל העמותות. העמותה מזדהה בטלפון איש הקשר
+   או במספר העמותה (ע"ר), לפי מה שנוח לה.
+
+   GET  ?action=gaplookup&q=<טלפון או ע"ר>  → מציאת העמותה + מה חסר
+   POST {action:'gapsubmit', token, fields:{...}}  → שמירה לגיליון
+
+   הטוקן מונפק רק אחרי זיהוי מוצלח, ונגזר מ-id + סוד.
+   ============================================================ */
+
+var GAP_SECRET  = 'brlvz-2026-gap';
+var GAP_LOG_TAB = 'gap_submissions';
+var AMUTA_COL   = 'amuta_no';   // עמודת מספר עמותה — נוצרת אוטומטית אם חסרה
+
+// מספרים שחולצו מגוף הדיווח (לא נמסרו בשדה הייעודי) — מוצגים לאישור העמותה
+var GAP_RECOVERED = {
+  'planetherapy': 477,
+  'יום אחד תיקון עולם': 2165,
+  'ווסטה צגה': 100,
+  'אור שמחה': 30
+};
+
+function _gapRecovered(org){
+  var name = String(org || ''), hit = '';
+  Object.keys(GAP_RECOVERED).forEach(function(k){
+    if (name.indexOf(k) >= 0) hit = GAP_RECOVERED[k];
+  });
+  return hit;
+}
+
+/* ---------- זיהוי ---------- */
+
+// נרמול: ספרות בלבד, בלי אפס מוביל, בלי קידומת 972
+function _gapNorm(s){
+  var t = String(s || '').replace(/\D/g, '');
+  t = t.replace(/^972/, '');
+  t = t.replace(/^0+/, '');
+  return t;
+}
+
+function _gapToken(id){
+  var raw = Utilities.computeHmacSha256Signature(String(id), GAP_SECRET);
+  return raw.map(function(b){
+    var v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('').substring(0, 12);
+}
+
+// נרמול שם עמותה להשוואה: בלי ניקוד, גרשיים, ורווחים כפולים.
+// נדרש כי אותה עמותה מופיעה לעיתים בשני כתיבים ("נראות" מול "נראוּת").
+function _gapNormName(s){
+  return String(s || '')
+    .replace(/[֑-ׇ]/g, '')      // ניקוד וטעמים
+    .replace(/["'׳״]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// מחפש עמותה לפי טלפון או ע"ר.
+// מחזיר null אם לא נמצא, מערך אם לעמותה יותר ממענק אחד,
+// או 'ambiguous' אם מדובר בשתי עמותות שונות באמת.
+function _gapFind(q){
+  var n = _gapNorm(q);
+  if (n.length < 7) return null;          // קצר מדי מכדי לזהות
+  var hits = [];
+  _readAll().rows.forEach(function(r){
+    if (!String(r.org || '').trim()) return;
+    var phone = _gapNorm(r.phone);
+    var amuta = _gapNorm(r[AMUTA_COL]);
+    if ((phone && phone === n) || (amuta && amuta === n)) hits.push(r);
+  });
+  if (!hits.length) return null;
+
+  // אותה עמותה (גם אם נכתבה מעט אחרת) — לא התנגשות
+  var names = {};
+  hits.forEach(function(h){ names[_gapNormName(h.org)] = 1; });
+  if (Object.keys(names).length > 1) return 'ambiguous';
+
+  return hits.length === 1 ? hits[0] : hits;   // מערך = כמה מענקים לאותה עמותה
+}
+
+function _gapFindByToken(token){
+  var data = _readAll(), found = null;
+  data.rows.forEach(function(r){
+    if (_gapToken(r.id) === String(token)) found = r;
+  });
+  return found;
+}
+
+/* ---------- מה חסר ---------- */
+
+function _gapsFor(r){
+  var g = [];
+  var ben = String(r.beneficiaries || '').trim();
+  var nums = ben.match(/[0-9][0-9,]*/g);
+  if (!nums || !nums.length) g.push('beneficiaries');
+  else if (nums.length > 1 || /[-–]/.test(ben)) g.push('beneficiaries_confirm');
+
+  var res = String(r.results || '').trim();
+  if (!res) g.push('results');
+  else if (/\d+(\.\d+)?%/.test(res)) g.push('baseline');
+
+  if (!String(r.problem || '').trim())    g.push('problem');
+  if (!String(r.budget_use || '').trim()) g.push('budget_use');
+  return g;
+}
+
+function _gapLogSheet(){
+  var ss = _ss();
+  var sh = ss.getSheetByName(GAP_LOG_TAB);
+  if (!sh){
+    sh = ss.insertSheet(GAP_LOG_TAB);
+    sh.appendRow(['timestamp','org_id','org','field','before','after']);
+  }
+  return sh;
+}
+
+/* ---------- doGet: זיהוי ---------- */
+
+function _gapPayload(r){
+  return {
+    ok: true,
+    token: _gapToken(r.id),
+    org: r.org,
+    track: r.track,
+    amount: r.amount,
+    what_for: r.what_for,
+    current: {
+      beneficiaries: r.beneficiaries || '',
+      results:       r.results || '',
+      problem:       r.problem || '',
+      budget_use:    r.budget_use || ''
+    },
+    gaps: _gapsFor(r),
+    recovered: _gapRecovered(r.org)
+  };
+}
+
+function _handleGapLookup(e){
+  var q = String((e.parameter.q || '')).trim();
+  if (!q) return _json({ ok:false, error:'empty' });
+
+  // אם נבחר מענק מסוים מתוך כמה — נכנסים ישירות אליו
+  var pick = String((e.parameter.grant || '')).trim();
+  if (pick){
+    var byId = null;
+    _readAll().rows.forEach(function(r){ if (String(r.id) === pick) byId = r; });
+    if (byId) return _json(_gapPayload(byId));
+  }
+
+  var r = _gapFind(q);
+  if (r === 'ambiguous') return _json({ ok:false, error:'ambiguous' });
+  if (!r)                return _json({ ok:false, error:'notfound' });
+
+  // לעמותה יש כמה מענקים — מחזירים רשימה לבחירה
+  if (Array.isArray(r)){
+    return _json({
+      ok: true,
+      multi: true,
+      org: r[0].org,
+      grants: r.map(function(x){
+        return { id: x.id, track: x.track, amount: x.amount,
+                 what_for: String(x.what_for || '').slice(0, 90) };
+      })
+    });
+  }
+
+  return _json(_gapPayload(r));
+}
+
+/* ---------- doPost: שמירה ---------- */
+
+function _handleGapSubmit(body){
+  var r = _gapFindByToken(body.token);
+  if (!r) return _json({ ok:false, error:'bad token' });
+
+  var sh   = _sheet();
+  var head = _readAll().headers;
+  var f    = body.fields || {};
+  var log  = _gapLogSheet();
+  var now  = new Date();
+  var written = [];
+
+  // מוטבים -> שדה אחיד
+  var dir = String(f.beneficiaries_direct   || '').replace(/[^0-9]/g,'');
+  var ind = String(f.beneficiaries_indirect || '').replace(/[^0-9]/g,'');
+  if (dir){
+    var txt = dir + ' מוטבים ישירים';
+    if (ind) txt += '; ' + ind + ' מוטבים עקיפים';
+    _gapWrite(sh, head, r, 'beneficiaries', txt, log, now, written);
+  }
+
+  // תוצאות + קו בסיס
+  var res  = String(f.results  || '').trim();
+  var base = String(f.baseline || '').trim();
+  if (res || base){
+    var merged = res || String(r.results || '').trim();
+    if (base) merged += (merged ? ' ' : '') + '[נקודת מוצא: ' + base + ']';
+    _gapWrite(sh, head, r, 'results', merged, log, now, written);
+  }
+
+  ['problem','budget_use'].forEach(function(k){
+    var v = String(f[k] || '').trim();
+    if (v) _gapWrite(sh, head, r, k, v, log, now, written);
+  });
+
+  // "מה לא עבד" -> נספח ל-notes
+  if (String(f.not_worked || '').trim()){
+    var notes = String(r.notes || '').trim();
+    notes += (notes ? '\n' : '') + 'מה לא עבד: ' + f.not_worked;
+    _gapWrite(sh, head, r, 'notes', notes, log, now, written);
+  }
+
+  _log('gap_submit', 'org#' + r.id, r.org + ' → ' + written.join(', '));
+  return _json({ ok:true, updated: written });
+}
+
+// כותב לתא + מתעד את הערך הקודם, כדי שתמיד אפשר לשחזר
+function _gapWrite(sh, head, r, key, value, log, now, written){
+  if (['beneficiaries','results','problem','budget_use','notes'].indexOf(key) < 0) return;
+  var col = head.indexOf(key);
+  if (col < 0) return;
+  var before = r[key] == null ? '' : String(r[key]);
+  sh.getRange(r._rowIndex, col + 1).setValue(value);
+  log.appendRow([now, r.id, r.org, key, before, value]);
+  written.push(key);
+}
+
+/* ---------- כלי ניהול ---------- */
+
+// מוסיף עמודת amuta_no לגיליון אם אינה קיימת. להריץ פעם אחת.
+function addAmutaColumn(){
+  var sh = _sheet();
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0]
+               .map(function(h){ return String(h).trim(); });
+  if (head.indexOf(AMUTA_COL) >= 0){
+    Logger.log('העמודה כבר קיימת');
+    return;
+  }
+  var col = sh.getLastColumn() + 1;
+  sh.getRange(1, col).setValue(AMUTA_COL);
+  sh.getRange(2, col, Math.max(sh.getLastRow() - 1, 1), 1).setNumberFormat('@');
+  Logger.log('נוספה עמודת ' + AMUTA_COL + ' בעמודה ' + col);
+}
+
+// מדפיס מי יוכל להזדהות ומי לא. להריץ לפני השליחה.
+function gapReadiness(){
+  var data = _readAll();
+  var ok = [], missing = [], phones = {};
+  data.rows.forEach(function(r){
+    if (!String(r.org || '').trim()) return;
+    var p = _gapNorm(r.phone), a = _gapNorm(r[AMUTA_COL]);
+    if (p) phones[p] = (phones[p] || 0) + 1;
+    (p || a ? ok : missing).push(r.org);
+  });
+  var dup = Object.keys(phones).filter(function(k){ return phones[k] > 1; });
+  Logger.log('יכולות להזדהות: ' + ok.length +
+             '\nללא טלפון וללא ע"ר: ' + missing.length + '\n  ' + missing.join('\n  ') +
+             '\nטלפונים שחוזרים ביותר מעמותה אחת: ' + (dup.length ? dup.join(', ') : 'אין'));
+  return { ok: ok.length, missing: missing, duplicatePhones: dup };
+}
+

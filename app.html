@@ -221,16 +221,8 @@ table.data tr:hover td{background:#f9f7f4}
       <div id="bdTrack"></div>
     </div>
     <div class="panel">
-      <h3>פילוח לפי סטטוס אישור</h3>
-      <div id="bdApproval"></div>
-    </div>
-    <div class="panel">
       <h3>פילוח לפי גובה המענק</h3>
       <div id="bdAmount"></div>
-    </div>
-    <div class="panel">
-      <h3>סטטוס טיפול</h3>
-      <div class="status-tiles" id="statusTiles"></div>
     </div>
   </div>
 </div>
@@ -681,15 +673,12 @@ function renderDashboard(){
   }
 
   document.getElementById("bdTrack").innerHTML  = drawBars(s.tracks||{}, "track", order);
-  document.getElementById("bdApproval").innerHTML = drawBars(s.byApproval||{}, "approval_status", null);
   document.getElementById("bdAmount").innerHTML = drawBars(s.byAmount||{}, "_amountRange", ["עד ₪10,000","₪10,000–25,000","₪25,000–50,000","₪50,000 ומעלה","לא ידוע"]);
 
-  // status tiles
-  var st = s.status || {approved:0,sent:0,pending:0};
-  document.getElementById("statusTiles").innerHTML =
-    '<div class="status-tile" onclick="drillIn(\'approval_status\',\'אושר\')" style="cursor:pointer"><div class="st-num green">'+(st.approved||0)+'</div><div class="st-label">אושרו</div></div>'+
-    '<div class="status-tile" onclick="drillIn(\'donation_sent\',\'כן\')" style="cursor:pointer"><div class="st-num blue">'+(st.sent||0)+'</div><div class="st-label">תרומה נשלחה</div></div>'+
-    '<div class="status-tile" onclick="drillIn(\'approval_status\',\'ממתין לאישור\')" style="cursor:pointer"><div class="st-num orange">'+(st.pending||0)+'</div><div class="st-label">ממתינים</div></div>';
+  // אריחי הסטטוס והפילוח לפי אישור הוסרו מהדשבורד (1.9.2026):
+  // העמודות approval_status / donation_sent ריקות אצל כל 36 העמותות,
+  // ולכן הוצג "ממתינים: 36" למרות שהמענקים שולמו.
+  // השדות נשארו באדמין לעריכה — רק התצוגה המטעה ירדה.
 }
 
 // range helper mirroring the server-side buckets (for drill-in filtering)
