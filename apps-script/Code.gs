@@ -224,6 +224,7 @@ function doGet(e){
   if (action === 'gaplookup'){ return _handleGapLookup(e); }
   if (action === 'survey_list'){ return _handleSurveyList(); }
   if (action === 'survey_photo'){ return _handleSurveyPhoto(e); }
+  if (action === 'survey_backfill'){ return _handleSurveyBackfill(); }
 
   // ---- auth: בדיקה אם ת.ז מורשית להיכנס ----
   if (action === 'auth'){
@@ -731,7 +732,8 @@ var SURVEY_HEADERS = ['מזהה','נשלח','שם העמותה','משפט על �
   'מוטבים ב-2026','נושא','נושא אחר','גיל המוטבים','(לא בשימוש)','משהו נוסף לספר','מספר תמונות',
   // נוספו 6.12 — בסוף, כדי לא להזיז שורות קיימות
   'מספר עמותה','איש קשר','טלפון','מייל','מוטבים מתוכננים בשנה הבאה','אוכלוסייה מיוחדת','אוכלוסייה אחר',
-  'אישור שימוש בתמונות','קרדיט צלם','סיפור או ציטוט','צפייה עם התמונות'];
+  'אישור שימוש בתמונות','קרדיט צלם','סיפור או ציטוט','צפייה עם התמונות',
+  'תמונה 1','תמונה 2','תמונה 3','תמונה 4','תמונה 5','תמונה 6','תמונה 7','תמונה 8'];
 var SURVEY_RESULTS_URL = 'https://golanliron.github.io/berelovitz/survey-2026-results.html';
 var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 8, SURVEY_MAX_B64 = 900000;
 
@@ -771,7 +773,7 @@ function _handleSurveySubmit(b){
   try {
     var sid = 'S' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyMMddHHmmss') + Math.floor(Math.random()*90+10);
     var photos = Array.isArray(b.photos) ? b.photos.slice(0, SURVEY_MAX_PHOTOS) : [];
-    var saved = 0;
+    var saved = 0, keep = [];
     if (photos.length){
       var ps = _surveyTab(SURVEY_PHOTO_TAB, ['מזהה','מספר','סוג','חלקים','נתונים']);
       photos.forEach(function(p, i){
@@ -783,9 +785,11 @@ function _handleSurveySubmit(b){
         for (var k = 0; k < p.data.length; k += SURVEY_CHUNK) parts.push('b:' + p.data.slice(k, k + SURVEY_CHUNK));
         ps.appendRow([sid, i + 1, type, parts.length].concat(parts));
         saved++;
+        keep.push({ type: type, data: p.data });
       });
     }
-    _surveyTab(SURVEY_TAB, SURVEY_HEADERS).appendRow([
+    var st = _surveyTab(SURVEY_TAB, SURVEY_HEADERS);
+    st.appendRow([
       sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org, about, _sList(b.regions), _sClean(b.places, 400), benef,
       _sList(b.topics), _sClean(b.topicOther, 300), _sList(b.ages), '',
       _sClean(b.extra, 3000), saved,
@@ -794,6 +798,7 @@ function _handleSurveySubmit(b){
       saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120), _sClean(b.story, 1500),
       '=HYPERLINK("' + SURVEY_RESULTS_URL + '#' + sid + '","פתיחה")'
     ]);
+    if (keep.length) _surveyPutImages(st, st.getLastRow(), keep);
     _log('survey_submit', sid, org + ' · ' + saved + ' photos');
     return _json({ ok:true, id: sid, photos: saved });
   } catch(err){
@@ -801,6 +806,50 @@ function _handleSurveySubmit(b){
   } finally {
     lock.releaseLock();
   }
+}
+
+// התמונות עצמן בתוך תאים בגיליון (עמודות "תמונה 1".."תמונה 8")
+function _surveyPutImages(sh, row, list){
+  var col0 = SURVEY_HEADERS.indexOf('תמונה 1') + 1;
+  list.slice(0, SURVEY_MAX_PHOTOS).forEach(function(p, i){
+    var col = col0 + i;
+    try {
+      var img = SpreadsheetApp.newCellImage().setSourceUrl('data:' + p.type + ';base64,' + p.data)
+        .setAltTextTitle('תמונה ' + (i + 1)).build();
+      sh.getRange(row, col).setValue(img);
+    } catch(e){
+      try { // גיבוי: תמונה צפה מעל התא
+        var im = sh.insertImage(Utilities.newBlob(Utilities.base64Decode(p.data), p.type, 'p.jpg'), col, row);
+        var w = im.getWidth(), h = im.getHeight(), k = Math.min(150 / w, 110 / h, 1);
+        im.setWidth(Math.round(w * k)).setHeight(Math.round(h * k));
+      } catch(e2){ sh.getRange(row, col).setValue('שגיאה: ' + String(e2).slice(0, 80)); }
+    }
+    sh.setColumnWidth(col, 160);
+  });
+  sh.setRowHeight(row, 120);
+}
+
+// ממלא תמונות בשורות שעוד אין להן (בטוח להריץ שוב). ?action=survey_backfill
+function _handleSurveyBackfill(){
+  var ss = _ss(), sh = ss.getSheetByName(SURVEY_TAB), ps = ss.getSheetByName(SURVEY_PHOTO_TAB);
+  if (!sh || !ps) return _json({ ok:true, filled: 0 });
+  _surveyTab(SURVEY_TAB, SURVEY_HEADERS); // מעדכן כותרות אם צריך
+  var col0 = SURVEY_HEADERS.indexOf('תמונה 1') + 1;
+  var v = sh.getDataRange().getValues(), pv = ps.getDataRange().getValues(), filled = 0;
+  for (var i = 1; i < v.length; i++){
+    var sid = String(v[i][0]).trim(); if (!sid) continue;
+    if (sh.getRange(i + 1, col0).getValue() !== '' ) continue;
+    var list = [];
+    for (var j = 1; j < pv.length; j++){
+      if (String(pv[j][0]).trim() !== sid) continue;
+      var cnt = Number(pv[j][3]) || 0, data = '';
+      for (var c = 0; c < cnt; c++) data += String(pv[j][4 + c]).replace(/^b:/, '');
+      list[Number(pv[j][1]) - 1] = { type: pv[j][2], data: data };
+    }
+    list = list.filter(Boolean);
+    if (list.length){ _surveyPutImages(sh, i + 1, list); filled++; }
+  }
+  return _json({ ok:true, filled: filled });
 }
 
 // כל התשובות, בלי התמונות עצמן
