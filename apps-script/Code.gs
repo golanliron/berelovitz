@@ -222,6 +222,8 @@ function doGet(e){
 
   // ---- עדכון פרטים ע"י העמותות ----
   if (action === 'gaplookup'){ return _handleGapLookup(e); }
+  if (action === 'survey_list'){ return _handleSurveyList(); }
+  if (action === 'survey_photo'){ return _handleSurveyPhoto(e); }
 
   // ---- auth: בדיקה אם ת.ז מורשית להיכנס ----
   if (action === 'auth'){
@@ -327,6 +329,7 @@ function doPost(e){
     return _json({ ok:false, error:'bad json' });
   }
   var action = body.action;
+  if (action === 'survey_submit'){ return _handleSurveySubmit(body); }
   var sh = _sheet();
   var data = _readAll();
 
@@ -715,3 +718,106 @@ function gapReadiness(){
   return { ok: ok.length, missing: missing, duplicatePhones: dup };
 }
 
+
+/* =====================================================================
+   שאלון סיכום שנת 2026 לעמותות (survey-2026.html) — נוסף 6.12.2026
+   בלי הרשאות חדשות: התשובות בלשונית survey_2026, והתמונות נשמרות
+   כטקסט base64 בלשונית survey_2026_photos (מחולקות לתאים של 45K תווים).
+   עמוד הצפייה: survey-2026-results.html
+   ===================================================================== */
+var SURVEY_TAB = 'survey_2026';
+var SURVEY_PHOTO_TAB = 'survey_2026_photos';
+var SURVEY_HEADERS = ['מזהה','נשלח','שם העמותה','משפט על הארגון והשינוי','אזורי פעילות','יישובים',
+  'מספר מוטבים','נושא','נושא אחר','המוטבים','מוטבים אחר','משהו נוסף לספר','מספר תמונות'];
+var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 8, SURVEY_MAX_B64 = 900000;
+
+function _surveyTab(name, headers){
+  var ss = _ss(), sh = ss.getSheetByName(name);
+  if (!sh){
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    sh.setRightToLeft(true);
+  }
+  return sh;
+}
+function _sClean(s, max){
+  s = String(s == null ? '' : s).replace(/\u0000/g, '').trim();
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s.slice(0, max || 2000);
+}
+function _sList(a){
+  if (!Array.isArray(a)) return '';
+  return a.map(function(x){ return _sClean(x, 80); }).filter(String).slice(0, 20).join(', ');
+}
+
+function _handleSurveySubmit(b){
+  if (b.website) return _json({ ok:true });               // honeypot
+  var org = _sClean(b.org, 200), about = _sClean(b.about, 1500), benef = _sClean(b.beneficiaries, 40);
+  if (!org || !about || !benef) return _json({ ok:false, error:'missing_fields' });
+
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(25000); } catch(e){ return _json({ ok:false, error:'busy' }); }
+  try {
+    var sid = 'S' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyMMddHHmmss') + Math.floor(Math.random()*90+10);
+    var photos = Array.isArray(b.photos) ? b.photos.slice(0, SURVEY_MAX_PHOTOS) : [];
+    var saved = 0;
+    if (photos.length){
+      var ps = _surveyTab(SURVEY_PHOTO_TAB, ['מזהה','מספר','סוג','חלקים','נתונים']);
+      photos.forEach(function(p, i){
+        if (!p || typeof p.data !== 'string' || !/^[A-Za-z0-9+\/=]+$/.test(p.data)) return;
+        if (p.data.length > SURVEY_MAX_B64) return;
+        var type = /^image\/(jpeg|png|webp)$/.test(p.type) ? p.type : 'image/jpeg';
+        var parts = [];
+        // קידומת b: כדי שהגיליון לא יפרש חלק שמתחיל ב-+ או = כנוסחה
+        for (var k = 0; k < p.data.length; k += SURVEY_CHUNK) parts.push('b:' + p.data.slice(k, k + SURVEY_CHUNK));
+        ps.appendRow([sid, i + 1, type, parts.length].concat(parts));
+        saved++;
+      });
+    }
+    _surveyTab(SURVEY_TAB, SURVEY_HEADERS).appendRow([
+      sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org, about, _sList(b.regions), _sClean(b.places, 400), benef,
+      _sList(b.topics), _sClean(b.topicOther, 300), _sList(b.ages), _sClean(b.agesOther, 300),
+      _sClean(b.extra, 3000), saved
+    ]);
+    _log('survey_submit', sid, org + ' · ' + saved + ' photos');
+    return _json({ ok:true, id: sid, photos: saved });
+  } catch(err){
+    return _json({ ok:false, error: String(err && err.message || err).slice(0, 200) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// כל התשובות, בלי התמונות עצמן
+function _handleSurveyList(){
+  var ss = _ss(), sh = ss.getSheetByName(SURVEY_TAB);
+  if (!sh) return _json({ ok:true, rows: [] });
+  var v = sh.getDataRange().getDisplayValues(), keys = ['id','sent','org','about','regions','places',
+    'beneficiaries','topics','topicOther','ages','agesOther','extra','photos'];
+  var rows = [];
+  for (var i = 1; i < v.length; i++){
+    if (!String(v[i][0]).trim()) continue;
+    var o = {}; keys.forEach(function(k, c){ o[k] = String(v[i][c]).replace(/^'/, ''); });
+    rows.push(o);
+  }
+  return _json({ ok:true, rows: rows });
+}
+
+// תמונה אחת: ?action=survey_photo&ref=..&n=..&k=..
+function _handleSurveyPhoto(e){
+  var sid = String(e.parameter.ref || ''), n = String(e.parameter.n || '');
+  var sh = _ss().getSheetByName(SURVEY_PHOTO_TAB);
+  if (!sh || !sid) return _json({ ok:false, error:'notfound' });
+  var v = sh.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++){
+    if (String(v[i][0]).trim() === sid && String(v[i][1]).trim() === n){
+      // חלק אחד בכל בקשה (&k=0,1,...) — תשובה גדולה מדי לא עוברת דרך גוגל
+      var cnt = Number(v[i][3]) || 0, k = Math.max(0, Number(e.parameter.k) || 0);
+      if (k >= cnt) return _json({ ok:false, error:'bad_part' });
+      return _json({ ok:true, type: v[i][2], parts: cnt, k: k, data: String(v[i][4 + k]).replace(/^b:/, '') });
+    }
+  }
+  return _json({ ok:false, error:'notfound', rows: v.length - 1 });
+}
