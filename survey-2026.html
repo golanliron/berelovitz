@@ -123,6 +123,16 @@ input:focus,textarea:focus{outline:none;border-color:var(--purple);background:#f
 textarea{min-height:112px;resize:vertical;line-height:1.6}
 input[type=number]{max-width:240px}
 input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.pair .full{grid-column:1 / -1}
+.pair .sub{margin-top:12px}
+.sub > label{display:block;font-size:14.5px;font-weight:500}
+.consent{display:none;margin-top:18px;padding:16px 18px;background:var(--tint);border:1px solid var(--c);border-radius:2px}
+.consent.show{display:block}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.6}
+.check input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--purple)}
+input[type=tel],input[type=email]{width:100%;padding:14px 16px;border:1px solid var(--purple-35);border-radius:2px;background:rgba(255,255,255,.75);font-family:var(--sans);font-size:16px;color:var(--purple);text-align:right}
+input[type=tel]:focus,input[type=email]:focus{outline:none;border-color:var(--purple);background:#fff}
 .count{font-size:12px;color:var(--purple-60);text-align:left;margin-top:5px}
 .sub{margin-top:16px}
 .sub label{display:block;font-size:14.5px;font-weight:500}
@@ -192,6 +202,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   .portrait{width:112px;height:112px}
   .sheet{padding:56px 16px 0}
   .q{padding:28px 0}
+  .pair{grid-template-columns:1fr}
   .q .title{font-size:20px}
   .chip span{padding:10px 14px;font-size:14.5px}
   .actions{margin:44px -16px 0;padding:46px 16px 56px}
@@ -242,16 +253,27 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
 <form id="f" novalidate autocomplete="on">
 
   <div class="q" data-q="org">
-    <div class="num">שאלה 1 מתוך 8</div>
+    <div class="num">שאלה 1 מתוך 9</div>
     <div class="qb">
-      <label class="title" for="org">שם הארגון<span class="req">*</span></label>
-      <input type="text" id="org" name="org" maxlength="200" placeholder="שם העמותה">
-      <div class="msg">נא למלא את שם הארגון</div>
+      <div class="title">פרטי הארגון ואיש הקשר</div>
+      <div class="pair">
+        <div class="sub"><label for="org">שם הארגון<span class="req">*</span></label>
+          <input type="text" id="org" name="org" maxlength="200" autocomplete="organization"></div>
+        <div class="sub"><label for="amutaNo">מספר עמותה (ע״ר)<span class="req">*</span></label>
+          <input type="text" id="amutaNo" maxlength="12" inputmode="numeric" placeholder="58XXXXXXX"></div>
+        <div class="sub"><label for="contactName">שם איש/אשת הקשר<span class="req">*</span></label>
+          <input type="text" id="contactName" maxlength="120" autocomplete="name"></div>
+        <div class="sub"><label for="contactPhone">טלפון<span class="req">*</span></label>
+          <input type="tel" id="contactPhone" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+        <div class="sub full"><label for="contactEmail">מייל<span class="opt">לא חובה</span></label>
+          <input type="email" id="contactEmail" maxlength="160" autocomplete="email" dir="ltr"></div>
+      </div>
+      <div class="msg" id="orgMsg">נא למלא את פרטי הארגון</div>
     </div>
   </div>
 
   <div class="q" data-q="about">
-    <div class="num">שאלה 2 מתוך 8</div>
+    <div class="num">שאלה 2 מתוך 9</div>
     <div class="qb">
       <label class="title" for="about">משפט על הארגון והשינוי שאתם עושים<span class="req">*</span></label>
       <textarea id="about" name="about" maxlength="600" rows="3"></textarea>
@@ -261,7 +283,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="regions">
-    <div class="num">שאלה 3 מתוך 8</div>
+    <div class="num">שאלה 3 מתוך 9</div>
     <div class="qb">
       <div class="title">איפה אתם פועלים בארץ?<span class="req">*</span></div>
       <div class="help">לפי המחוזות הרשמיים. אפשר לסמן כמה</div>
@@ -284,16 +306,21 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="beneficiaries">
-    <div class="num">שאלה 4 מתוך 8</div>
+    <div class="num">שאלה 4 מתוך 9</div>
     <div class="qb">
-      <label class="title" for="beneficiaries">על כמה מוטבים אתם הולכים להשפיע?<span class="req">*</span></label>
-      <input type="number" id="beneficiaries" min="0" step="1" inputmode="numeric" placeholder="מספר">
-      <div class="msg">נא לכתוב מספר מוטבים</div>
+      <div class="title">מוטבים</div>
+      <div class="pair">
+        <div class="sub"><label for="beneficiaries">כמה מוטבים הגיעו אליהם בשנת 2026?<span class="req">*</span></label>
+          <input type="number" id="beneficiaries" min="0" step="1" inputmode="numeric" placeholder="מספר"></div>
+        <div class="sub"><label for="beneficiariesPlanned">על כמה מוטבים אתם מתכננים להשפיע בשנה הבאה?<span class="opt">לא חובה</span></label>
+          <input type="number" id="beneficiariesPlanned" min="0" step="1" inputmode="numeric" placeholder="מספר"></div>
+      </div>
+      <div class="msg">נא לכתוב כמה מוטבים הגיעו אליהם בשנת 2026</div>
     </div>
   </div>
 
   <div class="q" data-q="topics">
-    <div class="num">שאלה 5 מתוך 8</div>
+    <div class="num">שאלה 5 מתוך 9</div>
     <div class="qb">
       <div class="title">נושא<span class="req">*</span></div>
       <div class="help">אפשר לסמן כמה</div>
@@ -311,26 +338,34 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="ages">
-    <div class="num">שאלה 6 מתוך 8</div>
+    <div class="num">שאלה 6 מתוך 9</div>
     <div class="qb">
-      <div class="title">מי המוטבים?<span class="req">*</span></div>
-      <div class="help">גיל ואוכלוסייה. אפשר לסמן כמה</div>
-      <div class="chips" id="ages">
-        <label class="chip"><input type="checkbox" value="נוער"><span>נוער</span></label>
-        <label class="chip"><input type="checkbox" value="צעירים"><span>צעירים</span></label>
-        <label class="chip"><input type="checkbox" value="מבוגרים"><span>מבוגרים</span></label>
-        <label class="chip"><input type="checkbox" value="נפגעי מלחמה"><span>נפגעי מלחמה</span></label>
-        <label class="chip"><input type="checkbox" value="אחר" data-other="agesOtherWrap"><span>אחר</span></label>
+      <div class="title">מי המוטבים?</div>
+      <div class="sub"><label>גיל<span class="req">*</span></label>
+        <div class="help">אפשר לסמן כמה</div>
+        <div class="chips" id="ages">
+          <label class="chip"><input type="checkbox" value="ילדים"><span>ילדים</span></label>
+          <label class="chip"><input type="checkbox" value="נוער"><span>נוער</span></label>
+          <label class="chip"><input type="checkbox" value="צעירים"><span>צעירים</span></label>
+          <label class="chip"><input type="checkbox" value="מבוגרים"><span>מבוגרים</span></label>
+          <label class="chip"><input type="checkbox" value="גיל הזהב"><span>גיל הזהב</span></label>
+        </div>
       </div>
-      <div class="other" id="agesOtherWrap">
-        <input type="text" id="agesOther" maxlength="300" placeholder="נא לפרט">
+      <div class="sub" style="margin-top:22px"><label>אוכלוסייה מיוחדת<span class="opt">לא חובה</span></label>
+        <div class="chips" id="pops" style="margin-top:10px">
+          <label class="chip"><input type="checkbox" value="נפגעי מלחמה"><span>נפגעי מלחמה</span></label>
+          <label class="chip"><input type="checkbox" value="אחר" data-other="popsOtherWrap"><span>אחר</span></label>
+        </div>
+        <div class="other" id="popsOtherWrap">
+          <input type="text" id="popsOther" maxlength="300" placeholder="נא לפרט">
+        </div>
       </div>
       <div class="msg" id="agesMsg">נא לסמן את המוטבים</div>
     </div>
   </div>
 
   <div class="q" data-q="photos">
-    <div class="num">שאלה 7 מתוך 8</div>
+    <div class="num">שאלה 7 מתוך 9</div>
     <div class="qb">
       <div class="title">תמונות של הפרויקט</div>
       <div class="help">עד 8 תמונות</div>
@@ -341,12 +376,26 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
       </div>
       <input type="file" id="file" accept="image/*" multiple hidden>
       <div class="thumbs" id="thumbs"></div>
+      <div class="consent" id="consentWrap">
+        <label class="check"><input type="checkbox" id="photoConsent"><span>אנחנו מאשרים לקרן משפחת ברלוביץ׳ להשתמש בתמונות בפרסומים שלה, ויש בידינו אישור מהמצולמים (ובקטינים, מהוריהם)<span class="req">*</span></span></label>
+        <div class="sub"><label for="photoCredit">קרדיט לצלם/ת<span class="opt">לא חובה</span></label>
+          <input type="text" id="photoCredit" maxlength="120"></div>
+      </div>
       <div class="msg" id="photosMsg"></div>
     </div>
   </div>
 
+  <div class="q" data-q="story">
+    <div class="num">שאלה 8 מתוך 9</div>
+    <div class="qb">
+      <label class="title" for="story">סיפור או ציטוט של מוטב/ת<span class="opt">לא חובה</span></label>
+      <div class="help">משפט או שניים על אדם אחד שהפרויקט שינה לו משהו</div>
+      <textarea id="story" maxlength="1500" rows="4"></textarea>
+    </div>
+  </div>
+
   <div class="q" data-q="extra">
-    <div class="num">שאלה 8 מתוך 8</div>
+    <div class="num">שאלה 9 מתוך 9</div>
     <div class="qb">
       <label class="title" for="extra">משהו נוסף שתרצו לשתף ולספר על הפרויקט<span class="opt">לא חובה</span></label>
       <textarea id="extra" maxlength="3000" rows="5"></textarea>
@@ -404,19 +453,19 @@ function checked(id){ return Array.prototype.map.call(document.querySelectorAll(
 $('about').addEventListener('input', function(){ $('aboutCount').textContent = this.value.length; });
 
 /* ---------- draft (text only, this browser) ---------- */
-var TEXT_IDS = ['org','about','places','beneficiaries','topicOther','agesOther','extra'];
+var TEXT_IDS = ['org','amutaNo','contactName','contactPhone','contactEmail','about','places','beneficiaries','beneficiariesPlanned','topicOther','popsOther','photoCredit','story','extra'];
 function saveDraft(){
   try{
     var d = {}; TEXT_IDS.forEach(function(k){ d[k] = $(k).value; });
-    d.regions = checked('regions'); d.topics = checked('topics'); d.ages = checked('ages');
+    d.regions = checked('regions'); d.topics = checked('topics'); d.ages = checked('ages'); d.pops = checked('pops');
     localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
   }catch(e){}
 }
 function loadDraft(){
   try{
     var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); if (!d) return;
-    TEXT_IDS.forEach(function(k){ if (d[k] != null) $(k).value = d[k]; });
-    ['regions','topics','ages'].forEach(function(g){
+    TEXT_IDS.forEach(function(k){ if (d[k] != null && $(k)) $(k).value = d[k]; });
+    ['regions','topics','ages','pops'].forEach(function(g){
       (d[g]||[]).forEach(function(v){
         var cb = document.querySelector('#'+g+' input[value="'+v.replace(/"/g,'')+'"]');
         if (cb){ cb.checked = true; if (cb.dataset.other) $(cb.dataset.other).classList.add('show'); }
@@ -476,13 +525,22 @@ function renderThumbs(){
     d.appendChild(im); d.appendChild(b); t.appendChild(d);
   });
   drop.style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
+  $('consentWrap').classList.toggle('show', photos.length > 0);
 }
 
 /* ---------- validate + submit ---------- */
 function mark(q, bad){ document.querySelector('.q[data-q="'+q+'"]').classList.toggle('err', bad); return bad; }
 function validate(){
   var bad = [];
-  if (mark('org', !$('org').value.trim())) bad.push('org');
+  var digits = function(v){ return String(v||'').replace(/\D/g,''); };
+  var oMsg = '';
+  if (!$('org').value.trim()) oMsg = 'נא למלא את שם הארגון';
+  else if (digits($('amutaNo').value).length < 8) oMsg = 'נא למלא מספר עמותה תקין (9 ספרות)';
+  else if (!$('contactName').value.trim()) oMsg = 'נא למלא את שם איש/אשת הקשר';
+  else if (digits($('contactPhone').value).length < 9) oMsg = 'נא למלא מספר טלפון תקין';
+  else if ($('contactEmail').value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('contactEmail').value.trim())) oMsg = 'כתובת המייל לא תקינה';
+  $('orgMsg').textContent = oMsg;
+  if (mark('org', !!oMsg)) bad.push('org');
   if (mark('about', !$('about').value.trim())) bad.push('about');
   if (mark('regions', !checked('regions').length)) bad.push('regions');
   var n = $('beneficiaries').value;
@@ -492,9 +550,14 @@ function validate(){
   $('topicsMsg').textContent = tp.length ? 'נא לפרט את הנושא' : 'נא לסמן נושא';
   if (mark('topics', tBad)) bad.push('topics');
   var ag = checked('ages');
-  var aBad = !ag.length || (ag.indexOf('אחר') > -1 && !$('agesOther').value.trim());
-  $('agesMsg').textContent = ag.length ? 'נא לפרט מי המוטבים' : 'נא לסמן את המוטבים';
+  var pp = checked('pops');
+  var aBad = !ag.length || (pp.indexOf('אחר') > -1 && !$('popsOther').value.trim());
+  $('agesMsg').textContent = ag.length ? 'נא לפרט את האוכלוסייה' : 'נא לסמן את גיל המוטבים';
   if (mark('ages', aBad)) bad.push('ages');
+  var phBad = photos.length > 0 && !$('photoConsent').checked;
+  $('photosMsg').textContent = phBad ? 'נא לאשר את השימוש בתמונות' : '';
+  $('photosMsg').style.display = phBad ? 'block' : '';
+  if (mark('photos', phBad)) bad.push('photos');
   return bad;
 }
 document.querySelectorAll('.q').forEach(function(q){
@@ -513,11 +576,14 @@ $('f').addEventListener('submit', function(e){
   }
   var payload = {
     action:'survey_submit',
-    org: $('org').value.trim(), about: $('about').value.trim(),
+    org: $('org').value.trim(), amutaNo: $('amutaNo').value.trim(),
+    contactName: $('contactName').value.trim(), contactPhone: $('contactPhone').value.trim(), contactEmail: $('contactEmail').value.trim(),
+    about: $('about').value.trim(),
     regions: checked('regions'), places: $('places').value.trim(),
-    beneficiaries: $('beneficiaries').value,
+    beneficiaries: $('beneficiaries').value, beneficiariesPlanned: $('beneficiariesPlanned').value,
     topics: checked('topics'), topicOther: $('topicOther').value.trim(),
-    ages: checked('ages'), agesOther: $('agesOther').value.trim(),
+    ages: checked('ages'), pops: checked('pops'), popsOther: $('popsOther').value.trim(),
+    photoConsent: $('photoConsent').checked, photoCredit: $('photoCredit').value.trim(), story: $('story').value.trim(),
     extra: $('extra').value.trim(), website: $('website').value,
     photos: photos.map(function(p){ return { type:p.type, data:p.data }; })
   };

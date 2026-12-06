@@ -78,7 +78,7 @@ getJSON(API+'?action=survey_list&t='+Date.now()).then(function(d){
   var rows=(d&&d.rows)||[], list=document.getElementById('list'); list.innerHTML='';
   var ben=0,ph=0; rows.forEach(function(r){ben+=Number(String(r.beneficiaries).replace(/[^\d]/g,''))||0;ph+=Number(r.photos)||0;});
   var st=document.getElementById('stats');
-  [[rows.length,'עמותות ענו'],[ben.toLocaleString('he-IL'),'מוטבים (סך הדיווחים)'],[ph,'תמונות']].forEach(function(s){var c=el('div','stat');c.appendChild(el('b','',s[0]));c.appendChild(el('span','',s[1]));st.appendChild(c);});
+  [[rows.length,'עמותות ענו'],[ben.toLocaleString('he-IL'),'מוטבים ב-2026 (סך הדיווחים)'],[ph,'תמונות']].forEach(function(s){var c=el('div','stat');c.appendChild(el('b','',s[0]));c.appendChild(el('span','',s[1]));st.appendChild(c);});
   if(!rows.length){list.appendChild(el('div','empty','עדיין אין תשובות'));return;}
   var queue=[];
   rows.slice().reverse().forEach(function(r){
@@ -86,8 +86,12 @@ getJSON(API+'?action=survey_list&t='+Date.now()).then(function(d){
     h.appendChild(el('h2','',r.org)); h.appendChild(el('span','when',r.sent)); c.appendChild(h);
     c.appendChild(el('p','about',r.about));
     var g=el('div','grid');
-    [['אזורי פעילות',join(r.regions,r.places)],['מספר מוטבים',r.beneficiaries],['נושא',join(r.topics,r.topicOther)],['המוטבים',join(r.ages,r.agesOther)]].forEach(function(x){var cl=el('div','cell');cl.appendChild(el('label','',x[0]));cl.appendChild(el('div','',x[1]||'—'));g.appendChild(cl);});
+    [['מספר עמותה',r.amutaNo],['איש קשר',join(r.contactName,r.contactPhone)],['מייל',r.contactEmail],
+     ['אזורי פעילות',join(r.regions,r.places)],['מוטבים ב-2026',r.beneficiaries],['מתוכננים בשנה הבאה',r.beneficiariesPlanned],
+     ['נושא',join(r.topics,r.topicOther)],['גיל המוטבים',r.ages],['אוכלוסייה מיוחדת',join(r.pops,r.popsOther)],
+     ['אישור לתמונות',join(r.photoConsent,r.photoCredit?('קרדיט: '+r.photoCredit):'')]].forEach(function(x){var cl=el('div','cell');cl.appendChild(el('label','',x[0]));cl.appendChild(el('div','',x[1]||'—'));g.appendChild(cl);});
     c.appendChild(g);
+    if(r.story){var sto=el('div','extra');sto.appendChild(el('label','','סיפור או ציטוט'));sto.appendChild(document.createTextNode(r.story));c.appendChild(sto);}
     if(r.extra){var ex=el('div','extra');ex.appendChild(el('label','','משהו נוסף'));ex.appendChild(document.createTextNode(r.extra));c.appendChild(ex);}
     var n=Number(r.photos)||0;
     if(n){var p=el('div','photos');for(var i=1;i<=n;i++){var b=el('div','ph','ממתין...');p.appendChild(b);queue.push([r.id,i,b]);}c.appendChild(p);}
