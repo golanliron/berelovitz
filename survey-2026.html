@@ -61,8 +61,8 @@ img{max-width:100%;display:block}
 .corner.br{bottom:28px;right:28px;border-bottom:1px solid var(--warm);border-right:1px solid var(--warm)}
 
 .cover-in{position:relative;z-index:10;width:100%;max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.logo-box{width:104px;height:104px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,.3)}
-.logo-box img{width:84px;height:84px;object-fit:contain}
+/* logo always on a transparent background; ink logo turned light on the dark cover */
+.cover-logo{width:150px;height:auto;filter:brightness(0) invert(.94) sepia(.18);opacity:.95}
 .caps{font-family:var(--latin);font-size:15px;text-transform:uppercase;letter-spacing:7px;color:var(--warm);direction:ltr}
 .thin{width:170px;height:1px;background:var(--warm);opacity:.4}
 .portrait{width:138px;height:138px;border-radius:50%;overflow:hidden;border:3px solid var(--warm);box-shadow:0 0 48px rgba(196,184,155,.2)}
@@ -198,7 +198,7 @@ input[type=tel]:focus,input[type=email]:focus{outline:none;border-color:var(--pu
   .corner.tl,.corner.tr{top:16px}.corner.bl,.corner.br{bottom:16px}
   .corner.tl,.corner.bl{left:16px}.corner.tr,.corner.br{right:16px}
   .caps{font-size:12px;letter-spacing:4px}
-  .logo-box{width:84px;height:84px}.logo-box img{width:66px;height:66px}
+  .cover-logo{width:118px}
   .portrait{width:112px;height:112px}
   .sheet{padding:56px 16px 0}
   .q{padding:28px 0}
@@ -224,7 +224,7 @@ input[type=tel]:focus,input[type=email]:focus{outline:none;border-color:var(--pu
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 
   <div class="cover-in">
-    <div class="logo-box rise" style="animation-delay:.1s"><img src="logo-name-transparent.png" alt="Berelowitz Family Foundation"></div>
+    <img class="cover-logo rise" style="animation-delay:.1s" src="logo-name-transparent.png" alt="Berelowitz Family Foundation">
     <p class="caps rise" style="animation-delay:.25s">Berelowitz Family Foundation</p>
     <div class="thin rise" style="animation-delay:.35s"></div>
     <div class="portrait rise" style="animation-delay:.45s"><img src="beri-berelovitz.jpg" alt="ברי ברלוביץ׳ ז״ל"></div>
@@ -265,7 +265,7 @@ input[type=tel]:focus,input[type=email]:focus{outline:none;border-color:var(--pu
           <input type="text" id="contactName" maxlength="120" autocomplete="name"></div>
         <div class="sub"><label for="contactPhone">טלפון<span class="req">*</span></label>
           <input type="tel" id="contactPhone" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr"></div>
-        <div class="sub full"><label for="contactEmail">מייל<span class="opt">לא חובה</span></label>
+        <div class="sub full"><label for="contactEmail">מייל<span class="req">*</span></label>
           <input type="email" id="contactEmail" maxlength="160" autocomplete="email" dir="ltr"></div>
       </div>
       <div class="msg" id="orgMsg">נא למלא את פרטי הארגון</div>
@@ -538,7 +538,8 @@ function validate(){
   else if (digits($('amutaNo').value).length < 8) oMsg = 'נא למלא מספר עמותה תקין (9 ספרות)';
   else if (!$('contactName').value.trim()) oMsg = 'נא למלא את שם איש/אשת הקשר';
   else if (digits($('contactPhone').value).length < 9) oMsg = 'נא למלא מספר טלפון תקין';
-  else if ($('contactEmail').value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('contactEmail').value.trim())) oMsg = 'כתובת המייל לא תקינה';
+  else if (!$('contactEmail').value.trim()) oMsg = 'נא למלא מייל';
+  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('contactEmail').value.trim())) oMsg = 'כתובת המייל לא תקינה';
   $('orgMsg').textContent = oMsg;
   if (mark('org', !!oMsg)) bad.push('org');
   if (mark('about', !$('about').value.trim())) bad.push('about');
