@@ -731,7 +731,8 @@ var SURVEY_HEADERS = ['מזהה','נשלח','שם העמותה','משפט על �
   'מוטבים ב-2026','נושא','נושא אחר','גיל המוטבים','(לא בשימוש)','משהו נוסף לספר','מספר תמונות',
   // נוספו 6.12 — בסוף, כדי לא להזיז שורות קיימות
   'מספר עמותה','איש קשר','טלפון','מייל','מוטבים מתוכננים בשנה הבאה','אוכלוסייה מיוחדת','אוכלוסייה אחר',
-  'אישור שימוש בתמונות','קרדיט צלם','סיפור או ציטוט'];
+  'אישור שימוש בתמונות','קרדיט צלם','סיפור או ציטוט','צפייה עם התמונות'];
+var SURVEY_RESULTS_URL = 'https://golanliron.github.io/berelovitz/survey-2026-results.html';
 var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 8, SURVEY_MAX_B64 = 900000;
 
 function _surveyTab(name, headers){
@@ -790,7 +791,8 @@ function _handleSurveySubmit(b){
       _sClean(b.extra, 3000), saved,
       _sClean(b.amutaNo, 20), _sClean(b.contactName, 120), _sClean(b.contactPhone, 30), _sClean(b.contactEmail, 160),
       _sClean(b.beneficiariesPlanned, 40), _sList(b.pops), _sClean(b.popsOther, 300),
-      saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120), _sClean(b.story, 1500)
+      saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120), _sClean(b.story, 1500),
+      '=HYPERLINK("' + SURVEY_RESULTS_URL + '#' + sid + '","פתיחה")'
     ]);
     _log('survey_submit', sid, org + ' · ' + saved + ' photos');
     return _json({ ok:true, id: sid, photos: saved });
@@ -805,6 +807,7 @@ function _handleSurveySubmit(b){
 function _handleSurveyList(){
   var ss = _ss(), sh = ss.getSheetByName(SURVEY_TAB);
   if (!sh) return _json({ ok:true, rows: [] });
+  var sheetUrl = _ss().getUrl() + '#gid=' + sh.getSheetId();
   var v = sh.getDataRange().getDisplayValues(), keys = ['id','sent','org','about','regions','places',
     'beneficiaries','topics','topicOther','ages','agesOther','extra','photos',
     'amutaNo','contactName','contactPhone','contactEmail','beneficiariesPlanned','pops','popsOther',
@@ -815,7 +818,7 @@ function _handleSurveyList(){
     var o = {}; keys.forEach(function(k, c){ o[k] = String(v[i][c]).replace(/^'/, ''); });
     rows.push(o);
   }
-  return _json({ ok:true, rows: rows });
+  return _json({ ok:true, rows: rows, sheetUrl: sheetUrl });
 }
 
 // תמונה אחת: ?action=survey_photo&ref=..&n=..&k=..

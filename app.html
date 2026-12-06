@@ -202,6 +202,7 @@ table.data tr:hover td{background:#f9f7f4}
   <button class="tab" data-tab="list" onclick="switchTab('list')">📋 רשימת עמותות <span class="badge" id="tabCount">–</span></button>
   <button class="tab" data-tab="contacts" onclick="switchTab('contacts')">👥 אנשי קשר</button>
   <button class="tab" data-tab="tracks" onclick="switchTab('tracks')">🏷️ מסלולים</button>
+  <button class="tab" data-tab="survey" onclick="switchTab('survey')">📝 שאלון 2026</button>
   <button class="tab" data-tab="access" onclick="switchTab('access')">🔑 מורשים</button>
   <button class="tab" data-tab="admin" onclick="switchTab('admin')">⚙️ ניהול</button>
 </div>
@@ -273,6 +274,16 @@ table.data tr:hover td{background:#f9f7f4}
     <div class="count-badge" id="accessCount"></div>
   </div>
   <div class="table-wrap"><table class="data" id="accessTable"></table></div>
+</div>
+
+<!-- Survey 2026 (answers page embedded) -->
+<div id="tab-survey" class="page tab-page hidden">
+  <div class="page-title">שאלון סיכום שנת 2026</div>
+  <div class="page-sub">התשובות שהעמותות שלחו, עם התמונות ·
+    <a href="https://docs.google.com/spreadsheets/d/1kGjCardDU9b5vcJjCJ6s8mGkkniXM32-Xxk_UDFrrWE/edit#gid=1987391485" target="_blank" rel="noopener">פתיחה בגיליון</a> ·
+    <a href="survey-2026.html" target="_blank" rel="noopener">השאלון לעמותות</a> ·
+    <a href="survey-2026-results.html" target="_blank" rel="noopener">מסך מלא</a></div>
+  <iframe id="surveyFrame" title="תשובות שאלון 2026" style="width:100%;height:calc(100vh - 230px);min-height:520px;border:1px solid rgba(43,45,66,.12);border-radius:8px;background:#F3F0E8;margin-top:14px"></iframe>
 </div>
 
 <!-- Admin -->
@@ -901,6 +912,7 @@ function switchTab(t){
   document.querySelectorAll(".tab").forEach(function(el){ el.classList.toggle("active", el.dataset.tab===t); });
   document.querySelectorAll(".tab-page").forEach(function(el){ el.classList.add("hidden"); });
   document.getElementById("tab-"+t).classList.remove("hidden");
+  if(t==="survey"){ var fr=document.getElementById("surveyFrame"); if(!fr.src) fr.src="survey-2026-results.html?t="+Date.now(); }
   window.scrollTo(0,0);
 }
 
