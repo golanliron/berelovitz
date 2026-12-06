@@ -225,6 +225,11 @@ function doGet(e){
   if (action === 'survey_list'){ return _handleSurveyList(); }
   if (action === 'survey_photo'){ return _handleSurveyPhoto(e); }
   if (action === 'survey_backfill'){ return _handleSurveyBackfill(); }
+  if (action === 'survey_setup'){ // יוצר את קובץ התשובות ומסתיר את לשוניות השאלון במאגר (בטוח להריץ שוב)
+    var f = _answersTab().getParent(), m = _ss();
+    [SURVEY_TAB, SURVEY_PHOTO_TAB].forEach(function(n){ var t = m.getSheetByName(n); if (t && !t.isSheetHidden()) t.hideSheet(); });
+    return _json({ ok:true, url: f.getUrl(), id: f.getId() });
+  }
 
   // ---- auth: בדיקה אם ת.ז מורשית להיכנס ----
   if (action === 'auth'){
@@ -728,15 +733,43 @@ function gapReadiness(){
    ===================================================================== */
 var SURVEY_TAB = 'survey_2026';
 var SURVEY_PHOTO_TAB = 'survey_2026_photos';
-var SURVEY_HEADERS = ['מזהה','נשלח','שם העמותה','משפט על הארגון והשינוי','אזורי פעילות','יישובים',
-  'מוטבים ב-2026','נושא','נושא אחר','גיל המוטבים','(לא בשימוש)','משהו נוסף לספר','מספר תמונות',
-  // נוספו 6.12 — בסוף, כדי לא להזיז שורות קיימות
-  'מספר עמותה','איש קשר','טלפון','מייל','מוטבים מתוכננים בשנה הבאה','אוכלוסייה מיוחדת','אוכלוסייה אחר',
-  'אישור שימוש בתמונות','קרדיט צלם','סיפור או ציטוט','צפייה עם התמונות',
+// התשובות נשמרות בקובץ גיליון נפרד (רק תשובות + תמונות), כדי שאפשר לשתף אותו בלי המאגר.
+var SURVEY_FILE_NAME = 'קרן משפחת ברלוביץ׳ — תשובות שאלון סיכום 2026';
+var SURVEY_FILE_KEY = 'SURVEY_ANSWERS_FILE_ID';
+var SURVEY_ANSWERS_TAB = 'תשובות';
+var SURVEY_HEADERS = ['מזהה','נשלח','שם הארגון','מספר עמותה','איש קשר','טלפון','מייל',
+  'משפט על הארגון והשינוי','אזורי פעילות','יישובים','מוטבים ב-2026','מוטבים מתוכננים בשנה הבאה',
+  'נושא','נושא אחר','גיל המוטבים','אוכלוסייה מיוחדת','אוכלוסייה אחר','סיפור או ציטוט','משהו נוסף לספר',
+  'מספר תמונות','אישור שימוש בתמונות','קרדיט צלם','צפייה עם התמונות',
   'תמונה 1','תמונה 2','תמונה 3','תמונה 4','תמונה 5','תמונה 6','תמונה 7','תמונה 8'];
+var SURVEY_KEYS = ['id','sent','org','amutaNo','contactName','contactPhone','contactEmail',
+  'about','regions','places','beneficiaries','beneficiariesPlanned',
+  'topics','topicOther','ages','pops','popsOther','story','extra',
+  'photos','photoConsent','photoCredit'];
 var SURVEY_RESULTS_URL = 'https://golanliron.github.io/berelovitz/survey-2026-results.html';
 var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 8, SURVEY_MAX_B64 = 900000;
 
+function _surveyFile(){
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty(SURVEY_FILE_KEY);
+  if (id){ try { return SpreadsheetApp.openById(id); } catch(e){} }
+  var ss = SpreadsheetApp.create(SURVEY_FILE_NAME);
+  props.setProperty(SURVEY_FILE_KEY, ss.getId());
+  return ss;
+}
+function _answersTab(){
+  var ss = _surveyFile(), sh = ss.getSheetByName(SURVEY_ANSWERS_TAB);
+  if (!sh){
+    sh = ss.getSheets()[0];
+    if (sh.getLastRow() > 0) sh = ss.insertSheet(SURVEY_ANSWERS_TAB); else sh.setName(SURVEY_ANSWERS_TAB);
+    sh.getRange(1, 1, 1, SURVEY_HEADERS.length).setValues([SURVEY_HEADERS]).setFontWeight('bold')
+      .setBackground('#352D4A').setFontColor('#F3F0E8');
+    sh.setFrozenRows(1); sh.setFrozenColumns(3);
+    sh.setRightToLeft(true);
+    sh.hideColumns(1);                       // המזהה — טכני
+    sh.setColumnWidth(3, 200); sh.setColumnWidth(8, 320);
+  }
+  return sh;
+}
 function _surveyTab(name, headers){
   var ss = _ss(), sh = ss.getSheetByName(name);
   if (!sh){
@@ -745,6 +778,7 @@ function _surveyTab(name, headers){
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     sh.setRightToLeft(true);
+    if (name === SURVEY_PHOTO_TAB) sh.hideSheet();
   } else if (sh.getLastColumn() < headers.length){
     // הלשונית קיימת עם פחות עמודות: מעדכנים רק את שורת הכותרת
     sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
@@ -788,14 +822,14 @@ function _handleSurveySubmit(b){
         keep.push({ type: type, data: p.data });
       });
     }
-    var st = _surveyTab(SURVEY_TAB, SURVEY_HEADERS);
+    var st = _answersTab();
     st.appendRow([
-      sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org, about, _sList(b.regions), _sClean(b.places, 400), benef,
-      _sList(b.topics), _sClean(b.topicOther, 300), _sList(b.ages), '',
-      _sClean(b.extra, 3000), saved,
+      sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org,
       _sClean(b.amutaNo, 20), _sClean(b.contactName, 120), _sClean(b.contactPhone, 30), _sClean(b.contactEmail, 160),
-      _sClean(b.beneficiariesPlanned, 40), _sList(b.pops), _sClean(b.popsOther, 300),
-      saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120), _sClean(b.story, 1500),
+      about, _sList(b.regions), _sClean(b.places, 400), benef, _sClean(b.beneficiariesPlanned, 40),
+      _sList(b.topics), _sClean(b.topicOther, 300), _sList(b.ages), _sList(b.pops), _sClean(b.popsOther, 300),
+      _sClean(b.story, 1500), _sClean(b.extra, 3000),
+      saved, saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120),
       '=HYPERLINK("' + SURVEY_RESULTS_URL + '#' + sid + '","פתיחה")'
     ]);
     if (keep.length) _surveyPutImages(st, st.getLastRow(), keep);
@@ -831,9 +865,8 @@ function _surveyPutImages(sh, row, list){
 
 // ממלא תמונות בשורות שעוד אין להן (בטוח להריץ שוב). ?action=survey_backfill
 function _handleSurveyBackfill(){
-  var ss = _ss(), sh = ss.getSheetByName(SURVEY_TAB), ps = ss.getSheetByName(SURVEY_PHOTO_TAB);
-  if (!sh || !ps) return _json({ ok:true, filled: 0 });
-  _surveyTab(SURVEY_TAB, SURVEY_HEADERS); // מעדכן כותרות אם צריך
+  var sh = _answersTab(), ps = _ss().getSheetByName(SURVEY_PHOTO_TAB);
+  if (!ps) return _json({ ok:true, filled: 0 });
   var col0 = SURVEY_HEADERS.indexOf('תמונה 1') + 1;
   var v = sh.getDataRange().getValues(), pv = ps.getDataRange().getValues(), filled = 0;
   for (var i = 1; i < v.length; i++){
@@ -854,13 +887,9 @@ function _handleSurveyBackfill(){
 
 // כל התשובות, בלי התמונות עצמן
 function _handleSurveyList(){
-  var ss = _ss(), sh = ss.getSheetByName(SURVEY_TAB);
-  if (!sh) return _json({ ok:true, rows: [] });
-  var sheetUrl = _ss().getUrl() + '#gid=' + sh.getSheetId();
-  var v = sh.getDataRange().getDisplayValues(), keys = ['id','sent','org','about','regions','places',
-    'beneficiaries','topics','topicOther','ages','agesOther','extra','photos',
-    'amutaNo','contactName','contactPhone','contactEmail','beneficiariesPlanned','pops','popsOther',
-    'photoConsent','photoCredit','story'];
+  var sh = _answersTab();
+  var sheetUrl = sh.getParent().getUrl();
+  var v = sh.getDataRange().getDisplayValues(), keys = SURVEY_KEYS;
   var rows = [];
   for (var i = 1; i < v.length; i++){
     if (!String(v[i][0]).trim()) continue;
