@@ -115,7 +115,9 @@ form{max-width:860px;margin:30px auto 0;position:relative}
 .qb > input,.qb > textarea,.other input,.sub input{margin-top:10px}
 .msg{font-size:14px;color:#A8573F;margin-top:10px;display:none;font-weight:500}
 .q.err .msg{display:block}
-.q.err{background:linear-gradient(90deg,transparent,rgba(198,142,116,.10))}
+.q.err .title{color:#A8573F}
+input.bad,textarea.bad{border-color:#A8573F!important;box-shadow:0 0 0 3px rgba(168,87,63,.12)}
+.q.err .chips .chip span{border-color:rgba(168,87,63,.45)}
 
 input[type=text],input[type=number],textarea{width:100%;padding:14px 16px;border:1px solid var(--purple-35);border-radius:2px;background:rgba(255,255,255,.75);
   font-family:var(--sans);font-size:16px;color:var(--purple);transition:border-color .2s,background .2s}
@@ -541,10 +543,16 @@ function validate(){
   else if (!$('contactEmail').value.trim()) oMsg = 'נא למלא מייל';
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('contactEmail').value.trim())) oMsg = 'כתובת המייל לא תקינה';
   $('orgMsg').textContent = oMsg;
+  ['org','amutaNo','contactName','contactPhone','contactEmail'].forEach(function(id){ $(id).classList.remove('bad'); });
+  var badField = { 'נא למלא את שם הארגון':'org', 'נא למלא מספר עמותה תקין (9 ספרות)':'amutaNo', 'נא למלא את שם איש/אשת הקשר':'contactName',
+                   'נא למלא מספר טלפון תקין':'contactPhone', 'נא למלא מייל':'contactEmail', 'כתובת המייל לא תקינה':'contactEmail' }[oMsg];
+  if (badField) $(badField).classList.add('bad');
   if (mark('org', !!oMsg)) bad.push('org');
+  $('about').classList.toggle('bad', !$('about').value.trim());
   if (mark('about', !$('about').value.trim())) bad.push('about');
   if (mark('regions', !checked('regions').length)) bad.push('regions');
   var n = $('beneficiaries').value;
+  $('beneficiaries').classList.toggle('bad', n === '' || +n < 0);
   if (mark('beneficiaries', n === '' || +n < 0)) bad.push('beneficiaries');
   var tp = checked('topics');
   var tBad = !tp.length || (tp.indexOf('אחר') > -1 && !$('topicOther').value.trim());
@@ -562,7 +570,7 @@ function validate(){
   return bad;
 }
 document.querySelectorAll('.q').forEach(function(q){
-  q.addEventListener('input', function(){ q.classList.remove('err'); });
+  q.addEventListener('input', function(e){ q.classList.remove('err'); if (e.target && e.target.classList) e.target.classList.remove('bad'); });
   q.addEventListener('change', function(){ q.classList.remove('err'); });
 });
 
