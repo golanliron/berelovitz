@@ -98,12 +98,13 @@ img{max-width:100%;display:block}
 
 form{max-width:860px;margin:30px auto 0;position:relative}
 /* row = success-row on the site: number · icon · copy */
-.q{--c:var(--sage);--tint:rgba(170,177,154,.16);display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:start;
+.q{--c:var(--sage);--tint:rgba(170,177,154,.16);display:block;
   padding:34px 0;border-top:1px solid var(--purple-18);transition:background .3s}
 .q:nth-of-type(3n+2){--c:var(--terracotta);--tint:rgba(198,142,116,.14)}
 .q:nth-of-type(3n){--c:var(--mustard);--tint:rgba(183,155,103,.16)}
 .q:last-of-type{border-bottom:1px solid var(--purple-18)}
-.num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--c);text-align:center;padding-top:2px;font-weight:300}
+.num{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--warm-dark);margin-bottom:10px}
+.num::before{content:"";width:22px;height:2px;background:var(--c)}
 .ic{width:64px;height:64px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 10px rgba(255,255,255,.22)}
 .ic svg{width:32px;height:32px;stroke:var(--ivory);fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 .qb{min-width:0;padding-top:4px}
@@ -190,9 +191,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   .logo-box{width:84px;height:84px}.logo-box img{width:66px;height:66px}
   .portrait{width:112px;height:112px}
   .sheet{padding:56px 16px 0}
-  .q{grid-template-columns:44px 1fr;gap:6px 14px;padding:28px 0}
-  .num{font-size:30px;grid-row:1;grid-column:1;text-align:right;padding-top:4px}
-  .qb{grid-column:2}
+  .q{padding:28px 0}
   .q .title{font-size:20px}
   .chip span{padding:10px 14px;font-size:14.5px}
   .actions{margin:44px -16px 0;padding:46px 16px 56px}
@@ -243,7 +242,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
 <form id="f" novalidate autocomplete="on">
 
   <div class="q" data-q="org">
-    <div class="num">01</div>
+    <div class="num">שאלה 1 מתוך 8</div>
     <div class="qb">
       <label class="title" for="org">שם הארגון<span class="req">*</span></label>
       <input type="text" id="org" name="org" maxlength="200" placeholder="שם העמותה">
@@ -252,7 +251,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="about">
-    <div class="num">02</div>
+    <div class="num">שאלה 2 מתוך 8</div>
     <div class="qb">
       <label class="title" for="about">משפט על הארגון והשינוי שאתם עושים<span class="req">*</span></label>
       <textarea id="about" name="about" maxlength="600" rows="3"></textarea>
@@ -262,7 +261,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="regions">
-    <div class="num">03</div>
+    <div class="num">שאלה 3 מתוך 8</div>
     <div class="qb">
       <div class="title">איפה אתם פועלים בארץ?<span class="req">*</span></div>
       <div class="help">לפי המחוזות הרשמיים. אפשר לסמן כמה</div>
@@ -285,7 +284,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="beneficiaries">
-    <div class="num">04</div>
+    <div class="num">שאלה 4 מתוך 8</div>
     <div class="qb">
       <label class="title" for="beneficiaries">על כמה מוטבים אתם הולכים להשפיע?<span class="req">*</span></label>
       <input type="number" id="beneficiaries" min="0" step="1" inputmode="numeric" placeholder="מספר">
@@ -294,7 +293,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="topics">
-    <div class="num">05</div>
+    <div class="num">שאלה 5 מתוך 8</div>
     <div class="qb">
       <div class="title">נושא<span class="req">*</span></div>
       <div class="help">אפשר לסמן כמה</div>
@@ -312,7 +311,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="ages">
-    <div class="num">06</div>
+    <div class="num">שאלה 6 מתוך 8</div>
     <div class="qb">
       <div class="title">מי המוטבים?<span class="req">*</span></div>
       <div class="help">גיל ואוכלוסייה. אפשר לסמן כמה</div>
@@ -331,7 +330,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="photos">
-    <div class="num">07</div>
+    <div class="num">שאלה 7 מתוך 8</div>
     <div class="qb">
       <div class="title">תמונות של הפרויקט</div>
       <div class="help">עד 8 תמונות</div>
@@ -347,7 +346,7 @@ input::placeholder,textarea::placeholder{color:rgba(53,45,74,.36)}
   </div>
 
   <div class="q" data-q="extra">
-    <div class="num">08</div>
+    <div class="num">שאלה 8 מתוך 8</div>
     <div class="qb">
       <label class="title" for="extra">משהו נוסף שתרצו לשתף ולספר על הפרויקט<span class="opt">לא חובה</span></label>
       <textarea id="extra" maxlength="3000" rows="5"></textarea>
