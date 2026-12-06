@@ -803,7 +803,7 @@ function _handleSurveySubmit(b){
   if (!org || !about || !benef) return _json({ ok:false, error:'missing_fields' });
 
   var lock = LockService.getScriptLock();
-  try { lock.waitLock(25000); } catch(e){ return _json({ ok:false, error:'busy' }); }
+  try { lock.waitLock(150000); } catch(e){ return _json({ ok:false, error:'busy' }); } // עד 2.5 דק' אם עמותה אחרת שולחת באותו רגע
   try {
     var sid = 'S' + Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyMMddHHmmss') + Math.floor(Math.random()*90+10);
     var photos = Array.isArray(b.photos) ? b.photos.slice(0, SURVEY_MAX_PHOTOS) : [];
