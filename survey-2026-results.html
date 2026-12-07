@@ -89,11 +89,11 @@ getJSON(API+'?action=survey_list&t='+Date.now()).then(function(d){
   var queue=[];
   rows.slice().reverse().forEach(function(r){
     var c=el('article','card'), h=el('div','card-head'); c.id=r.id;
-    h.appendChild(el('h2','',r.org)); h.appendChild(el('span','when',r.sent)); c.appendChild(h);
+    h.appendChild(el('h2','',r.org)); if(r.projectName) h.appendChild(el('span','when','הפרויקט: '+r.projectName)); h.appendChild(el('span','when',r.sent)); c.appendChild(h);
     c.appendChild(el('p','about',r.about));
     var g=el('div','grid');
     [['מספר עמותה',r.amutaNo],['איש קשר',join(r.contactName,r.contactPhone)],['מייל',r.contactEmail],
-     ['אזורי פעילות',join(r.regions,r.places)],['מוטבים ב-2026',r.beneficiaries],['מתוכננים בשנה הבאה',r.beneficiariesPlanned],
+     ['אזורי פעילות',join(r.regions,r.places)],['מוטבים השנה בפרויקט',r.beneficiaries],
      ['נושא',join(r.topics,r.topicOther)],['גיל המוטבים',r.ages],['אוכלוסייה מיוחדת',join(r.pops,r.popsOther)],
      ['אישור לתמונות',join(r.photoConsent,r.photoCredit?('קרדיט: '+r.photoCredit):'')]].forEach(function(x){var cl=el('div','cell');cl.appendChild(el('label','',x[0]));cl.appendChild(el('div','',x[1]||'—'));g.appendChild(cl);});
     c.appendChild(g);

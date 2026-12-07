@@ -737,17 +737,17 @@ var SURVEY_PHOTO_TAB = 'survey_2026_photos';
 var SURVEY_FILE_NAME = 'קרן משפחת ברלוביץ׳ — תשובות שאלון סיכום 2026';
 var SURVEY_FILE_KEY = 'SURVEY_ANSWERS_FILE_ID';
 var SURVEY_ANSWERS_TAB = 'תשובות';
-var SURVEY_HEADERS = ['מזהה','נשלח','שם הארגון','מספר עמותה','איש קשר','טלפון','מייל',
-  'משפט על הארגון והשינוי','אזורי פעילות','יישובים','מוטבים ב-2026','מוטבים מתוכננים בשנה הבאה',
+var SURVEY_HEADERS = ['מזהה','נשלח','שם הארגון','שם הפרויקט המשותף','מספר עמותה','איש קשר','טלפון','מייל',
+  'משפט על הארגון והשינוי','איפה הפרויקט פעל','יישובים','מוטבים השנה בפרויקט',
   'נושא','נושא אחר','גיל המוטבים','אוכלוסייה מיוחדת','אוכלוסייה אחר','סיפור או ציטוט','משהו נוסף לספר',
   'מספר תמונות','אישור שימוש בתמונות','קרדיט צלם','צפייה עם התמונות',
-  'תמונה 1','תמונה 2','תמונה 3','תמונה 4','תמונה 5','תמונה 6','תמונה 7','תמונה 8'];
-var SURVEY_KEYS = ['id','sent','org','amutaNo','contactName','contactPhone','contactEmail',
-  'about','regions','places','beneficiaries','beneficiariesPlanned',
+  'תמונה 1','תמונה 2','תמונה 3','תמונה 4'];
+var SURVEY_KEYS = ['id','sent','org','projectName','amutaNo','contactName','contactPhone','contactEmail',
+  'about','regions','places','beneficiaries',
   'topics','topicOther','ages','pops','popsOther','story','extra',
   'photos','photoConsent','photoCredit'];
 var SURVEY_RESULTS_URL = 'https://golanliron.github.io/berelovitz/survey-2026-results.html';
-var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 8, SURVEY_MAX_B64 = 900000;
+var SURVEY_CHUNK = 40000, SURVEY_MAX_PHOTOS = 4, SURVEY_MAX_B64 = 900000;
 
 function _surveyFile(){
   var props = PropertiesService.getScriptProperties(), id = props.getProperty(SURVEY_FILE_KEY);
@@ -766,7 +766,16 @@ function _answersTab(){
     sh.setFrozenRows(1); sh.setFrozenColumns(3);
     sh.setRightToLeft(true);
     sh.hideColumns(1);                       // המזהה — טכני
-    sh.setColumnWidth(3, 200); sh.setColumnWidth(8, 320);
+    sh.setColumnWidth(3, 200); sh.setColumnWidth(9, 320);
+  } else if (sh.getLastRow() <= 1){
+    // אין עדיין תשובות: מיישרים את שורת הכותרת לשאלון הנוכחי (שינוי 7.12: שם פרויקט, 4 תמונות)
+    var cur = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].join('|') : '';
+    if (cur !== SURVEY_HEADERS.join('|')){
+      if (sh.getLastColumn() > SURVEY_HEADERS.length) sh.getRange(1, SURVEY_HEADERS.length + 1, 1, sh.getLastColumn() - SURVEY_HEADERS.length).clearContent().setBackground(null);
+      sh.getRange(1, 1, 1, SURVEY_HEADERS.length).setValues([SURVEY_HEADERS]).setFontWeight('bold')
+        .setBackground('#352D4A').setFontColor('#F3F0E8');
+      sh.setColumnWidth(3, 200); sh.setColumnWidth(4, 200); sh.setColumnWidth(9, 320);
+    }
   }
   return sh;
 }
@@ -797,10 +806,10 @@ function _sList(a){
 
 function _handleSurveySubmit(b){
   if (b.website) return _json({ ok:true });               // honeypot
-  var org = _sClean(b.org, 200), about = _sClean(b.about, 1500), benef = _sClean(b.beneficiaries, 40);
+  var org = _sClean(b.org, 200), project = _sClean(b.projectName, 200), about = _sClean(b.about, 1500), benef = _sClean(b.beneficiaries, 40);
   var photosIn = Array.isArray(b.photos) ? b.photos.length : 0;
   if (photosIn && b.photoConsent !== true) return _json({ ok:false, error:'photo_consent' });
-  if (!org || !about || !benef) return _json({ ok:false, error:'missing_fields' });
+  if (!org || !project || !about || !benef) return _json({ ok:false, error:'missing_fields' });
 
   var lock = LockService.getScriptLock();
   try { lock.waitLock(150000); } catch(e){ return _json({ ok:false, error:'busy' }); } // עד 2.5 דק' אם עמותה אחרת שולחת באותו רגע
@@ -824,9 +833,9 @@ function _handleSurveySubmit(b){
     }
     var st = _answersTab();
     st.appendRow([
-      sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org,
+      sid, Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'), org, project,
       _sClean(b.amutaNo, 20), _sClean(b.contactName, 120), _sClean(b.contactPhone, 30), _sClean(b.contactEmail, 160),
-      about, _sList(b.regions), _sClean(b.places, 400), benef, _sClean(b.beneficiariesPlanned, 40),
+      about, _sList(b.regions), _sClean(b.places, 400), benef,
       _sList(b.topics), _sClean(b.topicOther, 300), _sList(b.ages), _sList(b.pops), _sClean(b.popsOther, 300),
       _sClean(b.story, 1500), _sClean(b.extra, 3000),
       saved, saved ? (b.photoConsent === true ? 'כן' : 'לא') : '', _sClean(b.photoCredit, 120),
@@ -842,7 +851,7 @@ function _handleSurveySubmit(b){
   }
 }
 
-// התמונות עצמן בתוך תאים בגיליון (עמודות "תמונה 1".."תמונה 8")
+// התמונות עצמן בתוך תאים בגיליון (עמודות "תמונה 1".."תמונה 4")
 function _surveyPutImages(sh, row, list){
   var col0 = SURVEY_HEADERS.indexOf('תמונה 1') + 1;
   list.slice(0, SURVEY_MAX_PHOTOS).forEach(function(p, i){
