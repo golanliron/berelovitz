@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סיכום שנת 2026 | קרן משפחת ברלוביץ׳</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Berelowitz Family Foundation, 2026 year summary.
+   cover = vision-2036 slide 1 (as in survey-2026), body = home.html language */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#2B2D42; --ink-deep:#212336; --warm:#C4B89B; --warm-deep:#A89778; --warm-dark:#7C6F55;
+  --purple:#352D4A; --ivory:#F3F0E8; --ivory-light:#FAF8F3;
+  --sage:#AAB19A; --terracotta:#C68E74; --mustard:#B79B67;
+  --purple-08:rgba(53,45,74,.08); --purple-18:rgba(53,45,74,.18); --purple-35:rgba(53,45,74,.35);
+  --purple-60:rgba(53,45,74,.62); --purple-75:rgba(53,45,74,.78);
+  --serif:'Frank Ruhl Libre',Georgia,serif; --latin:'Cormorant Garamond',Georgia,serif; --sans:'Heebo',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);background:var(--ivory);color:var(--purple);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+::selection{background:var(--purple);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:2px}
+
+/* ---------- cover ---------- */
+.cover{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 28% 18%,#34374f 0%,#2B2D42 52%,#212336 100%);color:#F0EDED;padding:90px 20px 110px}
+.bg-shapes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.shape{position:absolute}
+.blob{border-radius:42% 58% 63% 37%/42% 45% 55% 58%;filter:blur(2px)}
+.ring{border-radius:50%;border:1.5px solid var(--warm);opacity:.12}
+.sq{border:1.5px solid var(--warm);opacity:.12;border-radius:12px}
+.dotgrid{position:absolute;width:160px;height:120px;opacity:.5;background-image:radial-gradient(var(--warm) 1.4px,transparent 1.4px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+  .float-slow{animation:floaty 9s ease-in-out infinite}.float-mid{animation:floaty 7s ease-in-out infinite}
+  .float-rev{animation:floaty 8s ease-in-out infinite reverse}.spin-slow{animation:spin 40s linear infinite}
+  .rise{opacity:0;transform:translateY(14px);animation:rise .9s ease forwards}
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{to{opacity:1;transform:none}}
+.corner{position:absolute;width:58px;height:58px;opacity:.3;z-index:3}
+.corner.tl{top:28px;left:28px;border-top:1px solid var(--warm);border-left:1px solid var(--warm)}
+.corner.tr{top:28px;right:28px;border-top:1px solid var(--warm);border-right:1px solid var(--warm)}
+.corner.bl{bottom:28px;left:28px;border-bottom:1px solid var(--warm);border-left:1px solid var(--warm)}
+.corner.br{bottom:28px;right:28px;border-bottom:1px solid var(--warm);border-right:1px solid var(--warm)}
+.cover-in{position:relative;z-index:10;width:100%;max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.cover-logo{width:150px;height:auto;filter:brightness(0) invert(.94) sepia(.18);opacity:.95}
+.caps{font-family:var(--latin);font-size:15px;text-transform:uppercase;letter-spacing:7px;color:var(--warm);direction:ltr}
+.thin{width:170px;height:1px;background:var(--warm);opacity:.4}
+.portrait{width:138px;height:138px;border-radius:50%;overflow:hidden;border:3px solid var(--warm);box-shadow:0 0 48px rgba(196,184,155,.2)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.memory{font-family:var(--serif);font-size:16px;color:var(--warm);letter-spacing:.5px}
+.cover h1{margin-top:8px;font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,72px);line-height:1.05;color:#F0EDED}
+.cover h1 b{color:var(--warm);font-weight:700}
+.cover .tag{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);color:var(--warm);letter-spacing:1px}
+.scroll-cue{margin-top:14px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--warm);font-size:13px;letter-spacing:3px;text-decoration:none}
+.scroll-cue svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(prefers-reduced-motion:no-preference){.scroll-cue svg{animation:bob 2.4s ease-in-out infinite}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1080px;margin:0 auto;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--warm-dark)}
+.kicker::before{content:"";width:30px;height:1px;background:var(--warm)}
+.brand-line{display:block;width:100%;overflow:visible}
+.brand-line path{fill:none;stroke:var(--purple);stroke-width:1.5;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){.brand-line path{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.6s .3s ease forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sec-head h2{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.12}
+.sec-head p{margin-top:10px;color:var(--purple-60);font-size:16px}
+.sec-head .brand-line{height:40px;max-width:420px;margin-top:18px}
+
+/* ---------- numbers ---------- */
+.numbers{position:relative;overflow:hidden;background:linear-gradient(180deg,#F0EDED 0%,#F7F2E9 60%,var(--ivory) 100%);padding:clamp(64px,8vw,110px) 24px clamp(56px,7vw,90px)}
+.monogram{position:absolute;top:40px;left:-80px;width:340px;height:340px;background:url("monogram-motif.png") no-repeat center/contain;opacity:.05;pointer-events:none}
+.hero-stat{margin-top:46px;display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid var(--purple-18)}
+.hero-stat .n{font-family:var(--serif);font-weight:300;font-size:clamp(110px,16vw,190px);line-height:.82;color:var(--purple);letter-spacing:-2px}
+.hero-stat .l{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.25;padding-bottom:10px}
+.hero-stat .l small{display:block;font-family:var(--sans);font-size:15px;color:var(--purple-60);margin-top:6px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{--c:var(--sage);padding:34px 0 8px;display:flex;flex-direction:column;gap:14px}
+.stat:nth-child(2){--c:var(--terracotta)}.stat:nth-child(3){--c:var(--mustard)}
+.stat + .stat{border-right:1px solid var(--purple-18);padding-right:34px}
+.stat:first-child{padding-left:34px}
+.stat .ic{width:58px;height:58px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 10px rgba(255,255,255,.22)}
+.stat .ic svg{width:28px;height:28px;stroke:var(--ivory);fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.stat .n{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8vw,92px);line-height:.9}
+.stat .l{font-size:17px;font-weight:500;line-height:1.45}
+.stat .bar{width:34px;height:2px;background:var(--c)}
+
+/* ---------- orgs ---------- */
+.orgs{background:var(--ivory);padding:clamp(60px,7vw,96px) 24px 20px}
+.reported{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px}
+.reported div{font-size:15px;color:var(--purple-75)}
+.reported b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;color:var(--purple)}
+.org{--c:var(--sage);--tint:rgba(170,177,154,.16);padding:56px 0 60px;border-top:1px solid var(--purple-18)}
+.org:nth-of-type(3n+2){--c:var(--terracotta);--tint:rgba(198,142,116,.14)}
+.org:nth-of-type(3n){--c:var(--mustard);--tint:rgba(183,155,103,.16)}
+.org-list{margin-top:54px}
+.org-list .org:last-child{border-bottom:1px solid var(--purple-18)}
+.org-head{display:flex;gap:22px;align-items:flex-start}
+.org-no{flex:none;width:64px;height:64px;border-radius:50%;background:var(--c);color:var(--ivory);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:22px;font-weight:400;font-variant-numeric:lining-nums;box-shadow:inset 0 1px 10px rgba(255,255,255,.22)}
+.org h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.2vw,38px);line-height:1.15}
+.project{margin-top:6px;font-family:var(--serif);font-size:19px;color:var(--warm-dark)}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.facts li{display:flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid var(--c);background:var(--tint);border-radius:2px;font-size:15px;line-height:1.4}
+.facts li small{display:block;font-size:12.5px;color:var(--purple-60);max-width:420px}
+.facts b{font-weight:600}
+.fi svg{width:18px;height:18px;stroke:var(--purple);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.org-body{margin-top:30px;display:grid;grid-template-columns:1fr;gap:40px}
+.org.has-photos .org-body{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.org-text{font-size:16.5px;color:var(--purple-75);max-width:680px}
+.org-text p + p{margin-top:12px}
+.about{color:var(--purple)}
+.story{position:relative;margin:30px 0 0;padding:24px 26px 24px 22px;background:#fff;border-right:3px solid var(--c);border-radius:2px;
+  font-family:var(--serif);font-size:19px;line-height:1.7;color:var(--purple)}
+.story .qm{position:absolute;top:-30px;left:14px;font-family:var(--serif);font-size:96px;line-height:1;color:var(--c);opacity:.55}
+.extra{margin-top:28px;font-size:15.5px}
+.extra-label{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--warm-dark);margin-bottom:10px}
+.extra-label::before{content:"";width:22px;height:2px;background:var(--c)}
+.gallery{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.gallery .ph{border:0;padding:0;cursor:zoom-in;background:var(--purple-08);border-radius:2px;overflow:hidden;aspect-ratio:1}
+.gallery .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gallery .ph:hover img{transform:scale(1.04)}
+.gallery .ph.big{grid-column:1 / -1;aspect-ratio:4/3}
+.gallery.g3{grid-template-columns:repeat(2,1fr)}
+.gallery.g1 .ph.big{aspect-ratio:16/9}
+.org-media{position:sticky;top:24px;align-self:start}
+.credit{margin-top:8px;font-size:12.5px;color:var(--purple-60)}
+
+/* ---------- closing ---------- */
+.closing{text-align:center;padding:80px 24px 90px;background:linear-gradient(180deg,var(--ivory),rgba(198,142,116,.14))}
+.closing .portrait{margin:0 auto 22px;width:110px;height:110px}
+.closing h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.3;max-width:760px;margin:0 auto}
+.closing .brand-line{max-width:280px;height:40px;margin:26px auto 0}
+.ftr{background:var(--purple);color:var(--ivory);padding:56px 24px 30px;position:relative;overflow:hidden;text-align:center}
+.ftr .monogram{top:auto;width:210px;height:210px;left:54px;bottom:40px;opacity:.06;filter:invert(1)}
+.fb-name{font-family:var(--serif);font-size:22px;font-weight:600}
+.fb-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,240,232,.5);margin-top:5px}
+.fb-tag{margin-top:14px;font-size:14px;color:rgba(243,240,232,.75)}
+.ftr-bottom{max-width:860px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(243,240,232,.15);font-size:12.5px;color:rgba(243,240,232,.55)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(33,35,54,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+
+@media(max-width:860px){
+  .org.has-photos .org-body{grid-template-columns:1fr}
+  .org-media{position:static}
+  .stat-row{grid-template-columns:1fr}
+  .stat,.stat + .stat,.stat:first-child{padding:26px 0 18px;border-right:0;border-bottom:1px solid var(--purple-18);flex-direction:row;align-items:center;gap:18px}
+  .stat .bar{display:none}
+  .stat .n{font-size:64px;min-width:96px}
+}
+@media(max-width:640px){
+  .cover{padding:70px 18px 90px}
+  .corner{width:36px;height:36px}
+  .corner.tl,.corner.tr{top:16px}.corner.bl,.corner.br{bottom:16px}
+  .corner.tl,.corner.bl{left:16px}.corner.tr,.corner.br{right:16px}
+  .caps{font-size:12px;letter-spacing:4px}
+  .cover .sq,.cover .dotgrid{display:none}
+  .cover-logo{width:118px}
+  .portrait{width:112px;height:112px}
+  .numbers,.orgs{padding-left:16px;padding-right:16px}
+  .hero-stat{gap:10px 20px}
+  .org{padding:44px 0 46px}
+  .org-head{gap:16px}
+  .org-no{width:50px;height:50px;font-size:18px}
+  .story{font-size:17.5px;padding:22px 18px}
+  .stat .n{font-size:54px;min-width:80px}
+  .stat .ic{display:none}
+}
+
+/* print: A4, one cover page, no motion */
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  body::before,.bg-shapes,.scroll-cue,.lb{display:none!important}
+  .rise{opacity:1!important;transform:none!important;animation:none!important}
+  .brand-line path{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover{min-height:auto;height:268mm;margin:-14mm -12mm 0;padding:40px 20px;break-after:page}
+  .numbers{break-after:page}
+  .org{break-inside:auto}
+  .org-head,.facts,.story,.gallery{break-inside:avoid}
+  .org-media{position:static}
+  .org.has-photos .org-body{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(4,1fr)!important}
+  .gallery .ph.big{grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+  .gallery.g1 .ph.big{grid-column:1 / -1;aspect-ratio:16/9}
+  .closing{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="shape blob float-slow" style="width:420px;height:420px;top:-120px;right:-120px;background:radial-gradient(circle,#C4B89B 0%,transparent 70%);opacity:.14"></div>
+    <div class="shape blob float-rev" style="width:340px;height:340px;bottom:-120px;left:-100px;background:radial-gradient(circle,#C4B89B 0%,transparent 70%);opacity:.10"></div>
+    <div class="shape ring float-mid" style="width:220px;height:220px;top:12%;left:8%"></div>
+    <div class="shape sq spin-slow" style="width:120px;height:120px;bottom:16%;right:12%"></div>
+    <div class="dotgrid float-slow" style="top:20%;right:22%"></div>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="cover-in">
+    <img class="cover-logo rise" style="animation-delay:.1s" src="logo-name-transparent.png" alt="Berelowitz Family Foundation">
+    <p class="caps rise" style="animation-delay:.25s">Berelowitz Family Foundation</p>
+    <div class="thin rise" style="animation-delay:.35s"></div>
+    <div class="portrait rise" style="animation-delay:.45s"><img src="beri-berelovitz.jpg" alt="ברי ברלוביץ׳ ז״ל"></div>
+    <p class="memory rise" style="animation-delay:.6s">לזכר ברי ברלוביץ׳ ז״ל</p>
+    <h1 class="rise" style="animation-delay:.75s">סיכום שנת <b>2026</b></h1>
+    <p class="tag rise" style="animation-delay:.9s">מצמיחים השפעה לדורות</p>
+    <a class="scroll-cue rise" style="animation-delay:1.1s" href="#numbers">לסיכום
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </div>
+</header>
+
+<section class="numbers" id="numbers">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">השנה במספרים</span>
+      <h2>קרן משפחת ברלוביץ׳ בשנת 2026</h2>
+      <svg class="brand-line " viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C71.4,12 130.2,34 197.39999999999998,24 C214.20000000000002,21 222.60000000000002,8 214.20000000000002,4 C210,1 201.6,13 214.20000000000002,18 C235.20000000000002,28 298.2,12 348.59999999999997,18 C382.2,22 403.2,28 420,24"/></svg>
+    </div>
+    <div class="hero-stat">
+      <div class="n">55</div>
+      <div class="l">ארגונים<small>בסך הכול השנה</small></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <div class="n">45</div><div class="bar"></div>
+        <div class="l">ארגונים שתרמנו להם</div>
+      </div>
+      <div class="stat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <div class="n">23</div><div class="bar"></div>
+        <div class="l">ארגונים שקיבלו ייעוץ</div>
+      </div>
+      <div class="stat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <div class="n">12</div><div class="bar"></div>
+        <div class="l">סטודנטים שקיבלו מלגה</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orgs" id="orgs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">הארגונים מספרים</span>
+      <h2>מהשטח, במילים שלהם</h2>
+      <svg class="brand-line " viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C71.4,12 130.2,34 197.39999999999998,24 C214.20000000000002,21 222.60000000000002,8 214.20000000000002,4 C210,1 201.6,13 214.20000000000002,18 C235.20000000000002,28 298.2,12 348.59999999999997,18 C382.2,22 403.2,28 420,24"/></svg>
+    </div>
+    <div class="reported">
+      <div><b>14</b>ארגונים שיתפו אותנו בסיכום השנה</div>
+      <div><b>61,710</b>מוטבים בפרויקטים שלהם השנה</div>
+    </div>
+    <div class="org-list">
+
+  <article class="org has-photos" id="org-1">
+    <div class="org-head">
+      <div class="org-no">01</div>
+      <div>
+        <h3>נבט</h3>
+        <div class="project">קידום מדיניות ליצירת תכנית הזנה לאומית במערכת החינוך</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>20,000</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>פעילות ארצית<small>כל הארץ כל המגזרים</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>ילדים, נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">ארגון נבט מוביל מיזם לאומי ייחודי למתן מענה לאי־ביטחון תזונתי במערכת החינוך בישראל, ומספק מדי יום ארוחות בוקר מזינות לכ־20,000 תלמידים מאוכלוסיות מוחלשות בכ־500 מסגרות חינוכיות וב־180 רשויות מקומיות. הארגון פועל במודל מימון משותף עם משרדי הממשלה והרשויות המקומיות, מתוך תפיסה שביטחון תזונתי הוא תנאי בסיסי לשוויון הזדמנויות בחינוך, לצמצום פערים ולמוביליות חברתית. לצד המענה הישיר, נבט פועלת לקידום מדיניות ציבורית, להגדלת המשאבים הממשלתיים ולעיגון פתרון לאומי, מערכתי ובר־קיימא לביטחון תזונתי במערכת החינוך, באחריות המדינה, על מנת למגר את תופעת הרעב ממערכת החינוך בישראל.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>״כמנהלת בית ספר, אני רואה מדי יום כיצד הרעב משפיע על יכולתם של תלמידים בבית הספר שלנו ללמוד ולהצליח. ארוחת הבוקר של נבט משנה את המציאות עבור אותם ילדים, אבל ביטחון תזונתי לא צריך להיות תלוי ביכולת של מנהלת בית ספר לגייס תרומות, הוא צריך להיות חלק בלתי נפרד מהאחריות של המדינה כלפי תלמידיה.״<br>מנהלת מבית ספר במרכז הארץ.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>תמיכתה של קרן ברלוביץ' אפשרה לנבט להעסיק לראשונה שירותי ייעוץ ולובינג מקצועיים ולפעול באופן אסטרטגי ושיטתי לקידום ביטחון תזונתי במערכת החינוך. אנו כבר רואים את פירות ההשקעה בתהליכים להגדלת התקציבים הממשלתיים, בגיבוש תוכניות הזנה חדשות ובהרחבת השותפויות עם משרדי הממשלה.</p>
+<p>אחד ההישגים האסטרטגיים המשמעותיים השנה הוא הקמת מיזם לאומי חדש בשותפות משרד העבודה, המספק ארוחות בוקר מזינות ל3,000 בני נוער בסיכון הלומדים בבתי ספר מקצועיים ברחבי ישראל, במודל של מימון ממשלתי ופילנתרופי משותף. מיזם זה מהווה אבן דרך נוספת בהרחבת אחריות המדינה לביטחון התזונתי של תלמידים ובחיזוק הקשר בין תזונה, התמדה בלימודים, השתלבות בתעסוקה ומוביליות חברתית.</p>
+<p>בנוסף, בשנת 2026 זכתה נבט באות הנשיא להתנדבות על פעילותה הארצית למען בני נוער בסיכון. הכרה ממלכתית זו מחזקת את מעמדו של הארגון כשותף משמעותי של המדינה בהתמודדות עם אתגר אי־הביטחון התזונתי במערכת החינוך.</p>
+<p>ייחודו של פרויקט קידום המדיניות הוא בפוטנציאל המינוף המשמעותי שלו: השקעה פילנתרופית ממוקדת עשויה להוביל להקצאת מיליוני שקלים מכספי ציבור ולהבטחת ביטחון תזונתי לאלפי תלמידים נוספים מדי שנה.</p>
+<p>אנו רואים בקרן ברלוביץ' שותפה אסטרטגית ליצירת שינוי חברתי עמוק וארוך טווח. המשך תמיכתה יאפשר לנו לשמר את התנופה, להביא להבשלת המהלכים הקיימים ולהתקדם לעבר מימוש חזוננו, עיגון פתרון לאומי, מערכתי ובר־קיימא לביטחון תזונתי במערכת החינוך, כחלק מאחריות המדינה כלפי תלמידיה ולא כמענה התלוי בכספי תרומות בלבד.</p></div>
+      </div>
+      <div class="org-media">
+      <div class="gallery g4">
+        <button class="ph big" data-src="summary-2026/S26120711522533-1.jpg" aria-label="הגדלת תמונה 1 של נבט"><img src="summary-2026/S26120711522533-1.jpg" alt="נבט, תמונה 1" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120711522533-2.jpg" aria-label="הגדלת תמונה 2 של נבט"><img src="summary-2026/S26120711522533-2.jpg" alt="נבט, תמונה 2" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120711522533-3.jpg" aria-label="הגדלת תמונה 3 של נבט"><img src="summary-2026/S26120711522533-3.jpg" alt="נבט, תמונה 3" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120711522533-4.jpg" aria-label="הגדלת תמונה 4 של נבט"><img src="summary-2026/S26120711522533-4.jpg" alt="נבט, תמונה 4" loading="lazy"></button>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org has-photos" id="org-2">
+    <div class="org-head">
+      <div class="org-no">02</div>
+      <div>
+        <h3>כפר הנוער הדסה נעורים</h3>
+        <div class="project">הכלביה השיקומית</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>70</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז המרכז<small>חניכות וחניכים מגיעים אלינו מכל הארץ</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">כפר הנוער הדסה נעורים הינו כפר חינוכי ייחודי הכולל פנימייה, תיכון ומשק חקלאי המעניקים ל-400 בני נוער סביבה חינוכית-קהילתית חמה ותומכת. רוב החניכים/ות שלנו מגיעים עם פערים לימודיים משמעותיים, חלקם חוו משברים משפחתיים או חברתיים.<br>החניכים/ות בוחרים להגיע לכפר הנוער על מנת לקבל הזדמנות שווה לרכישת השכלה, לפתח כישורי חיים ומיומנויות.<br>הצלחת הכפר היא פועל יוצא של מערכת חינוכית רב תחומית, הכוללת תכניות תמיכה חינוכיות לצמצום פערים לימודיים, תכניות טיפול המשלבות חונכות, ייעוץ וטיפול רגשי ומגוון תכניות העשרה. הצוות החינוכי בכפר מונע מאמונה שבהינתן ההזדמנות שווה כל אחד יכול להצליח.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>שמי רייצ’ל ואני תלמידת כיתה י&quot;ב. כשהייתי בכיתה י', נפתחה הכלבייה בכפר וביקשתי להצטרף לקבוצת התלמידים שהתחילו את הפעילות בכלבייה. אני מודה, מעולם לא גידלתי כלבים לפני כן, למרות שתמיד שיחקתי עם הכלבים של השכנים והחברים שלי. יחד עם צוות הכלבייה, בנינו תוכנית שיקום לכל כלב ואני אישית נקשרתי לכלב בשם מוחיטו. הוא הגיע אלינו לא ממושמע ומפחד מבני אדם. נקשרתי למוחיטו כי הוא כלב אנרגטי ועליז, בדיוק כמוני. לאט לאט נתתי למוחיטו אהבה בטיולים, במשחקים ובאימונים שעברנו יחד. אכפת לי ממנו והוא גם נתן לי תחושה שאני אהובה. יחד לימדנו אחד את השני סובלנות והרגשתי שמוחיטו פשוט מחקה את מה שאני עושה.<br>שמי שלום חניך בכפר אני מלווה כבר חודשים את הרקולס, כלב פצוע שמצאו מחוץ לשער הכפר, אחרי ניתוח ושיקום. בגללו הכלבייה הפכה למקום שאליו אני בוחר להגיע, ושם אני מרגיש אחראי ושיש לי עוגן. אני פשוט מוצא את עצמי מגיע לשם וזה שיפר לי מאוד את התנהגותי בכפר.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>אנו מודים לקרן ולמשפחת ברלוביץ על האמון והשותפות, ונשמח לארח אתכם לביקור בכפר ולהכיר את החניכים והכלבים. הכלבייה הטיפולית שלנו היא מהתוכניות המוצלחות ביותר בכפר, המציעה חיבור יוצא דופן הן לתלמידים והן לכלבים.<br>העצמת תלמידים באמצעות אחריות, מנהיגות ובניית ביטחון עצמי הצלה ושיקום כלבים נטושים והכנתם לאימוץ.<br>התרומה של קרן ברלוביץ, בסך 50,000 ₪, אפשרה לנו לקדם תהליכים אלו בכלביה.</p></div>
+      </div>
+      <div class="org-media">
+      <div class="gallery g4">
+        <button class="ph big" data-src="summary-2026/S26120712081278-1.jpg" aria-label="הגדלת תמונה 1 של כפר הנוער הדסה נעורים"><img src="summary-2026/S26120712081278-1.jpg" alt="כפר הנוער הדסה נעורים, תמונה 1" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712081278-2.jpg" aria-label="הגדלת תמונה 2 של כפר הנוער הדסה נעורים"><img src="summary-2026/S26120712081278-2.jpg" alt="כפר הנוער הדסה נעורים, תמונה 2" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712081278-3.jpg" aria-label="הגדלת תמונה 3 של כפר הנוער הדסה נעורים"><img src="summary-2026/S26120712081278-3.jpg" alt="כפר הנוער הדסה נעורים, תמונה 3" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712081278-4.jpg" aria-label="הגדלת תמונה 4 של כפר הנוער הדסה נעורים"><img src="summary-2026/S26120712081278-4.jpg" alt="כפר הנוער הדסה נעורים, תמונה 4" loading="lazy"></button>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org has-photos" id="org-3">
+    <div class="org-head">
+      <div class="org-no">03</div>
+      <div>
+        <h3>מגרש ביתי</h3>
+        <div class="project">קבוצה לצעירות בסיכון</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>28</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז ירושלים<small>ירושלים</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>צעירים</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עמותת מגרש ביתי פועלת לקידום שילוב חברתי, שיקום והעצמה של אוכלוסיות במצבי סיכון והדרה באמצעות ספורט, תרבות וקהילה. במסגרת פרויקט &quot;מגרש של תקווה&quot; בירושלים, אנו משלבים צעירים וצעירות בסיכון בגילי 18–26 בקבוצות כדורגל שיקומיות, המשלבות אימוני ספורט, מעגלי שיח, ליווי אישי ומיצוי זכויות. באמצעות יצירת מסגרת יציבה, קהילה תומכת ותחושת שייכות, אנו פועלים לצמצום הבדידות והתנהגויות הסיכון, לחיזוק החוסן הנפשי ותחושת המסוגלות, ולשילוב המשתתפים בתעסוקה, בלימודים ובחיים עצמאיים, מתוך אמונה שלכל אדם מגיע מגרש ביתי והזדמנות לשינוי.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>אחד הצעירים בקבוצת הכדורגל בירושלים עמד בפני אובדן קורת הגג שלו לאחר שפוטר מעבודתו ונקלע לחובות. בזכות הליווי האישי והתמיכה של צוות העמותה והקבוצה, הוא הצליח להסדיר את חובותיו, להשתלב בעבודה במאפייה ולהתמיד בה, ובכך החל לבנות מחדש את חייו.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>באחרונה פתחנו קבוצה גם לקבוצת צעירות בסיכון בירושלים</p></div>
+      </div>
+      <div class="org-media">
+      <div class="gallery g4">
+        <button class="ph big" data-src="summary-2026/S26120712210513-1.jpg" aria-label="הגדלת תמונה 1 של מגרש ביתי"><img src="summary-2026/S26120712210513-1.jpg" alt="מגרש ביתי, תמונה 1" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712210513-2.jpg" aria-label="הגדלת תמונה 2 של מגרש ביתי"><img src="summary-2026/S26120712210513-2.jpg" alt="מגרש ביתי, תמונה 2" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712210513-3.jpg" aria-label="הגדלת תמונה 3 של מגרש ביתי"><img src="summary-2026/S26120712210513-3.jpg" alt="מגרש ביתי, תמונה 3" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120712210513-4.jpg" aria-label="הגדלת תמונה 4 של מגרש ביתי"><img src="summary-2026/S26120712210513-4.jpg" alt="מגרש ביתי, תמונה 4" loading="lazy"></button>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org has-photos" id="org-4">
+    <div class="org-head">
+      <div class="org-no">04</div>
+      <div>
+        <h3>אגודת ניצן</h3>
+        <div class="project">שיוויון הזדמנויות בחינוך העל יסודי 2025</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>205</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הצפון<small>קרית שמונה</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">ניצן היא הגוף הוותיק והמוביל בישראל בכל הנוגע לקידום ילדים ובני נוער עם ADHD. העמותה פועלת מאז 1964 ומפעילה כיום 40 סניפים בפריסה ארצית, בשיתוף פעולה עם משרד החינוך ורשויות מקומיות. ניצן מעניקה שירותים חינוכיים, רגשיים וחברתיים לתלמידים, לצוותי הוראה ולהורים, תוך שימוש במודלים מבוססי ראיות. פעילות העמותה כוללת אבחונים, הוראה מתקנת, סדנאות רגשיות, הכשרות לצוותי חינוך ותוכניות להעצמת הורים. ניצן פועלת  גם במצבי חירום ומשברים, ומובילה מיזמים ייעודיים לשיקום מערכות חינוך שנפגעו בעקבות המלחמה. כך פעילותה מתפרסת מקרית שמונה בצפון ועד העוטף בדרום.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>אלין וייסבורד, מחנכת כיתה ט' בקרית שמונה: &quot;התלמידים שהשתתפו בתכנית בי פרינדלי חשו בטוחים יותר<br>בעצמם, גילויי התחרותיות תורגמו לתהליכי הידברות והסכמות ולתחילתה של חברות. הם יצאו נשכרים מבחינה רגשית, חיכו<br>למפגשים ואהבו להגיע אליהם&quot;.<br>תלמידת סיפרה: &quot;היום אני מצליחה לפתור קונפליקטים, להיות חברה טובה יותר, לעזור לחברה<br>ולהתמודד עם געגוע.&quot;</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>התכנית יועדה לתלמידי חטיבת הביניים והתיכון בקריית שמונה, אשר נפגעו רגשית וחברתית בעקבות המלחמה. במסגרת התקציב שמאושר זכו עשרות תלמידים לליווי בתכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי (B-Friendly).<br>התוכנית איפשרה לתלמידים שנעקרו ממסגרות החינוך בקריית שמונה לחזור למסלול של יציבות לימודית ורגשית, לצמצם את תחושת הניתוק, ולחזק את החוסן האישי והחברתי, עבורם ועבור סביבתם. תכנית בי פרנדלי לפיתוח כישורים חברתיים של אגודת ניצן,  פעלה בקרב תלמידי חטיבת הביניים והתיכון בקריית שמונה, חטיבת הביניים בביהס השש שנתי דנציגר , אשר נפגעו רגשית חברתית בעקבות המצב הביטחוני הקשה והמתמשך.<br>אנו מודים מעומק הלב לקרן ברלוביץ על תרומתכם הנדיבה.</p></div>
+      </div>
+      <div class="org-media">
+      <div class="gallery g3">
+        <button class="ph big" data-src="summary-2026/S26120713025617-1.jpg" aria-label="הגדלת תמונה 1 של אגודת ניצן"><img src="summary-2026/S26120713025617-1.jpg" alt="אגודת ניצן, תמונה 1" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120713025617-2.jpg" aria-label="הגדלת תמונה 2 של אגודת ניצן"><img src="summary-2026/S26120713025617-2.jpg" alt="אגודת ניצן, תמונה 2" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120713025617-3.jpg" aria-label="הגדלת תמונה 3 של אגודת ניצן"><img src="summary-2026/S26120713025617-3.jpg" alt="אגודת ניצן, תמונה 3" loading="lazy"></button>
+      </div>
+      <div class="credit">צילום: storytime</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-5">
+    <div class="org-head">
+      <div class="org-no">05</div>
+      <div>
+        <h3>עוטף לב</h3>
+        
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>1,000</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>פעילות ארצית</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>צעירים, מבוגרים</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עוטף לב מקדמת מענים נפשיים מדורגים בשירות הציבורי ובקהילה: מכשירה אנשי צוות ואזרחים להעניק סיוע ממוקד ומבוסס ראיות (תכניות PWP-ISRAEL ועמי״ת בקהילה), כדי שאנשים במצוקה יקבלו עזרה בזמן ויחזרו לתפקוד טוב יותר.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>ציטוטים מסטודנטים בתכנית עמי״ת בקהילה (מתוך אתר עוטף לב):<br>“הבנתי שלפעמים הדבר המשמעותי ביותר שאפשר להציע הוא פשוט להיות שם. עצם הנוכחות וההקשבה יכולים להעניק לאדם תחושת ביטחון ותחושה שיש מי שרואה אותו” נועם<br>“אנחנו נולדים בקשר ומתרפאים בקשר. כמה שאני נותנת אני מקבלת כפול, וזה נתן לי הרגשה שאני במקום הנכון” שירין<br>“הקשר עימם הדדי ומפרה, כמו שאני עוזר ותומך, כך אני גם לומד ומקבל חזרה” גל</p></blockquote>
+        
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-6">
+    <div class="org-head">
+      <div class="org-no">06</div>
+      <div>
+        <h3>קיבוץ כרמיה</h3>
+        <div class="project">Good Night Carmia, A Safe and Meaningful Nighttime Space for Youth</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>58</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הדרום<small>כרמיה</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">מאז 7 באוקטובר בני הנוער בכרמיה מתמודדים עם מציאות של חוסר יציבות, מתח ביטחוני, פגיעה בתחושת הביטחון והשגרה, וצורך גובר במרחב שייכות משמעותי בשעות הערב והלילה. קיים צורך במבוגר משמעותי שילווה את הנוער באופן קבוע, ייצור עבורם מסגרת בטוחה, וימנע שוטטות, ניתוק וחוסר מעש.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>באמצעות הפרויקט הוצאנו נוער רב מבתיהם שהסתגרו והתבודדו חברתית מאז החזרה הביתה מהפינוי עקב מלחמת חרבות ברזל</p></blockquote>
+        
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-7">
+    <div class="org-head">
+      <div class="org-no">07</div>
+      <div>
+        <h3>עתיד פלוס</h3>
+        <div class="project">תכניות עתיד פלוס בכפר הנוער מבואות ים</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>100</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז המרכז<small>כפר הנוער מבואות ים, מכמורת.</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עתיד פלוס מקדמת מוביליות חברתית בקרב בני נוער החיים בכפרי נוער על ידי קידום חינוך איכותי, מנהיגות ויזמות. התכניות משלבות קידום לימודי בכלל מקצועות הלימוד הבית ספריים, חשיפה למדע וטכנולוגיה (רובוטיקה ותכנית Girls+) וליווי אישי של מלגאים ומתנדבים מההייטק, כך שבני הנוער מאמינים ביכולת שלהם, מגיעים לבגרות איכותית ופותחים לעצמם עתיד בהשכלה גבוהה ובתעסוקה משמעותית.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>אחד מתלמידינו במבואות ים עבר חודשים קשים מאוד אחרי שאחיו נחטף בשבעה באוקטובר והוחזק בשבי עד שובו הביתה. צוות עתיד פלוס ליווה אותו יחד עם צוות הכפר בתמיכה אישית, בסיוע לימודי ובשילובו בנבחרת הרובוטיקה, והיום רכז השכבה מתאר אותו כ&quot;כוכב עולה, תלמיד מבריק, יוזם ומוביל&quot;. במילים של רכז הפנימיה על החניך והשתתפותו בעתיד פלוס: &quot;הם האמינו בו, עוד לפני שהוא העז להאמין בעצמו&quot;.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>תודה על האמון. התמיכה שלכם משמעותית מאוד עבורנו ולא מובנת מאליה, בשנים שבהם הצורך והביקוש לפעילות שלנו רק הולך וגובר, והחניכים שלנו שחיים בתנאי פנימיה לא תמיד זוכים למודלינג וחשיפה חיובית- בזכותכם יש לנו את היכולת להעניק עתיד+ עבורם. תודה! חנוכה שמח</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-8">
+    <div class="org-head">
+      <div class="org-no">08</div>
+      <div>
+        <h3>סה״ר, סיוע והקשבה ברשת</h3>
+        <div class="project">הכשרת מתנדבי סיירת</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>10,500</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>פעילות ארצית</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער, צעירים</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">במשך 26 שנה, סה״ר ניצבת בחזית הסיוע הנפשי בישראל ומעניקה תמיכה נפשית אנונימית באמצעות פלטפורמות דיגיטליות (צ׳אט ו-WhatsApp ואפליקציית טוק-איט Talkit) במטרה למנוע אובדנות, במיוחד בקרב ילדים, בני נוער וצעירים בגילאי 10–30, המהווים כ-70% מהפונים אלינו. בתקופה זו של המשבר הנפשי הקשה ביותר בתולדות ישראל, סה״ר היא הארגון היחיד בארץ שמספק תמיכה נפשית 24/7 בצ׳אט, נותן מענה וסיוע נפשי בשפה הערבית והראשון שהשיק אפליקצייה עם כפתור מצוקה נפשי, ומחזקת את החוסן החברתי והנפשי של החברה הישראלית.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>במסגרת פעילות סיירת הרשת של סה״ר, ניטרנו פוסט שעסק במשבר בזוגיות ובהתלבטויות הנלוות אליו, והענקנו לכותבת מענה ותמיכה.<br>בעקבות המענה שלנו, היא שיתפה כי מדובר בנושא אישי ורגיש עבורה, שאין לה ממש עם מי לדבר עליו, וכי היא זקוקה לנקודות מבט נוספות שיסייעו לה להתמודד ולקבל החלטות.<br>היא גם ביקשה להודות לנו על העשייה המבורכת והדגישה עד כמה האפשרות לקבל מענה אנונימי לפוסטים ברשת היא משמעותית וחשובה עבורה.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>תודה רבה על התמיכה הנדיבה, השותפת עם קרן ברלוביץ' חשובה ומשמעותית עבורנו בהמשך העשייה מצילת החיים שלנו. אנו מודים לכם מקרב לב ועם הערכה ענקית</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org has-photos" id="org-9">
+    <div class="org-head">
+      <div class="org-no">09</div>
+      <div>
+        <h3>ג׳סטה</h3>
+        <div class="project">דורות</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>1,524</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>פעילות ארצית<small>באר שבע, שדרות והעוטף, ירושלים, מזכרת בתיה, רחובות, נס ציונה, ראשון לציון, תל אביב, גבעתיים, רמת גן, כפר סבא, פרדס חנה, קריית שמונה, מנרה</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>גיל הזהב</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עמותת ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי, בעזרת הפגת בדידות, תיקונים ושיפוצים, שינוע עבור תרופות ובדיקות וכן סיוע טכנולוגי ודיגיטלי.</p>
+        
+        
+      </div>
+      <div class="org-media">
+      <div class="gallery g4">
+        <button class="ph big" data-src="summary-2026/S26120809165912-1.jpg" aria-label="הגדלת תמונה 1 של ג׳סטה"><img src="summary-2026/S26120809165912-1.jpg" alt="ג׳סטה, תמונה 1" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120809165912-2.jpg" aria-label="הגדלת תמונה 2 של ג׳סטה"><img src="summary-2026/S26120809165912-2.jpg" alt="ג׳סטה, תמונה 2" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120809165912-3.jpg" aria-label="הגדלת תמונה 3 של ג׳סטה"><img src="summary-2026/S26120809165912-3.jpg" alt="ג׳סטה, תמונה 3" loading="lazy"></button>
+        <button class="ph" data-src="summary-2026/S26120809165912-4.jpg" aria-label="הגדלת תמונה 4 של ג׳סטה"><img src="summary-2026/S26120809165912-4.jpg" alt="ג׳סטה, תמונה 4" loading="lazy"></button>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-10">
+    <div class="org-head">
+      <div class="org-no">10</div>
+      <div>
+        <h3>בית השם</h3>
+        <div class="project">מעבדת מחשבים ומרכז ללימודי טכנולוגיה</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>75</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז ירושלים<small>בית שמש</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער, צעירים</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">בבית השם, תיכון תורני וטכנולוגי עם פנימייה בבית שמש, אנחנו מלווים בני נוער בסיכון ומשלבים לימודי בגרות עם עבודה מעשית. לפעמים השינוי מתחיל ברגע קטן: נער שניגש בחשש למשימה מגלה שהוא יכול לפתור אותה בעצמו. אנחנו רוצים שהביטחון שהוא בונה שם ילווה אותו גם בשיעורים אחרים ובהחלטות שיקבל בהמשך החיים.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>שתי דוגמאות מתוך דרך העבודה שלנו: בשיעורי הבסיס נותנים לנער שמגיע בלי הרבה ניסיון במחשב משימה שהוא יכול להשלים בעצמו. בכיתות המתקדמות, תכנות משחק נותן לתלמיד הזדמנות להתחיל מרעיון, לבדוק למה משהו לא עובד ולנסות שוב עד שיש לו תוצר משלו.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>כבר היום הכיתות הצעירות מתנסות בתוכנות מחשב ובכלים של בינה מלאכותית, ובכיתות המתקדמות לומדים לעבוד עם נתונים ולתכנת משחקים. הרחבת המעבדה מאפשרת לנו לתת לזה מקום קבוע: קורס בסיסי לכל תלמיד, בקבוצות קטנות, ואפשרות להעמיק למי שרוצה להמשיך. היעד בתכנית שהגשנו היה להגיע לכ־85 תלמידים. בשבילנו, לא פחות חשוב מהכלים עצמם הוא שנער שמתקשה בכיתה יוכל לגלות שיש תחום שהוא טוב בו, ושיש לו עם מה להמשיך הלאה.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-11">
+    <div class="org-head">
+      <div class="org-no">11</div>
+      <div>
+        <h3>חמניות</h3>
+        <div class="project">מרכז אשדוד</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>60</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הדרום, פעילות ארצית<small>חמניות פועלת בכל הארץ - קרן ברלוביץ' תמכה בפעילות מרכז אשדוד</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>ילדים, נוער, מבוגרים</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עמותת חמניות פועלת למניעת הידרדרות להתנהגויות מסוכנות בקרב ילדים ובני נוער בישראל שהתייתמו מאחד או משני הוריהם. העמותה מלווה את הילד ואת משפחתו ומציעה טיפול הוליסטי ומקיף, הדרכה הורית, ועזרה במיצוי זכויות. בשנים האחרונות חמניות מציעה מעטפת תמיכה ארצית, הכוללת 35 תוכניות המלוות מדי שנה כ-2,790 ילדים ובני משפחותיהם. במקביל, חמניות פועלת לשינוי מערכתי, והובילה לקידומם של שלושה חוקים שנועדו לשפר את זכויותיהם של יתומים בישראל. השינוי שאנו מחוללים הוא מעבר ממציאות שבה נסיבות מות ההורה מכתיבות את מסלול חייו של הילד, למציאות שבה הוא צומח לבגרות עצמאית, יציבה ומשמעותית.</p>
+        
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>השנה חמניות המשיכה להרחיב את הפריסה הארצית, פתחנו מרכזים חדשים ברחבי הארץ והגענו לעוד ילדים ומשפחות לאחר אובדן הורה. סייענו ליותר מ-500 משפחות במיצוי זכויות בסך של מיליוני שקלים, בזירת המדיניות השתתפנו במעל ל-50 דיונים, וקידמנו 8 הצעות חוק. במקביל, הטמענו נהלים וכלים חדשים במערכת החינוך ובצה״ל, כדי שמערכות הפוגשות ילדים ובני נוער יתומים יילוו אותם טוב יותר.<br>בשנה הקרובה נפתח מרכזים חדשים בנהריה, לוד, חדרה, פרדס חנה וביישובים נוספים, ונרחיב את הפעילות במרכזים הקיימים. נשיק קהילה ארצית מקוונת לאלמנים המגדלים ילדים לאחר אובדן ונמשיך לחקוק למען יתומי ישראל.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-12">
+    <div class="org-head">
+      <div class="org-no">12</div>
+      <div>
+        <h3>ברנקו וייס</h3>
+        <div class="project">מעטפת תמיכה לתלמידי תיכון &quot;מגשימים&quot; קריית שמונה</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>90</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הצפון<small>קרית שמונה</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>נוער</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">עמותת ברנקו וייס הוקמה ב־1990 ופועלת לקידום שוויון הזדמנויות וצמצום פערים בחברה הישראלית באמצעות חינוך, מתוך אמונה בכוחו של החינוך לשנות את החברה. במסגרת פעילותינו אנו מנהלים רשת של 34 בתי ספר תיכוניים, ובהם כ־14,000 תלמידים, בדגש על הפריפריה החברתית והגיאוגרפית. 17 מבתי הספר מיועדים לנוער במצבי סיכון והדרה ופועלים במודל חינוכי הוליסטי. בנוסף, אנו מלווים 40 מערכות ואגפי חינוך ברשויות בפריפריה, ומפעילים תוכניות לליווי ולפיתוח מקצועי של צוותי חינוך מהגיל הרך ועד בתי הספר ותוכניות לקידום ילדים ונוער מאוכלוסיות מוחלשות.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>תהל סיימה את כיתה י&quot;ב ולא האמינה ביכולת שלה, היא חזרה ואמרה שאין לה סיכוי להצליח. בליווי צמוד של תומכת ההוראה נטלי זוהר, ובזכות ההתמדה שלה, תהל ניגשה לבגרות הטכנולוגית בניהול תיירות ועברה אותה. בדרך היא גם התחילה להאמין בעצמה הרבה יותר.<br>ליאם נכשלה בבגרות במתמטיקה במועד החורף של כיתה י&quot;א, והחליטה להילחם על הציון שלה. כל יום, לפני או אחרי המשמרת כקופאית בסופר שבה היא עוזרת בפרנסת המשפחה, היא ישבה ולמדה עם אפרת אימבר, המורה להוראה מתקנת. בזכות ההתמדה שלה והסבלנות האינסופית של אפרת, ליאם עברה את הבגרות בקיץ.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>אנו מודים לקרן משפחת ברלוביץ על השותפות ועל התמיכה המתמשכת בתלמידי &quot;מגשימים&quot;. סיפורי ההצלחה של התלמידים מראים איך ליווי אישי וצמוד משנה את האמונה של בני הנוער בעצמם ואת סיכויי ההצלחה שלהם.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org has-photos" id="org-13">
+    <div class="org-head">
+      <div class="org-no">13</div>
+      <div>
+        <h3>שינוע חברתי</h3>
+        <div class="project">שיקום קהילות בצפון</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>25,000</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הצפון<small>בוקעאתא, מועצה איזורית גליל העליון, זרזיר, חורפיש, חצור הגלילית, כרמיאל, טבריה, טמרה, מג'ד אל-כרום, מועצה איזורית מטה אשר, מטולה, מג'ד אל שמס, מועצה איזורית מעלה יוסף, מעלות תרשיחא, מועצה איזורית מרום הגליל, נהריה, עין מאהל, עכו, צפת, קריית שמונה, שלומי</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>ילדים, נוער, צעירים, מבוגרים, גיל הזהב</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, ודרך תשתית לוגיסטית משלימה את החוסר מתוך השפע הקיים, בשגרה ובחירום.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>&quot;לאחר תקופה ממושכת של פינוי, טלטלה וחוסר ודאות, כל סיוע הוא הרבה מעבר לציוד חומרי, הוא מעניק למשפחות תחושת אכפתיות, חיזוק וידיעה שאינן לבד.&quot;<br>מנהל היחידה לפיתוח כלכלי, מועצה מקומית שלומי</p>
+<p>&quot;מעבר לתרומה המעשית, המשמעות הגדולה עבורנו היא השותפות והנכונות של גוף אזרחי להיות חלק מתוכנית חדשה ופורצת דרך, שמחזקת את תושבי קו העימות והקהילות באזור בתקופה מורכבת כל כך.&quot;<br>אריאל יוקר, מנהלת יחידת ההתנדבות במתנ&quot;ס מטה אשר</p></blockquote>
+        
+      </div>
+      <div class="org-media">
+      <div class="gallery g1">
+        <button class="ph big" data-src="summary-2026/S26120814362033-1.jpg" aria-label="הגדלת תמונה 1 של שינוע חברתי"><img src="summary-2026/S26120814362033-1.jpg" alt="שינוע חברתי, תמונה 1" loading="lazy"></button>
+      </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="org" id="org-14">
+    <div class="org-head">
+      <div class="org-no">14</div>
+      <div>
+        <h3>קו תרבות</h3>
+        <div class="project">סיוע למוסדות תרבות בצפון לאור נזקי המלחמה</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.9.2 5.5 2.4 5.5 5.7"/></svg></span><span><b>3,000</b> מוטבים השנה בפרויקט</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>מחוז הצפון<small>קרית שמונה, כרמיאל, צפת, נהריה, עכו, מטה אשר,  מעלה יוסף, גליל עליון, משגב, תפן, מעלות תרשיחא.</small></span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V6M17 20v-7"/></svg></span><span>ילדים, נוער, צעירים, מבוגרים, גיל הזהב</span></li>
+    </ul>
+    <div class="org-body">
+      <div class="org-text">
+        <p class="about">קו תרבות מהווה פלטפורמה לפיתוח התרבות כמנוע צמיחה בנגב ובגליל. בעמותה מאוגדים 60 מוסדות תרבות ומורשת בנגב ובגליל ומאות סוכני תרבות המאוגדים ברשתות משימתיות בגבולות הארץ לריפוי חוסן וצמיחה באזורים אלה במגוון פרויקטים ותכניות. פעילות העמותה  בונה את מנהיגות התרבות, מחזקת את הקהילתיות השייכות והגאווה המקומית ומניעה פיתוח כלכלי.</p>
+        <blockquote class="story"><span class="qm" aria-hidden="true">”</span><p>&quot;אני גאה להיות חלק מהקואליציה, פתאום יש לי בית ואני לא לבד, וככה אני יכולה לממש את היעוד שלי כגוף תרבות בגבול הצפון בתקופת השיקום הזו&quot;.<br>&quot;השותפות הזו בקו תרבות השאירה אותי כאן. בזכות זה אני לא מוותרת ולא עוזבת את האזור. התמיכה המקצועית, הסיוע בחשיבה ויעוץ וחיבורים נתן לי אויר ויכולת ממשית שלא לסגור ולעבור. התהליך פתח לי את הראש לכיוונים חדשים ואפילו הגעתי למשאבים חדשים בתכלס&quot;<br>&quot;עברתי לכאן בזכות העשייה התרבותית שהתפתחה כאן. עבדתי במרכז עם מיטב האמנים בישראל,  אבל קורה כאן משהו אחר, בזכות מועדון הפואייה וקומפלקס 8 בנהריה, יש כאן סצנה. אז עברנו כל המשפחה לנהריה ואני מקים כאן מחדש את האולפן והאמנים כבר מגיעים מתל אביב אלינו. התרבות משנה כיוון&quot;.</p></blockquote>
+        <div class="extra"><div class="extra-label">עוד מהארגון</div><p>תחום התרבות קריטי לתהליכי השיקום והצמיחה. יותר ויותר מבינים את זה אבל עדיין מקבלי ההחלטות לא יודעים איך להביא את זה לידי ביטוי. זה תפקידנו.  ויש כאן תשתית מופלאה של יוצרים ומוסדות מחויבים שרק צריכים עוד כלים, משאבים והכרה.<br>תודה על האמון והתמיכה! נשמח להכיר יותר ולהמשיך יחד את הדרך שעוד לפנינו .<br>חג שמח</p></div>
+      </div>
+    </div>
+  </article>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="portrait"><img src="beri-berelovitz.jpg" alt="ברי ברלוביץ׳ ז״ל"></div>
+  <h2>תודה לכם על האימפקט שאתם עושים</h2>
+  <svg class="brand-line " viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C47.6,12 86.8,34 131.6,24 C142.8,21 148.4,8 142.8,4 C140,1 134.4,13 142.8,18 C156.8,28 198.79999999999998,12 232.39999999999998,18 C254.8,22 268.8,28 280,24"/></svg>
+</section>
+
+<footer class="ftr">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="fb-name">קרן משפחת ברלוביץ׳</div>
+  <div class="fb-sub">Berelowitz Family Foundation</div>
+  <div class="fb-tag">מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל</div>
+  <div class="ftr-bottom">© 2026 קרן משפחת ברלוביץ׳</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת"><img id="lbImg" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=document.getElementById('lbImg');
+  document.querySelectorAll('.ph').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.classList.add('show');});});
+  lb.addEventListener('click',function(){lb.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('show');});
+})();
+</script>
+</body>
+</html>
