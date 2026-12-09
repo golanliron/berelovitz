@@ -432,6 +432,13 @@ body::before {
 @media (prefers-reduced-motion: reduce) { .close-illu .ill-color { opacity:1; -webkit-mask-size:240% 240%; mask-size:240% 240%; animation:none !important; } .close-illu .pencil, .close-illu .ill-sketch { display:none; } }
 @media print { .close-illu .ill-color { opacity:1 !important; -webkit-mask-size:240% 240% !important; mask-size:240% 240% !important; } .close-illu .pencil { display:none; } }
 #pane-en .ys-title { font-size:40px !important; }
+
+/* chapter buttons: filled and prominent */
+.btn-out { background:var(--mustard); border-color:var(--mustard); color:var(--aub); font-weight:700; font-size:19px; padding:18px 40px; margin-top:40px; box-shadow:0 10px 30px rgba(0,0,0,.28); }
+.btn-out span { transition:transform .3s ease; }
+.btn-out:hover { background:var(--ivory); border-color:var(--ivory); color:var(--aub); }
+#pane-he .btn-out:hover span { transform:translateX(-6px); }
+#pane-en .btn-out:hover span { transform:translateX(6px); }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
