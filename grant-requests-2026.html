@@ -670,19 +670,18 @@ function buildSlides() {
     <div class="hint rise d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L3.5 13a1.8 1.8 0 0 1 3-2L9 13"/></svg>${L.hint}</div>
     <div class="tbl-wrap cards rise d3">
       <table class="tbl tbl-big">
-        <thead><tr>${H.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+        <thead><tr>${H.filter((x, k) => k !== 2).map(x => `<th>${x}</th>`).join('')}</tr></thead>
         <tbody>${O.map((o, i) => `<tr class="click" onclick="go('${o.id}')">
           <td class="num">${i + 1}</td>
           <td class="org-cell" data-k="${H[1]}">${orgBtn(o, o.name)}<span class="st" data-st="${o.id}"></span></td>
-          <td class="nowrap" data-k="${H[2]}">${o.date}</td>
           <td class="nowrap" data-k="${H[3]}">${o.turnover}</td>
           <td class="proj" data-k="${H[4]}">${o.project}</td>
           <td class="focus" data-k="${H[5]}">${o.focus}</td>
           <td class="amt" data-k="${H[6]}">${o.ask}</td>
           <td class="amt" data-k="${H[7]}">${o.full}</td>
           <td data-k="${H[8]}">${o.benShort}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td></td><td>${L.total}</td><td></td><td></td><td></td><td></td><td class="amt">${TA}</td><td class="amt">${TF}</td><td></td></tr>
-        <tr class="approved-row"><td></td><td>${L.approvedOf}</td><td></td><td></td><td></td><td></td><td class="amt" id="approvedSum"></td><td></td><td></td></tr></tfoot>
+        <tfoot><tr><td></td><td>${L.total}</td><td></td><td></td><td></td><td class="amt">${TA}</td><td class="amt">${TF}</td><td></td></tr>
+        <tr class="approved-row"><td></td><td>${L.approvedOf}</td><td></td><td></td><td></td><td class="amt" id="approvedSum"></td><td></td><td></td></tr></tfoot>
       </table>
     </div>
   </div>` });
