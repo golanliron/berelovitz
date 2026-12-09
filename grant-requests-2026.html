@@ -132,6 +132,33 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
 .ask-line b { font-family: 'Frank Ruhl Libre', serif; color: var(--warm); font-size: 20px; }
 .timeline td:first-child { font-weight: 500; width: 38%; padding-left: 14px; }
 
+
+/* ===== Status ===== */
+.st { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px; font-size: 12.5px; font-weight: 500; white-space: nowrap; margin-top: 8px; }
+.st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st.pending { background: #F3ECDD; color: #8A7653; }
+.st.approved { background: #E2EFE6; color: #2F6B47; }
+.st.rejected { background: #F5E3E1; color: #9A3B33; }
+.org-cell .st { display: flex; width: fit-content; }
+.status-box { position: absolute; left: 30px; bottom: 26px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 2; }
+.status-box .lbl { font-size: 13px; color: var(--warm); }
+.seg { display: flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(196,184,155,0.35); border-radius: 999px; padding: 4px; gap: 4px; }
+.seg button { border: none; background: transparent; color: #E4DDCC; font-size: 14.5px; font-weight: 500; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.seg button:hover { background: rgba(196,184,155,0.15); }
+.seg button.on.approved { background: #4E9A6B; color: #fff; }
+.seg button.on.pending { background: var(--warm); color: var(--ink); }
+.seg button.on.rejected { background: #B5544A; color: #fff; }
+.d-head .mark { top: 28px; transform: none; height: 70px; }
+.d-head .txt { padding-left: 330px; }
+.approved-row td { background: #EEF5F0 !important; font-size: 15px !important; }
+.approved-row td.amt { color: #2F6B47 !important; font-size: 18px !important; }
+@media (max-width: 900px) {
+  .status-box { position: static; align-items: flex-start; margin-top: 18px; }
+  .d-head .txt { padding-left: 0; }
+  .seg button { padding: 8px 12px; font-size: 14px; }
+}
+@media print { .seg button:not(.on) { display: none; } }
+
 /* ===== Bottom nav ===== */
 .nav { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 6px; background: rgba(43,45,66,0.94); border-radius: 999px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); }
 .nav button { border: none; background: transparent; color: var(--light); cursor: pointer; height: 40px; min-width: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; font-size: 14.5px; font-weight: 400; transition: background .2s, color .2s; }
@@ -348,6 +375,22 @@ const ORGS = [
 ];
 const TOTAL_ASK = `170,000 ₪`, TOTAL_FULL = `626,644 ₪`;
 
+
+/* ============ סטטוס: אושר / בהמתנה / לא אושר (נשמר בדפדפן) ============ */
+const STATUSES = [['approved', `אושר`], ['pending', `בהמתנה`], ['rejected', `לא אושר`]];
+const ST_KEY = 'bff_grant_status_dec2026';
+let ST = {}; try { ST = JSON.parse(localStorage.getItem(ST_KEY) || '{}'); } catch (e) {}
+const stOf = id => ST[id] || 'pending';
+const num = t => Number(String(t).replace(/[^0-9.]/g, ''));
+function setStatus(id, v) { ST[id] = v; try { localStorage.setItem(ST_KEY, JSON.stringify(ST)); } catch (e) {} refreshStatus(); }
+function refreshStatus() {
+  const label = Object.fromEntries(STATUSES);
+  document.querySelectorAll('[data-st]').forEach(el => { const v = stOf(el.dataset.st); el.className = 'st ' + v; el.textContent = label[v]; });
+  document.querySelectorAll('[data-seg]').forEach(el => { const v = stOf(el.dataset.seg); el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.classList.contains(v))); });
+  const sum = ORGS.filter(o => stOf(o.id) === 'approved').reduce((a, o) => a + num(o.ask), 0);
+  const el = document.getElementById('approvedSum'); if (el) el.textContent = sum.toLocaleString('en-US') + ' ₪';
+}
+
 /* ============ בניית השקפים ============ */
 const ARROW = `<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span>`;
 const orgBtn = (o, label) => `<button class="org-link" onclick="event.stopPropagation();go('${o.id}')">${label}${ARROW}</button>`;
@@ -397,7 +440,7 @@ slides.push({ id: 'table', html: `
         <thead><tr><th>#</th><th>העמותה</th><th>תאריך הגשה</th><th>מחזור שנתי</th><th>הפרויקט</th><th>מיקוד</th><th>סכום מבוקש</th><th>תקציב הפרויקט המלא</th><th>מוטבים</th></tr></thead>
         <tbody>${ORGS.map((o, i) => `<tr class="click" onclick="go('${o.id}')">
           <td class="num">${i + 1}</td>
-          <td class="org-cell" data-k="העמותה">${orgBtn(o, o.name)}</td>
+          <td class="org-cell" data-k="העמותה">${orgBtn(o, o.name)}<span class="st" data-st="${o.id}"></span></td>
           <td class="nowrap" data-k="תאריך הגשה">${o.date}</td>
           <td class="nowrap" data-k="מחזור שנתי">${o.turnover}</td>
           <td class="proj" data-k="הפרויקט">${o.project}</td>
@@ -405,48 +448,25 @@ slides.push({ id: 'table', html: `
           <td class="amt" data-k="סכום מבוקש">${o.ask}</td>
           <td class="amt" data-k="תקציב הפרויקט המלא">${o.full}</td>
           <td data-k="מוטבים">${o.benShort}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td></td><td>סה״כ</td><td></td><td></td><td></td><td></td><td class="amt">${TOTAL_ASK}</td><td class="amt">${TOTAL_FULL}</td><td></td></tr></tfoot>
+        <tfoot><tr><td></td><td>סה״כ</td><td></td><td></td><td></td><td></td><td class="amt">${TOTAL_ASK}</td><td class="amt">${TOTAL_FULL}</td><td></td></tr>
+        <tr class="approved-row"><td></td><td data-k="">מתוכם אושר</td><td></td><td></td><td></td><td></td><td class="amt" id="approvedSum"></td><td></td><td></td></tr></tfoot>
       </table>
     </div>
   </div>` });
 
-/* 3. תמונת מצב */
-slides.push({ id: 'status', html: `
-  <div class="wrap">
-    <div class="eyebrow rise">ריכוז בקשות לתמיכה</div>
-    <h2 class="title rise d1">תמונת מצב</h2>
-    <div class="rule rise d1"></div>
-    <div class="status-grid">
-      <div class="kpis rise d2">
-        <div class="kpi"><div class="n">4</div><div class="l">בקשות מענק</div></div>
-        <div class="kpi"><div class="n">${TOTAL_ASK}</div><div class="l">סה״כ מבוקש מקרן ברלוביץ׳</div></div>
-        <div class="kpi"><div class="n">${TOTAL_FULL}</div><div class="l">סה״כ תקציב הפרויקטים המלא</div></div>
-      </div>
-      <div class="tbl-wrap cards rise d3">
-        <table class="tbl">
-          <thead><tr><th>#</th><th>העמותה</th><th>הפרויקט</th><th>מיקוד</th><th class="c">מוטבים</th><th>מבוקש</th><th>תקציב הפרויקט המלא</th></tr></thead>
-          <tbody>${ORGS.map((o, i) => `<tr class="click" onclick="go('${o.id}')">
-            <td class="num">${i + 1}</td>
-            <td class="org-cell" data-k="העמותה">${orgBtn(o, o.shortName)}</td>
-            <td data-k="הפרויקט">${o.projectShort}</td>
-            <td data-k="מיקוד">${o.focusShort}</td>
-            <td class="c" data-k="מוטבים">${o.benN}</td>
-            <td class="amt" data-k="מבוקש">${o.ask}</td>
-            <td class="amt" data-k="תקציב הפרויקט המלא">${o.full}</td></tr>`).join('')}</tbody>
-          <tfoot><tr><td></td><td>סה״כ</td><td></td><td></td><td></td><td class="amt">${TOTAL_ASK}</td><td class="amt">${TOTAL_FULL}</td></tr></tfoot>
-        </table>
-      </div>
-    </div>
-  </div>` });
-
-/* 4 עד 7. פירוט מלא לכל עמותה */
+/* 3 עד 6. פירוט מלא לכל עמותה */
 ORGS.forEach((o, i) => slides.push({ id: o.id, html: `
   <div class="wrap">
     <div class="d-head rise">
-      <img class="mark" src="bff-mark-light.png" alt="">
-      <div class="count">בקשה ${i + 1} מתוך 4</div>
-      <h2>${o.name}</h2>
-      <div class="proj">${o.project}</div>
+      <div class="txt">
+        <div class="count">בקשה ${i + 1} מתוך 4</div>
+        <h2>${o.name}</h2>
+        <div class="proj">${o.project}</div>
+      </div>
+      <div class="status-box">
+        <div class="lbl">סטטוס הבקשה</div>
+        <div class="seg" data-seg="${o.id}">${STATUSES.map(([k, t]) => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${t}</button>`).join('')}</div>
+      </div>
     </div>
     <div class="facts rise d1">
       <div class="fact hl"><div class="k">סכום מבוקש</div><div class="v">${o.ask}</div></div>
@@ -488,6 +508,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'PageUp') step(-1);
   if (e.key === 'Home') go('table');
 });
+refreshStatus();
 fromHash();
 </script>
 </body>
