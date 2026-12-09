@@ -166,6 +166,40 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
 .approved-row td.amt { color: #2F6B47 !important; font-size: 1.1em !important; }
 @media print { .seg button:not(.on) { display: none; } }
 
+
+/* ===== Language toggle ===== */
+.top-end { display: flex; align-items: center; gap: 18px; }
+.lang-toggle { display: flex; background: rgba(43,45,66,0.07); border: 1px solid rgba(43,45,66,0.12); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang-toggle button { border: none; background: transparent; cursor: pointer; font-size: 13.5px; font-weight: 500; color: var(--ink); padding: 6px 15px; border-radius: 999px; transition: background .2s, color .2s; }
+.lang-toggle button.on { background: var(--ink); color: var(--warm); }
+body.on-cover .lang-toggle { background: rgba(255,255,255,0.08); border-color: rgba(196,184,155,0.4); }
+body.on-cover .lang-toggle button { color: var(--light); }
+body.on-cover .lang-toggle button.on { background: var(--warm); color: var(--ink); }
+@media print { .lang-toggle { display: none; } }
+
+/* ===== English (LTR) mirror ===== */
+html[dir=ltr] .progress { right: auto; left: 0; }
+html[dir=ltr] .tbl, html[dir=ltr] .org-link { text-align: left; }
+html[dir=ltr] .org-link .arr svg, html[dir=ltr] .nav svg { transform: scaleX(-1); }
+html[dir=ltr] .mini th { text-align: left; }
+html[dir=ltr] .mini th.a, html[dir=ltr] .mini td.a { text-align: right; }
+html[dir=ltr] .mini td.a { padding-right: 0; padding-left: .8em; }
+html[dir=ltr] .timeline td:first-child { padding-left: 0; padding-right: .8em; }
+html[dir=ltr] .sec li { padding: .25em 0 .25em 1.55em; }
+html[dir=ltr] .sec ul li::before { right: auto; left: .35em; }
+html[dir=ltr] .sec ol li::before { right: auto; left: 0; }
+html[dir=ltr] .fact { border-left: none; border-right: 1px solid rgba(196,184,155,0.22); }
+html[dir=ltr] .fact:first-child { padding-right: 1.3em; padding-left: 0; }
+html[dir=ltr] .fact:last-child { border-right: none; }
+html[dir=ltr] .twrap h2.title, html[dir=ltr] .d-head h2 { letter-spacing: -0.3px; }
+@media (max-width: 900px) {
+  html[dir=ltr] .cards tbody tr td { text-align: right; }
+  html[dir=ltr] .cards tbody tr td::before { text-align: left; }
+  html[dir=ltr] .cards tbody tr td.org-cell { text-align: left; }
+  html[dir=ltr] .fact, html[dir=ltr] .fact:first-child { padding: 0; border: none; }
+  .topbar .lang-toggle button { padding: 6px 12px; }
+}
+
 /* ===== Bottom nav ===== */
 .nav { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 6px; background: rgba(43,45,66,0.94); border-radius: 999px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); }
 .nav button { border: none; background: transparent; color: var(--light); cursor: pointer; height: 40px; min-width: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; font-size: 14.5px; font-weight: 400; transition: background .2s, color .2s; }
@@ -226,21 +260,27 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
 
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <div class="brand" onclick="go('table')"><img src="bff-mark-ink.png" alt="קרן משפחת ברלוביץ׳"><span>קרן משפחת ברלוביץ׳</span></div>
-  <div class="doc-name">ריכוז בקשות לתמיכה · דצמבר 2026</div>
+  <div class="brand" onclick="go('table')"><img src="bff-mark-ink.png" alt=""><span id="brandName"></span></div>
+  <div class="top-end">
+    <div class="doc-name" id="docName"></div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="he" onclick="setLang('he')" lang="he">עברית</button>
+      <button data-lang="en" onclick="setLang('en')" lang="en">English</button>
+    </div>
+  </div>
 </header>
 
 <main class="deck" id="deck"></main>
 
-<nav class="nav" aria-label="ניווט">
-  <button id="prev" onclick="step(-1)" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="lbl">הקודם</span></button>
+<nav class="nav">
+  <button id="prev" onclick="step(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span class="lbl" id="prevLbl"></span></button>
   <span class="count" id="count"></span>
-  <button id="next" onclick="step(1)" aria-label="הבא"><span class="lbl">הבא</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button id="next" onclick="step(1)"><span class="lbl" id="nextLbl"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 </nav>
 
 <script>
 /* ============ התוכן: מילה במילה מהדוק "ריכוז בקשות לתמיכה" (עברית) ============ */
-const ORGS = [
+const ORGS_HE = [
   {
     id: 'org1',
     name: `לתת עו״ד`, shortName: `לתת עו״ד`,
@@ -379,42 +419,209 @@ const ORGS = [
     ]
   }
 ];
-const TOTAL_ASK = `170,000 ₪`, TOTAL_FULL = `626,644 ₪`;
+const TOTALS = { he: [`170,000 ₪`, `626,644 ₪`], en: [`₪170,000`, `₪626,644`] };
 
+/* ============ English: word for word from the EN doc "Grant Requests Summary" ============ */
+const ORGS_EN = [
+  {
+    id: 'org1',
+    name: `Latet Orech Din`, shortName: `Latet Orech Din`,
+    date: `18/10/2026`, turnover: `₪1,307,000`,
+    project: `Support program for wounded IDF soldiers in the disability recognition process with the Rehabilitation Division of the Ministry of Defense`,
+    focus: `Care for war casualties`,
+    ask: `₪50,000`, full: `₪196,000`, benShort: `40 participants`,
+    sections: [
+      { h: `Project Description`, p: [
+        `Holistic, free legal support for reservists (men and women) injured physically or mentally in the Swords of Iron war, throughout the disability recognition process with the Rehabilitation Division. The support combines professional legal advice with continuous personal support, aiming to increase the chances of recognition and prevent dropout from the process.`,
+        `An expert attorney in the field builds the legal strategy, translates the story of the injury into evidentiary language, and guides applicants on how to submit a complete, well founded claim. Alongside her, a case manager, herself an attorney, accompanies applicants in gathering information and preparing the required documentation, with ongoing monitoring and follow up.` ] },
+      { h: `Goals`, ul: [
+        `To give reservists injured physically or mentally in the Swords of Iron war a holistic support framework in the process of recognition as IDF disabled veterans, enabling them to fully realize the rights the state owes them and to receive the tools and conditions they need to move forward in rebuilding their lives.`,
+        `To prevent dropout from the process among applicants who struggle to cope with it alone due to medical, legal, financial and emotional strain.`,
+        `To develop a well founded, documented support model that can be replicated and expanded to additional cohorts.` ] },
+      { h: `Measurable Targets`, ol: [
+        `40 applicants will join the project, complete a full intake and have a case opened in the management system within 4 months of the project start.`,
+        `About 200 hours of expert attorney support (up to 5 hours per applicant), alongside continuous support from a case manager (an attorney) and a student, over the project’s 8 months.`,
+        `At least 75% of applicants (30 of 40) will submit a disability recognition claim to the Compensation Officer by the end of 8 months.`,
+        `At the project midpoint (month 4), a summary report with progress indicators and lessons learned will be produced, as a basis for replicating the model in another cohort.`,
+        `The option of bringing in at least one large law firm to assist applicants pro bono during the project will be explored.` ] }
+    ],
+    side: [
+      { h: `Budget`, table: { head: [`Item`, `Amount`], rows: [
+        [`Expert attorney representing applicants in recognition proceedings with the Ministry of Defense`, `₪104,000`],
+        [`Project manager, professional adviser and case manager on behalf of Latet Orech Din`, `₪82,000`],
+        [`General operations: insurance, travel, technology infrastructure, etc.`, `₪10,000`] ],
+        total: [`Project budget`, `₪196,000`] } },
+      { h: `Funding`, table: { head: [`Source`, `Amount`], rows: [
+        [`Secured funding: GGC (ERDI Foundation + Orion Foundation &amp; more)`, `₪105,000`] ],
+        ask: [`Berelowitz Foundation, amount requested`, `₪50,000`] } },
+      { h: `Beneficiaries`, p: [`40 participants, at a cost of ₪4,875 per participant.`] }
+    ]
+  },
+  {
+    id: 'org2',
+    name: `The Israeli Center for Safeguarding`, shortName: `The Israeli Center for Safeguarding`,
+    date: `20/10/2026`, turnover: `Yes`,
+    project: `Retreat Program: Mothers Leading Resilience`,
+    focus: `Care for war casualties`,
+    ask: `₪25,000`, full: `₪50,000`, benShort: `24 participants`,
+    sections: [
+      { h: `Project Description`, p: [
+        `The return home of families evacuated because of the war is not only a physical return. It is a long term emotional, social and community process that requires a multi system response. The Israeli Center for Safeguarding sees mothers as a central axis in the return process, because they act as emotional, managerial and social mediators within the family and between the family and outside systems.`,
+        `The proposed program supports two groups of mothers, with 12 participants in each group. The program is 3 days in nature, including overnight stays. There is a detailed three day program to be delivered by professionals.` ] },
+      { h: `The program includes`, ul: [
+        `Creating safety, slowing down and holding.`,
+        `Emotional processing and connecting to resources.`,
+        `Moving forward, embedding the process and connecting to hope.` ] },
+      { h: `Goals`, p: [`The goal is to build resilience and hope in the family and social unit through the head of the family, the mother.`],
+        ul: [ [`Timeline:`, `From the Center’s side, implementation can begin within one month of the decision to move the project forward.`] ] }
+    ],
+    side: [
+      { h: `Budget`, table: { head: [`Item`, `Amount`], rows: [
+        [`Facilitation`, `₪8,000`], [`Lodging`, `₪5,000`], [`Food`, `₪8,000`],
+        [`Support and logistics staff member`, `₪1,500`], [`External workshop`, `₪1,500`], [`Miscellaneous`, `₪1,000`] ],
+        total: [`Total per breakdown`, `₪25,000`] } },
+      { h: `Beneficiaries`, p: [`24 participants. Cost per participant: ₪2,100.`] }
+    ]
+  },
+  {
+    id: 'org3',
+    name: `ORT Israel`, shortName: `ORT Israel`,
+    date: `04/11/2026`, turnover: `₪2,519,742,000`,
+    project: `Establishing a Central Physics and Space Lab for Teacher Training`,
+    focus: `Education: closing educational gaps in Israel (priority to the confrontation line)`,
+    ask: `₪70,000`, full: `₪297,500`, benShort: `About 400 teachers and students`,
+    sections: [
+      { h: `Project Description`, p: [
+        `An innovative program for physics studies oriented toward science and space, combined with the development of an AI teacher tool developed by the ORT network’s R&amp;D and Innovation Division together with the startup Adventure, which was selected to provide ORT with AI services for advanced studies in high school and middle school.`,
+        `The program will run as a three year pilot. In its first year (2026/27, Hebrew year 5787) it will begin in the second half of the school year, in 6 schools in Nahariya and Kiryat Gat. Under the program, 9th grade students are exposed to physics studies for 2 weekly hours, to encourage choosing physics as an advanced subject in high school and increase the number of physics students in Israel. Over two more years the pilot will expand to 30 schools and to 5 unit matriculation physics in grades 10 to 12. In the fourth year the program will be handed to the Ministry of Education as a national program, to be offered in every school in the country, and will be backed by evaluation and measurement research.`,
+        `<b>The request from the Foundation:</b> We are asking for the Berelowitz Foundation’s support in establishing a central physics and space lab at the ORT Singalovski campus, which will serve both as a national training center for teachers and as a lab for ORT Singalovski students in south Tel Aviv who take part in the program, as support for science studies for students from Israel’s social periphery.` ] },
+      { h: `Program Goals`, ol: [
+        [`Building a central training infrastructure:`, `Establishing an advanced physics and space lab at the ORT Singalovski campus that will be a national hub of knowledge and training for the teachers in the program.`],
+        [`Early exposure to grow the number of students:`, `Exposing 9th graders to physics with an innovation and space orientation (2 weekly hours) to increase the share choosing physics as a 5 unit matriculation subject.`],
+        [`An innovative program for 5 unit physics:`, `for matriculation, with an AI teacher alongside the physics teacher in class, aiming to increase the number of students, prevent dropout, address the shortage of physics teachers, improve learning and exam results, and increase the number of girls in STEM and in physics in particular, using an AI teacher to shift to personalized learning, with space as a relevant, applied area of interest in physics for everyday industry.`],
+        [`Developing and embedding pedagogical technologies:`, `Integrating AI teachers into learning and backing the move with structured evaluation and measurement research.`],
+        [`Scale up and national expansion:`, `Consolidating the pilot, expanding it to 30 schools across the country, and ultimately turning it into a national program run by the Ministry of Education.`] ] },
+      { h: `Measurable Targets and Timeline`, ol: [
+        [`Years 1 to 3 (pilot stage):`, `Running the program in 2 municipalities (Nahariya and Kiryat Gat) in 6 schools, accompanied by evaluation and measurement research.`],
+        [`Years 4 to 5 (expansion stage):`, `Growing the program to 10 additional municipalities and a total of 30 schools, by training teachers at the central lab in Singalovski.`],
+        [`Long term (after 5 years):`, `Turning the program into a national program fully handed over to the Ministry of Education for management and implementation.`],
+        [`Key measurable target:`, `Measuring the percentage increase for each school against baseline data, with a personal target based on the starting figure, in the number of students choosing physics as an advanced matriculation subject in participating schools. The overall target is reaching 25% physics students, or doubling the number of physics students depending on the starting rate.`] ] }
+    ],
+    side: [
+      { h: `Setup and Equipment Budget`, table: { head: [`Item`, `Amount`], rows: [
+        [`Renovating, refreshing and upgrading the lab (per Ministry of Education standard, estimate)`, `₪90,000`],
+        [`Mini space simulator (per a price quote from Moonshot)`, `₪80,000`],
+        [`Computer and imaging equipment`, `₪100,000`],
+        [`Physics kits, Moonshot (one kit per pair of students, ₪500 per kit, 15 kits for a class of 30)`, `₪7,500`],
+        [`New VIBOLAB system (AI interface sensors for physics experiments, a kit per student including support)`, `₪20,000`] ],
+        total: [`Total equipment and lab setup budget`, `₪297,500`] },
+        askLine: [`Amount requested from the Berelowitz Foundation`, `₪70,000`] },
+      { h: `Beneficiaries`, ul: [
+        [`Teachers (direct participants):`, `During the pilot, with 30 participating schools, about 50 teachers will train at the lab in the first three years, and later at least 50 more teachers will be trained, up to an estimated 200 teachers.`],
+        [`ORT Singalovski students:`, `Every 9th grade cohort from the pilot’s second year, when the school joins the program, each cohort of about 150 students, for a total of 300 ninth graders during the pilot, plus about 50 high school students in the physics track, a number very likely to rise significantly thanks to the pilot. In total, at least 200 students will use the lab during the pilot, and hundreds of students in the years ahead.`],
+        [`Setup and equipment cost per participant:`, `₪743 per direct participant, teacher or student (total amount divided by 400 participants).`] ] }
+    ]
+  },
+  {
+    id: 'org4',
+    name: `Boomerang Initiative, operating under the Alumot Association`, shortName: `Boomerang Initiative (Alumot Association)`,
+    date: `05/11/2026`, turnover: `₪170,125.26`,
+    project: `“Tailor Made for Them”`,
+    focus: `Care for war casualties`,
+    ask: `₪25,000`, full: `₪83,144`, benShort: `40 beneficiaries`,
+    sections: [
+      { h: `Project Description`, p: [
+        `The “Tailor Made for Them” project will focus on accessible clothing for war wounded with severe functional limitations. Together with Replix Design, the Tel Aviv Municipality, Dizengoff Center and the FOX chain, our goal is to give the wounded back their quality of life through emotional and physical rehabilitation, with clothing that lets them leave home comfortably and confidently.`,
+        `Boomerang’s community of retired seamstresses will be trained by Replix Design and will meet once a week for 9 months to adapt the clothes. The project will include personal fitting sessions for the wounded, and joint community gatherings for the wounded and the seamstresses.` ] },
+      { h: `Project Goals`, ul: [
+        [`Functional and physical rehabilitation:`, `Restoring independence, mobility and quality of life to the wounded through clothing personally adapted to their complex injuries.`],
+        [`Emotional rehabilitation and self image:`, `Giving them the confidence to leave home comfortably and with dignity, removing social barriers and helping them reintegrate into the community, studies and the job market.`] ] },
+      { h: `Quantitative Targets and Timeline`, timeline: [
+        [`Months 1 to 2 (11/2026 to 12/2026)`, `Setting up infrastructure, training and building a community of 25 retired seamstresses, opening event.`],
+        [`Months 3 to 8 (1/2027 to 6/2027)`, `Weekly meetings of the seamstress community to adapt 120 accessible clothing items for 40 war wounded (including personal measuring and fitting sessions).`],
+        [`Month 9 (7/2027)`, `Delivering all items to all beneficiaries, closing event and impact measurement.`] ] }
+    ],
+    side: [
+      { h: `Budget`, table: { head: [`Expense item`, `Amount`], rows: [
+        [`Project development, operations and partnership building`, `₪5,344`],
+        [`Project coordinator: professional management and operations (9 months)`, `₪37,800`],
+        [`Clothing and fabrics`, `₪36,000`],
+        [`Contingency and sewing equipment`, `₪4,000`] ],
+        total: [`Total expenses`, `₪83,144`] } },
+      { h: `Income Sources`, table: { head: [`Income source`, `Amount`], rows: [
+        [`Clothing and fabrics: in kind value from the FOX chain`, `₪36,000`],
+        [`Own income and partners`, `₪5,140`],
+        [`Shahar Foundation`, `₪17,000`] ],
+        ask: [`Berelowitz Foundation: amount requested`, `₪25,000`],
+        total: [`Total income`, `₪83,144`] } },
+      { h: `Beneficiaries`, p: [`40 beneficiaries. Total cost per beneficiary (from the overall project budget): about ₪2,078.`] }
+    ]
+  }
+];
+
+/* ============ מילון הממשק / UI strings ============ */
+const T = {
+  he: {
+    title: `קרן ברלוביץ׳ · ריכוז בקשות לתמיכה · דצמבר 2026`, brand: `קרן משפחת ברלוביץ׳`, docName: `ריכוז בקשות לתמיכה · דצמבר 2026`,
+    coverTitle: `ריכוז בקשות לתמיכה`, coverSub: `ארבע בקשות מענק לדיון ולהחלטה`, date: `דצמבר 2026`,
+    eyebrow: `ריכוז בקשות לתמיכה`, tableTitle: `פרטי הבקשות`, hint: `לחיצה על שם העמותה פותחת את הפירוט המלא: תיאור, מטרות, יעדים ותקציב`,
+    heads: [`#`, `העמותה`, `תאריך הגשה`, `מחזור שנתי`, `הפרויקט`, `מיקוד`, `סכום מבוקש`, `תקציב הפרויקט המלא`, `מוטבים`],
+    total: `סה״כ`, approvedOf: `מתוכם אושר`, count: n => `בקשה ${n} מתוך 4`, statusLbl: `סטטוס הבקשה`,
+    saving: `שומר...`, saved: `נשמר לכולם ✓`, failed: `לא נשמר, נסו שוב`,
+    period: [`תקופה`, `מה קורה`], prev: `הקודם`, next: `הבא`, nav: `ניווט`,
+    statuses: { approved: `אושר`, pending: `בהמתנה`, rejected: `לא אושר` },
+    money: n => n.toLocaleString('en-US') + ' ₪'
+  },
+  en: {
+    title: `Berelowitz Family Foundation · Grant Requests Summary · December 2026`, brand: `Berelowitz Family Foundation`, docName: `Grant Requests Summary · December 2026`,
+    coverTitle: `Grant Requests Summary`, coverSub: `Four grant requests for discussion and decision`, date: `December 2026`,
+    eyebrow: `Grant Requests Summary`, tableTitle: `Request Details`, hint: `Click an organization name to open the full details: description, goals, targets and budget`,
+    heads: [`#`, `Organization`, `Submitted`, `Annual turnover`, `Project`, `Focus`, `Amount requested`, `Full project budget`, `Beneficiaries`],
+    total: `Total`, approvedOf: `Of which approved`, count: n => `Request ${n} of 4`, statusLbl: `Request status`,
+    saving: `Saving...`, saved: `Saved for everyone ✓`, failed: `Not saved, please try again`,
+    period: [`Period`, `What happens`], prev: `Previous`, next: `Next`, nav: `Navigation`,
+    statuses: { approved: `Approved`, pending: `Pending`, rejected: `Not approved` },
+    money: n => '₪' + n.toLocaleString('en-US')
+  }
+};
+const urlLang = new URLSearchParams(location.search).get('lang');
+let LANG = urlLang === 'en' || urlLang === 'he' ? urlLang : (localStorage.getItem('bff_lang') === 'en' ? 'en' : 'he');
+const t = () => T[LANG];
+const D = () => LANG === 'en' ? ORGS_EN : ORGS_HE;
 
 /* ============ סטטוס: אושר / בהמתנה / לא אושר. נשמר בשרת הקרן, משותף לכל מי שפותח את המצגת ============ */
-const STATUSES = [['approved', `אושר`], ['pending', `בהמתנה`], ['rejected', `לא אושר`]];
+const STATUS_KEYS = ['approved', 'pending', 'rejected'];
 const ST_API = 'https://berelovitz-system.vercel.app/api/public/grant-status';
 const ST_KEY = 'bff_grant_status_dec2026';
 let ST = {}; try { ST = JSON.parse(localStorage.getItem(ST_KEY) || '{}'); } catch (e) {}
 const stOf = id => ST[id] || 'pending';
-const num = t => Number(String(t).replace(/[^0-9.]/g, ''));
+const num = x => Number(String(x).replace(/[^0-9.]/g, ''));
 function keep(st) { ST = st || {}; try { localStorage.setItem(ST_KEY, JSON.stringify(ST)); } catch (e) {} refreshStatus(); }
 function note(id, text, ok) {
   const el = document.querySelector(`[data-note="${id}"]`); if (!el) return;
   el.textContent = text; el.style.color = ok ? '' : '#F2B8B0';
-  clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = `סטטוס הבקשה`; el.style.color = ''; }, 2500);
+  clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = t().statusLbl; el.style.color = ''; }, 2500);
 }
 async function loadStatus() {
   try { const r = await fetch(ST_API, { cache: 'no-store' }); if (r.ok) keep((await r.json()).status); } catch (e) {}
 }
 async function setStatus(id, v) {
   const before = ST[id];
-  ST = { ...ST, [id]: v }; refreshStatus(); note(id, `שומר...`, true);
+  ST = { ...ST, [id]: v }; refreshStatus(); note(id, t().saving, true);
   try {
     const r = await fetch(ST_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, value: v }) });
     if (!r.ok) throw 0;
-    keep((await r.json()).status); note(id, `נשמר לכולם ✓`, true);
+    keep((await r.json()).status); note(id, t().saved, true);
   } catch (e) {
-    ST = { ...ST, [id]: before }; if (!before) delete ST[id]; refreshStatus(); note(id, `לא נשמר, נסו שוב`, false);
+    ST = { ...ST, [id]: before }; if (!before) delete ST[id]; refreshStatus(); note(id, t().failed, false);
   }
 }
 function refreshStatus() {
-  const label = Object.fromEntries(STATUSES);
+  const label = t().statuses;
   document.querySelectorAll('[data-st]').forEach(el => { const v = stOf(el.dataset.st); el.className = 'st ' + v; el.textContent = label[v]; });
   document.querySelectorAll('[data-seg]').forEach(el => { const v = stOf(el.dataset.seg); el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.classList.contains(v))); });
-  const sum = ORGS.filter(o => stOf(o.id) === 'approved').reduce((a, o) => a + num(o.ask), 0);
-  const el = document.getElementById('approvedSum'); if (el) el.textContent = sum.toLocaleString('en-US') + ' ₪';
+  const sum = ORGS_HE.filter(o => stOf(o.id) === 'approved').reduce((a, o) => a + num(o.ask), 0);
+  const el = document.getElementById('approvedSum'); if (el) el.textContent = t().money(sum);
 }
 
 /* ============ בניית השקפים ============ */
@@ -423,95 +630,116 @@ const orgBtn = (o, label) => `<button class="org-link" onclick="event.stopPropag
 const li = x => Array.isArray(x) ? `<li><b>${x[0]}</b> ${x[1]}</li>` : `<li>${x}</li>`;
 
 function block(s) {
-  const keep = s.table || s.timeline || s.askLine ? ' keep' : '';
-  let h = `<div class="sec${keep}"><h3>${s.h}</h3>`;
-  if (s.p) h += s.p.map(t => `<p>${t}</p>`).join('');
+  const keepCls = s.table || s.timeline || s.askLine ? ' keep' : '';
+  let h = `<div class="sec${keepCls}"><h3>${s.h}</h3>`;
+  if (s.p) h += s.p.map(x => `<p>${x}</p>`).join('');
   if (s.ul) h += `<ul>${s.ul.map(li).join('')}</ul>`;
   if (s.ol) h += `<ol>${s.ol.map(li).join('')}</ol>`;
-  if (s.timeline) h += `<table class="mini timeline"><thead><tr><th>תקופה</th><th>מה קורה</th></tr></thead><tbody>${s.timeline.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+  if (s.timeline) h += `<table class="mini timeline"><thead><tr><th>${t().period[0]}</th><th>${t().period[1]}</th></tr></thead><tbody>${s.timeline.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
   if (s.table) {
-    const t = s.table;
-    h += `<table class="mini"><thead><tr><th>${t.head[0]}</th><th class="a">${t.head[1]}</th></tr></thead><tbody>`;
-    h += t.rows.map(r => `<tr><td>${r[0]}</td><td class="a">${r[1]}</td></tr>`).join('');
-    if (t.ask) h += `<tr class="ask"><td>${t.ask[0]}</td><td class="a">${t.ask[1]}</td></tr>`;
-    if (t.total) h += `<tr class="tot"><td>${t.total[0]}</td><td class="a">${t.total[1]}</td></tr>`;
+    const tb = s.table;
+    h += `<table class="mini"><thead><tr><th>${tb.head[0]}</th><th class="a">${tb.head[1]}</th></tr></thead><tbody>`;
+    h += tb.rows.map(r => `<tr><td>${r[0]}</td><td class="a">${r[1]}</td></tr>`).join('');
+    if (tb.ask) h += `<tr class="ask"><td>${tb.ask[0]}</td><td class="a">${tb.ask[1]}</td></tr>`;
+    if (tb.total) h += `<tr class="tot"><td>${tb.total[0]}</td><td class="a">${tb.total[1]}</td></tr>`;
     h += `</tbody></table>`;
   }
   if (s.askLine) h += `<div class="ask-line"><span>${s.askLine[0]}</span><b>${s.askLine[1]}</b></div>`;
   return h + `</div>`;
 }
 
-const slides = [];
-
-/* 1. שער */
-slides.push({ id: 'cover', dark: true, html: `
+let slides = [];
+function buildSlides() {
+  const L = t(), O = D(), H = L.heads, [TA, TF] = TOTALS[LANG];
+  slides = [];
+  slides.push({ id: 'cover', dark: true, html: `
   <div class="cover">
     <div class="ring" style="width:520px;height:520px;top:-180px;left:-160px;"></div>
     <div class="ring" style="width:260px;height:260px;bottom:-60px;right:-50px;"></div>
-    <img class="logo rise" src="bff-logo-light.png" alt="קרן משפחת ברלוביץ׳">
-    <h1 class="rise d1">ריכוז בקשות לתמיכה</h1>
-    <div class="sub rise d2">ארבע בקשות מענק לדיון ולהחלטה</div>
-    <div class="date rise d2">דצמבר 2026</div>
+    <img class="logo rise" src="bff-logo-light.png" alt="${L.brand}">
+    <h1 class="rise d1">${L.coverTitle}</h1>
+    <div class="sub rise d2">${L.coverSub}</div>
+    <div class="date rise d2">${L.date}</div>
     <div class="rule rise d3"></div>
   </div>` });
-
-/* 2. הטבלה הגדולה: פרטי הבקשות */
-slides.push({ id: 'table', cls: 'tslide', html: `
+  slides.push({ id: 'table', cls: 'tslide', html: `
   <div class="dwrap twrap fit">
-    <div class="eyebrow rise">ריכוז בקשות לתמיכה</div>
-    <h2 class="title rise d1">פרטי הבקשות</h2>
+    <div class="eyebrow rise">${L.eyebrow}</div>
+    <h2 class="title rise d1">${L.tableTitle}</h2>
     <div class="rule rise d1"></div>
-    <div class="hint rise d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L3.5 13a1.8 1.8 0 0 1 3-2L9 13"/></svg>לחיצה על שם העמותה פותחת את הפירוט המלא: תיאור, מטרות, יעדים ותקציב</div>
+    <div class="hint rise d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L3.5 13a1.8 1.8 0 0 1 3-2L9 13"/></svg>${L.hint}</div>
     <div class="tbl-wrap cards rise d3">
       <table class="tbl tbl-big">
-        <thead><tr><th>#</th><th>העמותה</th><th>תאריך הגשה</th><th>מחזור שנתי</th><th>הפרויקט</th><th>מיקוד</th><th>סכום מבוקש</th><th>תקציב הפרויקט המלא</th><th>מוטבים</th></tr></thead>
-        <tbody>${ORGS.map((o, i) => `<tr class="click" onclick="go('${o.id}')">
+        <thead><tr>${H.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+        <tbody>${O.map((o, i) => `<tr class="click" onclick="go('${o.id}')">
           <td class="num">${i + 1}</td>
-          <td class="org-cell" data-k="העמותה">${orgBtn(o, o.name)}<span class="st" data-st="${o.id}"></span></td>
-          <td class="nowrap" data-k="תאריך הגשה">${o.date}</td>
-          <td class="nowrap" data-k="מחזור שנתי">${o.turnover}</td>
-          <td class="proj" data-k="הפרויקט">${o.project}</td>
-          <td class="focus" data-k="מיקוד">${o.focus}</td>
-          <td class="amt" data-k="סכום מבוקש">${o.ask}</td>
-          <td class="amt" data-k="תקציב הפרויקט המלא">${o.full}</td>
-          <td data-k="מוטבים">${o.benShort}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td></td><td>סה״כ</td><td></td><td></td><td></td><td></td><td class="amt">${TOTAL_ASK}</td><td class="amt">${TOTAL_FULL}</td><td></td></tr>
-        <tr class="approved-row"><td></td><td data-k="">מתוכם אושר</td><td></td><td></td><td></td><td></td><td class="amt" id="approvedSum"></td><td></td><td></td></tr></tfoot>
+          <td class="org-cell" data-k="${H[1]}">${orgBtn(o, o.name)}<span class="st" data-st="${o.id}"></span></td>
+          <td class="nowrap" data-k="${H[2]}">${o.date}</td>
+          <td class="nowrap" data-k="${H[3]}">${o.turnover}</td>
+          <td class="proj" data-k="${H[4]}">${o.project}</td>
+          <td class="focus" data-k="${H[5]}">${o.focus}</td>
+          <td class="amt" data-k="${H[6]}">${o.ask}</td>
+          <td class="amt" data-k="${H[7]}">${o.full}</td>
+          <td data-k="${H[8]}">${o.benShort}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td></td><td>${L.total}</td><td></td><td></td><td></td><td></td><td class="amt">${TA}</td><td class="amt">${TF}</td><td></td></tr>
+        <tr class="approved-row"><td></td><td>${L.approvedOf}</td><td></td><td></td><td></td><td></td><td class="amt" id="approvedSum"></td><td></td><td></td></tr></tfoot>
       </table>
     </div>
   </div>` });
-
-/* 3 עד 6. פירוט מלא לכל עמותה */
-ORGS.forEach((o, i) => slides.push({ id: o.id, cls: 'detail', html: `
+  O.forEach((o, i) => slides.push({ id: o.id, cls: 'detail', html: `
   <div class="dwrap fit">
     <div class="d-head rise">
       <div class="d-top">
         <div>
-          <div class="count">בקשה ${i + 1} מתוך 4</div>
+          <div class="count">${L.count(i + 1)}</div>
           <h2>${o.name}</h2>
           <div class="proj">${o.project}</div>
         </div>
         <div class="status-box">
-          <div class="lbl" data-note="${o.id}">סטטוס הבקשה</div>
-          <div class="seg" data-seg="${o.id}">${STATUSES.map(([k, t]) => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${t}</button>`).join('')}</div>
+          <div class="lbl" data-note="${o.id}">${L.statusLbl}</div>
+          <div class="seg" data-seg="${o.id}">${STATUS_KEYS.map(k => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${L.statuses[k]}</button>`).join('')}</div>
         </div>
       </div>
       <div class="facts">
-        <div class="fact hl"><div class="k">סכום מבוקש</div><div class="v">${o.ask}</div></div>
-        <div class="fact"><div class="k">תקציב הפרויקט המלא</div><div class="v">${o.full}</div></div>
-        <div class="fact"><div class="k">מוטבים</div><div class="v">${o.benShort}</div></div>
-        <div class="fact"><div class="k">מיקוד</div><div class="v">${o.focus}</div></div>
-        <div class="fact"><div class="k">תאריך הגשה</div><div class="v">${o.date}</div></div>
-        <div class="fact"><div class="k">מחזור שנתי</div><div class="v">${o.turnover}</div></div>
+        <div class="fact hl"><div class="k">${H[6]}</div><div class="v">${o.ask}</div></div>
+        <div class="fact"><div class="k">${H[7]}</div><div class="v">${o.full}</div></div>
+        <div class="fact"><div class="k">${H[8]}</div><div class="v">${o.benShort}</div></div>
+        <div class="fact"><div class="k">${H[5]}</div><div class="v">${o.focus}</div></div>
+        <div class="fact"><div class="k">${H[2]}</div><div class="v">${o.date}</div></div>
+        <div class="fact"><div class="k">${H[3]}</div><div class="v">${o.turnover}</div></div>
       </div>
     </div>
     <div class="sheet rise d1">${o.sections.map(block).join('')}${o.side.map(block).join('')}</div>
   </div>` }));
+}
+
+/* ============ שפה / language ============ */
+const deck = document.getElementById('deck');
+let cur = -1;
+function render() {
+  const L = t();
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  document.title = L.title;
+  document.getElementById('brandName').textContent = L.brand;
+  document.getElementById('docName').textContent = L.docName;
+  document.getElementById('prevLbl').textContent = L.prev;
+  document.getElementById('nextLbl').textContent = L.next;
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  buildSlides();
+  deck.innerHTML = slides.map(s => `<section class="slide${s.dark ? ' dark' : ''}${s.cls ? ' ' + s.cls : ''}" id="s-${s.id}">${s.html}</section>`).join('');
+  cur = -1;
+  refreshStatus();
+  fitAll();
+  fromHash();
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l; try { localStorage.setItem('bff_lang', l); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+  render();
+}
 
 /* ============ ניווט ============ */
-const deck = document.getElementById('deck');
-deck.innerHTML = slides.map(s => `<section class="slide${s.dark ? ' dark' : ''}${s.cls ? ' ' + s.cls : ''}" id="s-${s.id}">${s.html}</section>`).join('');
-let cur = -1;
 function show(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (i === cur) return;
@@ -529,8 +757,9 @@ function step(d) { const n = cur + d; if (n >= 0 && n < slides.length) go(slides
 function fromHash() { const id = location.hash.slice(1); const i = slides.findIndex(s => s.id === id); show(i < 0 ? 0 : i); }
 window.addEventListener('hashchange', fromHash);
 document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'PageDown') step(1);
-  if (e.key === 'ArrowRight' || e.key === 'PageUp') step(-1);
+  const fwd = LANG === 'en' ? 'ArrowRight' : 'ArrowLeft', back = LANG === 'en' ? 'ArrowLeft' : 'ArrowRight';
+  if (e.key === fwd || e.key === 'PageDown') step(1);
+  if (e.key === back || e.key === 'PageUp') step(-1);
   if (e.key === 'Home') go('table');
 });
 /* כל שקף נכנס במסך אחד: מקטינים את הגופן בהדרגה עד שאין גלילה (במחשב בלבד) */
@@ -544,13 +773,11 @@ function fitAll() {
   });
 }
 let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });
-refreshStatus();
+render();
 loadStatus();
 setInterval(() => { if (!document.hidden) loadStatus(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); });
-fitAll();
 if (document.fonts) document.fonts.ready.then(fitAll);
-fromHash();
 </script>
 </body>
 </html>
