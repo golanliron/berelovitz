@@ -92,46 +92,60 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
 .kpi .n { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 36px; color: var(--warm-dark); line-height: 1.1; }
 .kpi .l { font-size: 15px; font-weight: 400; color: var(--ink); margin-top: 4px; }
 
-/* ===== Detail ===== */
-.d-head { background: linear-gradient(140deg, #2B2D42 0%, #34374f 100%); border-radius: 18px; padding: 30px 36px; color: var(--light); position: relative; overflow: hidden; }
-.d-head .count { font-size: 14px; font-weight: 400; color: var(--warm); margin-bottom: 8px; }
-.d-head h2 { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 38px; line-height: 1.2; }
-.d-head .proj { font-family: 'Frank Ruhl Libre', serif; font-weight: 300; font-size: 21px; color: #E4DDCC; margin-top: 8px; line-height: 1.45; }
-.d-head .mark { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); height: 110px; opacity: .09; }
-.facts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 18px 0 30px; }
-.fact { background: var(--white); border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(43,45,66,0.06); }
-.fact .k { font-size: 12.5px; font-weight: 400; color: var(--muted); margin-bottom: 4px; }
-.fact .v { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-.fact.hl { background: var(--cream); border-color: rgba(196,184,155,0.6); }
-.fact.hl .v { font-family: 'Frank Ruhl Libre', serif; font-size: 22px; color: var(--warm-dark); font-weight: 700; }
-.fact.wide { grid-column: span 2; }
-.d-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
-.panel { background: var(--white); border-radius: 16px; padding: 26px 28px; border: 1px solid rgba(43,45,66,0.06); box-shadow: 0 3px 12px rgba(43,45,66,0.05); margin-bottom: 22px; }
-.panel h3 { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-.panel h3::before { content: ''; width: 8px; height: 8px; background: var(--warm); transform: rotate(45deg); border-radius: 2px; flex-shrink: 0; }
-.panel p { font-size: 16px; font-weight: 300; line-height: 1.75; margin-bottom: 12px; }
-.panel p:last-child { margin-bottom: 0; }
-.panel b { font-weight: 600; }
-.panel ul, .panel ol { list-style: none; }
-.panel li { position: relative; padding: 9px 30px 9px 0; font-size: 15.5px; font-weight: 300; line-height: 1.7; border-bottom: 1px solid rgba(43,45,66,0.06); }
-.panel li:last-child { border-bottom: none; }
-.panel ul li::before { content: ''; position: absolute; right: 6px; top: 19px; width: 7px; height: 7px; background: var(--warm); transform: rotate(45deg); border-radius: 1.5px; }
-.panel ol { counter-reset: n; }
-.panel ol li { counter-increment: n; }
-.panel ol li::before { content: counter(n); position: absolute; right: 0; top: 10px; width: 21px; height: 21px; border-radius: 50%; background: var(--ink); color: var(--warm); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-.panel .sub-h { font-size: 16px; font-weight: 600; margin: 18px 0 4px; color: var(--warm-dark); }
-.mini { width: 100%; border-collapse: collapse; font-size: 15px; }
-.mini th { text-align: right; font-weight: 500; font-size: 13px; color: var(--muted); padding: 0 0 8px; border-bottom: 1.5px solid var(--warm); }
+/* ===== Detail: fits one screen (font scales via --f) ===== */
+.slide.detail, .slide.tslide { padding: 70px 0 74px; }
+.dwrap { max-width: 1440px; margin: 0 auto; padding: 0 28px; font-size: var(--f, 16px); }
+.d-head { background: linear-gradient(140deg, #2B2D42 0%, #34374f 100%); border-radius: 1em; padding: 1.05em 1.6em 0.95em; color: var(--light); }
+.d-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5em; }
+.d-head .count { font-size: .8em; color: var(--warm); margin-bottom: .15em; }
+.d-head h2 { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 1.85em; line-height: 1.15; }
+.d-head .proj { font-family: 'Frank Ruhl Libre', serif; font-weight: 300; font-size: 1.1em; color: #E4DDCC; margin-top: .2em; line-height: 1.35; }
+.facts { display: flex; flex-wrap: wrap; row-gap: .6em; margin-top: .85em; padding-top: .8em; border-top: 1px solid rgba(196,184,155,0.22); }
+.fact { padding: 0 1.3em; border-left: 1px solid rgba(196,184,155,0.22); }
+.fact:first-child { padding-right: 0; }
+.fact:last-child { border-left: none; }
+.fact .k { font-size: .72em; color: rgba(240,237,237,0.6); margin-bottom: .1em; }
+.fact .v { font-size: .95em; font-weight: 500; color: #fff; line-height: 1.3; }
+.fact.hl .v { font-family: 'Frank Ruhl Libre', serif; font-size: 1.3em; color: var(--warm); font-weight: 700; line-height: 1.05; }
+.sheet { background: var(--white); border-radius: 1em; margin-top: .85em; padding: 1.15em 1.5em; box-shadow: 0 3px 12px rgba(43,45,66,0.05); border: 1px solid rgba(43,45,66,0.05); column-count: 3; column-gap: 2.4em; column-rule: 1px solid rgba(43,45,66,0.09); }
+.sec { margin-bottom: 1em; }
+.sec.keep { break-inside: avoid; }
+.sec h3 { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 1.08em; color: var(--ink); margin-bottom: .35em; display: flex; align-items: center; gap: .5em; break-after: avoid; }
+.sec h3::before { content: ''; width: .42em; height: .42em; background: var(--warm); transform: rotate(45deg); border-radius: 1.5px; flex-shrink: 0; }
+.sec p { font-size: .86em; font-weight: 300; line-height: 1.6; margin-bottom: .5em; }
+.sec p:last-child { margin-bottom: 0; }
+.sec b { font-weight: 600; }
+.sec ul, .sec ol { list-style: none; }
+.sec li { position: relative; padding: .25em 1.55em .25em 0; font-size: .86em; font-weight: 300; line-height: 1.55; }
+.sec ul li::before { content: ''; position: absolute; right: .35em; top: .85em; width: .42em; height: .42em; background: var(--warm); transform: rotate(45deg); border-radius: 1px; }
+.sec ol { counter-reset: n; }
+.sec ol li { counter-increment: n; }
+.sec ol li::before { content: counter(n); position: absolute; right: 0; top: .42em; width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--ink); color: var(--warm); font-size: .78em; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.mini { width: 100%; border-collapse: collapse; font-size: .84em; }
+.mini th { text-align: right; font-weight: 500; font-size: .88em; color: var(--muted); padding: 0 0 .4em; border-bottom: 1.5px solid var(--warm); }
 .mini th.a, .mini td.a { text-align: left; white-space: nowrap; }
-.mini td { padding: 10px 0; border-bottom: 1px solid rgba(43,45,66,0.07); font-weight: 300; line-height: 1.5; vertical-align: top; }
-.mini td.a { font-weight: 600; padding-right: 14px; }
-.mini tr.tot td { border-bottom: none; border-top: 1.5px solid var(--warm); font-weight: 600; background: var(--cream); padding: 12px 10px; }
-.mini tr.tot td.a { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 18px; color: var(--warm-dark); }
-.mini tr.ask td { background: #EFE7D6; font-weight: 600; padding: 11px 10px; }
-.ask-line { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--ink); color: var(--light); font-size: 16px; display: flex; justify-content: space-between; gap: 10px; }
-.ask-line b { font-family: 'Frank Ruhl Libre', serif; color: var(--warm); font-size: 20px; }
-.timeline td:first-child { font-weight: 500; width: 38%; padding-left: 14px; }
+.mini td { padding: .4em 0; border-bottom: 1px solid rgba(43,45,66,0.07); font-weight: 300; line-height: 1.45; vertical-align: top; }
+.mini td.a { font-weight: 600; padding-right: .8em; }
+.mini tr.tot td { border-bottom: none; border-top: 1.5px solid var(--warm); font-weight: 600; background: var(--cream); padding: .5em .55em; }
+.mini tr.tot td.a { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 1.12em; color: var(--warm-dark); }
+.mini tr.ask td { background: #EFE7D6; font-weight: 600; padding: .45em .55em; }
+.ask-line { margin-top: .6em; padding: .55em .9em; border-radius: .6em; background: var(--ink); color: var(--light); font-size: .88em; display: flex; justify-content: space-between; align-items: center; gap: .6em; }
+.ask-line b { font-family: 'Frank Ruhl Libre', serif; color: var(--warm); font-size: 1.15em; }
+.timeline td:first-child { font-weight: 500; width: 40%; padding-left: .8em; }
 
+/* table slide scales with --f too */
+.twrap h2.title { font-size: 2.2em; }
+.twrap .eyebrow { font-size: .85em; margin-bottom: .3em; }
+.twrap .rule { margin: .6em 0 .8em; }
+.twrap .hint { font-size: .88em; margin-bottom: .8em; }
+.twrap table.tbl { font-size: 1em; }
+.twrap .tbl th { font-size: .82em; padding: .85em .65em; }
+.twrap .tbl td { font-size: .9em; padding: .7em .65em; }
+.twrap .tbl .num { font-size: 1.25em; }
+.twrap .org-link { font-size: 1em; }
+.twrap .tbl tfoot td { font-size: 1em; padding: .65em .65em; }
+.twrap .tbl tfoot td.amt { font-size: 1.3em; }
+.twrap .st { font-size: .78em; margin-top: .45em; }
 
 /* ===== Status ===== */
 .st { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 11px; font-size: 12.5px; font-weight: 500; white-space: nowrap; margin-top: 8px; }
@@ -140,23 +154,16 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
 .st.approved { background: #E2EFE6; color: #2F6B47; }
 .st.rejected { background: #F5E3E1; color: #9A3B33; }
 .org-cell .st { display: flex; width: fit-content; }
-.status-box { position: absolute; left: 30px; bottom: 26px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 2; }
-.status-box .lbl { font-size: 13px; color: var(--warm); }
+.status-box { display: flex; flex-direction: column; align-items: flex-end; gap: .35em; flex-shrink: 0; }
+.status-box .lbl { font-size: .75em; color: var(--warm); }
 .seg { display: flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(196,184,155,0.35); border-radius: 999px; padding: 4px; gap: 4px; }
-.seg button { border: none; background: transparent; color: #E4DDCC; font-size: 14.5px; font-weight: 500; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.seg button { border: none; background: transparent; color: #E4DDCC; font-size: .86em; font-weight: 500; padding: .45em 1.05em; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
 .seg button:hover { background: rgba(196,184,155,0.15); }
 .seg button.on.approved { background: #4E9A6B; color: #fff; }
 .seg button.on.pending { background: var(--warm); color: var(--ink); }
 .seg button.on.rejected { background: #B5544A; color: #fff; }
-.d-head .mark { top: 28px; transform: none; height: 70px; }
-.d-head .txt { padding-left: 330px; }
-.approved-row td { background: #EEF5F0 !important; font-size: 15px !important; }
-.approved-row td.amt { color: #2F6B47 !important; font-size: 18px !important; }
-@media (max-width: 900px) {
-  .status-box { position: static; align-items: flex-start; margin-top: 18px; }
-  .d-head .txt { padding-left: 0; }
-  .seg button { padding: 8px 12px; font-size: 14px; }
-}
+.approved-row td { background: #EEF5F0 !important; font-size: .9em !important; }
+.approved-row td.amt { color: #2F6B47 !important; font-size: 1.1em !important; }
 @media print { .seg button:not(.on) { display: none; } }
 
 /* ===== Bottom nav ===== */
@@ -179,14 +186,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; text-alig
   .cover h1 { font-size: 40px; }
   .cover .sub { font-size: 20px; }
   .cover .logo { width: 110px; }
-  .facts { grid-template-columns: repeat(2, 1fr); }
-  .fact.wide { grid-column: span 2; }
-  .d-body { grid-template-columns: 1fr; gap: 0; }
-  .d-head { padding: 24px 22px; }
-  .d-head h2 { font-size: 28px; }
-  .d-head .proj { font-size: 18px; }
-  .panel { padding: 20px 18px; }
-  .kpis { grid-template-columns: 1fr; }
+  .slide.detail, .slide.tslide { padding: 70px 0 100px; }
+  .dwrap { padding: 0 14px; font-size: 16px !important; }
+  .d-top { flex-direction: column; gap: 1em; }
+  .status-box { align-items: flex-start; }
+  .d-head h2 { font-size: 1.6em; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; }
+  .fact, .fact:first-child { padding: 0; border: none; }
+  .sheet { column-count: 1; padding: 1.1em 1.1em; }
   .nav .lbl { display: none; }
   /* tables become cards */
   .tbl-wrap.cards { background: none; box-shadow: none; overflow: visible; }
@@ -396,7 +403,8 @@ const orgBtn = (o, label) => `<button class="org-link" onclick="event.stopPropag
 const li = x => Array.isArray(x) ? `<li><b>${x[0]}</b> ${x[1]}</li>` : `<li>${x}</li>`;
 
 function block(s) {
-  let h = `<div class="panel"><h3>${s.h}</h3>`;
+  const keep = s.table || s.timeline || s.askLine ? ' keep' : '';
+  let h = `<div class="sec${keep}"><h3>${s.h}</h3>`;
   if (s.p) h += s.p.map(t => `<p>${t}</p>`).join('');
   if (s.ul) h += `<ul>${s.ul.map(li).join('')}</ul>`;
   if (s.ol) h += `<ol>${s.ol.map(li).join('')}</ol>`;
@@ -428,8 +436,8 @@ slides.push({ id: 'cover', dark: true, html: `
   </div>` });
 
 /* 2. הטבלה הגדולה: פרטי הבקשות */
-slides.push({ id: 'table', html: `
-  <div class="wrap">
+slides.push({ id: 'table', cls: 'tslide', html: `
+  <div class="dwrap twrap fit">
     <div class="eyebrow rise">ריכוז בקשות לתמיכה</div>
     <h2 class="title rise d1">פרטי הבקשות</h2>
     <div class="rule rise d1"></div>
@@ -454,37 +462,35 @@ slides.push({ id: 'table', html: `
   </div>` });
 
 /* 3 עד 6. פירוט מלא לכל עמותה */
-ORGS.forEach((o, i) => slides.push({ id: o.id, html: `
-  <div class="wrap">
+ORGS.forEach((o, i) => slides.push({ id: o.id, cls: 'detail', html: `
+  <div class="dwrap fit">
     <div class="d-head rise">
-      <div class="txt">
-        <div class="count">בקשה ${i + 1} מתוך 4</div>
-        <h2>${o.name}</h2>
-        <div class="proj">${o.project}</div>
+      <div class="d-top">
+        <div>
+          <div class="count">בקשה ${i + 1} מתוך 4</div>
+          <h2>${o.name}</h2>
+          <div class="proj">${o.project}</div>
+        </div>
+        <div class="status-box">
+          <div class="lbl">סטטוס הבקשה</div>
+          <div class="seg" data-seg="${o.id}">${STATUSES.map(([k, t]) => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${t}</button>`).join('')}</div>
+        </div>
       </div>
-      <div class="status-box">
-        <div class="lbl">סטטוס הבקשה</div>
-        <div class="seg" data-seg="${o.id}">${STATUSES.map(([k, t]) => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${t}</button>`).join('')}</div>
-      </div>
-    </div>
-    <div class="facts rise d1">
-      <div class="fact hl"><div class="k">סכום מבוקש</div><div class="v">${o.ask}</div></div>
-      <div class="fact"><div class="k">תקציב הפרויקט המלא</div><div class="v">${o.full}</div></div>
-      <div class="fact"><div class="k">מוטבים</div><div class="v">${o.benShort}</div></div>
-      <div class="fact wide"><div class="k">מיקוד</div><div class="v">${o.focus}</div></div>
-      <div class="fact"><div class="k">תאריך הגשה</div><div class="v">${o.date}</div></div>
-    </div>
-    <div class="d-body">
-      <div class="rise d2">${o.sections.map(block).join('')}</div>
-      <div class="rise d3">${o.side.map(block).join('')}
-        <div class="panel"><h3>מחזור שנתי</h3><p>${o.turnover}</p></div>
+      <div class="facts">
+        <div class="fact hl"><div class="k">סכום מבוקש</div><div class="v">${o.ask}</div></div>
+        <div class="fact"><div class="k">תקציב הפרויקט המלא</div><div class="v">${o.full}</div></div>
+        <div class="fact"><div class="k">מוטבים</div><div class="v">${o.benShort}</div></div>
+        <div class="fact"><div class="k">מיקוד</div><div class="v">${o.focus}</div></div>
+        <div class="fact"><div class="k">תאריך הגשה</div><div class="v">${o.date}</div></div>
+        <div class="fact"><div class="k">מחזור שנתי</div><div class="v">${o.turnover}</div></div>
       </div>
     </div>
+    <div class="sheet rise d1">${o.sections.map(block).join('')}${o.side.map(block).join('')}</div>
   </div>` }));
 
 /* ============ ניווט ============ */
 const deck = document.getElementById('deck');
-deck.innerHTML = slides.map(s => `<section class="slide${s.dark ? ' dark' : ''}" id="s-${s.id}">${s.html}</section>`).join('');
+deck.innerHTML = slides.map(s => `<section class="slide${s.dark ? ' dark' : ''}${s.cls ? ' ' + s.cls : ''}" id="s-${s.id}">${s.html}</section>`).join('');
 let cur = -1;
 function show(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
@@ -507,7 +513,20 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'PageUp') step(-1);
   if (e.key === 'Home') go('table');
 });
+/* כל שקף נכנס במסך אחד: מקטינים את הגופן בהדרגה עד שאין גלילה (במחשב בלבד) */
+function fitAll() {
+  const mobile = window.innerWidth <= 900;
+  document.querySelectorAll('.fit').forEach(w => {
+    const sl = w.closest('.slide');
+    if (mobile) { w.style.removeProperty('--f'); return; }
+    let f = 17; w.style.setProperty('--f', f + 'px');
+    while (sl.scrollHeight > sl.clientHeight + 1 && f > 10) { f -= 0.25; w.style.setProperty('--f', f + 'px'); }
+  });
+}
+let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });
 refreshStatus();
+fitAll();
+if (document.fonts) document.fonts.ready.then(fitAll);
 fromHash();
 </script>
 </body>
