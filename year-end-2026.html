@@ -365,10 +365,39 @@ body::before {
 #pane-he .ytable-full td.org a:hover { color:var(--mustard); }
 .btn-ink { display:inline-flex; align-items:center; gap:12px; margin-top:22px; padding:13px 30px; background:var(--aub); color:var(--ivory); text-decoration:none; font-family:'Assistant','Heebo',sans-serif; font-weight:600; font-size:16px; transition:background .3s ease; }
 .btn-ink:hover { background:var(--aub-2); }
+
+/* cover v2: photo as a soft background */
+#pane-he .cover-photo { width:100%; -webkit-mask-image:none; mask-image:none; }
+#pane-he .cover-photo img { object-position:right 30%; opacity:.55; filter:sepia(.18) contrast(.92); }
+#pane-he .cover-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, var(--ivory) 0%, var(--ivory) 34%, rgba(243,240,232,.82) 50%, rgba(243,240,232,.25) 72%, rgba(243,240,232,0) 100%), linear-gradient(0deg, rgba(243,240,232,.85) 0%, rgba(243,240,232,0) 30%); }
+#pane-he .cover-photo figcaption { display:none; }
+.tb-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+.tb-head .btn-ink { margin:0 0 34px; }
+#pane-he.on-dark .dot-nav button:not(.active) { background:rgba(243,240,232,.28); }
+.deck-nav { border:1px solid rgba(243,240,232,.18); }
 #pane-he .h-serif { font-size:58px !important; }
 #pane-he .fcell h4 { font-size:26px; }
 #pane-he .ytable tfoot td.amt { font-weight:400; font-size:26px; }
 #pane-he .cover-copy .sub { font-size:31px; }
+</style>
+<style>
+/* ===== horizontal deck (right to left) ===== */
+html { scroll-snap-type:none !important; overflow:hidden !important; }
+body { overflow:hidden; height:100vh; }
+#pane-he, #pane-en { position:fixed; inset:0; overflow:hidden; }
+body.show-en #pane-en { display:block; }
+#pane-he .slide, #pane-en .slide { position:absolute; inset:0; height:100vh; min-height:0; transition:transform .85s cubic-bezier(.65,0,.25,1); will-change:transform; overflow-y:auto; overflow-x:hidden; scroll-snap-align:none; }
+.deck-nav { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:120; display:flex; align-items:center; gap:4px; background:rgba(53,45,74,.92); padding:5px; box-shadow:0 6px 22px rgba(53,45,74,.25); }
+.deck-nav button { width:40px; height:36px; border:none; background:transparent; color:#F3F0E8; font-size:19px; cursor:pointer; transition:background .2s; }
+.deck-nav button:hover:not(:disabled) { background:rgba(243,240,232,.14); }
+.deck-nav button:disabled { opacity:.3; cursor:default; }
+.deck-nav .dn-count { min-width:62px; text-align:center; font-family:'Assistant','Heebo',sans-serif; font-size:13px; letter-spacing:.08em; color:#B79B67; direction:ltr; }
+@media print {
+  html, body { overflow:visible !important; height:auto; }
+  #pane-he, #pane-en { position:static; }
+  #pane-he .slide, #pane-en .slide { position:relative; transform:none !important; overflow:hidden; }
+  .deck-nav { display:none; }
+}
 </style>
 </head>
 <body>
@@ -443,7 +472,6 @@ body::before {
     <span class="circ c-terra anim-photo" data-delay="100">02</span>
     <h2 class="anim" data-delay="250">ועדת תרומות</h2>
     <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
-    <a class="btn-out anim" data-delay="600" href="grant-requests-2026.html" target="_blank" rel="noopener">לצפייה במצגת התרומות <span aria-hidden="true">←</span></a>
   </div>
 </div>
 
@@ -452,9 +480,10 @@ body::before {
   <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">02 · ועדת תרומות</span></div>
   <img class="wm" src="bff-mark-ink.png" alt="" style="height:440px;bottom:-110px;left:-50px;">
   <div class="content" dir="rtl" style="max-width:1240px;">
-    <span class="eb anim" data-delay="0">Donations Committee</span>
+    <div class="tb-head"><div><span class="eb anim" data-delay="0">Donations Committee</span>
     <h2 class="h-serif anim" data-delay="100" style="font-size:52px;">תמונת מצב</h2>
-    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:14px 0 34px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:14px 0 34px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg></div>
+    <a class="btn-ink anim" data-delay="300" href="grant-requests-2026.html" target="_blank" rel="noopener">לפירוט המלא <span aria-hidden="true">←</span></a></div>
     <div class="ytable-wrap anim" data-delay="350">
       <table class="ytable ytable-full">
         <thead><tr><th>#</th><th>העמותה</th><th>תאריך הגשה</th><th>מחזור שנתי</th><th>הפרויקט</th><th>מיקוד</th><th>סכום מבוקש</th><th>תקציב הפרויקט המלא</th><th>מוטבים</th></tr></thead>
@@ -467,7 +496,6 @@ body::before {
         <tfoot><tr><td></td><td class="org">סה״כ</td><td></td><td></td><td></td><td></td><td class="amt">170,000 ₪</td><td class="amt">626,644 ₪</td><td></td></tr></tfoot>
       </table>
     </div>
-    <a class="btn-ink anim" data-delay="500" href="grant-requests-2026.html" target="_blank" rel="noopener">לפירוט המלא <span aria-hidden="true">←</span></a>
   </div>
 </div>
 
@@ -684,34 +712,91 @@ function initPane(root) {
     });
   }
   dotNav.innerHTML='';
+  const rtl = root.getAttribute('dir') === 'rtl';
+  let cur = -1;
+  const reveal = (s) => {
+    s.querySelectorAll('.anim,.anim-x,.anim-photo,.anim-grow').forEach(el=>{
+      setTimeout(()=>el.classList.add('visible'), 250 + parseInt(el.dataset.delay||0));
+    });
+    s.querySelectorAll('.fbar').forEach((bar,i)=>{ setTimeout(()=>{bar.style.width=bar.dataset.w+'%';}, 650+i*100); });
+  };
+  const show = (i) => {
+    i = Math.max(0, Math.min(slides.length-1, i));
+    if (i === cur) return;
+    cur = i;
+    slides.forEach((s, k) => {
+      const off = k < i ? 1 : (k > i ? -1 : 0);       // RTL: next slide waits on the left
+      s.style.transform = 'translateX(' + ((rtl ? off : -off) * 100) + '%)';
+      s.classList.toggle('is-current', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+    });
+    dots.forEach((d,k)=>d.classList.toggle('active', k===i));
+    if (progressBar) progressBar.style.width = (i/(slides.length-1)*100)+'%';
+    if (counter) counter.textContent = (i+1) + ' / ' + slides.length;
+    if (prevBtn) prevBtn.disabled = i === 0;
+    if (nextBtn) nextBtn.disabled = i === slides.length-1;
+    root.classList.toggle('on-dark', slides[i].classList.contains('aub') || slides[i].classList.contains('dark'));
+    reveal(slides[i]);
+  };
   slides.forEach((s, i) => {
     const b = document.createElement('button');
     b.setAttribute('aria-label', 'Slide ' + (i+1));
-    if (i===0) b.classList.add('active');
-    b.addEventListener('click', () => slides[i].scrollIntoView({behavior:'smooth'}));
+    b.addEventListener('click', () => show(i));
     dotNav.appendChild(b);
   });
   const dots = dotNav.querySelectorAll('button');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = Array.from(slides).indexOf(entry.target);
-        dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
-        if (progressBar) progressBar.style.width = (idx/(slides.length-1)*100)+'%';
-        entry.target.querySelectorAll('.anim,.anim-x,.anim-photo,.anim-grow').forEach(el=>{
-          setTimeout(()=>el.classList.add('visible'), parseInt(el.dataset.delay||0));
-        });
-        entry.target.querySelectorAll('.fbar').forEach((bar,i)=>{
-          setTimeout(()=>{bar.style.width=bar.dataset.w+'%';}, 400+i*100);
-        });
-      }
-    });
-  }, { threshold: 0.35, root: null });
-  slides.forEach(s => observer.observe(s));
-  // reveal first slide immediately
-  const first = slides[0];
-  if (first) first.querySelectorAll('.anim,.anim-x,.anim-photo,.anim-grow').forEach(el=>{ setTimeout(()=>el.classList.add('visible'), parseInt(el.dataset.delay||0)); });
+  // prev / next bar
+  const bar = document.createElement('div');
+  bar.className = 'deck-nav';
+  bar.innerHTML = rtl
+    ? '<button class="dn-prev" aria-label="הקודם">→</button><span class="dn-count"></span><button class="dn-next" aria-label="הבא">←</button>'
+    : '<button class="dn-prev" aria-label="Previous">←</button><span class="dn-count"></span><button class="dn-next" aria-label="Next">→</button>';
+  root.appendChild(bar);
+  const prevBtn = bar.querySelector('.dn-prev'), nextBtn = bar.querySelector('.dn-next'), counter = bar.querySelector('.dn-count');
+  prevBtn.addEventListener('click', () => show(cur-1));
+  nextBtn.addEventListener('click', () => show(cur+1));
+  root.__nav = {
+    next: () => show(cur+1), prev: () => show(cur-1), go: show,
+    goId: (id) => { const k = Array.from(slides).findIndex(s => s.id === id); if (k >= 0) show(k); },
+    last: () => show(slides.length-1)
+  };
+  show(0);
 }
+
+/* ===== horizontal deck controls (keys, wheel, swipe) ===== */
+function activePane() { return document.getElementById(document.body.classList.contains('show-en') ? 'pane-en' : 'pane-he'); }
+document.addEventListener('keydown', (e) => {
+  const p = activePane(); if (!p || !p.__nav) return;
+  const rtl = p.getAttribute('dir') === 'rtl';
+  const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+  if ([fwd,'ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); p.__nav.next(); }
+  else if ([back,'ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); p.__nav.prev(); }
+  else if (e.key === 'Home') p.__nav.go(0);
+  else if (e.key === 'End') p.__nav.last();
+});
+let wheelLock = false;
+window.addEventListener('wheel', (e) => {
+  const p = activePane(); if (!p || !p.__nav) return;
+  const cur = p.querySelector('.slide.is-current');
+  if (cur && cur.scrollHeight > cur.clientHeight + 4) {            // let tall slides scroll first
+    const atTop = cur.scrollTop <= 0, atBottom = cur.scrollTop + cur.clientHeight >= cur.scrollHeight - 2;
+    if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+  }
+  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : -e.deltaX * (p.getAttribute('dir') === 'rtl' ? -1 : 1);
+  if (wheelLock || Math.abs(d) < 18) return;
+  wheelLock = true; setTimeout(() => wheelLock = false, 900);
+  d > 0 ? p.__nav.next() : p.__nav.prev();
+}, { passive: true });
+let tx = null, ty = null;
+window.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+window.addEventListener('touchend', (e) => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+  const p = activePane(); if (!p || !p.__nav) return;
+  const rtl = p.getAttribute('dir') === 'rtl';
+  (rtl ? dx > 0 : dx < 0) ? p.__nav.next() : p.__nav.prev();   // RTL: swipe right = next
+}, { passive: true });
 
 const FUND_HE = [
   {label:'מענקים ארוכי טווח, כמו הופה', v:100},
@@ -752,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
-document.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){const t=document.getElementById(c.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'});}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){const p=activePane();if(p&&p.__nav)p.__nav.goId(c.dataset.go);}});
 </script>
 </body>
 </html>
