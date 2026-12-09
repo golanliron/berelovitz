@@ -355,6 +355,16 @@ body::before {
   .close-grid { grid-template-columns:1fr; justify-items:center; gap:28px; }
   .close-photo { width:180px; height:180px; } .close-illu { width:260px; height:260px; }
 }
+#pane-he .ytable-full td { font-size:14.5px; padding:12px 11px; }
+#pane-he .ytable-full th { font-size:13.5px; padding:14px 11px; white-space:nowrap; }
+#pane-he .ytable-full td.nw { white-space:nowrap; }
+#pane-he .ytable-full td.proj { min-width:200px; }
+#pane-he .ytable-full td.foc { min-width:140px; }
+#pane-he .ytable-full td.org { min-width:175px; }
+#pane-he .ytable-full td.org a { color:var(--aub); text-decoration:none; border-bottom:1.5px solid var(--mustard); padding-bottom:1px; transition:color .2s; }
+#pane-he .ytable-full td.org a:hover { color:var(--mustard); }
+.btn-ink { display:inline-flex; align-items:center; gap:12px; margin-top:22px; padding:13px 30px; background:var(--aub); color:var(--ivory); text-decoration:none; font-family:'Assistant','Heebo',sans-serif; font-weight:600; font-size:16px; transition:background .3s ease; }
+.btn-ink:hover { background:var(--aub-2); }
 #pane-he .h-serif { font-size:58px !important; }
 #pane-he .fcell h4 { font-size:26px; }
 #pane-he .ytable tfoot td.amt { font-weight:400; font-size:26px; }
@@ -445,17 +455,18 @@ body::before {
     <h2 class="h-serif anim" data-delay="100" style="font-size:52px;">תמונת מצב</h2>
     <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:14px 0 34px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
     <div class="ytable-wrap anim" data-delay="350">
-      <table class="ytable">
-        <thead><tr><th>#</th><th>העמותה</th><th>הפרויקט</th><th>מיקוד</th><th class="c">מוטבים</th><th>מבוקש</th><th>תקציב הפרויקט המלא</th></tr></thead>
+      <table class="ytable ytable-full">
+        <thead><tr><th>#</th><th>העמותה</th><th>תאריך הגשה</th><th>מחזור שנתי</th><th>הפרויקט</th><th>מיקוד</th><th>סכום מבוקש</th><th>תקציב הפרויקט המלא</th><th>מוטבים</th></tr></thead>
         <tbody>
-          <tr><td class="n"><i class="c-sage">1</i></td><td class="org">לתת עו"ד</td><td>ליווי פצועי/ות צה"ל בתהליך הכרה לנכות</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">50,000 ₪</td><td class="amt">196,000 ₪</td></tr>
-          <tr><td class="n"><i class="c-terra">2</i></td><td class="org">המרכז הישראלי למוגנות</td><td>ריטריט: אמהות מובילות חוסן</td><td>טיפול בנפגעי המלחמה</td><td class="c">24</td><td class="amt">25,000 ₪</td><td class="amt">50,000 ₪</td></tr>
-          <tr><td class="n"><i class="c-mustard">3</i></td><td class="org">אורט ישראל (חל"צ)</td><td>מעבדת פיזיקה וחלל להכשרת מורים</td><td>חינוך, צמצום פערים</td><td class="c">400</td><td class="amt">70,000 ₪</td><td class="amt">297,500 ₪</td></tr>
-          <tr><td class="n"><i class="c-sage">4</i></td><td class="org">מיזם בומרנג (עמותת אלומות)</td><td>"תפור עליהם"</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">25,000 ₪</td><td class="amt">83,144 ₪</td></tr>
+          <tr><td class="n"><i class="c-sage">1</i></td><td class="org"><a href="grant-requests-2026.html#org1" target="_blank" rel="noopener">לתת עו״ד</a></td><td class="nw">18/10/2026</td><td class="nw">1,307,000 ₪</td><td class="proj">תוכנית ליווי פצועי/ות צה״ל בתהליך הכרה לנכות מול אגף השיקום במשרד הביטחון</td><td class="foc">טיפול בנפגעי המלחמה</td><td class="amt">50,000 ₪</td><td class="amt">196,000 ₪</td><td>40 משתתפים</td></tr>
+          <tr><td class="n"><i class="c-terra">2</i></td><td class="org"><a href="grant-requests-2026.html#org2" target="_blank" rel="noopener">המרכז הישראלי למוגנות</a></td><td class="nw">20/10/2026</td><td class="nw">כן</td><td class="proj">תכנית ריטריט: אמהות מובילות חוסן</td><td class="foc">טיפול בנפגעי המלחמה</td><td class="amt">25,000 ₪</td><td class="amt">50,000 ₪</td><td>24 משתתפות</td></tr>
+          <tr><td class="n"><i class="c-mustard">3</i></td><td class="org"><a href="grant-requests-2026.html#org3" target="_blank" rel="noopener">אורט ישראל (חל״צ)</a></td><td class="nw">04/11/2026</td><td class="nw">2,519,742,000 ₪</td><td class="proj">הקמת מעבדת פיזיקה וחלל מרכזית להכשרת מורים</td><td class="foc">חינוך: צמצום פערי חינוך בישראל (עדיפות לקו העימות)</td><td class="amt">70,000 ₪</td><td class="amt">297,500 ₪</td><td>כ400 מורים ותלמידים</td></tr>
+          <tr><td class="n"><i class="c-sage">4</i></td><td class="org"><a href="grant-requests-2026.html#org4" target="_blank" rel="noopener">מיזם בומרנג, הפועל תחת עמותת אלומות</a></td><td class="nw">05/11/2026</td><td class="nw">170,125.26 ₪</td><td class="proj">״תפור עליהם״</td><td class="foc">טיפול בנפגעי המלחמה</td><td class="amt">25,000 ₪</td><td class="amt">83,144 ₪</td><td>40 מוטבים</td></tr>
         </tbody>
-        <tfoot><tr><td></td><td class="org" colspan="4">סה"כ</td><td class="amt">170,000 ₪</td><td class="amt">626,644 ₪</td></tr></tfoot>
+        <tfoot><tr><td></td><td class="org">סה״כ</td><td></td><td></td><td></td><td></td><td class="amt">170,000 ₪</td><td class="amt">626,644 ₪</td><td></td></tr></tfoot>
       </table>
     </div>
+    <a class="btn-ink anim" data-delay="500" href="grant-requests-2026.html#table" target="_blank" rel="noopener">לריכוז הבקשות לתמיכה <span aria-hidden="true">←</span></a>
   </div>
 </div>
 
