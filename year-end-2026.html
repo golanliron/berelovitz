@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>סיכום שנת 2026 ברלוביץ</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #2B2D42;
@@ -232,6 +233,133 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
   body.show-en #pane-en { display: block; }
   @media print { .lang-toggle { display: none; } }
 </style>
+<style>
+/* ===== Site language (home.html) for the Hebrew pane ===== */
+#pane-he {
+  --aub: #352D4A; --aub-2: #43395C; --ivory: #F3F0E8; --ivory-2: #EAE5DA;
+  --sage: #AAB19A; --terra: #C68E74; --mustard: #B79B67;
+  --aub-08: rgba(53,45,74,.08); --aub-15: rgba(53,45,74,.15); --aub-35: rgba(53,45,74,.35); --aub-60: rgba(53,45,74,.60); --aub-75: rgba(53,45,74,.75);
+  color: var(--aub);
+  font-family:'Assistant','Heebo',sans-serif;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#pane-he .slide.ivory { background: var(--ivory); }
+#pane-he .slide.aub { background: var(--aub); color: var(--ivory); }
+#pane-he .progress-bar { background: var(--mustard); }
+#pane-he .dot-nav button { background: var(--aub-15); }
+#pane-he .dot-nav button.active { background: var(--mustard); }
+.lang-toggle { background: rgba(53,45,74,.92); }
+.lang-toggle button { color: #B79B67; }
+.lang-toggle button.active { background: #B79B67; color: #352D4A; }
+
+/* header, like the site's nav */
+.yh { position:absolute; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:18px 170px 16px 56px; direction:rtl; }
+.yh-brand { display:flex; align-items:center; gap:12px; direction:ltr; }
+.yh-brand img { height:40px; width:auto; }
+.yh-brand span { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:14px; line-height:1.15; color:var(--aub); }
+.yh-label { font-family:'Assistant','Heebo',sans-serif; font-size:13px; font-weight:500; letter-spacing:.06em; color:var(--aub-60); }
+.aub .yh-brand span { color:var(--ivory); }
+.aub .yh-label { color:rgba(243,240,232,.6); }
+.yh::after { content:''; position:absolute; bottom:0; left:56px; right:56px; height:1px; background:var(--aub-15); }
+.aub .yh::after { background:rgba(243,240,232,.14); }
+
+/* type */
+.eb { display:block; font-family:'Assistant','Assistant','Heebo',sans-serif; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mustard); margin-bottom:14px; }
+.h-serif { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; color:var(--aub); line-height:1.12; }
+.aub .h-serif { color:var(--ivory); }
+
+/* hand drawn brand line */
+.bl { display:block; overflow:visible; }
+.bl path { fill:none; stroke:var(--aub); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 2.4s cubic-bezier(.45,.05,.25,1); }
+.bl.gold path { stroke:var(--mustard); }
+.bl.visible path { stroke-dashoffset:0; }
+
+/* faint monogram watermark */
+.wm { position:absolute; pointer-events:none; z-index:1; opacity:.06; }
+
+/* ===== cover (site hero) ===== */
+.cover { position:absolute; inset:0; direction:ltr; }
+.cover-photo { position:absolute; top:0; right:0; bottom:0; width:56%;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100,0 L36,0 C24,0 20,9 18,20 C14,46 8,78 0,100 L100,100 Z'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100,0 L36,0 C24,0 20,9 18,20 C14,46 8,78 0,100 L100,100 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%; mask-size:100% 100%; }
+.cover-photo img { width:100%; height:100%; object-fit:cover; object-position:78% 30%; }
+.cover-photo figcaption { position:absolute; bottom:22px; right:28px; font-family:'Bellefair','Frank Ruhl Libre',serif; font-style:italic; font-size:15px; color:rgba(255,255,255,.88); text-shadow:0 1px 8px rgba(0,0,0,.35); direction:ltr; }
+.cover-copy { position:absolute; top:0; bottom:0; left:0; width:52%; z-index:3; direction:rtl; text-align:right;
+  display:flex; flex-direction:column; justify-content:center; padding:0 72px 40px 64px; }
+.cover-copy .brand { display:flex; align-items:center; gap:14px; direction:ltr; justify-content:flex-end; margin-bottom:44px; }
+.cover-copy .brand img { height:78px; width:auto; }
+.cover-copy .brand span { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:22px; line-height:1.15; color:var(--aub); text-align:left; }
+.cover-copy .pill { align-self:flex-start; display:inline-block; font-family:'Assistant','Heebo',sans-serif; font-weight:600; font-size:13px; letter-spacing:.14em; color:var(--mustard); margin-bottom:18px; }
+.cover-copy h1 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:96px; line-height:1.02; color:var(--aub); letter-spacing:-1px; }
+.cover-copy h1 span { color:var(--mustard); }
+.cover-copy .sub { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:28px; color:var(--aub-75); margin-top:18px; }
+.cover-copy .mem { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:var(--aub-60); margin-top:30px; direction:ltr; text-align:right; }
+.cover .bl { position:absolute; left:0; right:0; bottom:64px; height:120px; width:100%; z-index:4; }
+
+/* ===== contents (site feature row) ===== */
+.frow { display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--aub-15); background:rgba(255,255,255,.35); }
+.fcell { display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:30px 26px 26px; border-inline-start:1px solid var(--aub-15); cursor:pointer; text-align:right; transition:background .3s ease; }
+.fcell:first-child { border-inline-start:none; }
+.fcell:hover { background:rgba(255,255,255,.7); }
+.circ { width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:24px; color:#fff; flex-shrink:0; }
+.c-sage { background:var(--sage); } .c-terra { background:var(--terra); } .c-mustard { background:var(--mustard); }
+.fcell h4 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:23px; color:var(--aub); line-height:1.25; }
+.fcell .arr { margin-top:auto; font-size:20px; color:var(--aub-60); transition:transform .3s ease; }
+.fcell:hover .arr { transform:translateX(-6px); }
+
+/* ===== chapter dividers ===== */
+.ch { position:relative; z-index:10; width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 24px; }
+.ch .circ { width:118px; height:118px; font-size:44px; margin-bottom:26px; }
+.ch h2 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:72px; line-height:1.1; color:var(--ivory); }
+.ch .bl { width:300px; height:40px; margin-top:22px; }
+.btn-out { display:inline-flex; align-items:center; gap:12px; margin-top:36px; padding:15px 34px; border:1px solid rgba(243,240,232,.6); color:var(--ivory); text-decoration:none; font-family:'Assistant','Heebo',sans-serif; font-weight:500; font-size:17px; transition:background .3s ease, color .3s ease; }
+.btn-out:hover { background:var(--ivory); color:var(--aub); }
+
+/* ===== table ===== */
+.ytable-wrap { border:1px solid var(--aub-15); background:#fff; overflow-x:auto; }
+.ytable { width:100%; border-collapse:collapse; font-family:'Assistant','Heebo',sans-serif; font-size:16px; color:var(--aub); text-align:right; min-width:760px; }
+.ytable th { background:var(--aub); color:var(--ivory); font-weight:500; font-size:14.5px; padding:16px; }
+.ytable td { padding:16px; border-bottom:1px solid var(--aub-08); font-weight:300; line-height:1.45; vertical-align:middle; }
+.ytable tbody tr:nth-child(even) td { background:#FAF8F3; }
+.ytable td.n { width:52px; }
+.ytable td.n i { display:inline-flex; width:30px; height:30px; border-radius:50%; align-items:center; justify-content:center; font-style:normal; font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:15px; color:#fff; }
+.ytable td.org { font-weight:600; }
+.ytable .c { text-align:center; }
+.ytable td.amt { font-weight:500; white-space:nowrap; }
+.ytable tfoot td { background:var(--ivory-2); border-top:2px solid var(--mustard); border-bottom:none; font-size:18px; }
+.ytable tfoot td.amt { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:700; font-size:22px; color:var(--aub); }
+
+/* ===== closing ===== */
+.close-grid { position:relative; z-index:10; width:100%; max-width:1080px; margin:0 auto; display:grid; grid-template-columns:auto 1fr; gap:72px; align-items:center; padding:0 40px; direction:rtl; }
+.close-photo { width:300px; height:300px; border-radius:50%; overflow:hidden; }
+.close-photo img { width:100%; height:100%; object-fit:cover; filter:sepia(.25); }
+.close-illu { width:440px; height:440px; }
+.close-illu img { width:100%; height:100%; object-fit:contain; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); }
+.close-grid h2 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:76px; color:var(--aub); line-height:1; direction:ltr; text-align:right; }
+.close-grid .q { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:26px; line-height:1.5; color:var(--aub-75); direction:ltr; text-align:right; margin-top:22px; }
+.close-grid .bl { width:420px; height:60px; margin-top:26px; margin-inline-end:auto; }
+.close-grid .foot { font-family:'Assistant','Heebo',sans-serif; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mustard); margin-top:18px; direction:ltr; text-align:right; }
+
+@media print { .bl path { stroke-dashoffset:0 !important; transition:none !important; } body::before { display:none; } }
+@media (max-width: 960px) {
+  .yh { padding:12px 130px 12px 16px; } .yh-label { display:none; }
+  .cover-photo { width:100%; height:42%; bottom:auto; -webkit-mask-image:none; mask-image:none; }
+  .cover-copy { width:100%; top:42%; padding:24px; justify-content:flex-start; }
+  .cover-copy h1 { font-size:48px; } .cover-copy .brand { display:none; } .cover .bl { display:none; }
+  .frow { grid-template-columns:1fr 1fr; }
+  .ch h2 { font-size:40px; }
+  .close-grid { grid-template-columns:1fr; justify-items:center; gap:28px; }
+  .close-photo { width:180px; height:180px; } .close-illu { width:260px; height:260px; }
+}
+#pane-he .h-serif { font-size:58px !important; }
+#pane-he .fcell h4 { font-size:26px; }
+#pane-he .ytable tfoot td.amt { font-weight:400; font-size:26px; }
+#pane-he .cover-copy .sub { font-size:31px; }
+</style>
 </head>
 <body>
 
@@ -246,94 +374,84 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <div class="progress-bar" id="progressBar"></div>
 <div class="dot-nav" id="dotNav"></div>
 
-<!-- ========== 1 · COVER ========== -->
-<div class="slide dark">
-  <div class="bg-shapes">
-    <div class="shape blob float-slow" style="width:420px;height:420px;top:-120px;right:-120px;background:radial-gradient(circle,#C4B89B 0%,transparent 70%);opacity:0.14;"></div>
-    <div class="shape blob float-rev" style="width:340px;height:340px;bottom:-120px;left:-100px;background:radial-gradient(circle,#C4B89B 0%,transparent 70%);opacity:0.10;"></div>
-    <div class="shape ring float-mid" style="width:220px;height:220px;top:12%;left:8%;"></div>
-    <div class="shape sq spin-slow" style="width:120px;height:120px;bottom:16%;right:12%;"></div>
-    <div class="dotgrid float-slow" style="top:20%;right:22%;"></div>
-  </div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 16px;">
-    <div class="anim-photo" data-delay="200"><img src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:120px;width:auto;display:block;"></div>
-    <p class="anim" data-delay="400" style="font-family:'Cormorant Garamond',serif;font-size:15px;text-transform:uppercase;letter-spacing:7px;color:var(--warm);">Berelowitz Family Foundation</p>
-    <div class="anim" data-delay="500" style="width:170px;height:1px;background:var(--warm);opacity:0.4;"></div>
-    <div class="anim-photo" data-delay="650" style="width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid var(--warm);box-shadow:0 0 48px rgba(196,184,155,0.2);">
-      <img src="beri-berelovitz.jpg" alt="Beri Berelovitz z'l" style="width:100%;height:100%;object-fit:cover;">
+<!-- ========== 1 · COVER (site hero) ========== -->
+<div class="slide ivory">
+  <div class="cover">
+    <figure class="cover-photo anim-grow" data-delay="0">
+      <img src="beri-hero-wide.png" alt="Beri Berelovitz z'l">
+    </figure>
+    <div class="cover-copy">
+      <div class="brand anim" data-delay="150"><span>Berelowitz<br>Family Foundation</span><img src="bff-mark-ink.png" alt="Berelowitz Family Foundation"></div>
+      <span class="pill anim" data-delay="300">מצגת 2026 קרן ברלוביץ</span>
+      <h1 class="anim" data-delay="450">סיכום שנת <span>2026</span></h1>
+      <p class="sub anim" data-delay="600">מצמיחים השפעה לדורות</p>
+      <p class="mem anim" data-delay="750">In memory of Beri Berelovitz z"l</p>
     </div>
-    <p class="font-heading anim" data-delay="900" style="font-style:italic;font-size:16px;letter-spacing:1px;color:var(--warm);">In memory of Beri Berelovitz z"l</p>
-    <p class="anim" data-delay="1000" dir="rtl" style="font-family:'Heebo',sans-serif;font-weight:500;font-size:15px;letter-spacing:2px;color:var(--light);border:1px solid rgba(196,184,155,0.5);border-radius:999px;padding:6px 20px;">מצגת 2026 קרן ברלוביץ</p>
-    <h1 class="anim" data-delay="1100" dir="rtl" style="font-family:'Frank Ruhl Libre',serif;font-size:60px;font-weight:300;color:var(--light);line-height:1.05;">סיכום שנת <span style="color:var(--warm);font-weight:700;">2026</span></h1>
-    <p class="anim" data-delay="1300" dir="rtl" style="font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:24px;color:var(--warm);letter-spacing:1px;">מצמיחים השפעה לדורות</p>
+    <svg class="bl anim-grow" data-delay="500" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0,96 C180,106 340,98 470,80 C540,70 590,50 588,30 C586,10 556,12 556,32 C556,62 620,78 720,72 C900,62 1080,30 1440,46"/>
+    </svg>
   </div>
 </div>
 
 <!-- ========== 1b · תוכן עניינים ========== -->
-<div class="slide light" style="padding:92px 40px 40px;">
-  <div class="bg-shapes">
-    <div class="shape blob float-slow" style="width:340px;height:340px;bottom:-120px;right:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div>
-    <div class="shape ring float-mid" style="width:160px;height:160px;top:14%;left:6%;"></div>
-  </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">2026</span></div>
-  <div class="content" dir="rtl">
-    <p class="kicker anim" data-delay="0" dir="ltr">Contents</p>
-    <h2 class="title anim" data-delay="100"><b>תוכן עניינים</b></h2>
-    <div class="rule anim" data-delay="200"></div>
-    <div class="grid g5" style="gap:18px;">
-      <div class="fcard anim" data-delay="300" style="padding:28px 22px;"><div class="metric" style="text-align:right;"><div class="n" style="font-size:52px;">01</div></div><h4 style="font-size:19px;margin-top:10px;">סיום אסטרטגיה</h4></div>
-      <div class="fcard anim" data-delay="420" style="padding:28px 22px;"><div class="metric" style="text-align:right;"><div class="n" style="font-size:52px;">02</div></div><h4 style="font-size:19px;margin-top:10px;">ועדת תרומות</h4></div>
-      <div class="fcard anim" data-delay="540" style="padding:28px 22px;"><div class="metric" style="text-align:right;"><div class="n" style="font-size:52px;">03</div></div><h4 style="font-size:19px;margin-top:10px;">סיכום שנה</h4></div>
-      <div class="fcard anim" data-delay="660" style="padding:28px 22px;"><div class="metric" style="text-align:right;"><div class="n" style="font-size:52px;">04</div></div><h4 style="font-size:19px;margin-top:10px;">ביקור הקרן בישראל</h4></div>
-      <div class="fcard anim" data-delay="780" style="padding:28px 22px;"><div class="metric" style="text-align:right;"><div class="n" style="font-size:52px;">05</div></div><h4 style="font-size:19px;margin-top:10px;">שנת 2027</h4></div>
+<div class="slide ivory" style="padding:100px 56px 40px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">2026</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-230px;left:-40px;">
+  <div class="content" dir="rtl" style="max-width:1240px;">
+    <span class="eb anim" data-delay="0">Contents</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:52px;">תוכן עניינים</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:14px 0 40px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="frow anim" data-delay="350">
+      <div class="fcell" data-go="he-ch1"><span class="circ c-sage">01</span><h4>סיום אסטרטגיה</h4><span class="arr">←</span></div>
+      <div class="fcell" data-go="he-ch2"><span class="circ c-terra">02</span><h4>ועדת תרומות</h4><span class="arr">←</span></div>
+      <div class="fcell" data-go="he-ch3"><span class="circ c-mustard">03</span><h4>סיכום שנה</h4><span class="arr">←</span></div>
+      <div class="fcell" data-go="he-ch4"><span class="circ c-sage">04</span><h4>ביקור הקרן בישראל</h4><span class="arr">←</span></div>
+      <div class="fcell" data-go="he-ch5"><span class="circ c-terra">05</span><h4>שנת 2027</h4><span class="arr">←</span></div>
     </div>
   </div>
 </div>
 
 <!-- ========== 2 · CHAPTER 1 ========== -->
-<div class="slide dark">
-  <div class="bg-shapes"><div class="shape ring float-slow" style="width:280px;height:280px;top:-80px;right:-60px;"></div><div class="shape blob float-rev" style="width:300px;height:300px;bottom:-100px;left:-80px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.10;"></div><div class="dotgrid float-mid" style="bottom:14%;right:16%;"></div></div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">01 · סיום אסטרטגיה</span></div>
-  <div class="chapter" dir="rtl">
-    <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter One</p>
-    <div class="metric on-dark anim" data-delay="100" style="text-align:center;"><div class="n" style="font-size:72px;">01</div></div>
-    <h2 class="title on-dark anim" data-delay="250" style="font-size:52px;">סיום אסטרטגיה</h2>
-    <div class="rule centered anim" data-delay="400"></div>
-    <a class="strat-link anim" data-delay="550" href="vision-2036.html" target="_blank" rel="noopener">לצפייה במצגת האסטרטגיה <span aria-hidden="true">←</span></a>
+<div class="slide aub" id="he-ch1">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">01 · סיום אסטרטגיה</span></div>
+  <img class="wm" src="bff-mark-light.png" alt="" style="height:640px;top:120px;left:-80px;">
+  <div class="ch" dir="rtl">
+    <span class="eb anim" data-delay="0">Chapter One</span>
+    <span class="circ c-sage anim-photo" data-delay="100">01</span>
+    <h2 class="anim" data-delay="250">סיום אסטרטגיה</h2>
+    <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <a class="btn-out anim" data-delay="600" href="vision-2036.html" target="_blank" rel="noopener">לצפייה במצגת האסטרטגיה <span aria-hidden="true">←</span></a>
   </div>
 </div>
 
 <!-- ========== 3 · CHAPTER 2 ========== -->
-<div class="slide dark">
-  <div class="bg-shapes"><div class="shape blob float-slow" style="width:360px;height:360px;top:-120px;left:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.12;"></div><div class="shape sq spin-slow" style="width:110px;height:110px;bottom:18%;right:12%;"></div></div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">02 · ועדת תרומות</span></div>
-  <div class="chapter" dir="rtl">
-    <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Two</p>
-    <div class="metric on-dark anim" data-delay="100" style="text-align:center;"><div class="n" style="font-size:72px;">02</div></div>
-    <h2 class="title on-dark anim" data-delay="250" style="font-size:52px;">ועדת תרומות</h2>
-    <div class="rule centered anim" data-delay="400"></div>
+<div class="slide aub" id="he-ch2">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">02 · ועדת תרומות</span></div>
+  <img class="wm" src="bff-mark-light.png" alt="" style="height:640px;top:120px;right:-80px;">
+  <div class="ch" dir="rtl">
+    <span class="eb anim" data-delay="0">Chapter Two</span>
+    <span class="circ c-terra anim-photo" data-delay="100">02</span>
+    <h2 class="anim" data-delay="250">ועדת תרומות</h2>
+    <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
   </div>
 </div>
 
 <!-- ========== 3b · ועדת תרומות: תמונת מצב ========== -->
-<div class="slide light" style="padding:92px 40px 40px;">
-  <div class="bg-shapes"><div class="shape blob float-slow" style="width:340px;height:340px;bottom:-120px;left:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div><div class="shape ring float-mid" style="width:150px;height:150px;top:12%;left:5%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · ועדת תרומות</span></div>
-  <div class="content" dir="rtl">
-    <p class="kicker anim" data-delay="0" dir="ltr">Donations Committee</p>
-    <h2 class="title anim" data-delay="100"><b>תמונת מצב</b></h2>
-    <div class="rule anim" data-delay="200"></div>
-    <div class="don-wrap anim" data-delay="300">
-      <table class="don-table">
+<div class="slide ivory" style="padding:100px 56px 40px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">02 · ועדת תרומות</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:440px;bottom:-110px;left:-50px;">
+  <div class="content" dir="rtl" style="max-width:1240px;">
+    <span class="eb anim" data-delay="0">Donations Committee</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:52px;">תמונת מצב</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:14px 0 34px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="ytable-wrap anim" data-delay="350">
+      <table class="ytable">
         <thead><tr><th>#</th><th>העמותה</th><th>הפרויקט</th><th>מיקוד</th><th class="c">מוטבים</th><th>מבוקש</th><th>תקציב הפרויקט המלא</th></tr></thead>
         <tbody>
-          <tr><td class="n">1</td><td class="org">לתת עו"ד</td><td>ליווי פצועי/ות צה"ל בתהליך הכרה לנכות</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">50,000 ₪</td><td class="amt">196,000 ₪</td></tr>
-          <tr><td class="n">2</td><td class="org">המרכז הישראלי למוגנות</td><td>ריטריט: אמהות מובילות חוסן</td><td>טיפול בנפגעי המלחמה</td><td class="c">24</td><td class="amt">25,000 ₪</td><td class="amt">50,000 ₪</td></tr>
-          <tr><td class="n">3</td><td class="org">אורט ישראל (חל"צ)</td><td>מעבדת פיזיקה וחלל להכשרת מורים</td><td>חינוך, צמצום פערים</td><td class="c">400</td><td class="amt">70,000 ₪</td><td class="amt">297,500 ₪</td></tr>
-          <tr><td class="n">4</td><td class="org">מיזם בומרנג (עמותת אלומות)</td><td>"תפור עליהם"</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">25,000 ₪</td><td class="amt">83,144 ₪</td></tr>
+          <tr><td class="n"><i class="c-sage">1</i></td><td class="org">לתת עו"ד</td><td>ליווי פצועי/ות צה"ל בתהליך הכרה לנכות</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">50,000 ₪</td><td class="amt">196,000 ₪</td></tr>
+          <tr><td class="n"><i class="c-terra">2</i></td><td class="org">המרכז הישראלי למוגנות</td><td>ריטריט: אמהות מובילות חוסן</td><td>טיפול בנפגעי המלחמה</td><td class="c">24</td><td class="amt">25,000 ₪</td><td class="amt">50,000 ₪</td></tr>
+          <tr><td class="n"><i class="c-mustard">3</i></td><td class="org">אורט ישראל (חל"צ)</td><td>מעבדת פיזיקה וחלל להכשרת מורים</td><td>חינוך, צמצום פערים</td><td class="c">400</td><td class="amt">70,000 ₪</td><td class="amt">297,500 ₪</td></tr>
+          <tr><td class="n"><i class="c-sage">4</i></td><td class="org">מיזם בומרנג (עמותת אלומות)</td><td>"תפור עליהם"</td><td>טיפול בנפגעי המלחמה</td><td class="c">40</td><td class="amt">25,000 ₪</td><td class="amt">83,144 ₪</td></tr>
         </tbody>
         <tfoot><tr><td></td><td class="org" colspan="4">סה"כ</td><td class="amt">170,000 ₪</td><td class="amt">626,644 ₪</td></tr></tfoot>
       </table>
@@ -342,60 +460,52 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 </div>
 
 <!-- ========== 4 · CHAPTER 3 ========== -->
-<div class="slide dark">
-  <div class="bg-shapes"><div class="shape ring float-mid" style="width:240px;height:240px;bottom:-60px;right:-40px;"></div><div class="dotgrid float-slow" style="top:18%;left:14%;"></div></div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · סיכום שנה</span></div>
-  <div class="chapter" dir="rtl">
-    <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Three</p>
-    <div class="metric on-dark anim" data-delay="100" style="text-align:center;"><div class="n" style="font-size:72px;">03</div></div>
-    <h2 class="title on-dark anim" data-delay="250" style="font-size:52px;">סיכום שנה</h2>
-    <div class="rule centered anim" data-delay="400"></div>
+<div class="slide aub" id="he-ch3">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">03 · סיכום שנה</span></div>
+  <img class="wm" src="bff-mark-light.png" alt="" style="height:640px;top:120px;left:-80px;">
+  <div class="ch" dir="rtl">
+    <span class="eb anim" data-delay="0">Chapter Three</span>
+    <span class="circ c-mustard anim-photo" data-delay="100">03</span>
+    <h2 class="anim" data-delay="250">סיכום שנה</h2>
+    <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
   </div>
 </div>
 
 <!-- ========== 5 · CHAPTER 4 ========== -->
-<div class="slide dark">
-  <div class="bg-shapes"><div class="shape blob float-rev" style="width:340px;height:340px;bottom:-120px;right:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.12;"></div><div class="shape ring float-slow" style="width:180px;height:180px;top:12%;left:8%;"></div></div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">04 · ביקור הקרן בישראל</span></div>
-  <div class="chapter" dir="rtl">
-    <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Four</p>
-    <div class="metric on-dark anim" data-delay="100" style="text-align:center;"><div class="n" style="font-size:72px;">04</div></div>
-    <h2 class="title on-dark anim" data-delay="250" style="font-size:52px;">ביקור הקרן בישראל</h2>
-    <div class="rule centered anim" data-delay="400"></div>
+<div class="slide aub" id="he-ch4">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · ביקור הקרן בישראל</span></div>
+  <img class="wm" src="bff-mark-light.png" alt="" style="height:640px;top:120px;right:-80px;">
+  <div class="ch" dir="rtl">
+    <span class="eb anim" data-delay="0">Chapter Four</span>
+    <span class="circ c-sage anim-photo" data-delay="100">04</span>
+    <h2 class="anim" data-delay="250">ביקור הקרן בישראל</h2>
+    <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
   </div>
 </div>
 
 <!-- ========== 6 · CHAPTER 5 ========== -->
-<div class="slide dark">
-  <div class="bg-shapes"><div class="shape sq spin-slow" style="width:130px;height:130px;top:14%;right:10%;"></div><div class="shape blob float-mid" style="width:320px;height:320px;bottom:-110px;left:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.11;"></div></div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">05 · שנת 2027</span></div>
-  <div class="chapter" dir="rtl">
-    <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Five</p>
-    <div class="metric on-dark anim" data-delay="100" style="text-align:center;"><div class="n" style="font-size:72px;">05</div></div>
-    <h2 class="title on-dark anim" data-delay="250" style="font-size:52px;">שנת 2027</h2>
-    <div class="rule centered anim" data-delay="400"></div>
+<div class="slide aub" id="he-ch5">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · שנת 2027</span></div>
+  <img class="wm" src="bff-mark-light.png" alt="" style="height:640px;top:120px;left:-80px;">
+  <div class="ch" dir="rtl">
+    <span class="eb anim" data-delay="0">Chapter Five</span>
+    <span class="circ c-terra anim-photo" data-delay="100">05</span>
+    <h2 class="anim" data-delay="250">שנת 2027</h2>
+    <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
   </div>
 </div>
 
-<!-- ========== 16 · CLOSING ========== -->
-<div class="slide dark">
-  <div class="bg-shapes">
-    <div class="shape blob float-slow" style="width:420px;height:420px;top:-140px;right:-130px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.13;"></div>
-    <div class="shape ring float-rev" style="width:240px;height:240px;bottom:-70px;left:-50px;"></div>
-  </div>
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;">
-    <div class="anim-photo" data-delay="200"><img src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:100px;width:auto;display:block;"></div>
-    <h2 class="font-heading anim" data-delay="400" style="font-size:52px;font-weight:300;letter-spacing:3px;color:var(--light);">Thank You</h2>
-    <div class="anim" data-delay="600" style="width:120px;height:1px;background:var(--warm);opacity:0.5;"></div>
-    <div class="anim-photo" data-delay="800" style="width:100px;height:100px;border-radius:50%;overflow:hidden;border:2px solid var(--warm);box-shadow:0 0 32px rgba(196,184,155,0.15);">
-      <img src="beri-berelovitz.jpg" alt="Beri Berelovitz z'l" style="width:100%;height:100%;object-fit:cover;">
+<!-- ========== CLOSING ========== -->
+<div class="slide ivory">
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:560px;top:-60px;left:-40px;">
+  <div class="close-grid">
+    <div class="close-illu anim-photo" data-delay="200"><img src="beri-memorial-illustration.png" alt="Beri Berelovitz z'l"></div>
+    <div>
+      <h2 class="anim" data-delay="400">Thank You</h2>
+      <p class="q anim" data-delay="600">Continuing Beri's legacy of compassion,<br>education, and community impact.</p>
+      <svg class="bl anim-grow" data-delay="800" viewBox="0 0 420 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M416,44 C340,56 270,48 220,34 C192,26 184,10 196,6 C210,2 218,18 208,30 C190,50 120,46 4,20"/></svg>
+      <p class="foot anim" data-delay="1000">Berelowitz Family Foundation</p>
     </div>
-    <p class="font-heading anim" data-delay="1000" dir="ltr" style="font-style:italic;font-size:18px;letter-spacing:1px;color:var(--warm);line-height:1.6;">Continuing Beri's legacy of compassion,<br>education, and community impact.</p>
-    <p class="anim" data-delay="1200" style="font-family:'Inter';font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--border);margin-top:12px;">Berelowitz Family Foundation</p>
   </div>
 </div>
 
@@ -629,5 +739,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<script>
+document.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){const t=document.getElementById(c.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'});}});
+</script>
 </body>
 </html>
