@@ -918,21 +918,21 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="anim-grow" data-delay="250" style="display:flex;justify-content:center;">
       <svg viewBox="0 0 1240 720" style="width:100%;max-width:1180px;height:auto;max-height:80vh;" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
     <defs>
-      <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C8A68"/><stop offset="1" stop-color="#6E6047"/></linearGradient>
-      <linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8CCAC"/><stop offset="1" stop-color="#A8976F"/></linearGradient>
-      <linearGradient id="leafg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BC97"/><stop offset="1" stop-color="#9C8B63"/></linearGradient>
-      <radialGradient id="fruitg" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#D8C8A2"/><stop offset="0.5" stop-color="#C4B89B"/><stop offset="1" stop-color="#9E8C68"/></radialGradient>
+      <linearGradient id="bark-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C8A68"/><stop offset="1" stop-color="#6E6047"/></linearGradient>
+      <linearGradient id="leafg-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8CCAC"/><stop offset="1" stop-color="#A8976F"/></linearGradient>
+      <linearGradient id="leafg2-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BC97"/><stop offset="1" stop-color="#9C8B63"/></linearGradient>
+      <radialGradient id="fruitg-en" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#D8C8A2"/><stop offset="0.5" stop-color="#C4B89B"/><stop offset="1" stop-color="#9E8C68"/></radialGradient>
       <!-- a single leaf shape, reused -->
-      <g id="leaf"><path d="M0 0 C 7 -7 16 -8 22 0 C 16 8 7 7 0 0 Z"/><path d="M2 0 H 19" stroke="#877655" stroke-width="0.8" fill="none" opacity="0.5"/></g>
+      <g id="leaf-en"><path d="M0 0 C 7 -7 16 -8 22 0 C 16 8 7 7 0 0 Z"/><path d="M2 0 H 19" stroke="#877655" stroke-width="0.8" fill="none" opacity="0.5"/></g>
     </defs>
 
     <!-- ================= TRUNK (center vertical, tapered) ================= -->
-    <path d="M600 250 C 592 360 590 460 592 566 L 648 566 C 650 460 648 360 640 250 C 628 242 612 242 600 250 Z" fill="url(#bark)"/>
+    <path d="M600 250 C 592 360 590 460 592 566 L 648 566 C 650 460 648 360 640 250 C 628 242 612 242 600 250 Z" fill="url(#bark-en)"/>
     <path d="M614 268 C 612 360 611 460 611 560" stroke="#574B36" stroke-width="1.6" fill="none" opacity="0.35"/>
     <path d="M628 268 C 630 360 631 460 631 560" stroke="#574B36" stroke-width="1.6" fill="none" opacity="0.3"/>
 
     <!-- ================= CANOPY: two horizontal branch fans ================= -->
-    <g stroke="url(#bark)" fill="none" stroke-linecap="round">
+    <g stroke="url(#bark-en)" fill="none" stroke-linecap="round">
       <!-- right fan -->
       <path d="M620 260 C 660 210 720 195 800 190" stroke-width="9"/>
       <path d="M800 190 C 860 187 910 182 965 178" stroke-width="6"/>
@@ -947,71 +947,71 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <!-- ===== LEAVES: dense, varied clusters along the fans ===== -->
     <g>
       <!-- right fan leaves -->
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(700,196) rotate(-8)  scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(730,182) rotate(-30) scale(0.9)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(760,200) rotate(0)   scale(1.05)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(788,178) rotate(-24) scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(820,192) rotate(-6)  scale(1)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(842,170) rotate(-34) scale(0.9)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(872,186) rotate(-12) scale(1)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(898,164) rotate(-30) scale(0.88)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(926,180) rotate(-6)  scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(950,166) rotate(-22) scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(806,150) rotate(-48) scale(0.85)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(878,146) rotate(-52) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(700,196) rotate(-8)  scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(730,182) rotate(-30) scale(0.9)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(760,200) rotate(0)   scale(1.05)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(788,178) rotate(-24) scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(820,192) rotate(-6)  scale(1)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(842,170) rotate(-34) scale(0.9)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(872,186) rotate(-12) scale(1)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(898,164) rotate(-30) scale(0.88)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(926,180) rotate(-6)  scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(950,166) rotate(-22) scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(806,150) rotate(-48) scale(0.85)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(878,146) rotate(-52) scale(0.8)"/>
       <!-- left fan leaves (mirrored) -->
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(540,196) rotate(188) scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(510,182) rotate(210) scale(0.9)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(480,200) rotate(180) scale(1.05)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(452,178) rotate(204) scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(420,192) rotate(186) scale(1)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(398,170) rotate(214) scale(0.9)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(368,186) rotate(192) scale(1)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(342,164) rotate(210) scale(0.88)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(314,180) rotate(186) scale(0.95)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(290,166) rotate(202) scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(434,150) rotate(228) scale(0.85)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(362,146) rotate(232) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(540,196) rotate(188) scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(510,182) rotate(210) scale(0.9)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(480,200) rotate(180) scale(1.05)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(452,178) rotate(204) scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(420,192) rotate(186) scale(1)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(398,170) rotate(214) scale(0.9)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(368,186) rotate(192) scale(1)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(342,164) rotate(210) scale(0.88)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(314,180) rotate(186) scale(0.95)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(290,166) rotate(202) scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(434,150) rotate(228) scale(0.85)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(362,146) rotate(232) scale(0.8)"/>
       <!-- === extra fill layer: upward + gap-filling leaves === -->
       <!-- right -->
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(716,168) rotate(-62) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(748,158) rotate(-70) scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(784,150) rotate(-64) scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(826,140) rotate(-72) scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(862,134) rotate(-66) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(902,132) rotate(-58) scale(0.76)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(938,138) rotate(-46) scale(0.74)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(772,210) rotate(14)  scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(830,206) rotate(10)  scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(888,200) rotate(6)   scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(700,178) rotate(-42) scale(0.76)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(716,168) rotate(-62) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(748,158) rotate(-70) scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(784,150) rotate(-64) scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(826,140) rotate(-72) scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(862,134) rotate(-66) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(902,132) rotate(-58) scale(0.76)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(938,138) rotate(-46) scale(0.74)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(772,210) rotate(14)  scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(830,206) rotate(10)  scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(888,200) rotate(6)   scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(700,178) rotate(-42) scale(0.76)"/>
       <!-- left (mirrored) -->
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(524,168) rotate(242) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(492,158) rotate(250) scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(456,150) rotate(244) scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(414,140) rotate(252) scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(378,134) rotate(246) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(338,132) rotate(238) scale(0.76)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(302,138) rotate(226) scale(0.74)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(468,210) rotate(166) scale(0.82)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(410,206) rotate(170) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(352,200) rotate(174) scale(0.78)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(540,178) rotate(222) scale(0.76)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(524,168) rotate(242) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(492,158) rotate(250) scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(456,150) rotate(244) scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(414,140) rotate(252) scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(378,134) rotate(246) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(338,132) rotate(238) scale(0.76)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(302,138) rotate(226) scale(0.74)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(468,210) rotate(166) scale(0.82)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(410,206) rotate(170) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(352,200) rotate(174) scale(0.78)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(540,178) rotate(222) scale(0.76)"/>
       <!-- crown top leaves over the center -->
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(600,150) rotate(-84) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg2)" transform="translate(632,150) rotate(-96) scale(0.8)"/>
-      <use href="#leaf" fill="url(#leafg)"  transform="translate(612,132) rotate(-90) scale(0.72)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(600,150) rotate(-84) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg2-en)" transform="translate(632,150) rotate(-96) scale(0.8)"/>
+      <use href="#leaf-en" fill="url(#leafg-en)"  transform="translate(612,132) rotate(-90) scale(0.72)"/>
     </g>
     <!-- ===== FRUITS: round gold berries at the branch tips ===== -->
     <g stroke="#8F7F5E" stroke-width="1.2">
-      <circle cx="800" cy="190" r="8" fill="url(#fruitg)"/>
-      <circle cx="880" cy="176" r="7" fill="url(#fruitg)"/>
-      <circle cx="940" cy="172" r="8" fill="url(#fruitg)"/>
-      <circle cx="852" cy="152" r="6" fill="url(#fruitg)"/>
-      <circle cx="440" cy="190" r="8" fill="url(#fruitg)"/>
-      <circle cx="360" cy="176" r="7" fill="url(#fruitg)"/>
-      <circle cx="300" cy="172" r="8" fill="url(#fruitg)"/>
-      <circle cx="388" cy="152" r="6" fill="url(#fruitg)"/>
+      <circle cx="800" cy="190" r="8" fill="url(#fruitg-en)"/>
+      <circle cx="880" cy="176" r="7" fill="url(#fruitg-en)"/>
+      <circle cx="940" cy="172" r="8" fill="url(#fruitg-en)"/>
+      <circle cx="852" cy="152" r="6" fill="url(#fruitg-en)"/>
+      <circle cx="440" cy="190" r="8" fill="url(#fruitg-en)"/>
+      <circle cx="360" cy="176" r="7" fill="url(#fruitg-en)"/>
+      <circle cx="300" cy="172" r="8" fill="url(#fruitg-en)"/>
+      <circle cx="388" cy="152" r="6" fill="url(#fruitg-en)"/>
     </g>
     <g fill="#fff" opacity="0.55">
       <circle cx="797" cy="187" r="2"/><circle cx="877" cy="173" r="1.8"/><circle cx="937" cy="169" r="2"/>
@@ -1019,7 +1019,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     </g>
 
     <!-- ================= ROOTS: two horizontal root fans ================= -->
-    <g stroke="url(#bark)" fill="none" stroke-linecap="round">
+    <g stroke="url(#bark-en)" fill="none" stroke-linecap="round">
       <path d="M620 560 C 660 610 720 625 800 630" stroke-width="8"/>
       <path d="M800 630 C 860 633 910 636 965 640" stroke-width="5"/>
       <path d="M715 618 C 745 640 775 650 805 658" stroke-width="3"/>
@@ -1057,7 +1057,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
     <!-- ================= BANNER: TRUNK ================= -->
     <g>
-      <rect x="470" y="392" width="300" height="34" rx="17" fill="#C4B89B"/>
+      <rect x="385" y="392" width="470" height="34" rx="17" fill="#C4B89B"/>
       <text x="620" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#2B2D42">The Trunk · The infrastructure that holds the Foundation</text>
     </g>
     <!-- TRUNK icons row (y ~ 470) -->
@@ -1076,7 +1076,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
     <!-- ================= BANNER: ROOTS ================= -->
     <g>
-      <rect x="490" y="566" width="260" height="34" rx="17" fill="#2B2D42"/>
+      <rect x="460" y="566" width="320" height="34" rx="17" fill="#2B2D42"/>
       <text x="620" y="588" text-anchor="middle" font-size="16" font-weight="600" fill="#C4B89B">The Roots · Identity and foundation</text>
     </g>
     <!-- ROOT icons row (y ~ 660) -->
