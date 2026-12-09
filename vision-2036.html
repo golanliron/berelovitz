@@ -70,9 +70,9 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 .slide-header.on-dark { border-bottom: 1px solid rgba(196,184,155,0.14); }
 .header-left { display: flex; align-items: center; gap: 12px; }
 .header-logo-box { width: 34px; height: 34px; border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.header-logo-box.on-light { background: #fff; border: 1px solid rgba(43,45,66,0.08); }
-.header-logo-box.on-dark { background: #fff; border: 1px solid rgba(196,184,155,0.25); }
-.header-logo-box img { width: 26px; height: 26px; object-fit: contain; }
+.header-logo-box.on-light { background: transparent; }
+.header-logo-box.on-dark { background: transparent; }
+.header-logo-box img { width: 30px; height: 30px; object-fit: contain; }
 .header-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--border); font-family: 'Inter', sans-serif; }
 .header-num { font-size: 11px; letter-spacing: 2px; font-family: 'Heebo', sans-serif; font-weight: 300; }
 .header-num.on-light { color: var(--border); }
@@ -241,9 +241,8 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
   <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 16px;">
-    <div class="anim-photo" data-delay="200" style="width:100px;height:100px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.3);">
-      <img src="logo-berelovitz.jpg" alt="Berelowitz Family Foundation" style="height:80px;width:80px;object-fit:contain;">
-    </div>
+    <img class="anim-photo" data-delay="200" src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:96px;width:auto;object-fit:contain;">
+    <p class="anim" data-delay="400" dir="rtl" style="font-family:'Frank Ruhl Libre',serif;font-size:20px;letter-spacing:2px;color:var(--warm);margin-bottom:-12px;">קרן משפחת ברלוביץ׳</p>
     <p class="anim" data-delay="400" style="font-family:'Cormorant Garamond',serif;font-size:15px;text-transform:uppercase;letter-spacing:7px;color:var(--warm);">Berelowitz Family Foundation</p>
     <div class="anim" data-delay="500" style="width:170px;height:1px;background:var(--warm);opacity:0.4;"></div>
     <div class="anim-photo" data-delay="650" style="width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid var(--warm);box-shadow:0 0 48px rgba(196,184,155,0.2);">
@@ -265,7 +264,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-mid" style="bottom:14%;right:16%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">01 · חזון</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">01 · חזון</span></div>
   <div class="chapter" dir="rtl">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter One</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:48px;">מה מנחה אותנו</h2>
@@ -283,7 +282,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape ring float-rev" style="width:180px;height:180px;bottom:8%;right:5%;"></div>
     <div class="shape sq float-mid" style="width:80px;height:80px;top:22%;right:14%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">The Foundation, ten years from now</p>
     <h2 class="title anim" data-delay="100">הקרן, <b>עשר שנים</b> מהיום</h2>
@@ -315,7 +314,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-rev" style="bottom:10%;left:6%;"></div>
     <div class="shape sq spin-slow" style="width:100px;height:100px;top:30%;left:10%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">Our starting point</p>
     <h2 class="title anim" data-delay="100">נקודת <b>הפתיחה</b> שלנו</h2>
@@ -349,7 +348,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape blob float-slow" style="width:340px;height:340px;bottom:-120px;right:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div>
     <div class="shape ring float-mid" style="width:160px;height:160px;top:14%;left:6%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · חזון</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">How we measure success</p>
     <h2 class="title anim" data-delay="100">איך נמדוד <b>הצלחה?</b></h2>
@@ -370,7 +369,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape ring float-rev" style="width:240px;height:240px;bottom:6%;right:8%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">02 · עץ הצמיחה</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">02 · עץ הצמיחה</span></div>
   <div class="chapter" dir="rtl">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Two</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:46px;">בניית הקרן <b>כמוסד פילנתרופי</b></h2>
@@ -381,7 +380,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
 <!-- ========== 7 · THE TREE ========== -->
 <div class="slide warmwash" style="padding:70px 40px 20px;">
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · עץ הצמיחה</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · עץ הצמיחה</span></div>
   <div class="content" dir="rtl" style="max-width:1180px;">
     <div class="text-center" style="margin-bottom:2px;">
       <h2 class="title anim" data-delay="100" style="font-size:28px;">עץ הצמיחה של הקרן <span style="color:#8D8D8D;font-weight:300;font-size:18px;">· מה אנחנו צריכים לראות</span></h2>
@@ -572,7 +571,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
 <!-- ========== 8 · שני המעגלים ========== -->
 <div class="slide light" style="padding:84px 40px 30px;">
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · עץ הצמיחה</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · עץ הצמיחה</span></div>
   <div class="content" dir="rtl" style="text-align:center;">
     <p class="kicker anim" data-delay="0" dir="ltr" style="justify-content:center;">Two circles</p>
     <h2 class="title anim" data-delay="100">שני <b>המעגלים</b> של הקרן</h2>
@@ -615,7 +614,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-mid" style="top:24%;left:14%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · בעוד 10 שנים</span></div>
   <div class="chapter" dir="rtl">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Three</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:42px;">בעוד 10 שנים</h2>
@@ -628,7 +627,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 10 · חלומות ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:200px;height:200px;top:-40px;right:-30px;"></div><div class="dotgrid float-rev" style="bottom:8%;left:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">Nava's dreams for 2036</p>
     <h2 class="title anim" data-delay="100">בעוד 10 שנים: <b>חלומות של נאוה</b></h2>
@@ -648,7 +647,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 11 · הייחוד ========== -->
 <div class="slide light" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:320px;height:320px;bottom:-120px;left:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div><div class="shape sq float-mid" style="width:80px;height:80px;top:20%;right:10%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">What makes us unique</p>
     <h2 class="title anim" data-delay="100">מה יהיה <b>הייחוד</b> שלנו?</h2>
@@ -666,7 +665,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 12 · השלד: מה נבנה ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:220px;height:220px;top:-50px;left:-30px;"></div><div class="dotgrid float-rev" style="bottom:12%;right:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">The framework — what we build</p>
     <h2 class="title anim" data-delay="100">השלד לחשיבה: <b>מה נבנה</b></h2>
@@ -682,7 +681,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 13 · השלד: איך נפעל ========== -->
 <div class="slide light" style="padding:92px 40px 30px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:300px;height:300px;top:-120px;right:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.13;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">The framework — how we act</p>
     <h2 class="title anim" data-delay="100">השלד לחשיבה: <b>איך נפעל</b></h2>
@@ -704,7 +703,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 14 · חלוקת הכסף (chart) ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:200px;height:200px;bottom:8%;left:5%;"></div><div class="shape sq spin-slow" style="width:90px;height:90px;top:24%;right:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker anim" data-delay="0" dir="ltr">How the funding is structured</p>
     <h2 class="title anim" data-delay="100">מבנה <b>חלוקת הכסף</b></h2>
@@ -717,7 +716,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 15 · השותפות עם המשפחה ========== -->
 <div class="slide dark" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:340px;height:340px;top:-120px;left:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.11;"></div><div class="shape ring float-rev" style="width:200px;height:200px;bottom:10%;right:6%;"></div></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · בעוד 10 שנים</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · בעוד 10 שנים</span></div>
   <div class="content" dir="rtl">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Our partnership with the family</p>
     <h2 class="title on-dark anim" data-delay="150">השותפות שלנו <b>עם המשפחה</b></h2>
@@ -740,7 +739,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
   <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;">
-    <div class="anim-photo" data-delay="200" style="width:88px;height:88px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.3);"><img src="logo-berelovitz.jpg" alt="Berelowitz Family Foundation" style="height:70px;width:70px;object-fit:contain;"></div>
+    <img class="anim-photo" data-delay="200" src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:84px;width:auto;object-fit:contain;">
     <h2 class="font-heading anim" data-delay="400" style="font-size:52px;font-weight:300;letter-spacing:3px;color:var(--light);">Thank You</h2>
     <div class="anim" data-delay="600" style="width:120px;height:1px;background:var(--warm);opacity:0.5;"></div>
     <div class="anim-photo" data-delay="800" style="width:100px;height:100px;border-radius:50%;overflow:hidden;border:2px solid var(--warm);box-shadow:0 0 32px rgba(196,184,155,0.15);">
@@ -770,9 +769,8 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
   <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 16px;">
-    <div class="anim-photo" data-delay="200" style="width:100px;height:100px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.3);">
-      <img src="logo-berelovitz.jpg" alt="Berelowitz Family Foundation" style="height:80px;width:80px;object-fit:contain;">
-    </div>
+    <img class="anim-photo" data-delay="200" src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:96px;width:auto;object-fit:contain;">
+    <p class="anim" data-delay="400" dir="rtl" style="font-family:'Frank Ruhl Libre',serif;font-size:20px;letter-spacing:2px;color:var(--warm);margin-bottom:-12px;">קרן משפחת ברלוביץ׳</p>
     <p class="anim" data-delay="400" style="font-family:'Cormorant Garamond',serif;font-size:15px;text-transform:uppercase;letter-spacing:7px;color:var(--warm);">Berelowitz Family Foundation</p>
     <div class="anim" data-delay="500" style="width:170px;height:1px;background:var(--warm);opacity:0.4;"></div>
     <div class="anim-photo" data-delay="650" style="width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid var(--warm);box-shadow:0 0 48px rgba(196,184,155,0.2);">
@@ -794,14 +792,14 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-mid" style="bottom:14%;right:16%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">01 · Vision</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">01 · Vision</span></div>
   <div class="chapter" dir="ltr">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter One</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:48px;">What Guides Us</h2>
     <div class="rule centered anim" data-delay="300"></div>
-    <p class="statement anim" data-delay="500">Together with partners, <b>to strengthen people and organizations</b></p>
-    <p class="statement anim" data-delay="700">to create social change</p>
-    <p class="statement warm anim" data-delay="900">for change that lasts over time</p>
+    <p class="statement anim" data-delay="500">Together with partners,</p>
+    <p class="statement anim" data-delay="700"><b style="white-space:nowrap;">to strengthen people and organizations</b></p>
+    <p class="statement warm anim" data-delay="900">for long-lasting social change</p>
   </div>
 </div>
 
@@ -812,7 +810,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape ring float-rev" style="width:180px;height:180px;bottom:8%;right:5%;"></div>
     <div class="shape sq float-mid" style="width:80px;height:80px;top:22%;right:14%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">The Foundation, ten years from now</p>
     <h2 class="title anim" data-delay="100">The Foundation, <b>ten years</b> from now</h2>
@@ -832,6 +830,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
         <div class="chip"><div class="dot"></div><span>Local communities</span></div>
         <div class="chip"><div class="dot"></div><span>Government and authorities</span></div>
         <div class="chip"><div class="dot"></div><span>Experts and thought leaders</span></div>
+        <div class="chip"><div class="dot"></div><span>Growing young entrepreneurs</span></div>
       </div>
     </div>
   </div>
@@ -844,7 +843,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-rev" style="bottom:10%;left:6%;"></div>
     <div class="shape sq spin-slow" style="width:100px;height:100px;top:30%;left:10%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">Our starting point</p>
     <h2 class="title anim" data-delay="100">Our <b>starting</b> point</h2>
@@ -867,6 +866,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
         <div class="chip"><div class="dot"></div><span>Enable innovation and experimentation</span></div>
         <div class="chip"><div class="dot"></div><span>Advance measurement and learning</span></div>
         <div class="chip"><div class="dot"></div><span>Connect people</span></div>
+        <div class="chip"><div class="dot"></div><span>Meet once a month</span></div>
       </div>
     </div>
   </div>
@@ -878,16 +878,16 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape blob float-slow" style="width:340px;height:340px;bottom:-120px;right:-100px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div>
     <div class="shape ring float-mid" style="width:160px;height:160px;top:14%;left:6%;"></div>
   </div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">01 · Vision</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">How we measure success</p>
     <h2 class="title anim" data-delay="100">How will we measure <b>success?</b></h2>
     <div class="rule anim" data-delay="200"></div>
     <div class="grid g4" style="gap:20px;">
-      <div class="fcard anim" data-delay="300"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></div><h4>Change in the lives of people and communities</h4></div>
-      <div class="fcard anim" data-delay="420"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="13" width="4" height="7" rx="1"/></svg></div><h4>Strengthening organizations and infrastructure</h4></div>
+      <div class="fcard anim" data-delay="300"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></div><h4>Positive change in the lives of people and communities</h4></div>
+      <div class="fcard anim" data-delay="420"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="13" width="4" height="7" rx="1"/></svg></div><h4>Strengthening NGOs and infrastructure</h4></div>
       <div class="fcard anim" data-delay="540"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></div><h4>Systemic impact</h4></div>
-      <div class="fcard anim" data-delay="660"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/><path d="M16 3h5v5"/></svg></div><h4>Ongoing learning and change</h4></div>
+      <div class="fcard anim" data-delay="660"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/><path d="M16 3h5v5"/></svg></div><h4>Change through learning</h4></div>
     </div>
   </div>
 </div>
@@ -899,7 +899,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="shape ring float-rev" style="width:240px;height:240px;bottom:6%;right:8%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">02 · The Growth Tree</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">02 · The Growth Tree</span></div>
   <div class="chapter" dir="ltr">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Two</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:46px;">Building the Foundation <b>as a Philanthropic Institution</b></h2>
@@ -910,7 +910,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
 <!-- ========== 7 · THE TREE ========== -->
 <div class="slide warmwash" style="padding:70px 40px 20px;">
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · The Growth Tree</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · The Growth Tree</span></div>
   <div class="content" dir="ltr" style="max-width:1180px;">
     <div class="text-center" style="margin-bottom:2px;">
       <h2 class="title anim" data-delay="100" style="font-size:28px;">The Foundation's Growth Tree <span style="color:#8D8D8D;font-weight:300;font-size:18px;">· What we need to see</span></h2>
@@ -1101,7 +1101,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 
 <!-- ========== 8 · The two circles ========== -->
 <div class="slide light" style="padding:84px 40px 30px;">
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · The Growth Tree</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">02 · The Growth Tree</span></div>
   <div class="content" dir="ltr" style="text-align:center;">
     <p class="kicker anim" data-delay="0" dir="ltr" style="justify-content:center;">Two circles</p>
     <h2 class="title anim" data-delay="100">The two <b>circles</b> of the Foundation</h2>
@@ -1144,7 +1144,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
     <div class="dotgrid float-mid" style="top:24%;left:14%;"></div>
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · Ten Years From Now</span></div>
   <div class="chapter" dir="ltr">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Chapter Three</p>
     <h2 class="title on-dark anim" data-delay="150" style="font-size:42px;">Ten Years From Now</h2>
@@ -1157,7 +1157,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 10 · חלומות ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:200px;height:200px;top:-40px;right:-30px;"></div><div class="dotgrid float-rev" style="bottom:8%;left:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">Nava's dreams for 2036</p>
     <h2 class="title anim" data-delay="100">Ten years from now: <b>Nava's dreams</b></h2>
@@ -1177,7 +1177,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 11 · unique ========== -->
 <div class="slide light" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:320px;height:320px;bottom:-120px;left:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.15;"></div><div class="shape sq float-mid" style="width:80px;height:80px;top:20%;right:10%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">What makes us unique</p>
     <h2 class="title anim" data-delay="100">What will make us <b>unique</b> ?</h2>
@@ -1195,7 +1195,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 12 · השלד: what we build ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:220px;height:220px;top:-50px;left:-30px;"></div><div class="dotgrid float-rev" style="bottom:12%;right:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">The framework — what we build</p>
     <h2 class="title anim" data-delay="100">The framework: <b>what we build</b></h2>
@@ -1211,7 +1211,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 13 · השלד: how we act ========== -->
 <div class="slide light" style="padding:92px 40px 30px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:300px;height:300px;top:-120px;right:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.13;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">The framework — how we act</p>
     <h2 class="title anim" data-delay="100">The framework: <b>how we act</b></h2>
@@ -1233,7 +1233,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 14 · how funds are allocated (chart) ========== -->
 <div class="slide warmwash" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape ring float-slow" style="width:200px;height:200px;bottom:8%;left:5%;"></div><div class="shape sq spin-slow" style="width:90px;height:90px;top:24%;right:8%;"></div></div>
-  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-light"><div class="header-left"><div class="header-logo-box on-light"><img src="bff-mark-ink.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-light">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker anim" data-delay="0" dir="ltr">How the funding is structured</p>
     <h2 class="title anim" data-delay="100">The structure of <b>how funds are allocated</b></h2>
@@ -1246,7 +1246,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
 <!-- ========== 15 · השותפות with the family ========== -->
 <div class="slide dark" style="padding:92px 40px 40px;">
   <div class="bg-shapes"><div class="shape blob float-slow" style="width:340px;height:340px;top:-120px;left:-90px;background:radial-gradient(circle,#C4B89B,transparent 70%);opacity:0.11;"></div><div class="shape ring float-rev" style="width:200px;height:200px;bottom:10%;right:6%;"></div></div>
-  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="logo-berelovitz.jpg" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · Ten Years From Now</span></div>
+  <div class="slide-header on-dark"><div class="header-left"><div class="header-logo-box on-dark"><img src="bff-mark-light.png" alt=""></div><span class="header-label">Berelowitz Family Foundation</span></div><span class="header-num on-dark">03 · Ten Years From Now</span></div>
   <div class="content" dir="ltr">
     <p class="kicker on-dark anim" data-delay="0" dir="ltr">Our partnership with the family</p>
     <h2 class="title on-dark anim" data-delay="150">Our partnership <b>with the family</b></h2>
@@ -1269,7 +1269,7 @@ body { font-family: 'Heebo', 'Inter', sans-serif; background: var(--light); colo
   </div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
   <div style="position:relative;z-index:10;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px;">
-    <div class="anim-photo" data-delay="200" style="width:88px;height:88px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,0.3);"><img src="logo-berelovitz.jpg" alt="Berelowitz Family Foundation" style="height:70px;width:70px;object-fit:contain;"></div>
+    <img class="anim-photo" data-delay="200" src="bff-mark-light.png" alt="Berelowitz Family Foundation" style="height:84px;width:auto;object-fit:contain;">
     <h2 class="font-heading anim" data-delay="400" style="font-size:52px;font-weight:300;letter-spacing:3px;color:var(--light);">Thank You</h2>
     <div class="anim" data-delay="600" style="width:120px;height:1px;background:var(--warm);opacity:0.5;"></div>
     <div class="anim-photo" data-delay="800" style="width:100px;height:100px;border-radius:50%;overflow:hidden;border:2px solid var(--warm);box-shadow:0 0 32px rgba(196,184,155,0.15);">
