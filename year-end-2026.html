@@ -439,6 +439,14 @@ body::before {
 .btn-out:hover { background:var(--ivory); border-color:var(--ivory); color:var(--aub); }
 #pane-he .btn-out:hover span { transform:translateX(-6px); }
 #pane-en .btn-out:hover span { transform:translateX(6px); }
+
+/* cover: official logo in the top corner */
+.cover-logo { position:absolute; top:30px; left:64px; height:128px; width:auto; z-index:5; }
+
+/* year summary: number bars grow with the count */
+.ys-m i { transform:scaleX(0); transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .5s; }
+.is-current .ys-m i { transform:scaleX(1); }
+.ys-m strong, .ys-hl em span { font-variant-numeric:tabular-nums; }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
@@ -497,8 +505,9 @@ body.show-en #pane-en { display:block; }
     <figure class="cover-photo anim-grow" data-delay="0">
       <img src="beri-hero-wide.png" alt="Beri Berelovitz z'l">
     </figure>
+    <img class="cover-logo anim" data-delay="150" src="logo-berelowitz-site.png" alt="Berelowitz Family Foundation">
     <div class="cover-copy">
-      <div class="brand anim" data-delay="150"><span>Berelowitz<br>Family Foundation</span><img src="bff-mark-ink.png" alt="Berelowitz Family Foundation"></div>
+      
       <span class="pill anim" data-delay="300">מצגת 2026 קרן ברלוביץ</span>
       <h1 class="anim" data-delay="450">סיכום שנת <span>2026</span></h1>
       <p class="sub anim" data-delay="600">מצמיחים השפעה לדורות</p>
@@ -596,9 +605,9 @@ body.show-en #pane-en { display:block; }
   <div class="content" dir="rtl" style="max-width:1240px;">
     <span class="eb anim" data-delay="0">Year in Review</span>
     <h2 class="h-serif ys-title anim" data-delay="100">סיכום שנת 2026 · קרן משפחת ברלוביץ׳</h2>
-    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong>55</strong><i class="c-sage"></i><span>ארגונים בסך הכול</span></div><div class="ys-m"><strong>45</strong><i class="c-terra"></i><span>ארגונים שתרמנו להם</span></div><div class="ys-m"><strong>23</strong><i class="c-mustard"></i><span>ארגונים שקיבלו ייעוץ</span></div><div class="ys-m"><strong>12</strong><i class="c-sage"></i><span>סטודנטים שקיבלו מלגה</span></div></div>
+    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong data-count="55">55</strong><i class="c-sage"></i><span>ארגונים בסך הכול</span></div><div class="ys-m"><strong data-count="45">45</strong><i class="c-terra"></i><span>ארגונים שתרמנו להם</span></div><div class="ys-m"><strong data-count="23">23</strong><i class="c-mustard"></i><span>ארגונים שקיבלו ייעוץ</span></div><div class="ys-m"><strong data-count="12">12</strong><i class="c-sage"></i><span>סטודנטים שקיבלו מלגה</span></div></div>
     <div class="ys-row">
-      <div class="ys-hl anim" data-delay="400"><h3>בולטים מהשטח</h3><ul><li><b>נבט</b><span>תכנית הזנה לאומית במערכת החינוך</span><em>20,000 מוטבים</em></li><li><b>שינוע חברתי</b><span>שיקום קהילות בצפון</span><em>25,000 מוטבים</em></li><li><b>סה״ר</b><span>הכשרת מתנדבי סיירת</span><em>10,500 מוטבים</em></li><li><b>קו תרבות</b><span>מוסדות תרבות בצפון</span><em>3,000 מוטבים</em></li><li><b>ג׳סטה</b><span>תכנית "דורות"</span><em>1,524 מוטבים ב־14 יישובים</em></li></ul></div>
+      <div class="ys-hl anim" data-delay="400"><h3>בולטים מהשטח</h3><ul><li><b>נבט</b><span>תכנית הזנה לאומית במערכת החינוך</span><em><span data-count="20000">20,000</span> מוטבים</em></li><li><b>שינוע חברתי</b><span>שיקום קהילות בצפון</span><em><span data-count="25000">25,000</span> מוטבים</em></li><li><b>סה״ר</b><span>הכשרת מתנדבי סיירת</span><em><span data-count="10500">10,500</span> מוטבים</em></li><li><b>קו תרבות</b><span>מוסדות תרבות בצפון</span><em><span data-count="3000">3,000</span> מוטבים</em></li><li><b>ג׳סטה</b><span>תכנית "דורות"</span><em><span data-count="1524">1,524</span> מוטבים ב־14 יישובים</em></li></ul></div>
       <blockquote class="ys-q anim" data-delay="550"><p>"הם האמינו בו, עוד לפני שהוא העז להאמין בעצמו"</p><cite>רכז הפנימייה, עתיד פלוס</cite></blockquote>
     </div>
   </div>
@@ -656,8 +665,9 @@ body.show-en #pane-en { display:block; }
     <figure class="cover-photo anim-grow" data-delay="0">
       <img src="beri-hero-wide.png" alt="Beri Berelovitz z'l">
     </figure>
+    <img class="cover-logo anim" data-delay="150" src="logo-berelowitz-site.png" alt="Berelowitz Family Foundation">
     <div class="cover-copy">
-      <div class="brand anim" data-delay="150"><img src="bff-mark-ink.png" alt="Berelowitz Family Foundation"><span>Berelowitz<br>Family Foundation</span></div>
+      
       <span class="pill anim" data-delay="300">Berelowitz Foundation · 2026 Presentation</span>
       <h1 class="anim" data-delay="450">Year-End <span>2026</span></h1>
       <p class="sub anim" data-delay="600">Growing Impact for Generations</p>
@@ -755,9 +765,9 @@ body.show-en #pane-en { display:block; }
   <div class="content" dir="ltr" style="max-width:1240px;">
     <span class="eb anim" data-delay="0">Year in Review</span>
     <h2 class="h-serif ys-title anim" data-delay="100">2026 Year in Review · The Berelowitz Family Foundation</h2>
-    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong>55</strong><i class="c-sage"></i><span>organizations in total</span></div><div class="ys-m"><strong>45</strong><i class="c-terra"></i><span>organizations we donated to</span></div><div class="ys-m"><strong>23</strong><i class="c-mustard"></i><span>organizations that received consulting</span></div><div class="ys-m"><strong>12</strong><i class="c-sage"></i><span>students who received a scholarship</span></div></div>
+    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong data-count="55">55</strong><i class="c-sage"></i><span>organizations in total</span></div><div class="ys-m"><strong data-count="45">45</strong><i class="c-terra"></i><span>organizations we donated to</span></div><div class="ys-m"><strong data-count="23">23</strong><i class="c-mustard"></i><span>organizations that received consulting</span></div><div class="ys-m"><strong data-count="12">12</strong><i class="c-sage"></i><span>students who received a scholarship</span></div></div>
     <div class="ys-row">
-      <div class="ys-hl anim" data-delay="400"><h3>Highlights from the field</h3><ul><li><b>Nevet</b><span>A national school feeding program in the education system</span><em>20,000 beneficiaries</em></li><li><b>Shinua Chevrati</b><span>Rebuilding communities in the north</span><em>25,000 beneficiaries</em></li><li><b>Sahar</b><span>Training patrol volunteers</span><em>10,500 beneficiaries</em></li><li><b>Kav Tarbut</b><span>Cultural institutions in the north</span><em>3,000 beneficiaries</em></li><li><b>Gesta</b><span>The "Dorot" (Generations) program</span><em>1,524 beneficiaries in 14 communities</em></li></ul></div>
+      <div class="ys-hl anim" data-delay="400"><h3>Highlights from the field</h3><ul><li><b>Nevet</b><span>A national school feeding program in the education system</span><em><span data-count="20000">20,000</span> beneficiaries</em></li><li><b>Shinua Chevrati</b><span>Rebuilding communities in the north</span><em><span data-count="25000">25,000</span> beneficiaries</em></li><li><b>Sahar</b><span>Training patrol volunteers</span><em><span data-count="10500">10,500</span> beneficiaries</em></li><li><b>Kav Tarbut</b><span>Cultural institutions in the north</span><em><span data-count="3000">3,000</span> beneficiaries</em></li><li><b>Gesta</b><span>The "Dorot" (Generations) program</span><em><span data-count="1524">1,524</span> beneficiaries in 14 communities</em></li></ul></div>
       <blockquote class="ys-q anim" data-delay="550"><p>"They believed in him, even before he dared to believe in himself"</p><cite>Boarding school coordinator, Atid Plus</cite></blockquote>
     </div>
   </div>
@@ -833,6 +843,17 @@ function initPane(root) {
   const reveal = (s) => {
     s.querySelectorAll('.anim,.anim-x,.anim-photo,.anim-grow').forEach(el=>{
       setTimeout(()=>el.classList.add('visible'), 250 + parseInt(el.dataset.delay||0));
+    });
+    s.querySelectorAll('[data-count]').forEach((el, k) => {
+      const to = +el.dataset.count, start = Date.now() + 450 + k * 90, dur = 1700;
+      el.textContent = '0';
+      clearInterval(el.__cnt);
+      el.__cnt = setInterval(() => {
+        const t = Math.min(1, Math.max(0, (Date.now() - start) / dur));
+        const e = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(to * e).toLocaleString('en-US');
+        if (t >= 1) clearInterval(el.__cnt);
+      }, 30);
     });
     s.querySelectorAll('.fbar').forEach((bar,i)=>{ setTimeout(()=>{bar.style.width=bar.dataset.w+'%';}, 650+i*100); });
   };
