@@ -382,13 +382,33 @@ const ORGS = [
 const TOTAL_ASK = `170,000 ₪`, TOTAL_FULL = `626,644 ₪`;
 
 
-/* ============ סטטוס: אושר / בהמתנה / לא אושר (נשמר בדפדפן) ============ */
+/* ============ סטטוס: אושר / בהמתנה / לא אושר. נשמר בשרת הקרן, משותף לכל מי שפותח את המצגת ============ */
 const STATUSES = [['approved', `אושר`], ['pending', `בהמתנה`], ['rejected', `לא אושר`]];
+const ST_API = 'https://berelovitz-system.vercel.app/api/public/grant-status';
 const ST_KEY = 'bff_grant_status_dec2026';
 let ST = {}; try { ST = JSON.parse(localStorage.getItem(ST_KEY) || '{}'); } catch (e) {}
 const stOf = id => ST[id] || 'pending';
 const num = t => Number(String(t).replace(/[^0-9.]/g, ''));
-function setStatus(id, v) { ST[id] = v; try { localStorage.setItem(ST_KEY, JSON.stringify(ST)); } catch (e) {} refreshStatus(); }
+function keep(st) { ST = st || {}; try { localStorage.setItem(ST_KEY, JSON.stringify(ST)); } catch (e) {} refreshStatus(); }
+function note(id, text, ok) {
+  const el = document.querySelector(`[data-note="${id}"]`); if (!el) return;
+  el.textContent = text; el.style.color = ok ? '' : '#F2B8B0';
+  clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = `סטטוס הבקשה`; el.style.color = ''; }, 2500);
+}
+async function loadStatus() {
+  try { const r = await fetch(ST_API, { cache: 'no-store' }); if (r.ok) keep((await r.json()).status); } catch (e) {}
+}
+async function setStatus(id, v) {
+  const before = ST[id];
+  ST = { ...ST, [id]: v }; refreshStatus(); note(id, `שומר...`, true);
+  try {
+    const r = await fetch(ST_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, value: v }) });
+    if (!r.ok) throw 0;
+    keep((await r.json()).status); note(id, `נשמר לכולם ✓`, true);
+  } catch (e) {
+    ST = { ...ST, [id]: before }; if (!before) delete ST[id]; refreshStatus(); note(id, `לא נשמר, נסו שוב`, false);
+  }
+}
 function refreshStatus() {
   const label = Object.fromEntries(STATUSES);
   document.querySelectorAll('[data-st]').forEach(el => { const v = stOf(el.dataset.st); el.className = 'st ' + v; el.textContent = label[v]; });
@@ -472,7 +492,7 @@ ORGS.forEach((o, i) => slides.push({ id: o.id, cls: 'detail', html: `
           <div class="proj">${o.project}</div>
         </div>
         <div class="status-box">
-          <div class="lbl">סטטוס הבקשה</div>
+          <div class="lbl" data-note="${o.id}">סטטוס הבקשה</div>
           <div class="seg" data-seg="${o.id}">${STATUSES.map(([k, t]) => `<button class="${k}" onclick="setStatus('${o.id}','${k}')">${t}</button>`).join('')}</div>
         </div>
       </div>
@@ -525,6 +545,9 @@ function fitAll() {
 }
 let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });
 refreshStatus();
+loadStatus();
+setInterval(() => { if (!document.hidden) loadStatus(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); });
 fitAll();
 if (document.fonts) document.fonts.ready.then(fitAll);
 fromHash();
