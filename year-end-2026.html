@@ -380,6 +380,58 @@ body::before {
 :is(#pane-he,#pane-en) .ytable tfoot td.amt { font-weight:400; font-size:26px; }
 :is(#pane-he,#pane-en) .cover-copy .sub { font-size:31px; }
 
+
+/* ===== year summary numbers slide ===== */
+.ys-title { font-size:46px !important; margin-bottom:26px; }
+.ys-metrics { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--aub-15); background:rgba(255,255,255,.35); }
+.ys-m { display:flex; flex-direction:column; align-items:center; text-align:center; padding:20px 16px 18px; border-inline-start:1px solid var(--aub-15); }
+.ys-m:first-child { border-inline-start:none; }
+.ys-m strong { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:64px; line-height:1; color:var(--aub); }
+.ys-m i { display:block; width:70px; height:4px; border-radius:99px; margin:10px 0 10px; }
+.ys-m span { font-size:16px; font-weight:500; color:var(--aub-75); line-height:1.35; }
+.ys-row { display:grid; grid-template-columns:1.65fr 1fr; gap:28px; margin-top:26px; align-items:stretch; }
+.ys-hl h3 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:26px; color:var(--aub); margin-bottom:8px; }
+.ys-hl ul { list-style:none; border-top:1px solid var(--aub-15); }
+.ys-hl li { display:grid; grid-template-columns:130px 1fr auto; gap:14px; align-items:baseline; padding:9px 2px; border-bottom:1px solid var(--aub-08); font-size:16px; }
+#pane-en .ys-hl li { grid-template-columns:150px 1fr auto; }
+.ys-hl li b { font-weight:700; color:var(--aub); }
+.ys-hl li span { color:var(--aub-75); }
+.ys-hl li em { font-style:normal; font-weight:600; color:var(--mustard); white-space:nowrap; }
+.ys-q { align-self:center; margin:0; padding:26px 28px; background:rgba(198,142,116,.12); border-inline-start:4px solid var(--terra); }
+.ys-q p { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:27px; line-height:1.35; color:var(--aub); }
+.ys-q cite { display:block; margin-top:14px; font-style:normal; font-size:14px; font-weight:600; letter-spacing:.06em; color:var(--terra); }
+@media (max-width:960px) { .ys-metrics { grid-template-columns:1fr 1fr; } .ys-row { grid-template-columns:1fr; } }
+
+/* ===== closing: pencil sketches the illustration, then the colour blooms ===== */
+.close-illu.draw { position:relative; }
+.close-illu.draw.anim-photo { transform:none; }
+.close-illu .ill { position:absolute; inset:0; }
+.close-illu .ill img { width:100%; height:100%; object-fit:contain; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); mask-image:radial-gradient(circle at 50% 50%, #000 58%, transparent 71%); }
+.close-illu .ill-sketch img { filter:grayscale(1) contrast(1.9) brightness(1.22) sepia(.25); opacity:.85; }
+.close-illu .ill-sketch { -webkit-mask-image:linear-gradient(to bottom, #000 88%, transparent 100%); mask-image:linear-gradient(to bottom, #000 88%, transparent 100%); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 0%; mask-size:100% 0%; }
+.close-illu .ill-color { opacity:0; -webkit-mask-image:radial-gradient(circle, #000 55%, transparent 72%); mask-image:radial-gradient(circle, #000 55%, transparent 72%); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:0% 0%; mask-size:0% 0%; }
+.close-illu .pencil { position:absolute; width:120px; height:24px; left:20%; top:4%; opacity:0; transform-origin:0 50%; transform:rotate(-38deg); z-index:3; filter:drop-shadow(0 3px 4px rgba(53,45,74,.25)); pointer-events:none; }
+.close-illu.visible .ill-sketch { animation:sketchReveal 2.8s cubic-bezier(.45,.1,.4,1) .2s forwards; }
+.close-illu.visible .pencil { animation:pencilMove 2.8s linear .2s forwards; }
+.close-illu.visible .ill-color { animation:colorBloom 1.9s cubic-bezier(.3,.1,.2,1) 2.7s forwards; }
+@keyframes sketchReveal { from { -webkit-mask-size:100% 0%; mask-size:100% 0%; } to { -webkit-mask-size:100% 112%; mask-size:100% 112%; } }
+@keyframes colorBloom { 0% { opacity:1; -webkit-mask-size:0% 0%; mask-size:0% 0%; } 100% { opacity:1; -webkit-mask-size:240% 240%; mask-size:240% 240%; } }
+@keyframes pencilMove {
+  0%   { left:22%; top:6%;  opacity:0; }
+  4%   { opacity:1; }
+  12%  { left:76%; top:14%; }
+  24%  { left:20%; top:26%; }
+  36%  { left:84%; top:38%; }
+  48%  { left:14%; top:50%; }
+  60%  { left:82%; top:62%; }
+  72%  { left:22%; top:74%; }
+  84%  { left:74%; top:86%; }
+  94%  { left:40%; top:96%; opacity:1; }
+  100% { left:46%; top:104%; opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) { .close-illu .ill-color { opacity:1; -webkit-mask-size:240% 240%; mask-size:240% 240%; animation:none !important; } .close-illu .pencil, .close-illu .ill-sketch { display:none; } }
+@media print { .close-illu .ill-color { opacity:1 !important; -webkit-mask-size:240% 240% !important; mask-size:240% 240% !important; } .close-illu .pencil { display:none; } }
+#pane-en .ys-title { font-size:40px !important; }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
@@ -530,6 +582,21 @@ body.show-en #pane-en { display:block; }
   </div>
 </div>
 
+<!-- ========== 4b · סיכום שנה: נתונים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">03 · סיכום שנה</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-230px;left:-40px;">
+  <div class="content" dir="rtl" style="max-width:1240px;">
+    <span class="eb anim" data-delay="0">Year in Review</span>
+    <h2 class="h-serif ys-title anim" data-delay="100">סיכום שנת 2026 · קרן משפחת ברלוביץ׳</h2>
+    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong>55</strong><i class="c-sage"></i><span>ארגונים בסך הכול</span></div><div class="ys-m"><strong>45</strong><i class="c-terra"></i><span>ארגונים שתרמנו להם</span></div><div class="ys-m"><strong>23</strong><i class="c-mustard"></i><span>ארגונים שקיבלו ייעוץ</span></div><div class="ys-m"><strong>12</strong><i class="c-sage"></i><span>סטודנטים שקיבלו מלגה</span></div></div>
+    <div class="ys-row">
+      <div class="ys-hl anim" data-delay="400"><h3>בולטים מהשטח</h3><ul><li><b>נבט</b><span>תכנית הזנה לאומית במערכת החינוך</span><em>20,000 מוטבים</em></li><li><b>שינוע חברתי</b><span>שיקום קהילות בצפון</span><em>25,000 מוטבים</em></li><li><b>סה״ר</b><span>הכשרת מתנדבי סיירת</span><em>10,500 מוטבים</em></li><li><b>קו תרבות</b><span>מוסדות תרבות בצפון</span><em>3,000 מוטבים</em></li><li><b>ג׳סטה</b><span>תכנית "דורות"</span><em>1,524 מוטבים ב־14 יישובים</em></li></ul></div>
+      <blockquote class="ys-q anim" data-delay="550"><p>"הם האמינו בו, עוד לפני שהוא העז להאמין בעצמו"</p><cite>רכז הפנימייה, עתיד פלוס</cite></blockquote>
+    </div>
+  </div>
+</div>
+
 <!-- ========== 5 · CHAPTER 4 ========== -->
 <div class="slide aub" id="he-ch4">
   <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · ביקור הקרן בישראל</span></div>
@@ -558,7 +625,7 @@ body.show-en #pane-en { display:block; }
 <div class="slide ivory">
   <img class="wm" src="bff-mark-ink.png" alt="" style="height:560px;top:-60px;left:-40px;">
   <div class="close-grid">
-    <div class="close-illu anim-photo" data-delay="200"><img src="beri-memorial-illustration.png" alt="Beri Berelovitz z'l"></div>
+    <div class="close-illu draw anim-photo" data-delay="200"><div class="ill ill-sketch"><img src="beri-memorial-illustration.png" alt=""></div><div class="ill ill-color"><img src="beri-memorial-illustration.png" alt="Beri Berelovitz z'l"></div><svg class="pencil" viewBox="0 0 120 24" aria-hidden="true"><path d="M0,12 L16,6 L16,18 Z" fill="#E8D2B0"/><path d="M0,12 L6,9.7 L6,14.3 Z" fill="#352D4A"/><rect x="16" y="6" width="82" height="12" fill="#B79B67"/><rect x="16" y="6" width="82" height="4" fill="#C9B07E"/><rect x="98" y="5" width="8" height="14" fill="#AAB19A"/><rect x="106" y="5" width="12" height="14" rx="3" fill="#C68E74"/></svg></div>
     <div>
       <h2 class="anim" data-delay="400">Thank You</h2>
       <p class="q anim" data-delay="600">Continuing Beri's legacy of compassion,<br>education, and community impact.</p>
@@ -674,6 +741,21 @@ body.show-en #pane-en { display:block; }
   </div>
 </div>
 
+<!-- ========== 4b · סיכום שנה: נתונים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">03 · Year in Review</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-230px;left:-40px;">
+  <div class="content" dir="ltr" style="max-width:1240px;">
+    <span class="eb anim" data-delay="0">Year in Review</span>
+    <h2 class="h-serif ys-title anim" data-delay="100">2026 Year in Review · The Berelowitz Family Foundation</h2>
+    <div class="ys-metrics anim" data-delay="250"><div class="ys-m"><strong>55</strong><i class="c-sage"></i><span>organizations in total</span></div><div class="ys-m"><strong>45</strong><i class="c-terra"></i><span>organizations we donated to</span></div><div class="ys-m"><strong>23</strong><i class="c-mustard"></i><span>organizations that received consulting</span></div><div class="ys-m"><strong>12</strong><i class="c-sage"></i><span>students who received a scholarship</span></div></div>
+    <div class="ys-row">
+      <div class="ys-hl anim" data-delay="400"><h3>Highlights from the field</h3><ul><li><b>Nevet</b><span>A national school feeding program in the education system</span><em>20,000 beneficiaries</em></li><li><b>Shinua Chevrati</b><span>Rebuilding communities in the north</span><em>25,000 beneficiaries</em></li><li><b>Sahar</b><span>Training patrol volunteers</span><em>10,500 beneficiaries</em></li><li><b>Kav Tarbut</b><span>Cultural institutions in the north</span><em>3,000 beneficiaries</em></li><li><b>Gesta</b><span>The "Dorot" (Generations) program</span><em>1,524 beneficiaries in 14 communities</em></li></ul></div>
+      <blockquote class="ys-q anim" data-delay="550"><p>"They believed in him, even before he dared to believe in himself"</p><cite>Boarding school coordinator, Atid Plus</cite></blockquote>
+    </div>
+  </div>
+</div>
+
 <!-- ========== 5 · CHAPTER 4 ========== -->
 <div class="slide aub" id="en-ch4">
   <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · The Foundation's Visit to Israel</span></div>
@@ -702,7 +784,7 @@ body.show-en #pane-en { display:block; }
 <div class="slide ivory">
   <img class="wm" src="bff-mark-ink.png" alt="" style="height:560px;top:-60px;left:-40px;">
   <div class="close-grid">
-    <div class="close-illu anim-photo" data-delay="200"><img src="beri-memorial-illustration.png" alt="Beri Berelovitz z'l"></div>
+    <div class="close-illu draw anim-photo" data-delay="200"><div class="ill ill-sketch"><img src="beri-memorial-illustration.png" alt=""></div><div class="ill ill-color"><img src="beri-memorial-illustration.png" alt="Beri Berelovitz z'l"></div><svg class="pencil" viewBox="0 0 120 24" aria-hidden="true"><path d="M0,12 L16,6 L16,18 Z" fill="#E8D2B0"/><path d="M0,12 L6,9.7 L6,14.3 Z" fill="#352D4A"/><rect x="16" y="6" width="82" height="12" fill="#B79B67"/><rect x="16" y="6" width="82" height="4" fill="#C9B07E"/><rect x="98" y="5" width="8" height="14" fill="#AAB19A"/><rect x="106" y="5" width="12" height="14" rx="3" fill="#C68E74"/></svg></div>
     <div>
       <h2 class="anim" data-delay="400">Thank You</h2>
       <p class="q anim" data-delay="600">Continuing Beri's legacy of compassion,<br>education, and community impact.</p>
