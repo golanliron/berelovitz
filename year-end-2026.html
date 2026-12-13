@@ -378,7 +378,7 @@ body::before {
 :is(#pane-he,#pane-en) .h-serif { font-size:58px !important; }
 :is(#pane-he,#pane-en) .fcell h4 { font-size:26px; }
 :is(#pane-he,#pane-en) .ytable tfoot td.amt { font-weight:400; font-size:26px; }
-:is(#pane-he,#pane-en) .cover-copy .sub { font-size:31px; }
+:is(#pane-he,#pane-en) .cover-copy .sub { font-size:38px; margin-top:22px; }
 
 
 /* ===== year summary numbers slide ===== */
@@ -1135,6 +1135,20 @@ const FUND_EN = [
   {label:`The Berelovitz Prize, honoring Beri's story and growing new ventures`, v:30},
 ];
 
+/* ===== fit each slide to the screen height (13.12): shrink content that is taller than the screen ===== */
+function fitSlides(root) {
+  if (!root || window.matchMedia('print').matches) return;
+  root.querySelectorAll('.slide > .content').forEach(c => {
+    const sl = c.parentElement, cs = getComputedStyle(sl);
+    c.style.zoom = 1;
+    const top = Math.max(parseFloat(cs.paddingTop) || 0, 84), bot = Math.max(parseFloat(cs.paddingBottom) || 0, 56);
+    const avail = sl.clientHeight - top - bot, h = c.offsetHeight;
+    if (h > avail && avail > 200) c.style.zoom = Math.max(0.55, avail / h).toFixed(3);
+  });
+}
+let __fitT; window.addEventListener('resize', () => { clearTimeout(__fitT); __fitT = setTimeout(() => fitSlides(activePane()), 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlides(activePane()));
+
 function setLang(lang) {
   document.body.classList.toggle('show-en', lang==='en');
   document.getElementById('btn-he').classList.toggle('active', lang==='he');
@@ -1144,6 +1158,7 @@ function setLang(lang) {
   const pane = document.getElementById(lang==='en'?'pane-en':'pane-he');
   pane.__funding = (lang==='en')?FUND_EN:FUND_HE;
   initPane(pane);
+  fitSlides(pane);
   window.scrollTo(0,0);
   try { localStorage.setItem('berelovitz_lang', lang); } catch(e){}
 }
