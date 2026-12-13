@@ -447,6 +447,30 @@ body::before {
 .ys-m i { transform:scaleX(0); transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .5s; }
 .is-current .ys-m i { transform:scaleX(1); }
 .ys-m strong, .ys-hl em span { font-variant-numeric:tabular-nums; }
+
+/* ===== chapter 4: Israel visit 2027 ===== */
+.vj-sub { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:32px; color:var(--aub-75); }
+.vj-sub b { font-weight:400; color:var(--terra); }
+.vj-h3 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:30px; color:var(--aub); margin:30px 0 16px; }
+.vj-route { position:relative; display:grid; grid-template-columns:repeat(7,1fr); border:1px solid var(--aub-15); background:rgba(255,255,255,.35); padding:34px 8px 30px; }
+.vj-route::before { content:''; position:absolute; top:46px; left:7%; right:7%; border-top:1.5px dashed var(--aub-35); }
+.vj-stop { position:relative; text-align:center; padding:0 14px; }
+.vj-stop .dot { display:block; width:24px; height:24px; border-radius:50%; margin:0 auto 20px; box-shadow:0 0 0 6px #F7F5F0; }
+.vj-day { display:block; font-size:18px; font-weight:600; letter-spacing:.06em; color:var(--aub-60); }
+.vj-date { display:block; font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:62px; line-height:1; color:var(--aub); margin:6px 0 14px; font-variant-numeric:tabular-nums; }
+.vj-reg { display:flex; align-items:center; justify-content:center; min-height:2.7em; font-weight:700; font-size:21px; line-height:1.3; color:var(--aub); }
+.vj-plan { margin-top:10px; padding-top:12px; border-top:1px solid var(--aub-15); font-size:19.5px; line-height:1.45; color:var(--aub-75); }
+.vx-row { display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--aub-15); background:rgba(255,255,255,.35); margin-top:6px; }
+.vx { display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:36px 28px 36px; border-inline-start:1px solid var(--aub-15); }
+.vx:first-child { border-inline-start:none; }
+.vx .circ { width:66px; height:66px; font-size:28px; }
+.vx h4 { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:32px; line-height:1.2; color:var(--aub); }
+.vx p { font-size:20.5px; line-height:1.55; color:var(--aub-75); }
+.vx-note { display:flex; align-items:center; gap:14px; margin-top:30px; font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:27px; color:var(--aub-60); }
+.vx-note::before { content:''; flex:0 0 46px; height:2px; background:var(--mustard); }
+#pane-en .vj-route::before { left:7%; right:7%; }
+#pane-en .vx { text-align:left; }
+@media (max-width:960px) { .vj-route { grid-template-columns:1fr 1fr; row-gap:26px; } .vj-route::before { display:none; } .vx-row { grid-template-columns:1fr; } .vx { border-inline-start:none; border-top:1px solid var(--aub-15); } }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
@@ -625,6 +649,33 @@ body.show-en #pane-en { display:block; }
   </div>
 </div>
 
+<!-- ========== 5b · ביקור הקרן: מתווה ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · ביקור הקרן בישראל</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;left:-40px;">
+  <div class="content" dir="rtl" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Israel Visit · 2027</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">מסע של היכרות, שותפות והשפעה בישראל</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 14px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <p class="vj-sub anim" data-delay="300">31 במרץ עד 6 באפריל 2027 <b>·</b> שבעה ימים מצפון לדרום</p>
+    <h3 class="vj-h3 anim" data-delay="400">מתווה הביקור המוצע</h3>
+    <div class="vj-route anim" data-delay="450"><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">רביעי</span><span class="vj-date">31.3</span><div class="vj-reg">הגליל העליון</div><div class="vj-plan">סיור בצפון ולינה בקיבוץ דפנה</div></div><div class="vj-stop"><span class="dot c-terra"></span><span class="vj-day">חמישי</span><span class="vj-date">1.4</span><div class="vj-reg">הצפון ועמק המעיינות</div><div class="vj-plan">המשך סיורים בצפון ולינה בבית שאן</div></div><div class="vj-stop"><span class="dot c-mustard"></span><span class="vj-day">שישי</span><span class="vj-date">2.4</span><div class="vj-reg">בית שאן ותל אביב</div><div class="vj-plan">ביקור בבית שאן, נסיעה ולינה בתל אביב</div></div><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">שבת</span><span class="vj-date">3.4</span><div class="vj-reg">תל אביב וירושלים</div><div class="vj-plan">בילוי בתל אביב והגעה לירושלים בשעות הערב</div></div><div class="vj-stop"><span class="dot c-terra"></span><span class="vj-day">ראשון</span><span class="vj-date">4.4</span><div class="vj-reg">ירושלים והסביבה</div><div class="vj-plan">יום סיורים, ביקורים ומפגשים</div></div><div class="vj-stop"><span class="dot c-mustard"></span><span class="vj-day">שני</span><span class="vj-date">5.4</span><div class="vj-reg">הדרום</div><div class="vj-plan">סיורים, מפגשים ולינה בדרום</div></div><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">שלישי</span><span class="vj-date">6.4</span><div class="vj-reg">הדרום או תל אביב</div><div class="vj-plan">המשך הביקור ופעילות מסכמת</div></div></div>
+  </div>
+</div>
+
+<!-- ========== 5c · ביקור הקרן: צירים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · ביקור הקרן בישראל</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;right:-40px;">
+  <div class="content" dir="rtl" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Key Themes</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">הצירים המרכזיים של הביקור</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 26px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="vx-row anim" data-delay="350"><div class="vx"><span class="circ c-sage">1</span><h4>ההשפעה שלנו בשטח</h4><p>ביקור בפרויקטים שבהם השקענו והיכרות מקרוב עם תוצאות ההשקעה והאנשים שמאחוריה.</p></div><div class="vx"><span class="circ c-terra">2</span><h4>השקעות העתיד</h4><p>ביקורים אסטרטגיים ביוזמות ובארגונים בעלי פוטנציאל להשקעה, זיהוי הזדמנויות ופיתוח רעיונות משותפים.</p></div><div class="vx"><span class="circ c-mustard">3</span><h4>מתנדבים יחד</h4><p>התנסות מעשית בפעילות התנדבותית משותפת באחד הפרויקטים.</p></div><div class="vx"><span class="circ c-sage">4</span><h4>מפגש עם צה״ל</h4><p>ביקור באחד ממוקדי הפעילות הצבאית, בכפוף לתיאום.</p></div><div class="vx"><span class="circ c-terra">5</span><h4>חווים את ישראל</h4><p>שילוב של טיולים, טבע, תרבות, קולינריה וזמן משותף לגיבוש ולהנאה.</p></div></div>
+    <p class="vx-note anim" data-delay="500">התוכנית ראשונית וגמישה ותתגבש בהתאם לסדרי העדיפויות האסטרטגיים ולתיאום הביקורים.</p>
+  </div>
+</div>
+
 <!-- ========== 6 · CHAPTER 5 ========== -->
 <div class="slide aub" id="he-ch5">
   <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · שנת 2027</span></div>
@@ -782,6 +833,33 @@ body.show-en #pane-en { display:block; }
     <span class="circ c-sage anim-photo" data-delay="100">04</span>
     <h2 class="anim" data-delay="250">The Foundation's Visit to Israel</h2>
     <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+  </div>
+</div>
+
+<!-- ========== 5b · ביקור הקרן: מתווה ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · The Foundation's Visit to Israel</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;right:-40px;">
+  <div class="content" dir="ltr" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Israel Visit · 2027</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">A Journey of Discovery, Partnership and Impact in Israel</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 14px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <p class="vj-sub anim" data-delay="300">March 31 to April 6, 2027 <b>·</b> Seven days from north to south</p>
+    <h3 class="vj-h3 anim" data-delay="400">Proposed Itinerary</h3>
+    <div class="vj-route anim" data-delay="450"><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">Wednesday</span><span class="vj-date">31.3</span><div class="vj-reg">Upper Galilee</div><div class="vj-plan">Northern tour, overnight at Kibbutz Dafna</div></div><div class="vj-stop"><span class="dot c-terra"></span><span class="vj-day">Thursday</span><span class="vj-date">1.4</span><div class="vj-reg">The North &amp; Valley of Springs</div><div class="vj-plan">More touring in the north, overnight in Beit She’an</div></div><div class="vj-stop"><span class="dot c-mustard"></span><span class="vj-day">Friday</span><span class="vj-date">2.4</span><div class="vj-reg">Beit She’an &amp; Tel Aviv</div><div class="vj-plan">Visit to Beit She’an, drive to Tel Aviv for the night</div></div><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">Saturday</span><span class="vj-date">3.4</span><div class="vj-reg">Tel Aviv &amp; Jerusalem</div><div class="vj-plan">Time in Tel Aviv, arriving in Jerusalem in the evening</div></div><div class="vj-stop"><span class="dot c-terra"></span><span class="vj-day">Sunday</span><span class="vj-date">4.4</span><div class="vj-reg">Jerusalem &amp; Surroundings</div><div class="vj-plan">A day of tours, visits and meetings</div></div><div class="vj-stop"><span class="dot c-mustard"></span><span class="vj-day">Monday</span><span class="vj-date">5.4</span><div class="vj-reg">The South</div><div class="vj-plan">Tours, meetings and an overnight stay in the south</div></div><div class="vj-stop"><span class="dot c-sage"></span><span class="vj-day">Tuesday</span><span class="vj-date">6.4</span><div class="vj-reg">The South or Tel Aviv</div><div class="vj-plan">Continued visit and a closing activity</div></div></div>
+  </div>
+</div>
+
+<!-- ========== 5c · ביקור הקרן: צירים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · The Foundation's Visit to Israel</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;left:-40px;">
+  <div class="content" dir="ltr" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Key Themes</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">Key Themes of the Visit</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 26px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="vx-row anim" data-delay="350"><div class="vx"><span class="circ c-sage">1</span><h4>Our Impact on the Ground</h4><p>Visiting projects we have invested in, and seeing up close the results of that investment and the people behind it.</p></div><div class="vx"><span class="circ c-terra">2</span><h4>Future Investments</h4><p>Strategic visits to initiatives and organizations with investment potential, identifying opportunities and developing shared ideas.</p></div><div class="vx"><span class="circ c-mustard">3</span><h4>Volunteering Together</h4><p>Hands on, shared volunteering at one of the projects.</p></div><div class="vx"><span class="circ c-sage">4</span><h4>Meeting the IDF</h4><p>A visit to one of the military activity centers, subject to coordination.</p></div><div class="vx"><span class="circ c-terra">5</span><h4>Experiencing Israel</h4><p>A blend of touring, nature, culture, food and shared time to connect and enjoy.</p></div></div>
+    <p class="vx-note anim" data-delay="500">This is a preliminary, flexible plan that will take shape according to strategic priorities and the coordination of visits.</p>
   </div>
 </div>
 
