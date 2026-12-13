@@ -505,6 +505,18 @@ body::before {
 .bg-head { margin-bottom:14px; }
 #pane-en .pr p { font-size:26px; }
 @media (max-width:960px) { .bg-head { flex-direction:column; align-items:flex-start; } .pr-grid { grid-template-columns:1fr; } .pr { border-inline-start:none !important; border-top:1px solid var(--aub-15) !important; } }
+
+/* ===== chapter 3: year in review video (13.12) ===== */
+.vplayer { position:relative; width:min(100%, calc((100vh - 170px) * 16 / 9)); aspect-ratio:16/9; margin:0 auto; border-radius:18px; overflow:hidden; background:#2a2340; box-shadow:0 26px 60px rgba(53,45,74,.28); }
+.vplayer video { display:block; width:100%; height:100%; object-fit:contain; background:#000; }
+.vplay { position:absolute; left:0; right:0; bottom:9%; margin:0 auto; width:108px; height:108px; border-radius:50%; border:none; padding:0; cursor:pointer; background:rgba(183,155,103,.96); display:flex; align-items:center; justify-content:center; box-shadow:0 12px 34px rgba(0,0,0,.35); transition:transform .25s ease, background .25s ease; }
+.vplay:hover { transform:scale(1.07); background:#F3F0E8; }
+.vplay svg { width:40px; height:40px; margin-left:8px; fill:#352D4A; }
+.vplayer.playing .vplay { display:none; }
+.vclose { display:none; position:absolute; top:18px; right:18px; z-index:3; width:48px; height:48px; border-radius:50%; border:1px solid rgba(243,240,232,.45); background:rgba(53,45,74,.8); color:#F3F0E8; font-size:26px; line-height:1; cursor:pointer; }
+.vplayer.pfull { position:fixed; inset:0; width:100vw; height:100vh; aspect-ratio:auto; border-radius:0; z-index:500; background:#000; }
+.vplayer.pfull .vclose { display:block; }
+body.vfull .deck-nav, body.vfull .lang-toggle, body.vfull .progress-bar { display:none !important; }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
@@ -680,6 +692,17 @@ body.show-en #pane-en { display:block; }
     <div class="ys-row">
       <div class="ys-hl anim" data-delay="400"><h3>בולטים מהשטח</h3><ul><li><b>נבט</b><span>תכנית הזנה לאומית במערכת החינוך</span><em><span data-count="20000">20,000</span> מוטבים</em></li><li><b>שינוע חברתי</b><span>שיקום קהילות בצפון</span><em><span data-count="25000">25,000</span> מוטבים</em></li><li><b>סה״ר</b><span>הכשרת מתנדבי סיירת</span><em><span data-count="10500">10,500</span> מוטבים</em></li><li><b>קו תרבות</b><span>מוסדות תרבות בצפון</span><em><span data-count="3000">3,000</span> מוטבים</em></li><li><b>ג׳סטה</b><span>תכנית "דורות"</span><em><span data-count="1524">1,524</span> מוטבים ב־14 יישובים</em></li></ul></div>
       <blockquote class="ys-q anim" data-delay="550"><p>"הם האמינו בו, עוד לפני שהוא העז להאמין בעצמו"</p><cite>רכז הפנימייה, עתיד פלוס</cite></blockquote>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 4c · סיכום שנה: הסרטון ========== -->
+<div class="slide ivory" style="padding:84px 56px 56px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">03 · סיכום שנה</span></div>
+  <div class="content" style="max-width:1440px;">
+    <div class="vplayer anim" data-delay="100">
+      <video preload="metadata" playsinline poster="video/year-in-review-2026-en-poster.jpg" src="video/year-in-review-2026-en.mp4"></video>
+      <button class="vclose" type="button" aria-label="סגירה">×</button><button class="vplay" type="button" aria-label="הפעלת הסרטון במסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17L20 12z"/></svg></button>
     </div>
   </div>
 </div>
@@ -900,6 +923,17 @@ body.show-en #pane-en { display:block; }
   </div>
 </div>
 
+<!-- ========== 4c · סיכום שנה: הסרטון ========== -->
+<div class="slide ivory" style="padding:84px 56px 56px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">03 · Year in Review</span></div>
+  <div class="content" style="max-width:1440px;">
+    <div class="vplayer anim" data-delay="100">
+      <video preload="metadata" playsinline poster="video/year-in-review-2026-en-poster.jpg" src="video/year-in-review-2026-en.mp4"></video>
+      <button class="vclose" type="button" aria-label="Close">×</button><button class="vplay" type="button" aria-label="Play the video in full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17L20 12z"/></svg></button>
+    </div>
+  </div>
+</div>
+
 <!-- ========== 5 · CHAPTER 4 ========== -->
 <div class="slide aub" id="en-ch4">
   <div class="yh"><div class="yh-brand"><img src="bff-mark-light.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">04 · The Foundation's Visit to Israel</span></div>
@@ -1048,6 +1082,7 @@ function initPane(root) {
       const off = k < i ? 1 : (k > i ? -1 : 0);       // RTL: next slide waits on the left
       s.style.transform = 'translateX(' + ((rtl ? off : -off) * 100) + '%)';
       s.classList.toggle('is-current', k === i);
+      if (k !== i) s.querySelectorAll('video').forEach(v => v.pause());
       s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
     });
     dots.forEach((d,k)=>d.classList.toggle('active', k===i));
@@ -1086,6 +1121,8 @@ function initPane(root) {
 /* ===== horizontal deck controls (keys, wheel, swipe) ===== */
 function activePane() { return document.getElementById(document.body.classList.contains('show-en') ? 'pane-en' : 'pane-he'); }
 document.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('vfull')) { if (e.key === 'Escape') closePseudoFull(); return; }
+  if (document.fullscreenElement || document.webkitFullscreenElement || (e.target && e.target.tagName === 'VIDEO')) return;
   const p = activePane(); if (!p || !p.__nav) return;
   const rtl = p.getAttribute('dir') === 'rtl';
   const fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
@@ -1096,6 +1133,7 @@ document.addEventListener('keydown', (e) => {
 });
 let wheelLock = false;
 window.addEventListener('wheel', (e) => {
+  if (document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('vfull')) return;
   const p = activePane(); if (!p || !p.__nav) return;
   const cur = p.querySelector('.slide.is-current');
   if (cur && cur.scrollHeight > cur.clientHeight + 4) {            // let tall slides scroll first
@@ -1135,6 +1173,31 @@ const FUND_EN = [
   {label:`The Berelovitz Prize, honoring Beri's story and growing new ventures`, v:30},
 ];
 
+
+/* ===== video: play opens full screen (falls back to filling the window) ===== */
+function closePseudoFull() {
+  document.querySelectorAll('.vplayer.pfull').forEach(w => { w.classList.remove('pfull', 'playing'); const c = w.closest('.content'); if (c) c.style.zIndex = ''; const v = w.querySelector('video'); if (v) { v.pause(); v.controls = false; } });
+  if (document.body.classList.contains('vfull')) { document.body.classList.remove('vfull'); fitSlides(activePane()); }
+}
+function initVideos() {
+  document.querySelectorAll('.vplayer').forEach(w => {
+    const v = w.querySelector('video'), b = w.querySelector('.vplay'), x = w.querySelector('.vclose');
+    const pseudo = () => { const c = w.closest('.content'); if (c) { c.style.zoom = 1; c.style.zIndex = 600; } w.classList.add('pfull'); document.body.classList.add('vfull'); };
+    b.addEventListener('click', () => {
+      w.classList.add('playing'); v.controls = true;
+      const fs = v.requestFullscreen || v.webkitRequestFullscreen;
+      if (fs) {
+        try { const r = fs.call(v); if (r && r.catch) r.catch(pseudo); } catch (err) { pseudo(); }
+      } else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (err) { pseudo(); } }
+      else pseudo();
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    });
+    if (x) x.addEventListener('click', closePseudoFull);
+    v.addEventListener('ended', () => { if (document.fullscreenElement === v && document.exitFullscreen) document.exitFullscreen(); if (w.classList.contains('pfull')) closePseudoFull(); });
+  });
+}
+document.addEventListener('DOMContentLoaded', initVideos);
+
 /* ===== fit each slide to the screen height (13.12): shrink content that is taller than the screen ===== */
 function fitSlides(root) {
   if (!root || window.matchMedia('print').matches) return;
@@ -1150,6 +1213,8 @@ let __fitT; window.addEventListener('resize', () => { clearTimeout(__fitT); __fi
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlides(activePane()));
 
 function setLang(lang) {
+  closePseudoFull();
+  document.querySelectorAll('video').forEach(v => v.pause());
   document.body.classList.toggle('show-en', lang==='en');
   document.getElementById('btn-he').classList.toggle('active', lang==='he');
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
