@@ -471,6 +471,40 @@ body::before {
 #pane-en .vj-route::before { left:7%; right:7%; }
 #pane-en .vx { text-align:left; }
 @media (max-width:960px) { .vj-route { grid-template-columns:1fr 1fr; row-gap:26px; } .vj-route::before { display:none; } .vx-row { grid-template-columns:1fr; } .vx { border-inline-start:none; border-top:1px solid var(--aub-15); } }
+
+/* ===== chapter 5: budget 2027 ===== */
+.bg-head { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:22px; }
+.bg-total { text-align:center; padding:14px 30px 12px; border:1px solid var(--aub-15); background:rgba(255,255,255,.45); flex-shrink:0; }
+.bg-total span { display:block; font-size:16px; font-weight:600; letter-spacing:.06em; color:var(--aub-60); }
+.bg-total strong { display:block; font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:54px; line-height:1.05; color:var(--aub); font-variant-numeric:tabular-nums; }
+.btable { min-width:900px; font-size:18px; }
+.btable th { font-size:16px; padding:12px 16px; }
+.btable td { padding:8px 16px; line-height:1.3; }
+.btable td.area { font-weight:700; font-size:18.5px; min-width:250px; }
+.btable td.det { color:var(--aub-75); font-size:17.5px; font-weight:400; }
+.btable td.amt { font-size:19px; font-weight:600; text-align:start; }
+.btable td.share { width:170px; }
+.btable .sh { display:flex; align-items:center; gap:10px; }
+.btable .sh i { display:block; height:8px; border-radius:99px; background:var(--mustard); min-width:4px; }
+.btable .sh em { font-style:normal; font-size:14.5px; font-weight:600; color:var(--aub-60); font-variant-numeric:tabular-nums; }
+.btable tfoot td { font-size:20px; padding:13px 16px; }
+.btable tfoot td.amt { font-family:'Bellefair','Frank Ruhl Libre',serif; font-weight:400; font-size:28px; }
+.pr-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--aub-15); background:rgba(255,255,255,.35); }
+.pr { display:flex; align-items:flex-start; gap:20px; padding:34px 30px; border-inline-start:1px solid var(--aub-15); border-top:1px solid var(--aub-15); }
+.pr:nth-child(3n+1) { border-inline-start:none; }
+.pr:nth-child(-n+3) { border-top:none; }
+.pr .circ { width:60px; height:60px; font-size:26px; }
+.pr p { font-family:'Bellefair','Frank Ruhl Libre',serif; font-size:28px; line-height:1.3; color:var(--aub); padding-top:8px; }
+#pane-en .btable { text-align:left; }
+#pane-he .btable td.det { font-size:19.5px; }
+#pane-he .btable td.area { font-size:20.5px; }
+#pane-he .btable td.amt { font-size:21px; }
+#pane-he .btable th { font-size:17px; }
+#pane-he .btable .sh em { font-size:15.5px; }
+#pane-en .bg-head h2 { font-size:48px !important; white-space:nowrap; }
+.bg-head { margin-bottom:14px; }
+#pane-en .pr p { font-size:26px; }
+@media (max-width:960px) { .bg-head { flex-direction:column; align-items:flex-start; } .pr-grid { grid-template-columns:1fr; } .pr { border-inline-start:none !important; border-top:1px solid var(--aub-15) !important; } }
 /* ===== English pane: same design, left to right ===== */
 #pane-en .yh { direction:ltr; }
 #pane-en .cover-copy { direction:ltr; text-align:left; }
@@ -688,6 +722,39 @@ body.show-en #pane-en { display:block; }
   </div>
 </div>
 
+<!-- ========== 6b · 2027: הצעת תקציב ========== -->
+<div class="slide ivory" style="padding:72px 56px 60px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · שנת 2027</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;left:-40px;">
+  <div class="content" dir="rtl" style="max-width:1440px;">
+    <div class="bg-head"><div>
+      <span class="eb anim" data-delay="0" style="font-size:15px;">Budget 2027</span>
+      <h2 class="h-serif anim" data-delay="100" style="font-size:58px;">הצעת תקציב קרן ברלוביץ׳ לשנת 2027</h2>
+      <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:30px;margin:10px 0 0;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    </div>
+    <div class="bg-total anim" data-delay="300"><span>היקף תקציב כולל</span><strong>5,700,000 ₪</strong></div></div>
+    <div class="ytable-wrap anim" data-delay="350">
+      <table class="ytable btable">
+        <thead><tr><th>#</th><th>תחום השקעה</th><th>פירוט</th><th>חלק מהתקציב</th><th>תקציב</th></tr></thead>
+        <tbody><tr><td class="n"><i class="c-sage">1</i></td><td class="area">פרס ברלוביץ׳</td><td class="det">קול קורא שנתי בנושא מתחלף, הכולל 5 מענקים גדולים ו־10 מענקים קטנים</td><td class="share"><div class="sh"><i style="width:22px"></i><em>8.8%</em></div></td><td class="amt">500,000 ₪</td></tr><tr><td class="n"><i class="c-terra">2</i></td><td class="area">בינוי והנצחה על שם ברי</td><td class="det">פרויקט בינוי דו־שנתי שייבחר במסגרת הסיור בישראל במהלך השנה</td><td class="share"><div class="sh"><i style="width:44px"></i><em>17.5%</em></div></td><td class="amt">1,000,000 ₪</td></tr><tr><td class="n"><i class="c-mustard">3</i></td><td class="area">השקעה אסטרטגית בהופה</td><td class="det">המשך פיתוח, צמיחה והרחבת פעילות המיזם</td><td class="share"><div class="sh"><i style="width:29px"></i><em>11.4%</em></div></td><td class="amt">650,000 ₪</td></tr><tr><td class="n"><i class="c-sage">4</i></td><td class="area">מענקי חינוך ותחום מיקוד שנתי</td><td class="det">תמיכה במיזמים חינוכיים לצד בחירת נושא מרכזי להשקעה, כדוגמת תמיכה בלוחמי צה״ל</td><td class="share"><div class="sh"><i style="width:110px"></i><em>43.9%</em></div></td><td class="amt">2,500,000 ₪</td></tr><tr><td class="n"><i class="c-terra">5</i></td><td class="area">התחייבויות ברי ומרלין</td><td class="det">המשך תמיכה בבית יוסי וברשת אורט</td><td class="share"><div class="sh"><i style="width:9px"></i><em>3.5%</em></div></td><td class="amt">200,000 ₪</td></tr><tr><td class="n"><i class="c-mustard">6</i></td><td class="area">מלגות</td><td class="det">הענקת מלגות</td><td class="share"><div class="sh"><i style="width:2px"></i><em>0.9%</em></div></td><td class="amt">50,000 ₪</td></tr><tr><td class="n"><i class="c-sage">7</i></td><td class="area">פיתוח יכולות ארגוניות <bdi dir="ltr" style="white-space:nowrap;font-weight:500;font-size:.85em;color:var(--aub-60);">(Capacity Building)</bdi></td><td class="det">חיזוק התשתיות והיכולות הניהוליות והמקצועיות של הארגונים הנתמכים</td><td class="share"><div class="sh"><i style="width:9px"></i><em>3.5%</em></div></td><td class="amt">200,000 ₪</td></tr><tr><td class="n"><i class="c-terra">8</i></td><td class="area">התחייבויות משנת 2026</td><td class="det">כיסוי יתרת החוב מהשנה הקודמת</td><td class="share"><div class="sh"><i style="width:4px"></i><em>1.8%</em></div></td><td class="amt">100,000 ₪</td></tr><tr><td class="n"><i class="c-mustard">9</i></td><td class="area">ניהול, תפעול ועתודה למענקים</td><td class="det">אלומות, ביקורים, שכר, הוצאות שונות ותקציב גמיש למענקים שטרם יועדו</td><td class="share"><div class="sh"><i style="width:22px"></i><em>8.8%</em></div></td><td class="amt">500,000 ₪</td></tr></tbody>
+        <tfoot><tr><td></td><td class="area">סה״כ</td><td></td><td></td><td class="amt">5,700,000 ₪</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6c · 2027: עקרונות מנחים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · שנת 2027</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;right:-40px;">
+  <div class="content" dir="rtl" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Guiding Principles</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">עקרונות מנחים לשנת 2027</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 30px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="pr-grid anim" data-delay="350"><div class="pr"><span class="circ c-sage">1</span><p>המשך השקעה אסטרטגית ארוכת טווח.</p></div><div class="pr"><span class="circ c-terra">2</span><p>יצירת מסורת שנתית של פרס ברלוביץ׳.</p></div><div class="pr"><span class="circ c-mustard">3</span><p>הנצחת מורשתו של ברי באמצעות פרויקט בינוי משמעותי.</p></div><div class="pr"><span class="circ c-sage">4</span><p>מיקוד ההשקעות בחינוך ובצרכים חברתיים נבחרים.</p></div><div class="pr"><span class="circ c-terra">5</span><p>חיזוק החוסן והיכולות של הארגונים הנתמכים.</p></div><div class="pr"><span class="circ c-mustard">6</span><p>שמירה על גמישות תקציבית למענה להזדמנויות ולצרכים שיעלו במהלך השנה.</p></div></div>
+  </div>
+</div>
+
 <!-- ========== CLOSING ========== -->
 <div class="slide ivory">
   <img class="wm" src="bff-mark-ink.png" alt="" style="height:560px;top:-60px;left:-40px;">
@@ -872,6 +939,39 @@ body.show-en #pane-en { display:block; }
     <span class="circ c-terra anim-photo" data-delay="100">05</span>
     <h2 class="anim" data-delay="250">2027</h2>
     <svg class="bl gold anim-grow" data-delay="400" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+  </div>
+</div>
+
+<!-- ========== 6b · 2027: הצעת תקציב ========== -->
+<div class="slide ivory" style="padding:72px 56px 60px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · 2027</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;right:-40px;">
+  <div class="content" dir="ltr" style="max-width:1440px;">
+    <div class="bg-head"><div>
+      <span class="eb anim" data-delay="0" style="font-size:15px;">Budget 2027</span>
+      <h2 class="h-serif anim" data-delay="100" style="font-size:58px;">Berelowitz Foundation Proposed Budget for 2027</h2>
+      <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:30px;margin:10px 0 0;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    </div>
+    <div class="bg-total anim" data-delay="300"><span>Total Budget</span><strong>₪5,700,000</strong></div></div>
+    <div class="ytable-wrap anim" data-delay="350">
+      <table class="ytable btable">
+        <thead><tr><th>#</th><th>Investment Area</th><th>Details</th><th>Share</th><th>Budget</th></tr></thead>
+        <tbody><tr><td class="n"><i class="c-sage">1</i></td><td class="area">The Berelowitz Prize</td><td class="det">An annual open call on a changing theme, with 5 large grants and 10 small grants</td><td class="share"><div class="sh"><i style="width:22px"></i><em>8.8%</em></div></td><td class="amt">₪500,000</td></tr><tr><td class="n"><i class="c-terra">2</i></td><td class="area">Building &amp; Commemoration in Beri’s Name</td><td class="det">A two year building project, to be chosen during the Israel visit this year</td><td class="share"><div class="sh"><i style="width:44px"></i><em>17.5%</em></div></td><td class="amt">₪1,000,000</td></tr><tr><td class="n"><i class="c-mustard">3</i></td><td class="area">Strategic Investment in HOPA</td><td class="det">Continued development, growth and expansion of the initiative</td><td class="share"><div class="sh"><i style="width:29px"></i><em>11.4%</em></div></td><td class="amt">₪650,000</td></tr><tr><td class="n"><i class="c-sage">4</i></td><td class="area">Education Grants &amp; Annual Focus Area</td><td class="det">Supporting educational initiatives alongside a central investment theme, such as support for IDF soldiers</td><td class="share"><div class="sh"><i style="width:110px"></i><em>43.9%</em></div></td><td class="amt">₪2,500,000</td></tr><tr><td class="n"><i class="c-terra">5</i></td><td class="area">Beri &amp; Marilyn’s Commitments</td><td class="det">Continued support for Beit Yossi and the ORT network</td><td class="share"><div class="sh"><i style="width:9px"></i><em>3.5%</em></div></td><td class="amt">₪200,000</td></tr><tr><td class="n"><i class="c-mustard">6</i></td><td class="area">Scholarships</td><td class="det">Awarding scholarships</td><td class="share"><div class="sh"><i style="width:2px"></i><em>0.9%</em></div></td><td class="amt">₪50,000</td></tr><tr><td class="n"><i class="c-sage">7</i></td><td class="area">Capacity Building</td><td class="det">Strengthening the infrastructure and the managerial and professional capabilities of supported organizations</td><td class="share"><div class="sh"><i style="width:9px"></i><em>3.5%</em></div></td><td class="amt">₪200,000</td></tr><tr><td class="n"><i class="c-terra">8</i></td><td class="area">Commitments from 2026</td><td class="det">Covering the remaining balance from the previous year</td><td class="share"><div class="sh"><i style="width:4px"></i><em>1.8%</em></div></td><td class="amt">₪100,000</td></tr><tr><td class="n"><i class="c-mustard">9</i></td><td class="area">Management, Operations &amp; Grant Reserve</td><td class="det">Alumot, visits, salaries, miscellaneous expenses and a flexible budget for grants not yet allocated</td><td class="share"><div class="sh"><i style="width:22px"></i><em>8.8%</em></div></td><td class="amt">₪500,000</td></tr></tbody>
+        <tfoot><tr><td></td><td class="area">Total</td><td></td><td></td><td class="amt">₪5,700,000</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6c · 2027: עקרונות מנחים ========== -->
+<div class="slide ivory" style="padding:92px 56px 70px;">
+  <div class="yh"><div class="yh-brand"><img src="bff-mark-ink.png" alt=""><span>Berelowitz<br>Family Foundation</span></div><span class="yh-label">05 · 2027</span></div>
+  <img class="wm" src="bff-mark-ink.png" alt="" style="height:420px;bottom:-200px;left:-40px;">
+  <div class="content" dir="ltr" style="max-width:1440px;">
+    <span class="eb anim" data-delay="0" style="font-size:15px;">Guiding Principles</span>
+    <h2 class="h-serif anim" data-delay="100" style="font-size:64px;">Guiding Principles for 2027</h2>
+    <svg class="bl anim-grow" data-delay="250" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="width:240px;height:34px;margin:12px 0 30px;"><path pathLength="1" d="M296,22 C230,4 190,36 140,20 C90,6 50,30 4,16"/></svg>
+    <div class="pr-grid anim" data-delay="350"><div class="pr"><span class="circ c-sage">1</span><p>Continued long term strategic investment.</p></div><div class="pr"><span class="circ c-terra">2</span><p>Creating an annual tradition: the Berelowitz Prize.</p></div><div class="pr"><span class="circ c-mustard">3</span><p>Commemorating Beri’s legacy through a significant building project.</p></div><div class="pr"><span class="circ c-sage">4</span><p>Focusing investment on education and selected social needs.</p></div><div class="pr"><span class="circ c-terra">5</span><p>Strengthening the resilience and capabilities of supported organizations.</p></div><div class="pr"><span class="circ c-mustard">6</span><p>Maintaining budget flexibility to respond to opportunities and needs that arise during the year.</p></div></div>
   </div>
 </div>
 
