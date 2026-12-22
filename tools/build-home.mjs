@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "home.html");
@@ -69,6 +70,20 @@ function validate(s) {
 const snap = await loadSnapshot();
 validate(snap);
 
+// לוגו שהועלה מהמערכת מגיע ככתובת מלאה: מורידים עותק לריפו (partners/uploaded/) כדי שהאתר לא יהיה תלוי במערכת
+const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+const toWrite = [];
+for (const p of snap.partners) {
+  if (!/^https?:\/\//i.test(p.logoUrl)) continue;
+  const res = await fetch(p.logoUrl);
+  const ext = EXT[(res.headers.get("content-type") ?? "").split(";")[0]];
+  if (!res.ok || !ext) throw new Error(`logo download failed for ${p.nameHe}: ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  const rel = `partners/uploaded/${crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16)}.${ext}`;
+  if (!fs.existsSync(path.join(ROOT, rel))) toWrite.push([rel, buf]);
+  p.logoUrl = rel;
+}
+
 const original = fs.readFileSync(FILE, "utf8");
 const nl = original.includes("\r\n") ? "\r\n" : "\n";
 let html = original;
@@ -91,6 +106,10 @@ if (check) {
   console.log(changed ? "CHANGED" : "UNCHANGED");
   process.exitCode = changed ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
 } else {
+  for (const [rel, buf] of toWrite) {
+    fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, rel), buf);
+  }
   if (changed) fs.writeFileSync(FILE, html);
   console.log(JSON.stringify({ changed, texts: snap.texts.length, partners: snap.partners.length, publishId: snap.publishId ?? null }));
 }

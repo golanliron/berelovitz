@@ -1,0 +1,44 @@
+# בונה את home.html מהתוכן שפורסם במערכת הקרן (berelovitz-system ⟵ מסך "האתר" ⟵ "פרסום לאתר").
+# רץ כשהמערכת שולחת בקשה (site-publish), ידנית, ובבדיקה תקופתית — כך שהאתר מתעדכן גם בלי מפתח
+# וגם כשקול קורא עובר את מועד הסגירה.
+name: build-home
+
+on:
+  repository_dispatch:
+    types: [site-publish]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-home
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build home.html from the system
+        run: node tools/build-home.mjs
+      - name: Commit and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard partners/uploaded)" ]; then
+            echo "no change"; exit 0
+          fi
+          git config user.name "berelowitz-site-bot"
+          git config user.email "berelowitz-site-bot@users.noreply.github.com"
+          git add home.html partners/uploaded 2>/dev/null || git add home.html
+          git commit -m "Site content from the system (publish ${{ github.event.client_payload.publishId || 'scheduled' }})"
+          git push
+          # דחיפה עם github.token לא תמיד מפעילה בניית Pages, אז מבקשים אותה במפורש
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
