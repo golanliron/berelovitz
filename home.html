@@ -190,9 +190,9 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
 .hero-cta{margin-top:34px}
 /* large edge-to-edge image panel with concave curved edge (like the mockup) */
 .hero-media{position:relative;z-index:2;align-self:stretch}
-.hero-media figure{position:absolute;inset:0;overflow:hidden;background:#e9e2d8;
+.hero-media figure{position:absolute;inset:0;overflow:hidden;background:transparent;
   border-radius:clamp(160px,18vw,290px) 0 0 0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:grayscale(1) sepia(.12) contrast(.94) brightness(1.03)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:right top;filter:grayscale(1) sepia(.12) contrast(.94) brightness(1.03);-webkit-mask-image:linear-gradient(to left,#000 48%,transparent 82%);mask-image:linear-gradient(to left,#000 48%,transparent 82%)}
 .hero-media figcaption{position:absolute;right:28px;bottom:24px;z-index:3;
   font-family:var(--sans);font-size:12px;color:rgba(243,240,232,.95);letter-spacing:.02em;
   background:rgba(0,0,0,.48);padding:6px 10px;border-radius:2px;backdrop-filter:blur(2px)}
@@ -208,16 +208,16 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
   .hero-copy{padding-top:36px;padding-bottom:40px}
   .hero h1{font-size:clamp(46px,5.2vw,60px)}
   .hero .lead{font-size:19px}
-  .hero-media figure{background:#e9e2d8}
-  .hero-media img{object-fit:cover;object-position:74% center}
+  .hero-media figure{background:transparent}
+  .hero-media img{object-fit:cover;object-position:right top}
   .hero>.brand-line{display:none}
 }
 @media(max-width:760px){
   .hero{min-height:0;background:var(--ivory);overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1fr;gap:0;min-height:0;padding-inline:0;direction:inherit}
   .hero-media{order:1;align-self:stretch;height:clamp(230px,64vw,330px)}
-  .hero-media figure{position:relative;inset:auto;height:100%;aspect-ratio:auto;border-radius:0;margin-inline:0;background:#e8e1d6}
-  .hero-media img{object-fit:contain;object-position:center center}
+  .hero-media figure{position:relative;inset:auto;height:100%;aspect-ratio:auto;border-radius:0;margin-inline:0;background:transparent}
+  .hero-media img{object-fit:cover;object-position:right top}
   .hero-media figcaption{right:12px;bottom:12px;color:rgba(243,240,232,.96);font-size:10.5px;max-width:calc(100% - 24px)}
   .hero-copy{order:2;padding:26px var(--gutter) 34px;text-align:center;direction:inherit;display:flex;flex-direction:column;align-items:center}
   .hero-copy::after{display:none}
@@ -620,7 +620,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
   .hero-cta{margin-top:20px}
   .hero-cta .btn{width:auto;justify-content:center;padding:12px 18px;font-size:13px}
   .hero-media figure{margin-inline:0;border-radius:0;aspect-ratio:auto}
-  .hero-media img{object-position:center center;filter:grayscale(1) sepia(.08) contrast(.95) brightness(1.05)}
+  .hero-media img{object-position:right top;filter:grayscale(1) sepia(.08) contrast(.95) brightness(1.05)}
   .hero-media figcaption{right:12px;bottom:12px;font-size:10.5px;padding:5px 8px}
 
   .focus{padding-block:0}
@@ -795,7 +795,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     </div>
     <div class="hero-media fu">
       <figure>
-        <img src="beri-hero-wide.png" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+        <img src="beri-cover-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
       </figure>
       <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
     </div>
