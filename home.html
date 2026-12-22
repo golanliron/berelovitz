@@ -751,7 +751,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
   <div class="intro-inner">
     <div class="intro-stage">
       <div class="intro-logo">
-        <img src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+        <img data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
       </div>
     </div>
     <div class="intro-tag">מצמיחים <span>השפעה</span> לדורות</div>
@@ -762,7 +762,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳ — לעמוד הבית">
-      <img class="brand-logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+      <img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
     <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">HE <span>|</span> EN</button>
@@ -795,7 +795,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     </div>
     <div class="hero-media fu">
       <figure>
-        <img src="beri-cover-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+        <img data-slot="heroPhoto" src="beri-cover-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
       </figure>
       <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
     </div>
@@ -952,7 +952,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     <div class="story-grid">
       <div class="story-hero fu">
         <figure class="story-photo">
-          <img src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל">
+          <img data-slot="storyPortrait" src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל">
         </figure>
         <div class="story-hero-copy">
           <span class="eyebrow">הסיפור שלנו</span>
@@ -1173,7 +1173,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
 <div class="overlay" id="loginOverlay" onclick="if(event.target===this)closeLogin()">
   <form class="login" id="loginBox" autocomplete="off" onsubmit="return doLogin(event)">
     <button type="button" class="lg-close" aria-label="סגירה" onclick="closeLogin()">×</button>
-    <div class="lg-logo"><img src="bff-logo-ink.png" alt="קרן ברלוביץ׳" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="lg-logo"><img data-slot="logo" src="bff-logo-ink.png" alt="קרן ברלוביץ׳" style="width:100%;height:100%;object-fit:contain"></div>
     <h2>כניסה למורשים</h2>
     <div class="lg-hint">גישה למאגר העמותות ומדידת האימפקט — לחברי דירקטוריון וצוות הקרן</div>
     <div class="lg-field">

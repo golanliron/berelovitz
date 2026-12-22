@@ -1,5 +1,6 @@
 // מחולל home.html מהתוכן שפורסם במערכת הקרן (berelovitz-system ⟶ מסך "האתר" ⟶ "פרסום לאתר").
-// מחליף רק שני אזורים בקובץ: טבלת הטקסטים (var TEXT) וקיר הלוגואים של השותפים. כל השאר (עיצוב, קוד) לא נוגע.
+// מחליף רק שלושה דברים בקובץ: טבלת הטקסטים (var TEXT), קיר הלוגואים של השותפים, ו-src של תמונות שמסומנות data-slot.
+// כל השאר (עיצוב, קוד) לא נוגע.
 //
 // שימוש:
 //   node tools/build-home.mjs                       # קורא מ-https://berelovitz-system.vercel.app/api/public/site
@@ -65,23 +66,36 @@ function validate(s) {
   if (!Array.isArray(s.partners)) throw new Error("snapshot without partners");
   const badP = s.partners.filter((p) => !p.nameHe || !safeUrl(p.logoUrl ?? "") || (p.url && !/^https?:\/\//i.test(p.url)));
   if (badP.length) throw new Error("bad partners: " + badP.map((p) => p.nameHe).join(", "));
+  // v3: תמונות במקומות קבועים. נתיב בריפו חייב להיות קובץ קיים, וכתובת מלאה רק https
+  for (const sl of s.slots ?? []) {
+    if (!/^[A-Za-z]\w*$/.test(sl.key)) throw new Error("bad slot key " + sl.key);
+    if (/^https?:\/\//i.test(sl.src)) continue;
+    if (!/^\w[\w./-]*\.(png|jpe?g|webp|svg)$/i.test(sl.src) || sl.src.includes("..")) throw new Error(`bad slot src ${sl.key}`);
+    if (!fs.existsSync(path.join(ROOT, sl.src))) throw new Error(`slot ${sl.key}: file not in repo: ${sl.src}`);
+  }
 }
 
 const snap = await loadSnapshot();
 validate(snap);
 
-// לוגו שהועלה מהמערכת מגיע ככתובת מלאה: מורידים עותק לריפו (partners/uploaded/) כדי שהאתר לא יהיה תלוי במערכת
+// קובץ שהועלה מהמערכת מגיע ככתובת מלאה: מורידים עותק לריפו כדי שהאתר לא יהיה תלוי במערכת.
+// שם הקובץ = טביעת התוכן, כך שאותו קובץ לא נשמר פעמיים
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
 const toWrite = [];
-for (const p of snap.partners) {
-  if (!/^https?:\/\//i.test(p.logoUrl)) continue;
-  const res = await fetch(p.logoUrl);
+async function download(url, dir, what) {
+  const res = await fetch(url);
   const ext = EXT[(res.headers.get("content-type") ?? "").split(";")[0]];
-  if (!res.ok || !ext) throw new Error(`logo download failed for ${p.nameHe}: ${res.status}`);
+  if (!res.ok || !ext) throw new Error(`download failed for ${what}: ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
-  const rel = `partners/uploaded/${crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16)}.${ext}`;
-  if (!fs.existsSync(path.join(ROOT, rel))) toWrite.push([rel, buf]);
-  p.logoUrl = rel;
+  const rel = `${dir}/${crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16)}.${ext}`;
+  if (!fs.existsSync(path.join(ROOT, rel)) && !toWrite.some(([r]) => r === rel)) toWrite.push([rel, buf]);
+  return rel;
+}
+for (const p of snap.partners) {
+  if (/^https?:\/\//i.test(p.logoUrl)) p.logoUrl = await download(p.logoUrl, "partners/uploaded", p.nameHe);
+}
+for (const sl of snap.slots ?? []) {
+  if (/^https?:\/\//i.test(sl.src)) sl.src = await download(sl.src, "media", sl.key);
 }
 
 const original = fs.readFileSync(FILE, "utf8");
@@ -101,6 +115,14 @@ const wEnd = html.indexOf(`${nl}      </div>`, wStart);
 if (wStart < 0 || wEnd < 0) throw new Error("logo wall not found");
 html = html.slice(0, wStart + wallOpen.length) + nl + partnersBlock(snap.partners, nl) + html.slice(wEnd);
 
+// 3) תמונות במקומות קבועים: רק ה-src של תגית img שמסומנת data-slot="<key>"
+for (const sl of snap.slots ?? []) {
+  const re = new RegExp(`<img\\b[^>]*\\bdata-slot="${sl.key}"[^>]*>`, "g");
+  const tags = html.match(re) ?? [];
+  if (!tags.length) throw new Error(`slot ${sl.key} not found in home.html`);
+  html = html.replace(re, (tag) => tag.replace(/\bsrc="[^"]*"/, `src="${esc(sl.src)}"`));
+}
+
 const changed = html !== original;
 if (check) {
   console.log(changed ? "CHANGED" : "UNCHANGED");
@@ -111,5 +133,5 @@ if (check) {
     fs.writeFileSync(path.join(ROOT, rel), buf);
   }
   if (changed) fs.writeFileSync(FILE, html);
-  console.log(JSON.stringify({ changed, texts: snap.texts.length, partners: snap.partners.length, publishId: snap.publishId ?? null }));
+  console.log(JSON.stringify({ changed, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
 }
