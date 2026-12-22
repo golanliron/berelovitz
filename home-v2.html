@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>קרן משפחת ברלוביץ׳ — מצמיחים השפעה לדורות</title>
+<meta name="description" content="קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Berelowitz Family Foundation — brand design system
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* base */
+  --purple:#352D4A; --ivory:#F3F0E8;
+  /* accents (touches only) */
+  --sage:#AAB19A; --terracotta:#C68E74; --mustard:#B79B67;
+  /* purple alphas */
+  --purple-08:rgba(53,45,74,.08);
+  --purple-15:rgba(53,45,74,.15);
+  --purple-35:rgba(53,45,74,.35);
+  --purple-60:rgba(53,45,74,.60);
+  --purple-75:rgba(53,45,74,.75);
+  /* type */
+  --serif:'Frank Ruhl Libre',Georgia,serif;
+  --sans:'Heebo','Inter',system-ui,sans-serif;
+  --gutter:clamp(22px,5vw,80px);
+}
+html{scroll-behavior:smooth}
+html{overflow-x:clip}
+body{
+  font-family:var(--sans);background:var(--ivory);color:var(--purple);
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative;width:100%;max-width:100%;direction:ltr;
+}
+body.loading{overflow:hidden}
+/* paper grain — barely-there noise overlay */
+body::before{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--purple);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter);direction:rtl}
+section{padding-block:clamp(72px,10vw,140px);position:relative;overflow-x:clip;scroll-margin-top:118px}
+
+/* ---------- Typography ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--purple);letter-spacing:-.01em}
+.eyebrow{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-60)}
+.eyebrow.mustard{color:var(--mustard)}
+.lead{font-size:18px;line-height:1.7;max-width:620px;color:var(--purple-75)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;font-weight:600;
+  padding:16px 30px;border-radius:2px;border:1px solid var(--purple);cursor:pointer;transition:background .3s ease,color .3s ease;letter-spacing:.01em}
+.btn-primary{background:var(--purple);color:var(--ivory)}
+.btn-primary:hover{background:var(--ivory);color:var(--purple)}
+.btn-secondary{background:transparent;color:var(--purple)}
+.btn-secondary:hover{background:var(--purple);color:var(--ivory)}
+.tlink{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--purple);padding-bottom:3px;position:relative}
+.tlink::after{content:"";position:absolute;bottom:0;right:0;height:1px;width:100%;background:var(--purple);transform-origin:right;transition:transform .35s ease}
+.tlink:hover::after{transform:scaleX(1.18)}
+.tlink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;transition:transform .3s ease}
+.tlink:hover svg{transform:translateX(-4px)}
+
+/* ---------- Monogram graphic (reusable) ---------- */
+.monogram{position:absolute;background:url("bff-mark-ink.png") no-repeat center/contain;pointer-events:none;z-index:0}
+
+/* ---------- BrandLine ---------- */
+.brand-line{display:block;width:100%;overflow:visible}
+.brand-line path{fill:none;stroke:var(--purple);stroke-width:1.5;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){
+  .brand-line path{stroke-dasharray:var(--len,1400);stroke-dashoffset:var(--len,1400);animation:draw 2.4s .3s ease forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- Intro loader ---------- */
+.intro-loader{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:
+  radial-gradient(circle at 48% 44%,rgba(183,155,103,.16),transparent 34%),
+  linear-gradient(180deg,#f7f4ec 0%,var(--ivory) 100%);
+  overflow:hidden;animation:introGone .8s 4.2s ease forwards}
+.intro-loader::before{content:"";position:absolute;inset:auto auto -15vw -10vw;width:min(620px,62vw);height:min(620px,62vw);background:url("bff-mark-ink.png") center/contain no-repeat;opacity:.045;transform:rotate(-8deg)}
+.intro-loader::after{content:"";position:absolute;left:0;right:0;top:57%;height:92px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C180 54 258 98 394 64 C520 32 576 42 628 68 C666 88 700 84 730 60 C760 36 804 36 834 62 C866 90 924 80 1010 62 C1138 36 1260 72 1440 56' fill='none' stroke='%23352D4A' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  opacity:.2;transform:translateY(-50%)}
+.intro-inner{position:relative;z-index:2;display:grid;justify-items:center;gap:18px;text-align:center;padding:34px;direction:rtl}
+.intro-stage{position:relative;width:clamp(250px,30vw,430px);display:grid;place-items:center;isolation:isolate}
+.intro-logo{width:100%;opacity:0;transform:translateY(12px) scale(.96);filter:blur(8px) drop-shadow(0 18px 38px rgba(53,45,74,.08));animation:introLogoReveal 1.65s .15s cubic-bezier(.22,.8,.2,1) forwards,introLogoSettle .55s 1.8s ease forwards}
+.intro-logo img{width:100%;height:auto;display:block}
+.intro-signature{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 38px rgba(53,45,74,.08));transform:translateY(2px);animation:introLogoSettle .55s 2.15s ease forwards}
+.intro-draw{fill:none;stroke:#fff;stroke-width:82;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:introDraw 1.4s cubic-bezier(.68,0,.22,1) forwards}
+.intro-draw.d1{animation-delay:.05s}
+.intro-draw.d2{animation-delay:.36s}
+.intro-draw.d3{animation-delay:.62s}
+.intro-draw.d4{animation-delay:.86s}
+.intro-draw.d5{animation-delay:1.18s}
+.intro-tag{font-family:var(--serif);font-size:clamp(24px,3vw,46px);line-height:1.1;color:var(--purple);opacity:0;transform:translateY(10px) rotate(-2deg);animation:introRevealTag .8s 2.35s ease forwards}
+.intro-tag span{color:var(--terracotta);position:relative}
+.intro-tag span::after{content:"";position:absolute;right:-.05em;left:-.05em;bottom:.02em;height:.18em;background:rgba(183,155,103,.24);z-index:-1;transform:skewX(-12deg)}
+@keyframes introLogoReveal{to{opacity:1;transform:translateY(0) scale(1);filter:blur(0) drop-shadow(0 18px 38px rgba(53,45,74,.08))}}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introLogoSettle{to{transform:translateY(-2px) scale(1.02)}}
+@keyframes introRevealTag{to{opacity:1;transform:rotate(-2deg)}}
+@keyframes introGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){
+  .intro-loader{animation:introGone .35s .8s ease forwards}
+  .intro-logo,.intro-signature,.intro-tag{animation:none;opacity:1;transform:none;filter:none}
+  .intro-draw{animation:none;stroke-dashoffset:0}
+}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(236,235,225,.94);transition:background .3s,backdrop-filter .3s,box-shadow .3s;border-bottom:3px solid rgba(170,177,154,.55);overflow:visible;backdrop-filter:blur(10px)}
+.hdr.stuck{background:rgba(236,235,225,.88);box-shadow:0 10px 30px rgba(53,45,74,.06)}
+.hdr-in{max-width:100%;margin:0 auto;padding:14px clamp(34px,5vw,78px) 12px;display:flex;align-items:center;justify-content:space-between;gap:44px;direction:ltr;overflow:visible;position:relative;z-index:2}
+.brand{display:flex;align-items:center;overflow:visible}
+.brand-logo{width:clamp(104px,8.6vw,138px);height:auto;display:block;object-fit:contain}
+.hdr-tagline{position:absolute;left:clamp(210px,17vw,320px);top:50%;transform:translateY(-48%) rotate(-5deg);font-family:var(--serif);font-size:clamp(18px,1.25vw,24px);line-height:1;color:var(--terracotta);white-space:nowrap;letter-spacing:.01em;padding:8px 18px 10px;pointer-events:none;z-index:1}
+.hdr-tagline::before{content:"";position:absolute;inset:52% 0 0 0;height:42%;background:rgba(183,155,103,.16);border-radius:999px;transform:skewX(-12deg);z-index:-1}
+.hdr-tagline::after{content:"";position:absolute;right:10px;left:10px;bottom:2px;height:1px;background:linear-gradient(90deg,transparent,var(--terracotta),transparent);opacity:.55}
+.nav{display:flex;align-items:center;gap:clamp(28px,4vw,64px);direction:rtl;padding-top:0}
+.nav a{font-size:clamp(16px,1.2vw,19px);font-weight:600;color:var(--purple);padding:0 0 10px;border-radius:2px;transition:color .2s,opacity .2s,border-color .2s;opacity:.92;letter-spacing:.01em;border-bottom:1px solid transparent}
+.nav a:hover{opacity:1}
+.nav a[aria-current="page"],.nav a:hover{border-color:var(--terracotta)}
+.nav a.nav-cta{display:inline-flex;margin-inline-start:8px;border:1px solid var(--purple);opacity:1;align-items:center;gap:8px;font-weight:600;padding:15px 26px}
+.nav a.nav-cta:hover{background:var(--purple);color:var(--ivory)}
+.nav a.nav-cta svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+.hdr-thread{display:none}
+.lang-toggle{border:1px solid rgba(53,45,74,.24);background:rgba(255,255,255,.16);color:var(--purple);font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.04em;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lang-toggle span{opacity:.45}
+.lang-toggle:hover{background:rgba(255,255,255,.34)}
+.burger{display:none;background:none;border:none;color:var(--purple);cursor:pointer;padding:6px}
+.burger svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+@media(max-width:760px){
+  .hdr{position:sticky}
+  .hdr-in{align-items:center;padding:8px var(--gutter);direction:rtl}
+  .brand-logo{width:128px}
+  .hdr-tagline{display:none}
+  .nav{position:fixed;inset:54px 0 auto 0;flex-direction:column;align-items:stretch;background:var(--ivory);
+    padding:16px var(--gutter) 28px;gap:2px;border-bottom:1px solid var(--purple-08);
+    transform:translateY(-135%);transition:transform .35s ease;box-shadow:0 24px 40px var(--purple-08)}
+  .nav.open{transform:translateY(0);box-shadow:0 24px 40px var(--purple-08),0 100vh 0 rgba(243,240,232,.86)}
+  .nav a{padding:14px 6px;font-size:16px;opacity:1;border-bottom:1px solid var(--purple-08)}
+  .nav a.nav-cta{margin:10px 0 0;justify-content:center;border-radius:2px;padding:14px}
+  .hdr-thread{display:none}
+  .lang-toggle{margin-inline-start:auto;padding:5px 8px;font-size:11px}
+  .burger{display:block}
+}
+@media(max-width:1080px){
+  .hdr-tagline{left:clamp(182px,18vw,230px);font-size:17px}
+}
+@media(max-width:940px){
+  .hdr-tagline{display:none}
+}
+@media(max-width:520px){
+  .hdr-in{padding:6px var(--gutter)}
+  .brand-logo{width:74px}
+}
+@media(max-width:380px){ .brand-txt small{display:none} }
+body.lang-en{direction:ltr}
+body.lang-en .wrap,body.lang-en .intro-inner,body.lang-en .nav,body.lang-en .focus-grid,body.lang-en .story-hero-copy,body.lang-en .partners-head{direction:ltr}
+body.lang-en .hero-copy{direction:ltr}
+body.lang-en .hero-copy,body.lang-en .hero .lead,body.lang-en .story-hero-copy,body.lang-en .partners-head{text-align:left}
+body.lang-en .hero h1 .accent{font-style:normal}
+body.lang-en .tlink::after{right:auto;left:0;transform-origin:left}
+body.lang-en .btn svg,body.lang-en .tlink svg{transform:scaleX(-1)}
+body.lang-en .tlink:hover svg{transform:translateX(4px) scaleX(-1)}
+body.lang-en .story-row,body.lang-en .story-row:nth-child(even){direction:ltr}
+body.lang-en .story-row:nth-child(even) .row-copy{direction:ltr}
+body.lang-en .row-copy{text-align:center}
+body.lang-en .lg-field{text-align:left}
+body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:0;position:relative;overflow:hidden;min-height:500px}
+.hero-grid{max-width:100%;margin:0 auto;padding-inline:0;
+  display:grid;grid-template-columns:minmax(430px,47vw) 1fr;gap:0;align-items:stretch;min-height:500px;direction:ltr}
+.hero-copy{position:relative;z-index:3;padding:clamp(42px,5vw,72px) clamp(42px,5.2vw,88px) 62px;direction:rtl;text-align:right;background:var(--ivory)}
+.hero-copy::after{
+  content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:clamp(130px,14vw,260px);
+  background:var(--ivory);border-radius:0 0 clamp(150px,16vw,260px) 0;z-index:-1;
+}
+.hero h1{font-size:clamp(50px,5vw,84px);line-height:1.04;font-weight:400;letter-spacing:0}
+.hero h1 .accent{font-style:italic;font-weight:400}
+.hero .lead{margin-top:24px;font-size:22px;line-height:1.45;max-width:560px;margin-inline-start:auto;text-align:right}
+.hero-cta{margin-top:34px}
+/* large edge-to-edge image panel with concave curved edge (like the mockup) */
+.hero-media{position:relative;z-index:2;align-self:stretch}
+.hero-media figure{position:absolute;inset:0;overflow:hidden;background:transparent;
+  border-radius:clamp(160px,18vw,290px) 0 0 0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:right top;filter:grayscale(1) sepia(.12) contrast(.94) brightness(1.03);-webkit-mask-image:linear-gradient(to left,#000 48%,transparent 82%);mask-image:linear-gradient(to left,#000 48%,transparent 82%)}
+.hero-media figcaption{position:absolute;right:28px;bottom:24px;z-index:3;
+  font-family:var(--sans);font-size:12px;color:rgba(243,240,232,.95);letter-spacing:.02em;
+  background:rgba(0,0,0,.48);padding:6px 10px;border-radius:2px;backdrop-filter:blur(2px)}
+/* connecting brand line between text and image */
+.hero-connect{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* large cropped monogram bleeding off the left edge */
+.hero .monogram{display:none}
+.hero>.brand-line{position:absolute;left:0;right:53%;width:auto;bottom:34px;z-index:4;margin:0!important;height:140px!important;transform:scaleX(-1);pointer-events:none}
+.hero>.brand-line path{stroke-width:2.1}
+@media(min-width:761px) and (max-width:1100px){
+  .hero{min-height:390px}
+  .hero-grid{grid-template-columns:minmax(390px,52vw) 1fr;min-height:390px}
+  .hero-copy{padding-top:36px;padding-bottom:40px}
+  .hero h1{font-size:clamp(46px,5.2vw,60px)}
+  .hero .lead{font-size:19px}
+  .hero-media figure{background:transparent}
+  .hero-media img{object-fit:cover;object-position:right top}
+  .hero>.brand-line{display:none}
+}
+@media(max-width:760px){
+  .hero{min-height:0;background:var(--ivory);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:0;min-height:0;padding-inline:0;direction:inherit}
+  .hero-media{order:1;align-self:stretch;height:clamp(230px,64vw,330px)}
+  .hero-media figure{position:relative;inset:auto;height:100%;aspect-ratio:auto;border-radius:0;margin-inline:0;background:transparent}
+  .hero-media img{object-fit:cover;object-position:right top}
+  .hero-media figcaption{right:12px;bottom:12px;color:rgba(243,240,232,.96);font-size:10.5px;max-width:calc(100% - 24px)}
+  .hero-copy{order:2;padding:26px var(--gutter) 34px;text-align:center;direction:inherit;display:flex;flex-direction:column;align-items:center}
+  .hero-copy::after{display:none}
+  .hero h1{font-size:clamp(34px,10.5vw,46px);line-height:1.06;letter-spacing:0;word-break:normal;overflow-wrap:break-word}
+  .hero .lead{font-size:clamp(15px,4.2vw,17px);line-height:1.5;text-align:center;margin:16px auto 0;max-width:25ch}
+  .hero .monogram{width:70vw;height:70vw;left:-38vw;top:auto;bottom:-10vw;opacity:.045}
+  .hero>.brand-line{display:block;left:-18vw;right:-18vw;bottom:86px;height:82px!important;z-index:1;opacity:.9}
+}
+@media(max-width:420px){
+  .hero h1{font-size:clamp(34px,10.5vw,44px)}
+}
+
+/* ---------- Focus areas ---------- */
+.focus{border-top:1px solid rgba(53,45,74,.2);padding-block:20px 18px;background:var(--ivory)}
+.focus .wrap{max-width:100%;padding-inline:clamp(24px,3vw,44px)}
+.focus-head{display:none;max-width:620px;margin-bottom:clamp(40px,5vw,64px)}
+.focus-head h2{font-size:clamp(40px,4vw,68px);line-height:1.05;margin-top:14px}
+.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(53,45,74,.22);direction:rtl}
+.focus-item{min-height:124px;padding:20px clamp(18px,2.6vw,36px);border-bottom:none;position:relative;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.18)}
+.focus-item:not(:last-child){border-inline-end:1px solid rgba(53,45,74,.22);padding-inline-end:clamp(22px,3vw,42px)}
+.focus-ic{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0;box-shadow:inset 0 1px 10px rgba(255,255,255,.22)}
+.focus-ic{flex:0 0 auto}
+.focus-ic svg{width:38px;height:38px;stroke:var(--ivory);fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.focus-ic.sage{background:var(--sage)}.focus-ic.terracotta{background:var(--terracotta)}.focus-ic.mustard{background:var(--mustard)}
+.focus-copy{flex:1 1 auto;min-width:0}
+.focus-item h3{font-size:clamp(22px,1.8vw,27px);font-weight:500;margin-bottom:5px;white-space:normal;line-height:1.08}
+.focus-item p{font-size:clamp(14px,1.05vw,16px);color:var(--purple-75);line-height:1.48;max-width:310px}
+.focus-item .tlink{flex:0 0 auto;margin-inline-start:auto;margin-top:0;font-size:0;width:42px;height:42px;align-items:center;justify-content:center;padding:0}
+.focus-item .tlink::after{display:none}
+.focus-item .tlink svg{width:35px;height:35px;stroke-width:1.15}
+.focus-item .tlink:hover svg{transform:translateX(-4px)}
+@media(max-width:760px){
+  .focus-grid{grid-template-columns:1fr}
+  .focus-item,.focus-item:not(:last-child){padding:24px 20px;border-inline-end:none;border-bottom:1px solid rgba(53,45,74,.22)}
+  .focus-item:last-child{border-bottom:none}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .focus-item{min-height:122px;padding:18px 18px;gap:13px}
+  .focus-ic{width:56px;height:56px}
+  .focus-ic svg{width:30px;height:30px}
+  .focus-item h3{font-size:21px;margin-bottom:4px}
+  .focus-item p{font-size:13.5px;line-height:1.42}
+  .focus-item .tlink{width:30px;height:30px}
+  .focus-item .tlink svg{width:27px;height:27px}
+}
+
+/* ---------- Work detail ---------- */
+.work-detail{position:relative;overflow:hidden;border-top:1px solid rgba(53,45,74,.13);background:linear-gradient(180deg,rgba(243,240,232,.78),rgba(236,235,225,.9));padding-block:clamp(58px,7vw,96px)}
+.work-detail::before{content:"";position:absolute;inset:18px auto auto 24px;width:330px;height:330px;background:url("bff-mark-ink.png") center/contain no-repeat;opacity:.035;pointer-events:none}
+.work-intro{position:relative;z-index:1;display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:clamp(34px,5vw,80px);align-items:end;margin-bottom:clamp(34px,4vw,58px)}
+.work-intro h2{font-size:clamp(42px,4.4vw,72px);line-height:1.02;margin-top:12px}
+.work-intro .lead{font-size:18px;line-height:1.75;color:var(--purple-75);max-width:620px}
+.work-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(53,45,74,.18);background:rgba(255,255,255,.22)}
+.work-metric{min-height:128px;padding:24px 22px;text-align:center;border-inline-end:1px solid rgba(53,45,74,.16);display:flex;flex-direction:column;justify-content:center}
+.work-metric:last-child{border-inline-end:none}
+.work-metric strong{font-family:var(--serif);font-size:clamp(34px,3.4vw,54px);line-height:1;color:var(--purple);font-weight:500}
+.work-metric span{font-size:14.5px;line-height:1.5;color:var(--purple-60);margin-top:10px}
+.strategy-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(53,45,74,.18);background:rgba(255,255,255,.18)}
+.strategy-card{position:relative;min-height:280px;padding:32px 30px 34px;border-inline-end:1px solid rgba(53,45,74,.16);overflow:hidden}
+.strategy-card:last-child{border-inline-end:none}
+.strategy-card::after{content:"";position:absolute;inset:auto 0 0 0;height:5px}
+.strategy-card.sage::after{background:var(--sage)}
+.strategy-card.terracotta::after{background:var(--terracotta)}
+.strategy-card.mustard::after{background:var(--mustard)}
+.strategy-card .num{font-family:var(--serif);font-size:72px;line-height:.8;color:rgba(53,45,74,.08);display:block;margin-bottom:20px}
+.strategy-card h3{font-size:clamp(27px,2.5vw,38px);line-height:1.08;margin-bottom:14px;color:var(--purple)}
+.strategy-card p{font-size:15.5px;line-height:1.72;color:var(--purple-75)}
+.work-actions{position:relative;z-index:1;margin-top:28px;border:1px solid rgba(53,45,74,.16);background:rgba(53,45,74,.04);padding:26px clamp(22px,3vw,34px)}
+.work-actions h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:18px}
+.action-list{display:flex;flex-wrap:wrap;gap:10px}
+.action-list span{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(53,45,74,.14);background:rgba(255,255,255,.24);font-size:14.5px;color:var(--purple-75)}
+.action-list span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terracotta);flex:0 0 auto}
+.action-list span:nth-child(3n+1)::before{background:var(--sage)}
+.action-list span:nth-child(3n)::before{background:var(--mustard)}
+.work-swoosh{width:100vw;margin:8px 50% 36px 0;transform:translateX(50%);height:92px}
+.work-swoosh path{stroke:var(--purple);stroke-width:1.8;fill:none}
+.work-metric strong::after{content:"";display:block;width:150px;height:5px;margin:10px auto 0;border-radius:999px;background:var(--sage);opacity:.8}
+.work-metric.terracotta strong::after{background:var(--terracotta)}
+.work-metric.mustard strong::after{background:var(--mustard)}
+.success-flow{max-width:980px;margin:56px auto 0;position:relative}
+.success-flow h3,.build-title,.lasting-title{text-align:center;font-size:clamp(28px,3vw,44px);margin-bottom:26px}
+.success-row{display:grid;grid-template-columns:84px 92px 1fr;gap:28px;align-items:center;min-height:116px;border-top:1px solid rgba(53,45,74,.18)}
+.success-row:last-child{border-bottom:1px solid rgba(53,45,74,.18)}
+.success-num{font-family:var(--serif);font-size:40px;color:var(--purple);text-align:center}
+.success-ic{width:64px;height:64px;margin:auto;color:var(--sage)}
+.success-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.success-row.terracotta .success-ic{color:var(--terracotta)}
+.success-row.mustard .success-ic{color:var(--mustard)}
+.success-copy h4{font-size:20px;margin-bottom:6px}
+.success-copy p{font-size:15px;line-height:1.7;color:var(--purple-75);max-width:560px}
+.build-title{margin-top:64px}
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(53,45,74,.16);background:rgba(255,255,255,.18)}
+.build-card{min-height:230px;text-align:center;padding:34px 28px;border-inline-end:1px solid rgba(53,45,74,.14);position:relative;overflow:hidden}
+.build-card:last-child{border-inline-end:none}
+.build-card::before{content:"";position:absolute;inset:0;opacity:.28;pointer-events:none;transition:opacity .3s,transform .35s}
+.build-card::after{content:"";position:absolute;inset:auto 18% 0;height:5px;border-radius:999px;background:currentColor;opacity:0;transform:scaleX(.3);transition:opacity .3s,transform .35s}
+.build-card.sage::before{background:linear-gradient(145deg,rgba(170,177,154,.55),rgba(170,177,154,.08))}
+.build-card.terracotta::before{background:linear-gradient(145deg,rgba(198,142,116,.48),rgba(198,142,116,.08))}
+.build-card.mustard::before{background:linear-gradient(145deg,rgba(183,155,103,.52),rgba(183,155,103,.08))}
+.build-card.sage{color:var(--sage)}.build-card.terracotta{color:var(--terracotta)}.build-card.mustard{color:var(--mustard)}
+.build-card>*{position:relative;z-index:1}
+.build-card h4{font-size:22px;margin-bottom:10px}
+.build-card p{font-size:14.5px;line-height:1.65;color:var(--purple-75)}
+.build-card .success-ic{margin-bottom:16px;transition:transform .35s,color .3s}
+.build-card.sage .success-ic{color:var(--sage)}
+.build-card.terracotta .success-ic{color:var(--terracotta)}
+.build-card.mustard .success-ic{color:var(--mustard)}
+@media(hover:hover){
+  .build-card{transition:transform .35s,box-shadow .35s,background .35s}
+  .build-card:hover{transform:translateY(-8px);box-shadow:0 18px 54px rgba(53,45,74,.12);z-index:2;background:rgba(255,255,255,.32)}
+  .build-card:hover::before{opacity:.52;transform:scale(1.06)}
+  .build-card:hover::after{opacity:.9;transform:scaleX(1)}
+  .build-card:hover .success-ic{transform:translateY(-6px) scale(1.06)}
+}
+.lasting-impact{margin-top:60px;text-align:center;position:relative}
+.lasting-impact .monogram-mini{width:196px;height:196px;margin:10px auto 22px;position:relative;background:none;opacity:1}
+.lasting-impact .monogram-mini::before,
+.lasting-impact .monogram-mini::after{content:"";position:absolute;inset:0;background:url("bff-mark-ink.png") center/158px 158px no-repeat;pointer-events:none}
+.lasting-impact .monogram-mini::before{opacity:.14;filter:brightness(0) saturate(1) invert(93%) sepia(7%) saturate(230%) hue-rotate(358deg) brightness(105%) contrast(92%);transform:translate(-3px,-3px)}
+.lasting-impact .monogram-mini::after{opacity:.18;filter:brightness(0) saturate(1) invert(18%) sepia(19%) saturate(1074%) hue-rotate(216deg) brightness(88%) contrast(90%);transform:translate(3px,3px);mix-blend-mode:multiply}
+.lasting-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:980px;margin:24px auto 36px;text-align:center;border:1px solid rgba(53,45,74,.16);background:rgba(255,255,255,.16)}
+.lasting-list span{position:relative;min-height:118px;padding:42px 22px 26px;color:var(--purple);font-size:17px;line-height:1.45;font-weight:600;display:grid;place-items:center;overflow:hidden;border-inline-end:1px solid rgba(53,45,74,.14);transition:transform .32s ease,background .32s ease}
+.lasting-list span:last-child{border-inline-end:none}
+.lasting-list span::before{content:"";position:absolute;inset:0;opacity:.22;z-index:-1;transition:opacity .32s ease}
+.lasting-list span:nth-child(1)::before{background:var(--sage)}
+.lasting-list span:nth-child(2)::before{background:var(--terracotta)}
+.lasting-list span:nth-child(3)::before{background:var(--mustard)}
+.lasting-list span::after{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.38}
+@media(hover:hover){
+  .lasting-list span:hover{transform:translateY(-6px);background:rgba(255,255,255,.28)}
+  .lasting-list span:hover::before{opacity:.34}
+}
+.lasting-quote{font-family:var(--serif);font-size:clamp(28px,3.2vw,48px);line-height:1.3;color:var(--purple);max-width:860px;margin:0 auto}
+@media(max-width:900px){
+  .work-intro{grid-template-columns:1fr;align-items:start}
+  .work-metrics,.strategy-grid{grid-template-columns:1fr}
+  .work-metric,.work-metric:last-child,.strategy-card,.strategy-card:last-child{border-inline-end:none;border-bottom:1px solid rgba(53,45,74,.16)}
+  .work-metric:last-child,.strategy-card:last-child{border-bottom:none}
+  .strategy-card{min-height:0}
+  .success-row{grid-template-columns:54px 54px 1fr;gap:14px}
+  .success-ic{width:48px;height:48px}
+  .build-grid{grid-template-columns:1fr}
+  .lasting-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lasting-list span:nth-child(2n){border-inline-end:none}
+  .lasting-list span{border-bottom:1px solid rgba(53,45,74,.14)}
+  .lasting-list span:nth-last-child(-n+2){border-bottom:none}
+  .build-card,.build-card:last-child{border-inline-end:none;border-bottom:1px solid rgba(53,45,74,.18)}
+  .build-card:last-child{border-bottom:none}
+}
+
+/* ---------- Impact statement ---------- */
+.impact{text-align:center;background:linear-gradient(180deg,rgba(198,142,116,.18),rgba(198,142,116,.08) 55%,rgba(243,240,232,0));padding-block:40px 62px}
+.impact .wrap{position:relative;z-index:2}
+.impact .impact-text{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.42;max-width:900px;margin:0 auto;color:var(--purple)}
+.impact .brand-line{max-width:280px;margin:40px auto 0;height:40px}
+
+/* ---------- Story ---------- */
+.story{border-top:1px solid var(--purple-15);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(183,155,103,.1),rgba(243,240,232,0) 42%)}
+.story::before{content:"";position:absolute;inset:0 0 auto auto;width:min(720px,58vw);height:100%;background:linear-gradient(90deg,rgba(53,45,74,.16),rgba(243,240,232,.62) 48%,rgba(243,240,232,.92)),url("beri-hero-wide.png") center/cover no-repeat;opacity:.42;filter:grayscale(1) sepia(.16) contrast(1.08);pointer-events:none}
+.story .monogram{width:min(520px,46vw);height:min(520px,46vw);left:-140px;bottom:-80px;opacity:.05}
+.story-grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(34px,5vw,78px);align-items:start;position:relative;z-index:2}
+.story-aside{position:sticky;top:110px}
+.story-card{border:1px solid rgba(53,45,74,.16);background:rgba(255,255,255,.32);padding:24px;backdrop-filter:blur(2px)}
+.story-aside figure{display:none;border-radius:4px 4px 4px 110px;overflow:hidden;background:var(--purple-08);aspect-ratio:4/5}
+.story-aside img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) contrast(.94)}
+.story-name{font-family:var(--serif);font-size:34px;font-weight:500;margin-top:0;line-height:1.05}
+.story-years{display:inline-flex;margin-top:10px;padding:7px 12px;border-radius:999px;background:rgba(183,155,103,.16);color:var(--mustard);font-size:13px;letter-spacing:.14em;font-weight:600}
+.story-quote{margin-top:24px;padding:22px;border-right:4px solid var(--terracotta);background:rgba(198,142,116,.12);font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.35;color:var(--purple)}
+.story-quote span{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--purple-60);margin-top:7px}
+.story-body .eyebrow{display:block;margin-bottom:16px}
+.story-body h2{font-size:clamp(40px,4.3vw,68px);line-height:1.04;margin-bottom:22px}
+.story-signature{width:min(360px,72vw);height:58px;margin:-4px 0 16px auto;transform:scaleX(-1)}
+.story-signature path{stroke:var(--terracotta);stroke-width:1.7}
+.story-body p{font-size:16.5px;line-height:1.78;color:var(--purple-75);max-width:720px;margin-bottom:18px}
+.story-body p.first{font-family:var(--serif);font-size:clamp(24px,2.1vw,34px);color:var(--purple);line-height:1.35;max-width:760px;margin-bottom:28px}
+.story-body em{font-style:italic;color:var(--purple)}
+.memory-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:32px 0 34px;border:1px solid rgba(53,45,74,.18)}
+.memory-card{min-height:136px;padding:24px 22px;border-inline-end:1px solid rgba(53,45,74,.18);background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.memory-card::before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none}
+.memory-card:last-child{border-inline-end:none}
+.memory-card .dot{width:12px;height:12px;border-radius:50%;display:block;margin-bottom:18px}
+.memory-card.sage{border-top:4px solid var(--sage)}
+.memory-card.terracotta{border-top:4px solid var(--terracotta)}
+.memory-card.mustard{border-top:4px solid var(--mustard)}
+.memory-card.sage::before{background:linear-gradient(135deg,rgba(170,177,154,.5),rgba(170,177,154,0))}
+.memory-card.terracotta::before{background:linear-gradient(135deg,rgba(198,142,116,.48),rgba(198,142,116,0))}
+.memory-card.mustard::before{background:linear-gradient(135deg,rgba(183,155,103,.5),rgba(183,155,103,0))}
+.memory-card.sage .dot{background:var(--sage)}
+.memory-card.terracotta .dot{background:var(--terracotta)}
+.memory-card.mustard .dot{background:var(--mustard)}
+.memory-card h3{font-size:24px;line-height:1.1;margin-bottom:8px}
+.memory-card p{font-size:14.5px;line-height:1.55;margin:0;color:var(--purple-75)}
+.memory-card>*{position:relative;z-index:1}
+.story-text{max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.story-step{position:relative;min-height:180px;padding:24px 24px 24px 22px;border:1px solid rgba(53,45,74,.16);background:rgba(255,255,255,.24);overflow:hidden}
+.story-step::before{content:attr(data-step);position:absolute;left:18px;top:10px;font-family:var(--serif);font-size:78px;line-height:1;color:rgba(53,45,74,.06)}
+.story-step::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;opacity:.95}
+.story-step.sage::after{background:var(--sage)}
+.story-step.terracotta::after{background:var(--terracotta)}
+.story-step.mustard::after{background:var(--mustard)}
+.story-step.purple::after{background:var(--purple)}
+.story-step h3{font-size:28px;line-height:1.08;margin-bottom:12px;position:relative;z-index:1}
+.story-step p{font-size:15.5px;line-height:1.7;margin:0;color:var(--purple-75);position:relative;z-index:1}
+.story-step.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:rgba(53,45,74,.05)}
+.story-step.wide h3{margin:0}
+.story-step.wide p{font-size:17px;color:var(--purple)}
+.legacy-panel{margin:34px 0 30px;border:1px solid rgba(53,45,74,.2);min-height:260px;background:linear-gradient(135deg,rgba(170,177,154,.18),rgba(198,142,116,.12) 48%,rgba(183,155,103,.16));overflow:hidden;box-shadow:0 18px 48px rgba(53,45,74,.08);position:relative}
+.legacy-panel::before{content:"";position:absolute;inset:auto 2% -18% auto;width:320px;height:320px;background:url("bff-mark-ink.png") center/contain no-repeat;opacity:.045;transform:rotate(-12deg);pointer-events:none}
+.legacy-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.legacy-image{display:none}
+.legacy-content{position:relative;z-index:1;padding:38px clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.legacy-content blockquote{font-family:var(--serif);font-size:clamp(25px,2.7vw,42px);line-height:1.2;color:var(--purple);font-weight:400;margin:0}
+.legacy-content blockquote span{color:var(--terracotta)}
+.legacy-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.legacy-fact{border-top:3px solid var(--sage);padding-top:10px;font-size:13.5px;line-height:1.35;color:var(--purple-75)}
+.legacy-fact strong{display:block;font-family:var(--serif);font-size:24px;color:var(--purple);line-height:1}
+.legacy-fact:nth-child(2){border-color:var(--terracotta)}
+.legacy-fact:nth-child(3){border-color:var(--mustard)}
+.story-thread{width:min(520px,78vw);height:52px;margin:26px auto 0 0}
+.story-thread path{stroke:var(--mustard);stroke-width:1.6}
+@media(max-width:820px){
+  .story-grid{grid-template-columns:1fr;gap:32px}
+  .story-aside{position:static;max-width:360px}
+  .memory-cards{grid-template-columns:1fr}
+  .memory-card,.memory-card:last-child{border-inline-end:none;border-bottom:1px solid rgba(53,45,74,.18)}
+  .memory-card:last-child{border-bottom:none}
+  .story-text{grid-template-columns:1fr}
+  .story-step.wide{grid-column:auto;display:block}
+  .story-step.wide h3{margin-bottom:10px}
+  .legacy-facts{grid-template-columns:1fr}
+}
+
+/* Memorial page, based on the fuller Barry reference layout */
+.story{padding-block:0 70px;background:var(--ivory);border-top:1px solid var(--purple-15);position:relative;overflow:hidden}
+.story::before{content:"";position:absolute;inset:120px auto auto 41%;width:min(420px,34vw);height:min(420px,34vw);background:url("bff-mark-ink.png") center/contain no-repeat;opacity:.045;filter:none;pointer-events:none}
+.story .monogram{display:none}
+.story .wrap{max-width:1180px}
+.story-grid{display:block;position:relative;z-index:2}
+.story-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,5vw,76px);align-items:center;padding-block:clamp(46px,7vw,92px) 34px;direction:ltr}
+.story-photo{margin:0;align-self:center;justify-self:center;width:min(520px,100%);overflow:visible;background:none;box-shadow:none}
+.story-photo img{display:block;width:100%;height:auto;object-fit:contain;filter:sepia(.05) contrast(.98) brightness(1.02);mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 58% 55% at 50% 50%, #000 58%, rgba(0,0,0,.75) 72%, transparent 91%);
+          mask-image:radial-gradient(ellipse 58% 55% at 50% 50%, #000 58%, rgba(0,0,0,.75) 72%, transparent 91%)}
+.story-hero-copy{text-align:right;direction:rtl}
+.story-hero-copy .eyebrow{display:block;color:var(--mustard);margin-bottom:14px}
+.story-hero-copy h2{font-size:clamp(48px,5.2vw,78px);line-height:1.02;margin-bottom:22px}
+.story-hero-copy p{font-family:var(--serif);font-size:clamp(24px,2.2vw,34px);line-height:1.48;color:var(--purple-75);max-width:560px;margin-inline-start:auto}
+.memory-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:10px 0 48px;border-bottom:1px solid rgba(53,45,74,.16);border-top:1px solid rgba(53,45,74,.12)}
+.memory-mini{min-height:130px;padding:24px 30px;display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:center;border-inline-end:1px solid rgba(53,45,74,.18)}
+.memory-mini:last-child{border-inline-end:none}
+.memory-mini .focus-ic{width:62px;height:62px}
+.memory-mini .focus-ic svg{width:32px;height:32px}
+.memory-mini h3{font-size:26px;line-height:1.05;margin-bottom:8px}
+.memory-mini p{font-size:15px;line-height:1.55;color:var(--purple-75);margin:0}
+.story-swoosh{width:100vw;margin:16px 50% 22px 0;transform:translateX(50%);height:92px}
+.story-swoosh path{stroke:var(--purple);stroke-width:2;fill:none}
+.story-quote-main{text-align:center;max-width:760px;margin:0 auto 30px;font-family:var(--serif);font-size:clamp(30px,3.4vw,48px);line-height:1.25;color:var(--purple)}
+.story-timeline{max-width:820px;margin:0 auto 52px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;text-align:center}
+.story-timeline::before{content:"";position:absolute;left:10%;right:10%;top:10px;height:1px;background:rgba(53,45,74,.24)}
+.timepoint{position:relative;padding-top:28px}
+.timepoint::before{content:"";position:absolute;top:0;left:50%;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:var(--sage)}
+.timepoint.terracotta::before{background:var(--terracotta)}
+.timepoint.mustard::before{background:var(--mustard)}
+.timepoint strong{display:block;font-family:var(--serif);font-size:34px;line-height:1;color:var(--purple);font-weight:500}
+.timepoint span{display:block;margin-top:8px;font-size:14px;color:var(--purple-60);line-height:1.4}
+.story-rows{max-width:980px;margin:0 auto;border-top:1px solid rgba(53,45,74,.18)}
+.story-row{display:flex;direction:rtl;align-items:center;gap:24px;min-height:146px;border-bottom:1px solid rgba(53,45,74,.18);padding-block:28px}
+.story-row:nth-child(even){direction:ltr}
+.story-row:nth-child(even) .row-copy{direction:rtl}
+.story-row>[aria-hidden="true"]{display:block;flex:0 0 86px}
+.row-num{flex:0 0 86px;font-family:var(--serif);font-size:58px;line-height:1;color:rgba(53,45,74,.36);font-weight:400;text-align:center}
+.row-icon{flex:0 0 76px;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ivory)}
+.row-icon svg{width:42px;height:42px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.row-icon.sage{background:var(--sage)}.row-icon.terracotta{background:var(--terracotta)}.row-icon.mustard{background:var(--mustard)}
+.row-copy{flex:1;text-align:center}
+.row-copy h3{font-size:clamp(27px,2.6vw,38px);line-height:1.08;margin-bottom:10px}
+.row-copy p{max-width:620px;margin:0 auto;font-size:15.8px;line-height:1.72;color:var(--purple-75)}
+.story-final{position:relative;text-align:center;padding:34px 0 18px}
+.story-final .brand-line{position:absolute;left:-8vw;right:auto;top:20px;width:min(520px,55vw);height:70px;transform:scaleX(-1)}
+.story-final .brand-line path{stroke:var(--purple);stroke-width:1.7}
+.story-final h3{font-size:clamp(30px,3.3vw,46px);margin-bottom:10px}
+.story-final p{max-width:720px;margin:0 auto;color:var(--purple-75);font-size:16px;line-height:1.7}
+.story-final .final-mark{width:86px;height:86px;margin:24px auto 0;background:url("bff-mark-ink.png") center/72px 72px no-repeat;opacity:.95}
+@media(max-width:900px){
+  .story-hero{grid-template-columns:1fr;padding-top:36px}
+  .story-photo{order:2}
+  .story-hero-copy{order:1;text-align:center}
+  .story-hero-copy p{margin-inline:auto}
+  .memory-strip{grid-template-columns:1fr}
+  .memory-mini,.memory-mini:last-child{border-inline-end:none;border-bottom:1px solid rgba(53,45,74,.16)}
+  .memory-mini:last-child{border-bottom:none}
+  .story-row,.story-row:nth-child(even){direction:rtl;display:grid;grid-template-columns:58px 1fr;gap:16px;min-height:0}
+  .story-row>[aria-hidden="true"]{display:none}
+  .story-row .row-icon,.story-row:nth-child(even) .row-icon{grid-column:1;grid-row:1/3;width:58px;height:58px}
+  .story-row .row-copy,.story-row:nth-child(even) .row-copy{grid-column:2;text-align:right}
+  .story-row .row-num,.story-row:nth-child(even) .row-num{grid-column:2;grid-row:1;text-align:right;font-size:40px;line-height:.8}
+  .row-copy h3{margin-top:30px}
+  .story-timeline{grid-template-columns:1fr;gap:18px}
+  .story-timeline::before{display:none}
+}
+
+/* ---------- Partners ---------- */
+.partners{border-top:1px solid var(--purple-15);overflow:hidden;background:var(--ivory);padding-block:clamp(74px,9vw,126px);position:relative}
+.partners::before{content:"";position:absolute;left:clamp(28px,6vw,96px);top:72px;width:min(300px,26vw);height:min(300px,26vw);background:url("bff-mark-ink.png") center/contain no-repeat;opacity:.055;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5));pointer-events:none}
+.partners .wrap{max-width:none;padding-inline:0;direction:ltr;position:relative;z-index:1}
+.partners-head{max-width:1240px;margin:0 auto clamp(42px,5vw,70px);padding-inline:var(--gutter);direction:rtl;text-align:right}
+.partners-head h2{font-size:clamp(44px,4.8vw,78px);line-height:1.04;margin-top:14px}
+.partners-head .lead{font-family:var(--serif);font-size:clamp(23px,2.2vw,34px);line-height:1.45;color:var(--purple-75);max-width:900px;margin-inline-start:auto}
+.partners-track{position:relative;overflow:hidden;padding-block:74px 62px}
+.partners-thread{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+.partners-thread path{fill:none;stroke:var(--purple);stroke-width:1.75}
+.partners-dot{position:absolute;top:70px;width:15px;height:15px;border-radius:50%;z-index:2}
+.partners-dot.sage{left:7%;background:var(--sage)}
+.partners-dot.terracotta{left:55%;background:var(--terracotta)}
+.partners-dot.mustard{left:86%;background:var(--mustard)}
+.logo-wall{position:relative;z-index:1;display:flex;align-items:center;width:max-content;min-width:100%;direction:ltr;margin-left:0;margin-right:auto;border:0;animation:logoRoll 42s linear infinite;will-change:transform}
+.logo-wall:hover{animation-play-state:paused}
+.logo-cell{background:transparent;aspect-ratio:auto;flex:0 0 clamp(130px,12vw,180px);height:86px;display:flex;align-items:center;justify-content:center;padding:12px 22px;border:0;transition:transform .25s,filter .25s;cursor:pointer}
+.logo-cell:hover{transform:translateY(-3px)}
+.logo-cell img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;filter:saturate(.62) contrast(.92);opacity:.82;transition:filter .3s,opacity .3s}
+.logo-cell:hover img{filter:saturate(1) contrast(1);opacity:1}
+@media(max-width:760px){
+  .partners::before{width:240px;height:260px;left:-30px;top:90px}
+  .partners-track{padding-block:46px}
+  .partners-thread{height:150px;top:18px}
+  .partners-dot{top:48px}
+  .logo-cell{flex-basis:128px;height:70px;padding:10px 18px}
+  .logo-cell img{max-height:48px}
+}
+@keyframes logoRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logo-wall{animation:none;flex-wrap:wrap;width:100%}}
+
+/* ---------- Quote / stories ---------- */
+.quote{text-align:center;border-top:1px solid var(--purple-15);background:linear-gradient(180deg,rgba(170,177,154,.2),rgba(170,177,154,.08) 62%,rgba(243,240,232,0))}
+.quote-mark{font-family:var(--serif);font-size:90px;line-height:.5;color:var(--purple-35);height:44px;display:block}
+.quote blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,38px);line-height:1.4;max-width:800px;margin:22px auto 0;color:var(--purple);font-weight:400}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--purple-60);margin-top:24px;letter-spacing:.04em}
+.quote .brand-line{max-width:220px;margin:30px auto 0;height:34px}
+
+/* ---------- Footer ---------- */
+.ftr{background:var(--purple);color:var(--ivory);padding-block:clamp(56px,7vw,88px);position:relative;overflow:hidden}
+.ftr .monogram{width:210px;height:210px;left:54px;bottom:52px;opacity:.05;
+  background-image:url("bff-mark-ink.png");filter:brightness(0) invert(1)}
+.ftr-in{max-width:1240px;margin:0 auto;padding-inline:var(--gutter);position:relative;z-index:2;
+  display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.ftr-brand .fb-name{font-family:var(--serif);font-size:22px;font-weight:600}
+.ftr-brand .fb-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,240,232,.5);margin-top:5px}
+.ftr-brand .fb-tag{margin-top:16px;font-size:14px;color:rgba(243,240,232,.75);max-width:300px;line-height:1.6}
+.ftr-col h4{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,240,232,.5);font-weight:600;margin-bottom:14px}
+.ftr-col a,.ftr-col p{display:block;font-size:15px;color:rgba(243,240,232,.85);margin-bottom:9px;transition:color .2s}
+.ftr-col a:hover{color:var(--ivory)}
+.ftr-bottom{max-width:1240px;margin:40px auto 0;padding:22px var(--gutter) 0;border-top:1px solid rgba(243,240,232,.15);
+  position:relative;z-index:2;font-size:13px;color:rgba(243,240,232,.55);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* ---------- Login modal ---------- */
+.overlay{position:fixed;inset:0;z-index:1000;background:var(--purple-75);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:22px}
+.overlay.open{display:flex}
+.login{background:var(--ivory);border-radius:4px;padding:40px 34px 34px;max-width:400px;width:100%;position:relative;text-align:center;border:1px solid var(--purple-15)}
+.login.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lg-close{position:absolute;top:14px;left:16px;background:none;border:none;font-size:26px;color:var(--purple-35);cursor:pointer;line-height:1}
+.lg-logo{width:64px;height:64px;margin:0 auto 16px}
+.login h2{font-size:24px;font-weight:600;margin-bottom:8px}
+.lg-hint{font-size:13.5px;color:var(--purple-60);line-height:1.6;margin-bottom:24px}
+.lg-field{text-align:right;margin-bottom:18px}
+.lg-field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--purple)}
+.lg-field input{width:100%;padding:13px 15px;border:1px solid var(--purple-35);border-radius:2px;background:#fff;
+  font-family:var(--sans);font-size:16px;color:var(--purple);text-align:center;letter-spacing:3px}
+.lg-field input:focus{outline:none;border-color:var(--purple)}
+.lg-btn{width:100%;padding:15px;background:var(--purple);color:var(--ivory);border:1px solid var(--purple);border-radius:2px;
+  font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:background .3s,color .3s}
+.lg-btn:hover{background:var(--ivory);color:var(--purple)}
+.lg-btn:disabled{opacity:.6;cursor:wait}
+.lg-err{margin-top:14px;font-size:13.5px;color:var(--terracotta);min-height:18px;opacity:0;transition:opacity .2s}
+.lg-err.show{opacity:1}
+
+/* ---------- Mobile polish pass ---------- */
+@media(max-width:760px){
+  :root{--gutter:clamp(18px,5.8vw,26px)}
+  section{padding-block:58px;scroll-margin-top:74px}
+  .intro-loader{animation:introGone .65s 2.95s ease forwards}
+  .intro-inner{gap:12px;padding:24px}
+  .intro-stage{width:min(76vw,300px)}
+  .intro-logo{animation-duration:1.2s}
+  .intro-draw{stroke-width:88;animation-duration:1.2s}
+  .intro-tag{font-size:clamp(23px,7vw,32px);animation-delay:1.35s;color:var(--purple)}
+  .hdr{border-bottom:1px solid rgba(170,177,154,.55)}
+  .hdr-in{min-height:46px;padding:4px var(--gutter);justify-content:space-between;gap:8px}
+  .brand-logo{width:clamp(64px,19vw,76px)}
+  .lang-toggle{padding:4px 7px;font-size:10.5px;gap:4px}
+  .burger{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(53,45,74,.15);background:rgba(255,255,255,.2)}
+  .burger svg{width:21px;height:21px}
+  .nav{inset:52px 0 auto 0;padding:10px var(--gutter) 20px}
+  .nav a{font-size:16px;padding:11px 4px;text-align:right}
+
+  .hero-copy{padding:26px var(--gutter) 34px;text-align:center}
+  .hero h1{font-size:clamp(34px,10.5vw,46px);line-height:1.06}
+  .hero .lead{font-size:clamp(15px,4.2vw,17px);line-height:1.5;margin:16px auto 0;text-align:center}
+  .hero-cta{margin-top:20px}
+  .hero-cta .btn{width:auto;justify-content:center;padding:12px 18px;font-size:13px}
+  .hero-media figure{margin-inline:0;border-radius:0;aspect-ratio:auto}
+  .hero-media img{object-position:right top;filter:grayscale(1) sepia(.08) contrast(.95) brightness(1.05)}
+  .hero-media figcaption{right:12px;bottom:12px;font-size:10.5px;padding:5px 8px}
+
+  .focus{padding-block:0}
+  .focus .wrap{padding-inline:0}
+  .focus-grid{border-inline:0}
+  .focus-item,.focus-item:not(:last-child){min-height:0;padding:22px var(--gutter);gap:16px}
+  .focus-ic{width:58px;height:58px}
+  .focus-ic svg{width:31px;height:31px}
+  .focus-item h3{font-size:23px}
+  .focus-item p{font-size:14.5px;max-width:none}
+  .focus-item .tlink{width:34px;height:34px}
+  .focus-item .tlink svg{width:28px;height:28px}
+
+  .work-detail{padding-block:56px;background:linear-gradient(180deg,rgba(243,240,232,.95),rgba(236,235,225,.9))}
+  .work-detail::before{width:210px;height:210px;left:-66px;top:18px;opacity:.03}
+  .work-intro{gap:16px;margin-bottom:30px;text-align:center}
+  .work-intro h2{font-size:clamp(36px,10.5vw,48px);line-height:1.08}
+  .work-intro .lead{font-size:16px;line-height:1.65;margin:0 auto}
+  .work-swoosh{height:58px;margin-bottom:22px}
+  .work-metric{min-height:112px;padding:22px 18px}
+  .work-metric strong{font-size:42px}
+  .success-flow{margin-top:42px}
+  .success-flow h3,.build-title,.lasting-title{font-size:clamp(28px,8vw,38px);margin-bottom:20px}
+  .success-row{grid-template-columns:46px 1fr;gap:12px;padding-block:20px;align-items:start}
+  .success-row .success-ic{grid-column:1;grid-row:2;width:42px;height:42px}
+  .success-num{grid-column:1;grid-row:1;font-size:32px;line-height:1}
+  .success-copy{grid-column:2;grid-row:1/3;text-align:right}
+  .success-copy h4{font-size:20px;line-height:1.15}
+  .success-copy p{font-size:14.5px;line-height:1.65;color:rgba(53,45,74,.72)}
+  .build-title{margin-top:44px}
+  .build-card{min-height:0;padding:28px 22px}
+  .build-card h4{color:var(--purple)}
+  .build-card p{color:rgba(53,45,74,.72)}
+  .lasting-impact{margin-top:46px}
+  .lasting-impact .monogram-mini{width:150px;height:150px;margin-bottom:14px}
+  .lasting-impact .monogram-mini::before,
+  .lasting-impact .monogram-mini::after{background-size:122px 122px}
+  .lasting-list{grid-template-columns:1fr;gap:12px;max-width:420px;margin:18px auto 28px;border:0;background:transparent}
+  .lasting-list span,.lasting-list span:nth-child(2n){
+    min-height:76px;padding:20px 52px 20px 20px;border:1px solid rgba(53,45,74,.12);border-bottom:1px solid rgba(53,45,74,.12);
+    background:rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(53,45,74,.055);text-align:right;justify-items:end;border-radius:3px;
+  }
+  .lasting-list span::before{opacity:.16;inset:0 auto 0 0;width:7px}
+  .lasting-list span::after{top:50%;left:auto;right:24px;transform:translateY(-50%);width:11px;height:11px;opacity:.56}
+  .lasting-list span:last-child{border-bottom:1px solid rgba(53,45,74,.12)}
+  .lasting-quote{font-size:clamp(26px,7.8vw,36px);line-height:1.28}
+
+  .impact{padding-block:42px 50px}
+  .impact .impact-text{font-size:clamp(25px,7.4vw,34px);line-height:1.36}
+
+  .story{padding-block:0 54px}
+  .story::before{width:280px;height:280px;inset:110px auto auto -92px;opacity:.035}
+  .story-hero{gap:18px;padding-block:36px 20px}
+  .story-photo{width:min(82vw,330px)}
+  .story-hero-copy h2{font-size:clamp(38px,10vw,52px)}
+  .story-hero-copy p{font-size:clamp(21px,6vw,27px);line-height:1.45;color:rgba(53,45,74,.82)}
+  .memory-strip{margin:12px 0 34px}
+  .memory-mini{grid-template-columns:54px 1fr;gap:14px;min-height:0;padding:18px}
+  .memory-mini .focus-ic{width:52px;height:52px}
+  .memory-mini .focus-ic svg{width:28px;height:28px}
+  .memory-mini h3{font-size:22px}
+  .memory-mini p{font-size:14px}
+  .story-swoosh{height:54px;margin-top:2px;margin-bottom:14px}
+  .story-quote-main{font-size:clamp(26px,7.6vw,36px);line-height:1.25;margin-bottom:22px}
+  .timepoint{padding-top:22px}
+  .timepoint strong{font-size:30px}
+  .timepoint span{font-size:13.5px}
+  .story-timeline{margin-bottom:36px}
+  .story-rows{border-top-color:rgba(53,45,74,.14)}
+  .story-row,.story-row:nth-child(even){grid-template-columns:48px 1fr;gap:12px;padding-block:22px}
+  .story-row .row-icon,.story-row:nth-child(even) .row-icon{width:48px;height:48px}
+  .row-icon svg{width:28px;height:28px}
+  .story-row .row-num,.story-row:nth-child(even) .row-num{font-size:30px}
+  .row-copy h3{font-size:clamp(24px,7vw,31px);margin-top:24px}
+  .row-copy p{font-size:14.5px;line-height:1.65;color:rgba(53,45,74,.72)}
+  .story-final{padding-top:28px}
+  .story-final .brand-line{display:none}
+  .story-final p{font-size:14.5px}
+  .story-final .final-mark{width:70px;height:70px;background-size:58px 58px}
+
+  .partners{padding-block:50px 52px}
+  .partners::before{width:190px;height:190px;top:42px;left:-70px}
+  .partners-head{text-align:center;margin-bottom:24px}
+  .partners-head h2{font-size:clamp(34px,9vw,46px)}
+  .partners-head .lead{font-size:clamp(20px,5.8vw,27px);line-height:1.42;margin-inline:auto;color:rgba(53,45,74,.8)}
+  .partners-track{padding-block:28px 28px}
+  .partners-thread{height:104px;top:6px}
+  .partners-thread path{stroke-width:1.35}
+  .partners-dot{width:11px;height:11px;top:32px}
+  .logo-wall{animation-duration:34s}
+  .logo-cell{flex-basis:112px;height:60px;padding:8px 14px}
+  .logo-cell img{max-height:40px;opacity:.9}
+
+  .quote{padding-block:54px;background:linear-gradient(180deg,rgba(170,177,154,.24),rgba(170,177,154,.08))}
+  .quote-mark{font-size:70px;height:34px}
+  .quote blockquote{font-size:clamp(23px,6.5vw,31px);line-height:1.35}
+
+  .ftr{padding-block:48px 38px}
+  .ftr .monogram{width:150px;height:150px;left:-36px;bottom:18px}
+  .ftr-in{display:grid;grid-template-columns:1fr;gap:26px;text-align:right}
+  .ftr-brand .fb-name{font-size:24px}
+  .ftr-brand .fb-sub{font-size:10px;letter-spacing:.12em}
+  .ftr-col a,.ftr-col p{font-size:16px;margin-bottom:10px}
+  .ftr-bottom{display:grid;grid-template-columns:1fr;gap:8px;margin-top:28px;text-align:right}
+  .login{padding:34px 24px 28px}
+}
+
+@media(max-width:390px){
+  .brand-logo{width:68px}
+  .hero-media{height:225px}
+  .hero h1{font-size:34px}
+  .hero-copy{padding-top:24px}
+  .focus-item{gap:12px}
+  .focus-ic{width:52px;height:52px}
+  .story-row,.story-row:nth-child(even){grid-template-columns:42px 1fr}
+  .row-copy h3{font-size:23px}
+}
+
+/* ---------- fade-up on scroll ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .fu{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .fu.in{opacity:1;transform:none}
+}
+</style>
+<style id="sig-layer">
+:root{--sig-swash-terra:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 70%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M309.9 29.5 L305.8 30.1 L300.6 31.0 L294.6 32.1 L287.8 33.3 L280.4 34.6 L272.6 35.9 L264.4 37.2 L256.2 38.4 L247.9 39.5 L239.8 40.4 L231.6 41.1 L223.0 41.9 L214.1 42.6 L204.9 43.1 L195.6 43.6 L186.2 44.1 L176.9 44.4 L167.7 44.6 L158.7 44.7 L150.0 44.7 L141.5 44.6 L132.8 44.4 L124.2 44.0 L115.6 43.5 L107.2 42.9 L99.0 42.2 L91.1 41.5 L83.6 40.7 L76.6 39.9 L70.1 39.2 L64.1 38.4 L58.5 37.4 L53.2 36.4 L48.3 35.4 L43.8 34.3 L39.6 33.2 L35.8 32.0 L32.4 30.8 L29.3 29.6 L26.7 28.4 L24.7 27.0 L23.2 25.6 L22.3 24.2 L21.8 23.0 L21.7 22.0 L21.7 21.3 L21.9 20.8 L22.0 20.4 L22.0 20.1 L21.8 20.0 L21.5 19.7 L21.8 18.9 L22.7 17.9 L24.1 16.9 L25.7 15.9 L27.4 15.1 L29.2 14.3 L30.9 13.7 L32.4 13.1 L33.8 13.0 L35.0 13.9 L36.3 14.9 L37.6 16.0 L38.9 17.2 L40.1 18.5 L41.0 19.9 L41.6 21.2 L41.8 22.4 L41.7 23.1 L41.5 23.5 L41.4 24.2 L40.9 25.6 L40.1 27.3 L38.8 29.3 L37.3 31.3 L35.5 33.4 L33.6 35.5 L31.6 37.6 L29.6 39.5 L27.9 41.4 L26.1 43.3 L23.9 45.2 L21.5 47.1 L18.8 48.9 L16.2 50.7 L13.5 52.3 L11.1 53.8 L8.9 55.2 L7.0 56.4 L5.6 57.3 L6.4 58.7 L7.9 58.0 L9.9 57.2 L12.3 56.2 L15.0 55.1 L17.8 53.8 L20.8 52.5 L23.8 51.1 L26.7 49.6 L29.6 48.1 L32.1 46.6 L34.5 44.9 L36.7 42.9 L38.9 40.8 L41.1 38.7 L43.2 36.4 L45.2 34.2 L47.0 31.9 L48.5 29.6 L49.7 27.2 L50.5 24.5 L50.2 21.7 L49.1 19.2 L47.5 17.3 L45.8 15.6 L43.9 14.2 L41.9 13.1 L39.9 12.1 L37.9 11.4 L36.0 11.0 L34.2 11.0 L32.5 10.6 L30.5 10.2 L28.3 10.2 L26.1 10.6 L23.8 11.1 L21.7 11.7 L19.6 12.5 L17.7 13.4 L15.8 14.5 L14.2 16.0 L13.3 17.9 L13.0 19.7 L13.1 21.7 L13.7 23.6 L14.8 25.5 L16.3 27.1 L18.1 28.5 L20.2 29.7 L22.6 30.7 L25.3 31.6 L28.2 32.6 L31.5 33.6 L35.0 34.6 L39.0 35.5 L43.2 36.5 L47.9 37.4 L52.8 38.3 L58.2 39.2 L63.9 40.0 L69.9 40.8 L76.4 41.7 L83.4 42.5 L90.9 43.3 L98.8 44.1 L107.0 44.9 L115.5 45.6 L124.1 46.2 L132.7 46.7 L141.4 47.0 L150.0 47.3 L158.7 47.4 L167.7 47.3 L176.9 47.2 L186.3 46.9 L195.7 46.6 L205.0 46.2 L214.3 45.7 L223.2 45.1 L231.9 44.4 L240.2 43.6 L248.3 42.6 L256.6 41.4 L264.9 40.0 L273.0 38.5 L280.8 36.9 L288.2 35.4 L295.0 33.9 L301.0 32.5 L306.0 31.4 L310.1 30.5Z%22 fill=%22%23C68E74%22/%3E%3C/svg%3E");--sig-swash-ivory:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 70%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M309.9 29.5 L305.8 30.1 L300.6 31.0 L294.6 32.1 L287.8 33.3 L280.4 34.6 L272.6 35.9 L264.4 37.2 L256.2 38.4 L247.9 39.5 L239.8 40.4 L231.6 41.1 L223.0 41.9 L214.1 42.6 L204.9 43.1 L195.6 43.6 L186.2 44.1 L176.9 44.4 L167.7 44.6 L158.7 44.7 L150.0 44.7 L141.5 44.6 L132.8 44.4 L124.2 44.0 L115.6 43.5 L107.2 42.9 L99.0 42.2 L91.1 41.5 L83.6 40.7 L76.6 39.9 L70.1 39.2 L64.1 38.4 L58.5 37.4 L53.2 36.4 L48.3 35.4 L43.8 34.3 L39.6 33.2 L35.8 32.0 L32.4 30.8 L29.3 29.6 L26.7 28.4 L24.7 27.0 L23.2 25.6 L22.3 24.2 L21.8 23.0 L21.7 22.0 L21.7 21.3 L21.9 20.8 L22.0 20.4 L22.0 20.1 L21.8 20.0 L21.5 19.7 L21.8 18.9 L22.7 17.9 L24.1 16.9 L25.7 15.9 L27.4 15.1 L29.2 14.3 L30.9 13.7 L32.4 13.1 L33.8 13.0 L35.0 13.9 L36.3 14.9 L37.6 16.0 L38.9 17.2 L40.1 18.5 L41.0 19.9 L41.6 21.2 L41.8 22.4 L41.7 23.1 L41.5 23.5 L41.4 24.2 L40.9 25.6 L40.1 27.3 L38.8 29.3 L37.3 31.3 L35.5 33.4 L33.6 35.5 L31.6 37.6 L29.6 39.5 L27.9 41.4 L26.1 43.3 L23.9 45.2 L21.5 47.1 L18.8 48.9 L16.2 50.7 L13.5 52.3 L11.1 53.8 L8.9 55.2 L7.0 56.4 L5.6 57.3 L6.4 58.7 L7.9 58.0 L9.9 57.2 L12.3 56.2 L15.0 55.1 L17.8 53.8 L20.8 52.5 L23.8 51.1 L26.7 49.6 L29.6 48.1 L32.1 46.6 L34.5 44.9 L36.7 42.9 L38.9 40.8 L41.1 38.7 L43.2 36.4 L45.2 34.2 L47.0 31.9 L48.5 29.6 L49.7 27.2 L50.5 24.5 L50.2 21.7 L49.1 19.2 L47.5 17.3 L45.8 15.6 L43.9 14.2 L41.9 13.1 L39.9 12.1 L37.9 11.4 L36.0 11.0 L34.2 11.0 L32.5 10.6 L30.5 10.2 L28.3 10.2 L26.1 10.6 L23.8 11.1 L21.7 11.7 L19.6 12.5 L17.7 13.4 L15.8 14.5 L14.2 16.0 L13.3 17.9 L13.0 19.7 L13.1 21.7 L13.7 23.6 L14.8 25.5 L16.3 27.1 L18.1 28.5 L20.2 29.7 L22.6 30.7 L25.3 31.6 L28.2 32.6 L31.5 33.6 L35.0 34.6 L39.0 35.5 L43.2 36.5 L47.9 37.4 L52.8 38.3 L58.2 39.2 L63.9 40.0 L69.9 40.8 L76.4 41.7 L83.4 42.5 L90.9 43.3 L98.8 44.1 L107.0 44.9 L115.5 45.6 L124.1 46.2 L132.7 46.7 L141.4 47.0 L150.0 47.3 L158.7 47.4 L167.7 47.3 L176.9 47.2 L186.3 46.9 L195.7 46.6 L205.0 46.2 L214.3 45.7 L223.2 45.1 L231.9 44.4 L240.2 43.6 L248.3 42.6 L256.6 41.4 L264.9 40.0 L273.0 38.5 L280.8 36.9 L288.2 35.4 L295.0 33.9 L301.0 32.5 L306.0 31.4 L310.1 30.5Z%22 fill=%22%23F3F0E8%22/%3E%3C/svg%3E");--sig-tick-gold:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 50%22%3E%3Cpath d=%22M134.0 29.8 L131.9 29.7 L129.1 29.4 L125.8 29.1 L122.0 28.8 L118.0 28.5 L114.0 28.2 L110.0 27.9 L106.2 27.7 L102.8 27.6 L100.0 27.5 L97.6 27.6 L95.4 27.8 L93.4 28.2 L91.6 28.6 L90.0 29.0 L88.6 29.5 L87.2 30.0 L86.0 30.4 L84.9 30.8 L83.8 31.1 L82.8 31.3 L82.0 31.4 L81.3 31.6 L80.7 31.6 L80.2 31.7 L79.6 31.7 L79.1 31.6 L78.4 31.5 L77.7 31.4 L76.8 31.3 L75.9 31.2 L74.8 31.1 L73.6 31.1 L72.4 31.0 L71.2 30.9 L70.0 30.9 L68.7 30.8 L67.5 30.7 L66.4 30.5 L65.3 30.2 L64.3 30.0 L63.3 29.7 L62.3 29.4 L61.3 29.1 L60.4 28.8 L59.5 28.4 L58.6 28.1 L57.8 27.7 L57.0 27.3 L56.3 26.9 L55.6 26.5 L55.0 26.1 L54.4 25.7 L53.8 25.3 L53.3 24.8 L52.9 24.4 L52.5 23.9 L52.1 23.5 L51.8 23.1 L51.6 22.7 L51.4 22.4 L51.3 22.0 L51.3 21.7 L51.2 21.5 L51.2 21.2 L51.2 21.0 L51.3 20.8 L51.3 20.6 L51.3 20.4 L51.3 20.4 L51.3 20.3 L51.3 20.2 L51.3 20.1 L51.3 19.9 L51.4 19.7 L51.5 19.5 L51.6 19.2 L51.8 19.0 L52.0 18.7 L52.2 18.5 L52.4 18.2 L52.7 18.0 L53.0 17.8 L53.4 17.6 L53.8 17.4 L54.2 17.2 L54.7 17.1 L55.1 17.0 L55.6 16.8 L56.0 16.7 L56.4 16.7 L56.9 16.6 L57.4 16.6 L57.8 16.7 L58.3 16.9 L58.7 17.1 L59.1 17.3 L59.5 17.6 L59.8 17.8 L60.0 18.1 L60.2 18.4 L60.5 18.6 L60.6 18.9 L60.8 19.2 L60.9 19.5 L61.0 19.7 L61.0 20.0 L60.9 20.1 L60.9 20.3 L60.8 20.3 L60.7 20.4 L60.7 20.6 L60.7 20.8 L60.7 21.0 L60.6 21.2 L60.6 21.4 L60.5 21.6 L60.4 21.9 L60.3 22.2 L60.2 22.5 L59.9 22.9 L59.6 23.2 L59.3 23.6 L58.9 24.1 L58.4 24.5 L57.9 24.9 L57.4 25.3 L56.8 25.7 L56.2 26.1 L55.5 26.5 L54.8 26.9 L54.0 27.2 L53.2 27.6 L52.3 27.9 L51.4 28.3 L50.5 28.6 L49.5 28.9 L48.6 29.2 L47.6 29.5 L46.6 29.7 L45.5 30.0 L44.4 30.2 L43.3 30.4 L42.1 30.6 L40.9 30.8 L39.7 30.9 L38.5 31.0 L37.4 31.1 L36.2 31.2 L35.2 31.3 L34.2 31.4 L33.4 31.5 L32.6 31.5 L31.9 31.5 L31.1 31.5 L30.4 31.4 L29.5 31.4 L28.5 31.4 L27.3 31.4 L26.0 31.5 L24.3 31.6 L22.3 31.8 L20.1 32.1 L17.8 32.3 L15.4 32.6 L13.0 32.9 L10.8 33.1 L8.9 33.4 L7.2 33.6 L6.0 33.7 L6.0 34.3 L7.3 34.2 L8.9 34.0 L10.9 33.8 L13.1 33.6 L15.5 33.4 L17.9 33.2 L20.2 33.0 L22.4 32.8 L24.4 32.6 L26.0 32.5 L27.4 32.4 L28.5 32.4 L29.5 32.4 L30.3 32.4 L31.1 32.4 L31.8 32.5 L32.6 32.5 L33.4 32.6 L34.2 32.7 L35.2 32.7 L36.3 32.7 L37.4 32.6 L38.6 32.6 L39.8 32.6 L41.1 32.5 L42.3 32.5 L43.5 32.4 L44.7 32.3 L45.9 32.2 L47.0 32.1 L48.1 31.9 L49.2 31.7 L50.2 31.5 L51.3 31.3 L52.3 31.0 L53.3 30.7 L54.2 30.4 L55.2 30.1 L56.1 29.8 L56.9 29.5 L57.7 29.1 L58.5 28.8 L59.3 28.4 L60.0 28.0 L60.7 27.6 L61.3 27.2 L61.9 26.7 L62.5 26.3 L63.0 25.8 L63.5 25.4 L64.0 24.9 L64.5 24.3 L64.8 23.8 L65.1 23.2 L65.4 22.6 L65.6 21.9 L65.7 21.3 L65.7 20.7 L65.6 20.1 L65.5 19.5 L65.3 18.9 L64.9 18.3 L64.5 17.8 L64.1 17.4 L63.7 17.0 L63.2 16.7 L62.7 16.4 L62.3 16.2 L61.8 16.0 L61.3 15.8 L60.8 15.7 L60.2 15.6 L59.7 15.5 L59.2 15.5 L58.6 15.4 L58.1 15.4 L57.5 15.4 L57.0 15.2 L56.5 15.1 L56.0 15.0 L55.5 14.9 L54.9 14.9 L54.4 14.9 L53.8 14.9 L53.3 14.9 L52.7 15.0 L52.1 15.1 L51.6 15.2 L51.0 15.3 L50.5 15.4 L50.0 15.6 L49.5 15.9 L49.0 16.1 L48.5 16.4 L48.1 16.8 L47.7 17.2 L47.2 17.7 L46.9 18.2 L46.6 18.8 L46.4 19.5 L46.3 20.1 L46.3 20.7 L46.4 21.3 L46.6 21.9 L46.8 22.5 L47.0 23.1 L47.4 23.7 L47.8 24.2 L48.2 24.7 L48.7 25.1 L49.2 25.6 L49.8 26.0 L50.3 26.4 L50.9 26.8 L51.6 27.2 L52.3 27.6 L53.0 28.0 L53.7 28.4 L54.5 28.7 L55.3 29.0 L56.1 29.3 L57.0 29.6 L57.9 29.9 L58.9 30.2 L59.9 30.5 L60.9 30.8 L61.9 31.0 L62.9 31.2 L64.0 31.4 L65.1 31.6 L66.2 31.7 L67.4 31.9 L68.6 32.1 L69.8 32.2 L71.1 32.4 L72.3 32.5 L73.5 32.6 L74.7 32.6 L75.8 32.7 L76.8 32.7 L77.6 32.7 L78.3 32.8 L78.9 32.8 L79.5 32.9 L80.1 33.0 L80.7 33.1 L81.4 33.1 L82.1 33.1 L83.1 33.0 L84.2 32.9 L85.4 32.7 L86.7 32.3 L87.9 31.8 L89.2 31.3 L90.6 30.7 L92.1 30.2 L93.8 29.6 L95.6 29.1 L97.7 28.7 L100.0 28.5 L102.8 28.4 L106.2 28.4 L109.9 28.5 L113.9 28.8 L118.0 29.0 L122.0 29.3 L125.7 29.6 L129.1 29.8 L131.9 30.1 L134.0 30.2Z%22 fill=%22%23B79B67%22/%3E%3C/svg%3E")}
+/* ===== Signature layer (design v2, 22.12.2026) =====
+   Built from the logo's B signature. Palette locked to the 5 brand colours
+   (#352D4A #F3F0E8 #AAB19A #C68E74 #B79B67); lighter tones only as transparency. */
+
+/* calligraphic pen strokes that write themselves */
+.sig-pen{display:block;width:100%;height:auto;overflow:visible}
+.sig-pen .ink{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.05,.3,1)}
+.sig-pen.on .ink{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.sig-pen .ink{transition:none;stroke-dashoffset:0}}
+
+/* old hand-drawn lines and grey watermarks give way to the pen */
+.brand-line,.work-swoosh,.story-swoosh,.partners-thread{display:none!important}
+.monogram{display:none!important}
+.work-detail::before,.legacy-panel::before,.story::before,.partners::before{display:none!important}
+
+/* hero: straight edges, colour photo, the B writes itself over the faded side */
+.hero-copy::after{display:none}
+.hero-media figure{border-radius:0}
+.hero-media img{filter:none!important}
+.sig-heroB{position:absolute;z-index:3;left:-1%;top:9%;height:74%;width:auto;aspect-ratio:775/845;pointer-events:none}
+.hero h1 .accent{font-style:normal;position:relative;display:inline-block}
+.hero h1 .accent::after{content:"";position:absolute;inset-inline:0;bottom:-.2em;height:.34em;background:var(--sig-swash-terra) center/100% 100% no-repeat}
+html[dir=ltr] .hero h1 .accent::after{transform:scaleX(-1)}
+
+/* eyebrows: a small gold loop from the signature */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--purple)}
+.eyebrow::before{content:"";width:60px;height:22px;flex:none;background:var(--sig-tick-gold) center/contain no-repeat}
+
+/* impact numbers on the sage field, each with an ivory pen swash */
+.work-metrics{background:var(--sage);border:0}
+.work-metric{border-color:rgba(53,45,74,.14)!important;min-height:170px}
+.work-metric strong{font-size:clamp(46px,5vw,78px)}
+.work-metric strong::after,.work-metric.terracotta strong::after,.work-metric.mustard strong::after{width:150px;height:32px;border-radius:0;margin-top:8px;opacity:1;background:var(--sig-swash-ivory) center/contain no-repeat}
+.work-metric span{color:var(--purple)}
+
+/* the one-line statement becomes the plum band */
+.impact{background:var(--purple);padding-block:clamp(70px,9vw,120px);position:relative;overflow:hidden}
+.impact .impact-text{color:var(--ivory)}
+.impact .sig-swash{max-width:260px;margin:34px auto 0}
+.sig-impactB{position:absolute;left:4%;top:50%;transform:translateY(-50%);width:min(210px,16vw);z-index:1}
+@media (max-width:1150px){.sig-impactB{display:none}}
+
+/* "impact that lasts": the B writes itself instead of the grey monogram */
+.lasting-impact .monogram-mini::before,.lasting-impact .monogram-mini::after{display:none}
+.lasting-impact .monogram-mini .sig-pen{width:150px;margin:0 auto}
+
+/* Beri's life line: one thread with three loops instead of dots */
+.story-timeline::before,.timepoint::before{display:none}
+.timepoint{padding-top:4px}
+.sig-thread{max-width:820px;margin:0 auto 6px}
+.story-final .sig-divider{max-width:520px;margin:0 auto 26px}
+.quote .sig-swash{max-width:220px;margin:30px auto 0}
+
+/* section divider */
+.sig-divider{max-width:1100px;margin:0 auto clamp(24px,4vw,44px)}
+
+/* partners in their own colours */
+.logo-cell img{filter:none!important;opacity:1!important}
+
+@media (max-width:760px){
+  .sig-heroB{left:4%;top:8%;height:80%}
+  .work-metric{min-height:130px}
+  .eyebrow::before{width:46px}
+}
+
+/* fixes found while building v2 */
+.work-metric strong{direction:ltr;unicode-bidi:isolate}
+@media (max-width:760px){html[dir=rtl] .hero-copy{direction:rtl}}
+
+</style>
+</head>
+<body class="loading">
+<div class="intro-loader" id="introLoader" aria-label="טעינת האתר">
+  <div class="intro-inner">
+    <div class="intro-stage">
+      <div class="intro-logo">
+        <img data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+      </div>
+    </div>
+    <div class="intro-tag">מצמיחים <span>השפעה</span> לדורות</div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳ — לעמוד הבית">
+      <img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+    </a>
+    <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
+    <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">HE <span>|</span> EN</button>
+    <button class="burger" aria-label="פתיחת תפריט" aria-expanded="false" onclick="toggleNav(this)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="ניווט ראשי">
+      <a href="#story" onclick="closeNav()">אודות</a>
+      <a href="#impact" onclick="closeNav()">האימפקט שלנו</a>
+      <a href="#partners" onclick="closeNav()">שותפים</a>
+    </nav>
+  </div>
+  <svg class="hdr-thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M68,60 C104,72 156,88 244,82 C334,76 386,52 432,36 C488,16 542,20 548,48 C556,84 470,94 384,92 C276,90 160,78 0,80 M384,80 C560,80 722,78 852,82 C966,86 1010,98 1080,80 C1106,72 1116,54 1102,46 C1084,34 1062,58 1082,75 C1108,98 1214,78 1440,82"/>
+  </svg>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-copy fu">
+      <h1>בונים הזדמנות.<br><span class="accent">מצמיחים שינוי</span> שנשאר.</h1>
+      <p class="lead">שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#impact">האימפקט שלנו
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-media fu">
+      <figure>
+        <img data-slot="heroPhoto" src="beri-cover-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+      </figure>
+      <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
+    </div>
+  </div>
+  <svg class="brand-line" style="--len:1500;margin-top:-30px;height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,64 C260,26 420,104 660,66 C860,34 980,6 1140,44 C1250,70 1300,110 1440,72"/>
+  </svg>
+</header>
+
+<!-- ===================== FOCUS AREAS ===================== -->
+<section class="focus" id="work">
+  <div class="wrap">
+    <div class="focus-head fu">
+      <span class="eyebrow">הפעילות שלנו</span>
+      <h2>שותפות לטווח ארוך.<br>שינוי משמעותי.</h2>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-item fu">
+        <span class="focus-ic sage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20c-4-1-7-4-7-9a5 5 0 0 1 7-4"/><path d="M11 20c0-6 2-10 8-12"/><path d="M11 20v-6"/></svg>
+        </span>
+        <div class="focus-copy">
+          <h3>הגישה שלנו</h3>
+          <p>רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.</p>
+        </div>
+        <a class="tlink" href="#story">קראו עוד
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+      <div class="focus-item fu">
+        <span class="focus-ic terracotta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </span>
+        <div class="focus-copy">
+          <h3>המיקוד שלנו</h3>
+          <p>חינוך. הזדמנות. רווחה. השקעה באנשים ובקהילות.</p>
+        </div>
+        <a class="tlink" href="#impact">קראו עוד
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+      <div class="focus-item fu">
+        <span class="focus-ic mustard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-4-6-9a4 4 0 0 1 6-3 4 4 0 0 1 6 3c0 5-6 9-6 9Z"/><path d="M12 9v4"/></svg>
+        </span>
+        <div class="focus-copy">
+          <h3>השותפים שלנו</h3>
+          <p>לצד עמותות ואנשים שפועלים קרוב לשטח.</p>
+        </div>
+        <a class="tlink" href="#partners">לשותפים שלנו
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORK DETAIL / IMPACT ===================== -->
+<section class="work-detail" id="impact">
+  <div class="wrap">
+    <div class="work-intro fu">
+      <div>
+        <span class="eyebrow">האימפקט שלנו</span>
+        <h2>מצמיחים השפעה לדורות</h2>
+      </div>
+      <p class="lead">אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן — דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.</p>
+    </div>
+
+    <svg class="work-swoosh" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,58 C220,34 360,70 560,48 C670,36 710,16 728,44 C750,80 680,82 684,48 C690,16 760,42 920,46 C1110,52 1260,48 1440,40"/>
+    </svg>
+
+    <div class="work-metrics fu">
+      <div class="work-metric terracotta">
+        <strong>100+</strong>
+        <span>ארגונים חזקים ומקצועיים</span>
+      </div>
+      <div class="work-metric">
+        <strong>100K+</strong>
+        <span>בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן</span>
+      </div>
+      <div class="work-metric mustard">
+        <strong>2036</strong>
+        <span>חזון עשר שנים קדימה</span>
+      </div>
+    </div>
+
+    <div class="success-flow fu">
+      <h3>כך אנחנו מודדים הצלחה</h3>
+      <div class="success-row sage">
+        <div class="success-num">01</div>
+        <div class="success-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 3l2 2 2-2"/></svg></div>
+        <div class="success-copy"><h4>שינוי בחיי אנשים וקהילות</h4><p>אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></div>
+      </div>
+      <div class="success-row terracotta">
+        <div class="success-num">02</div>
+        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 21V9l6-4 6 4v12"/><path d="M10 21v-6h4v6"/><path d="M9 11h1M14 11h1"/></svg></div>
+        <div class="success-copy"><h4>חיזוק ארגונים ותשתיות</h4><p>אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></div>
+      </div>
+      <div class="success-row mustard">
+        <div class="success-num">03</div>
+        <div class="success-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M7 7.5l3.4 3M16.8 7.5l-3.4 3M7.8 17.6l2.8-4M16.2 17.6l-2.8-4"/></svg></div>
+        <div class="success-copy"><h4>השפעה מערכתית</h4><p>אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></div>
+      </div>
+      <div class="success-row sage">
+        <div class="success-num">04</div>
+        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg></div>
+        <div class="success-copy"><h4>למידה מתמדת ושינוי</h4><p>אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></div>
+      </div>
+    </div>
+
+    <h3 class="build-title fu">מה אנחנו בונים</h3>
+    <div class="build-grid fu">
+      <div class="build-card mustard">
+        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 20l5-5M14 4l6 6-9 3-3 3-3-3 3-3 3-9z"/></svg></div>
+        <h4>תשתית ליזמות ורעיונות</h4>
+        <p>הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.</p>
+      </div>
+      <div class="build-card terracotta">
+        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 21V9l6-4 6 4v12"/></svg></div>
+        <h4>תשתית לצמיחת עמותות</h4>
+        <p>מענקי צמיחה, ליווי ומדידה לאורך זמן.</p>
+      </div>
+      <div class="build-card sage">
+        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18l4-8 4 8"/><path d="M11 18l4-11 4 11"/></svg></div>
+        <h4>אבנים גדולות</h4>
+        <p>2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.</p>
+      </div>
+    </div>
+
+    <div class="lasting-impact fu">
+      <h3 class="lasting-title">השפעה שנשארת</h3>
+      <div class="monogram-mini" aria-hidden="true"></div>
+      <div class="lasting-list">
+        <span>פתרונות בני קיימא</span>
+        <span>אנשים שמובילים שינוי</span>
+        <span>תשתיות שממשיכות להשפיע</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IMPACT STATEMENT ===================== -->
+<section class="impact">
+  <div class="wrap">
+    <p class="impact-text fu">אנו משקיעים באנשים וברעיונות היום — כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.</p>
+    <svg class="brand-line" style="--len:320" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4,22 C70,4 110,36 160,20 C210,6 250,30 296,16"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section class="story" id="story">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-hero fu">
+        <figure class="story-photo">
+          <img data-slot="storyPortrait" src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל">
+        </figure>
+        <div class="story-hero-copy">
+          <span class="eyebrow">הסיפור שלנו</span>
+          <h2>לזכר ברי ברלוביץ׳</h2>
+          <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות — ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.</p>
+        </div>
+      </div>
+
+      <div class="memory-strip fu">
+        <div class="memory-mini">
+          <span class="focus-ic mustard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
+          </span>
+          <div>
+            <h3>רוח של פתרון</h3>
+            <p>L.I.T.B. — תשאירו את זה לברי, בגישה אנושית ומעשית.</p>
+          </div>
+        </div>
+        <div class="memory-mini">
+          <span class="focus-ic terracotta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
+          </span>
+          <div>
+            <h3>נתינה פעילה</h3>
+            <p>מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.</p>
+          </div>
+        </div>
+        <div class="memory-mini">
+          <span class="focus-ic sage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
+          </span>
+          <div>
+            <h3>חוסן אישי</h3>
+            <p>סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.</p>
+          </div>
+        </div>
+      </div>
+
+      <svg class="story-swoosh" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,20 430,64 650,52 C840,42 950,96 1120,57 C1240,30 1304,52 1440,18"/>
+      </svg>
+
+      <p class="story-quote-main fu">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</p>
+
+      <div class="story-timeline fu">
+        <div class="timepoint sage">
+          <strong>1938</strong>
+          <span>תחילת הדרך ביוהנסבורג</span>
+        </div>
+        <div class="timepoint terracotta">
+          <strong>1978</strong>
+          <span>פרק חדש בלוס אנג׳לס</span>
+        </div>
+        <div class="timepoint mustard">
+          <strong>L.I.T.B.</strong>
+          <span>רוח של פתרון ונתינה</span>
+        </div>
+      </div>
+
+      <div class="story-rows fu">
+        <article class="story-row">
+          <div class="row-num">01</div>
+          <span class="row-icon sage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
+          </span>
+          <div class="row-copy">
+            <h3>התחלה שלא ויתרה</h3>
+            <p>ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה — ולמד מוקדם מהי אחריות, התמדה ומשפחה.</p>
+          </div>
+          <div aria-hidden="true"></div>
+        </article>
+        <article class="story-row">
+          <div class="row-num">02</div>
+          <span class="row-icon terracotta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
+          </span>
+          <div class="row-copy">
+            <h3>מחווה קטנה, חיים שלמים</h3>
+            <p>באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.</p>
+          </div>
+          <div aria-hidden="true"></div>
+        </article>
+        <article class="story-row">
+          <div class="row-num">03</div>
+          <span class="row-icon mustard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
+          </span>
+          <div class="row-copy">
+            <h3>מצוינות עם תעוזה</h3>
+            <p>כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס ב־1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.</p>
+          </div>
+          <div aria-hidden="true"></div>
+        </article>
+        <article class="story-row">
+          <div class="row-num">04</div>
+          <span class="row-icon sage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
+          </span>
+          <div class="row-copy">
+            <h3>נתינה שהולכת לשטח</h3>
+            <p>ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם — ובשותפות שמחזיקה לאורך זמן.</p>
+          </div>
+          <div aria-hidden="true"></div>
+        </article>
+        <article class="story-row">
+          <div class="row-num">05</div>
+          <span class="row-icon terracotta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
+          </span>
+          <div class="row-copy">
+            <h3>L.I.T.B.</h3>
+            <p><em>Leave It To Barry</em> — תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.</p>
+          </div>
+          <div aria-hidden="true"></div>
+        </article>
+      </div>
+
+      <div class="story-final fu">
+        <svg class="brand-line" style="--len:560" viewBox="0 0 560 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4,42 C110,8 178,62 270,36 C360,12 440,46 556,24"/>
+        </svg>
+        <h3>זיכרון חי</h3>
+        <p>ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו — לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.</p>
+        <div class="final-mark" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTNERS ===================== -->
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="partners-head fu">
+      <span class="eyebrow">שותפויות</span>
+      <h2>הארגונים שאיתם אנו פועלים</h2>
+      <p class="lead" style="margin-top:16px">אנו פועלים בשותפות — עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.</p>
+    </div>
+    <div class="partners-track fu">
+      <svg class="partners-thread" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,86 C135,62 250,72 396,82 C520,90 610,88 650,66 C688,45 720,52 718,82 C716,116 652,112 655,84 C662,52 738,78 850,76 C1050,72 1180,84 1440,82"/>
+        <path d="M0,168 C190,210 390,190 590,176 C780,164 950,158 1140,168 C1260,176 1360,186 1440,168"/>
+      </svg>
+      <span class="partners-dot sage" aria-hidden="true"></span>
+      <span class="partners-dot terracotta" aria-hidden="true"></span>
+      <span class="partners-dot mustard" aria-hidden="true"></span>
+      <div class="logo-wall">
+      <a class="logo-cell" href="https://www.120plus1.org.il/" target="_blank" rel="noopener" title="עמותת 121 מנוע לשינוי חברתי"><img src="partners/121-engine.jpg" alt="עמותת 121 מנוע לשינוי חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.aluma.org.il/" target="_blank" rel="noopener" title="אלומה — עושות חיל"><img src="partners/aluma.png" alt="אלומה — עושות חיל" loading="lazy"></a>
+      <a class="logo-cell" href="https://basecamp.org.il/" target="_blank" rel="noopener" title="בייסקאמפ"><img src="partners/basecamp.png" alt="בייסקאמפ" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.bly.org.il/" target="_blank" rel="noopener" title="בית לחם יהודה"><img src="partners/beit-lechem-yehuda.png" alt="בית לחם יהודה" loading="lazy"></a>
+      <a class="logo-cell" href="https://bnai-zion.co.il/" target="_blank" rel="noopener" title="אגודת הידידים בני ציון"><img src="partners/bnai-zion.svg" alt="אגודת הידידים בני ציון" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.boomerang.org.il/" target="_blank" rel="noopener" title="בומרנג"><img src="partners/boomerang.png" alt="בומרנג" loading="lazy"></a>
+      <a class="logo-cell" href="https://galil-leadership.org/he/" target="_blank" rel="noopener" title="המדרשה למנהיגות — מכינת גליל עליון"><img src="partners/galil-leadership.png" alt="המדרשה למנהיגות — מכינת גליל עליון" loading="lazy"></a>
+      <a class="logo-cell" href="https://neurim.org.il/" target="_blank" rel="noopener" title="כפר הנוער הדסה נעורים"><img src="partners/hadassah-neurim.svg" alt="כפר הנוער הדסה נעורים" loading="lazy"></a>
+      <a class="logo-cell" href="https://keshev.org/" target="_blank" rel="noopener" title="עמותת קווים ומחשבות"><img src="partners/kavim-umachshavot.png" alt="עמותת קווים ומחשבות" loading="lazy"></a>
+      <a class="logo-cell" href="https://kibbutz.org.il/" target="_blank" rel="noopener" title="ברית התנועה הקיבוצית"><img src="partners/kibbutz-movement.png" alt="ברית התנועה הקיבוצית" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.lodfoundation.org/" target="_blank" rel="noopener" title="הקרן לפיתוח לוד"><img src="partners/lod-foundation.jpg" alt="הקרן לפיתוח לוד" loading="lazy"></a>
+      <a class="logo-cell" href="https://magenmishpacha.com/he/" target="_blank" rel="noopener" title="מגן המשפחה"><img src="partners/magen-hamishpacha.png" alt="מגן המשפחה" loading="lazy"></a>
+      <a class="logo-cell" href="https://matzmichim.org.il/" target="_blank" rel="noopener" title="אקדמיית מצמיחים"><img src="partners/matzmichim.png" alt="אקדמיית מצמיחים" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.nir.org.il/" target="_blank" rel="noopener" title="קיבוץ ניר יצחק"><img src="partners/nir-yitzhak.jpg" alt="קיבוץ ניר יצחק" loading="lazy"></a>
+      <a class="logo-cell" href="https://nirim.org/" target="_blank" rel="noopener" title="נירים"><img src="partners/nirim.png" alt="נירים" loading="lazy"></a>
+      <a class="logo-cell" href="https://patriziopaoletti.co.il/" target="_blank" rel="noopener" title="עמותת פטריציו פאולטי"><img src="partners/patrizio-paoletti.png" alt="עמותת פטריציו פאולטי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.peleyoetz.org/" target="_blank" rel="noopener" title="פלא יועץ"><img src="partners/pele-yoetz.png" alt="פלא יועץ" loading="lazy"></a>
+      <a class="logo-cell" href="https://planetherapyglobal.org/" target="_blank" rel="noopener" title="planetherapy"><img src="partners/planetherapy.png" alt="planetherapy" loading="lazy"></a>
+      <a class="logo-cell" href="https://sahar.org.il/" target="_blank" rel="noopener" title="סה״ר — סיוע והקשבה ברשת"><img src="partners/sahar.svg" alt="סה״ר — סיוע והקשבה ברשת" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.shinua.net/" target="_blank" rel="noopener" title="שינוע חברתי"><img src="partners/shinua-chevrati.png" alt="שינוע חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://spca.co.il/" target="_blank" rel="noopener" title="אגודת צער בעלי חיים בישראל"><img src="partners/spca.svg" alt="אגודת צער בעלי חיים בישראל" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.tashtit.org/" target="_blank" rel="noopener" title="תשתית — לחיזוק השירות הציבורי"><img src="partners/tashtit.png" alt="תשתית — לחיזוק השירות הציבורי" loading="lazy"></a>
+      <a class="logo-cell" href="https://tvuna.org.il/" target="_blank" rel="noopener" title="תבונה — הדרך לכלכלה נבונה"><img src="partners/tvuna.png" alt="תבונה — הדרך לכלכלה נבונה" loading="lazy"></a>
+      <a class="logo-cell" href="https://vertigo.org.il/" target="_blank" rel="noopener" title="עמותת ורטיגו למחול"><img src="partners/vertigo.png" alt="עמותת ורטיגו למחול" loading="lazy"></a>
+      <a class="logo-cell" href="https://yedidim-il.org/" target="_blank" rel="noopener" title="ידידים — סיוע בדרכים"><img src="partners/yedidim.png" alt="ידידים — סיוע בדרכים" loading="lazy"></a>
+      <a class="logo-cell" href="https://tikunolam.adi-il.org/" target="_blank" rel="noopener" title="יום אחד — תיקון עולם"><img src="partners/yom-echad-tikun-olam.png" alt="יום אחד — תיקון עולם" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUOTE / STORIES ===================== -->
+<section class="quote" id="stories">
+  <div class="wrap fu">
+    <span class="quote-mark" aria-hidden="true">״</span>
+    <blockquote>מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו — וזה מה שמנחה אותנו עד היום.</blockquote>
+    <cite>— מתוך רוח הקרן</cite>
+    <svg class="brand-line" style="--len:260" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4,18 C60,4 90,30 130,16 C170,4 200,26 236,14"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ftr" id="contact">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="ftr-in">
+    <div class="ftr-brand">
+      <div class="fb-name">קרן משפחת ברלוביץ׳</div>
+      <div class="fb-sub">Berelowitz Family Foundation</div>
+      <div class="fb-tag">מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל</div>
+    </div>
+    <div class="ftr-col">
+      <h4>ניווט</h4>
+      <a href="#story">אודות</a>
+      <a href="#impact">האימפקט שלנו</a>
+      <a href="#partners">שותפים</a>
+    </div>
+    <div class="ftr-col">
+      <h4>יצירת קשר</h4>
+      <a href="mailto:info@berelovitz.org">info@berelovitz.org</a>
+      <a href="#" onclick="openLogin();return false;">כניסה למורשים</a>
+    </div>
+  </div>
+  <div class="ftr-bottom">
+    <span>© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
+    <span>מצמיחים השפעה לדורות</span>
+  </div>
+</footer>
+
+<!-- ===================== LOGIN MODAL ===================== -->
+<div class="overlay" id="loginOverlay" onclick="if(event.target===this)closeLogin()">
+  <form class="login" id="loginBox" autocomplete="off" onsubmit="return doLogin(event)">
+    <button type="button" class="lg-close" aria-label="סגירה" onclick="closeLogin()">×</button>
+    <div class="lg-logo"><img data-slot="logo" src="bff-logo-ink.png" alt="קרן ברלוביץ׳" style="width:100%;height:100%;object-fit:contain"></div>
+    <h2>כניסה למורשים</h2>
+    <div class="lg-hint">גישה למאגר העמותות ומדידת האימפקט — לחברי דירקטוריון וצוות הקרן</div>
+    <div class="lg-field">
+      <label for="pw">תעודת זהות</label>
+      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="• • • • • • • • •" maxlength="9">
+    </div>
+    <button class="lg-btn" type="submit" id="lgBtn">כניסה למערכת</button>
+    <div class="lg-err" id="lgErr"></div>
+  </form>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+var API = "https://script.google.com/macros/s/AKfycbwb2wcoYoYyBdr2y0F8BYnevM7n0JGp-JLQ5NQExopmbZ7rT6EfYODfKZmAfnPPj-p0jA/exec";
+var TARGET = "app.html";
+var SESSION_KEY = "berelovitz_gate_ok";
+var OWNER_HASH = -1637438633;
+var currentLang = "en";
+
+var TEXT = {
+  he: {
+    title:"קרן משפחת ברלוביץ׳ — מצמיחים השפעה לדורות",
+    desc:"קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.",
+    introAria:"טעינת האתר",
+    brandAria:"קרן משפחת ברלוביץ׳ — לעמוד הבית",
+    menuAria:"פתיחת תפריט",
+    navAria:"ניווט ראשי",
+    closeAria:"סגירה",
+    introTag:"מצמיחים <span>השפעה</span> לדורות",
+    tagline:"מצמיחים השפעה לדורות",
+    navStory:"אודות",
+    navWork:"הפעילות שלנו",
+    navImpact:"האימפקט שלנו",
+    navPartners:"שותפים",
+    heroTitle:"בונים הזדמנות.<br><span class=\"accent\">מצמיחים שינוי</span> שנשאר.",
+    heroLead:"שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר.",
+    heroBtn:"האימפקט שלנו",
+    heroCaption:"ברי ברלוביץ׳ ז״ל · 1938–2022",
+    heroAlt:"ברי ברלוביץ׳ ז״ל, מייסד הקרן",
+    workEyebrow:"הפעילות שלנו",
+    workTitle:"שותפות לטווח ארוך.<br>שינוי משמעותי.",
+    approachTitle:"הגישה שלנו",
+    approachText:"רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.",
+    focusTitle:"המיקוד שלנו",
+    focusText:"חינוך. הזדמנות. רווחה. השקעה באנשים ובקהילות.",
+    partnersCardTitle:"השותפים שלנו",
+    partnersCardText:"לצד עמותות ואנשים שפועלים קרוב לשטח.",
+    readMore:"קראו עוד",
+    toPartners:"לשותפים שלנו",
+    impactEyebrow:"האימפקט שלנו",
+    impactTitle:"מצמיחים השפעה לדורות",
+    impactLead:"אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן — דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
+    metric1:"ארגונים חזקים ומקצועיים",
+    metric2:"בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן",
+    metric3:"חזון עשר שנים קדימה",
+    successTitle:"כך אנחנו מודדים הצלחה",
+    success1Title:"שינוי בחיי אנשים וקהילות",
+    success1Text:"אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.",
+    success2Title:"חיזוק ארגונים ותשתיות",
+    success2Text:"אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.",
+    success3Title:"השפעה מערכתית",
+    success3Text:"אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.",
+    success4Title:"למידה מתמדת ושינוי",
+    success4Text:"אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.",
+    buildTitle:"מה אנחנו בונים",
+    build1Title:"תשתית ליזמות ורעיונות",
+    build1Text:"הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.",
+    build2Title:"תשתית לצמיחת עמותות",
+    build2Text:"מענקי צמיחה, ליווי ומדידה לאורך זמן.",
+    build3Title:"אבנים גדולות",
+    build3Text:"2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.",
+    lastingTitle:"השפעה שנשארת",
+    lasting1:"פתרונות בני קיימא",
+    lasting2:"אנשים שמובילים שינוי",
+    lasting3:"תשתיות שממשיכות להשפיע",
+    statement:"אנו משקיעים באנשים וברעיונות היום — כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
+    storyEyebrow:"הסיפור שלנו",
+    storyTitle:"לזכר ברי ברלוביץ׳",
+    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות — ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
+    storyAlt:"איור של ברי ברלוביץ׳ ז״ל",
+    memory1Title:"רוח של פתרון",
+    memory1Text:"L.I.T.B. — תשאירו את זה לברי, בגישה אנושית ומעשית.",
+    memory2Title:"נתינה פעילה",
+    memory2Text:"מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.",
+    memory3Title:"חוסן אישי",
+    memory3Text:"סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.",
+    storyQuote:"הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.",
+    time1:"תחילת הדרך ביוהנסבורג",
+    time2:"פרק חדש בלוס אנג׳לס",
+    time3:"רוח של פתרון ונתינה",
+    row1Title:"התחלה שלא ויתרה",
+    row1Text:"ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה — ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
+    row2Title:"מחווה קטנה, חיים שלמים",
+    row2Text:"באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.",
+    row3Title:"מצוינות עם תעוזה",
+    row3Text:"כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס ב־1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
+    row4Title:"נתינה שהולכת לשטח",
+    row4Text:"ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם — ובשותפות שמחזיקה לאורך זמן.",
+    row5Text:"<em>Leave It To Barry</em> — תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.",
+    finalTitle:"זיכרון חי",
+    finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו — לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
+    partnersEyebrow:"שותפויות",
+    partnersTitle:"הארגונים שאיתם אנו פועלים",
+    partnersLead:"אנו פועלים בשותפות — עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
+    quote:"מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו — וזה מה שמנחה אותנו עד היום.",
+    quoteCite:"— מתוך רוח הקרן",
+    footerName:"קרן משפחת ברלוביץ׳",
+    footerTag:"מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל",
+    footerNav:"ניווט",
+    footerContact:"יצירת קשר",
+    loginLink:"כניסה למורשים",
+    copyright:"© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות",
+    loginTitle:"כניסה למורשים",
+    loginHint:"גישה למאגר העמותות ומדידת האימפקט — לחברי דירקטוריון וצוות הקרן",
+    idLabel:"תעודת זהות",
+    loginBtn:"כניסה למערכת",
+    checking:"בודק...",
+    emptyId:"נא להזין תעודת זהות",
+    denied:"תעודת זהות לא מורשית. פני למנהל הקרן.",
+    deniedShort:"תעודת זהות לא מורשית",
+    network:"שגיאת חיבור. נסי שוב."
+  },
+  en: {
+    title:"Berelowitz Family Foundation — Growing Impact for Generations",
+    desc:"A family foundation strengthening people and organizations to create lasting social change, in memory of Barry Berelowitz.",
+    introAria:"Loading the website",
+    brandAria:"Berelowitz Family Foundation — home",
+    menuAria:"Open menu",
+    navAria:"Main navigation",
+    closeAria:"Close",
+    introTag:"Growing <span>impact</span> for generations",
+    tagline:"Growing impact for generations",
+    navStory:"About",
+    navWork:"Our Work",
+    navImpact:"Our Impact",
+    navPartners:"Partners",
+    heroTitle:"Building opportunity<br><span class=\"accent\">Growing lasting</span> change.",
+    heroLead:"Partnering with people and organizations to grow lasting change.",
+    heroBtn:"Our Impact",
+    heroCaption:"Barry Berelowitz, of blessed memory · 1938-2022",
+    heroAlt:"Barry Berelowitz, of blessed memory, founder of the foundation",
+    workEyebrow:"Our Work",
+    workTitle:"Long-term partnership.<br>Meaningful change.",
+    approachTitle:"Our Approach",
+    approachText:"Rooted ideas. Long relationships. Measured progress.",
+    focusTitle:"Our Focus",
+    focusText:"Education. Opportunity. Well-being. Investment in people and communities.",
+    partnersCardTitle:"Our Partners",
+    partnersCardText:"Working alongside nonprofits and people close to the work.",
+    readMore:"Read more",
+    toPartners:"Our partners",
+    impactEyebrow:"Our Impact",
+    impactTitle:"Growing impact for generations",
+    impactLead:"We strengthen people and organizations to create lasting social change through strategic grants, partnerships, learning, and measurement.",
+    metric1:"Strong, professional organizations",
+    metric2:"Graduates and young people who experienced opportunity through the foundation",
+    metric3:"A ten-year vision looking ahead",
+    successTitle:"How we measure success",
+    success1Title:"Change in the lives of people and communities",
+    success1Text:"We look at lasting change in people's lives and in the resilience of communities.",
+    success2Title:"Stronger organizations and infrastructure",
+    success2Text:"We strengthen organizations and infrastructure so they can grow, professionalize, and increase their impact.",
+    success3Title:"Systems-level impact",
+    success3Text:"We support changes in policy, programs, and systems that address the roots of social challenges.",
+    success4Title:"Continuous learning and adaptation",
+    success4Text:"We learn, adapt, and build knowledge to increase the impact of the foundation and its partners.",
+    buildTitle:"What we are building",
+    build1Title:"Infrastructure for initiatives and ideas",
+    build1Text:"Helping small organizations, initiatives, ideas, and people grow.",
+    build2Title:"Infrastructure for nonprofit growth",
+    build2Text:"Growth grants, guidance, and long-term measurement.",
+    build3Title:"Big bets",
+    build3Text:"Two to three strategic projects that can drive systemic change.",
+    lastingTitle:"Impact that lasts",
+    lasting1:"Sustainable solutions",
+    lasting2:"People who lead change",
+    lasting3:"Infrastructure that keeps creating impact",
+    statement:"We invest in people and ideas today so communities can thrive tomorrow and for generations to come.",
+    storyEyebrow:"Our Story",
+    storyTitle:"In memory of Barry Berelowitz",
+    storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
+    storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
+    memory1Title:"A spirit of solutions",
+    memory1Text:"L.I.T.B. — Leave It To Barry, with a practical and deeply human approach.",
+    memory2Title:"Active giving",
+    memory2Text:"A deep commitment to education, community, and projects in Israel.",
+    memory3Title:"Personal resilience",
+    memory3Text:"A life story of perseverance, excellence, and an opportunity that changed a path.",
+    storyQuote:"One opportunity can change a path,<br>and then become a responsibility.",
+    time1:"The journey begins in Johannesburg",
+    time2:"A new chapter in Los Angeles",
+    time3:"A spirit of solutions and giving",
+    row1Title:"A beginning that did not give up",
+    row1Text:"Barry was born in Johannesburg to a family of immigrants. After losing his father in childhood and his mother at a young age, he grew up with his sister in the care of an aunt and uncle, learning early the meaning of responsibility, perseverance, and family.",
+    row2Title:"A small gesture, a whole life",
+    row2Text:"At the University of the Witwatersrand, Barry nearly had to leave because he could not afford books. A small scholarship opened a door, and he went on to graduate second in his class in accounting. He never forgot the power of one opportunity.",
+    row3Title:"Excellence with courage",
+    row3Text:"His talent in accounting quickly stood out. He advanced into management partnership, moved to Los Angeles in 1978, worked at one of the largest accounting firms in the United States, and later founded his own firm in San Diego.",
+    row4Title:"Giving close to the ground",
+    row4Text:"Barry supported education, community, and Zionist initiatives, especially projects in Israel. He believed in help that reaches people directly and in partnerships that endure.",
+    row5Text:"<em>Leave It To Barry</em>. That is how he is remembered: sharp, curious, solution-oriented, with humor and the energy of someone who would not leave a problem unanswered.",
+    finalTitle:"A living memory",
+    finalText:"Barry was a loving father, a generous mentor, and a person of wide horizons. The foundation carries that spirit forward: giving people an opportunity, and growing from it change that lasts.",
+    partnersEyebrow:"Partnerships",
+    partnersTitle:"Organizations we work with",
+    partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
+    quote:"A small gesture can change the course of an entire life. Barry experienced that himself, and it continues to guide us today.",
+    quoteCite:"— From the spirit of the foundation",
+    footerName:"Berelowitz Family Foundation",
+    footerTag:"Growing impact for generations · In memory of Barry Berelowitz",
+    footerNav:"Navigation",
+    footerContact:"Contact",
+    loginLink:"Authorized access",
+    copyright:"© 2026 Berelowitz Family Foundation. All rights reserved",
+    loginTitle:"Authorized access",
+    loginHint:"Access to the partner database and impact measurement tools for board members and foundation staff.",
+    idLabel:"ID number",
+    loginBtn:"Enter",
+    checking:"Checking...",
+    emptyId:"Please enter an ID number",
+    denied:"This ID number is not authorized. Please contact the foundation administrator.",
+    deniedShort:"This ID number is not authorized",
+    network:"Connection error. Please try again."
+  }
+};
+
+var BINDINGS = [
+  [".intro-loader","introAria","aria-label"],[".brand","brandAria","aria-label"],[".burger","menuAria","aria-label"],[".nav","navAria","aria-label"],[".lg-close","closeAria","aria-label"],
+  [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],[".nav a:nth-child(1)","navStory"],[".nav a:nth-child(2)","navImpact"],[".nav a:nth-child(3)","navPartners"],
+  [".hero h1","heroTitle","html"],[".hero .lead","heroLead"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
+  [".focus-head .eyebrow","workEyebrow"],[".focus-head h2","workTitle","html"],
+  [".focus-item:nth-child(1) h3","approachTitle"],[".focus-item:nth-child(1) p","approachText"],[".focus-item:nth-child(1) .tlink","readMore","contents"],
+  [".focus-item:nth-child(2) h3","focusTitle"],[".focus-item:nth-child(2) p","focusText"],[".focus-item:nth-child(2) .tlink","readMore","contents"],
+  [".focus-item:nth-child(3) h3","partnersCardTitle"],[".focus-item:nth-child(3) p","partnersCardText"],[".focus-item:nth-child(3) .tlink","toPartners","contents"],
+  [".work-intro .eyebrow","impactEyebrow"],[".work-intro h2","impactTitle"],[".work-intro .lead","impactLead"],
+  [".work-metric:nth-child(1) span","metric1"],[".work-metric:nth-child(2) span","metric2"],[".work-metric:nth-child(3) span","metric3"],
+  [".success-flow h3","successTitle"],[".success-row:nth-of-type(1) h4","success1Title"],[".success-row:nth-of-type(1) p","success1Text"],[".success-row:nth-of-type(2) h4","success2Title"],[".success-row:nth-of-type(2) p","success2Text"],[".success-row:nth-of-type(3) h4","success3Title"],[".success-row:nth-of-type(3) p","success3Text"],[".success-row:nth-of-type(4) h4","success4Title"],[".success-row:nth-of-type(4) p","success4Text"],
+  [".build-title","buildTitle"],[".build-card:nth-child(1) h4","build1Title"],[".build-card:nth-child(1) p","build1Text"],[".build-card:nth-child(2) h4","build2Title"],[".build-card:nth-child(2) p","build2Text"],[".build-card:nth-child(3) h4","build3Title"],[".build-card:nth-child(3) p","build3Text"],
+  [".lasting-title","lastingTitle"],[".lasting-list span:nth-child(1)","lasting1"],[".lasting-list span:nth-child(2)","lasting2"],[".lasting-list span:nth-child(3)","lasting3"],
+  [".impact-text","statement"],[".story-photo img","storyAlt","alt"],[".story-hero-copy .eyebrow","storyEyebrow"],[".story-hero-copy h2","storyTitle"],[".story-hero-copy p","storyLead"],
+  [".memory-mini:nth-child(1) h3","memory1Title"],[".memory-mini:nth-child(1) p","memory1Text"],[".memory-mini:nth-child(2) h3","memory2Title"],[".memory-mini:nth-child(2) p","memory2Text"],[".memory-mini:nth-child(3) h3","memory3Title"],[".memory-mini:nth-child(3) p","memory3Text"],
+  [".story-quote-main","storyQuote","html"],[".timepoint:nth-child(1) span","time1"],[".timepoint:nth-child(2) span","time2"],[".timepoint:nth-child(3) span","time3"],
+  [".story-row:nth-child(1) h3","row1Title"],[".story-row:nth-child(1) p","row1Text"],[".story-row:nth-child(2) h3","row2Title"],[".story-row:nth-child(2) p","row2Text"],[".story-row:nth-child(3) h3","row3Title"],[".story-row:nth-child(3) p","row3Text"],[".story-row:nth-child(4) h3","row4Title"],[".story-row:nth-child(4) p","row4Text"],[".story-row:nth-child(5) p","row5Text","html"],
+  [".story-final h3","finalTitle"],[".story-final p","finalText"],[".partners-head .eyebrow","partnersEyebrow"],[".partners-head h2","partnersTitle"],[".partners-head .lead","partnersLead"],
+  [".quote blockquote","quote"],[".quote cite","quoteCite"],[".fb-name","footerName"],[".fb-tag","footerTag"],[".ftr-col:nth-child(2) h4","footerNav"],[".ftr-col:nth-child(2) a:nth-child(2)","navStory"],[".ftr-col:nth-child(2) a:nth-child(3)","navImpact"],[".ftr-col:nth-child(2) a:nth-child(4)","navPartners"],[".ftr-col:nth-child(3) h4","footerContact"],[".ftr-col:nth-child(3) a:nth-child(3)","loginLink"],[".ftr-bottom span:nth-child(1)","copyright"],[".ftr-bottom span:nth-child(2)","tagline"],
+  [".login h2","loginTitle"],[".lg-hint","loginHint"],[".lg-field label","idLabel"],[".lg-btn","loginBtn"]
+];
+
+function setText(selector,key,mode){
+  var el=document.querySelector(selector); if(!el) return;
+  var val=TEXT[currentLang][key];
+  if(mode==="html") el.innerHTML=val;
+  else if(mode==="alt") el.setAttribute("alt",val);
+  else if(mode==="aria-label") el.setAttribute("aria-label",val);
+  else if(mode==="contents"){
+    var done=false;
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===3){ n.nodeValue=done ? "" : val + " "; done=true; }
+    });
+  } else el.textContent=val;
+}
+function applyLang(lang){
+  currentLang=lang || currentLang;
+  var t=TEXT[currentLang];
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==="he"?"rtl":"ltr";
+  document.body.classList.toggle("lang-en",currentLang==="en");
+  document.title=t.title;
+  var meta=document.querySelector('meta[name="description"]'); if(meta) meta.setAttribute("content",t.desc);
+  BINDINGS.forEach(function(b){ setText(b[0],b[1],b[2]); });
+  var btn=document.querySelector(".lang-toggle");
+  if(btn) btn.setAttribute("aria-label",currentLang==="he"?"Switch language to English":"החלפת שפה לעברית");
+}
+function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); closeNav(); }
+
+function hash(s){var x=0;for(var i=0;i<s.length;i++){x=((x<<5)-x+s.charCodeAt(i))|0}return x}
+applyLang(currentLang);
+
+/* ---- intro loader ---- */
+window.addEventListener("load",function(){
+  window.setTimeout(function(){
+    document.body.classList.remove("loading");
+    var intro=document.getElementById("introLoader");
+    if(intro) intro.setAttribute("aria-hidden","true");
+    if(location.hash){
+      history.replaceState(null,"",location.pathname + location.search);
+    }
+    window.scrollTo({top:0,left:0,behavior:"auto"});
+    onScroll();
+  },4200);
+});
+
+/* ---- nav ---- */
+function toggleNav(btn){
+  var n=document.getElementById("nav"); var open=n.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open?"true":"false");
+}
+function closeNav(){ var n=document.getElementById("nav"); n.classList.remove("open");
+  var b=document.querySelector(".burger"); if(b) b.setAttribute("aria-expanded","false"); }
+
+/* ---- sticky header shadow after scroll ---- */
+var hdr=document.getElementById("hdr");
+function onScroll(){ if(window.scrollY>40) hdr.classList.add("stuck"); else hdr.classList.remove("stuck"); }
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+/* ---- fade-up on scroll ---- */
+(function(){
+  if(!("IntersectionObserver" in window)){ document.querySelectorAll(".fu").forEach(function(e){e.classList.add("in")}); return; }
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".fu").forEach(function(e){io.observe(e)});
+})();
+
+/* ---- partner logo roll ---- */
+(function(){
+  var wall=document.querySelector(".logo-wall");
+  if(!wall || wall.dataset.rolled) return;
+  wall.dataset.rolled="1";
+  Array.prototype.slice.call(wall.children).forEach(function(item){
+    var clone=item.cloneNode(true);
+    clone.setAttribute("aria-hidden","true");
+    clone.tabIndex=-1;
+    wall.appendChild(clone);
+  });
+})();
+
+/* ---- login ---- */
+function openLogin(){ document.getElementById("loginOverlay").classList.add("open");
+  setTimeout(function(){ var i=document.getElementById("pw"); if(i) i.focus(); },100); }
+function closeLogin(){ document.getElementById("loginOverlay").classList.remove("open"); }
+function enter(){ try{ sessionStorage.setItem(SESSION_KEY,"1"); }catch(e){} window.location.href=TARGET; }
+function fail(msg){
+  var err=document.getElementById("lgErr"), box=document.getElementById("loginBox");
+  err.textContent=msg||TEXT[currentLang].deniedShort; err.classList.add("show");
+  box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+  var i=document.getElementById("pw"); i.value=""; i.focus();
+}
+window.doLogin=function(ev){
+  ev.preventDefault();
+  var val=(document.getElementById("pw").value||"").replace(/\D/g,"");
+  if(!val){ fail(TEXT[currentLang].emptyId); return false; }
+  if(hash(val)===OWNER_HASH){ enter(); return false; }
+  var btn=document.getElementById("lgBtn"); btn.disabled=true; btn.textContent=TEXT[currentLang].checking;
+  fetch(API + "?action=auth&id=" + encodeURIComponent(val) + "&t=" + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      btn.disabled=false; btn.textContent=TEXT[currentLang].loginBtn;
+      if(d && d.ok && d.allowed){ enter(); } else fail(TEXT[currentLang].denied);
+    })
+    .catch(function(){ btn.disabled=false; btn.textContent=TEXT[currentLang].loginBtn; fail(TEXT[currentLang].network); });
+  return false;
+};
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin(); });
+</script>
+<script id="sig-layer-js">
+/* ===== Signature layer (design v2) — pen strokes that write themselves ===== */
+(function(){
+  var SH = {"divider": {"vb": "0 0 1200 120", "fill": "M1190.0 69.7 L1178.7 69.3 L1164.0 68.6 L1146.7 67.8 L1127.2 66.9 L1106.3 65.9 L1084.4 65.1 L1062.3 64.3 L1040.4 63.7 L1019.5 63.4 L1000.0 63.3 L981.3 63.7 L962.4 64.4 L943.3 65.5 L924.3 66.8 L905.6 68.1 L887.1 69.5 L869.2 70.8 L851.9 71.8 L835.5 72.6 L820.0 73.0 L805.3 72.9 L791.0 72.4 L777.3 71.7 L764.2 70.8 L751.7 69.7 L739.9 68.6 L728.7 67.5 L718.4 66.4 L708.8 65.6 L700.1 65.0 L692.4 64.6 L685.9 64.4 L680.4 64.3 L675.6 64.3 L671.6 64.4 L667.9 64.5 L664.6 64.7 L661.3 64.8 L658.0 64.9 L654.4 64.9 L650.8 64.8 L647.3 64.7 L644.1 64.5 L641.0 64.3 L638.0 64.1 L635.2 63.9 L632.4 63.6 L629.7 63.3 L627.0 62.8 L624.3 62.3 L621.6 61.6 L618.9 61.0 L616.3 60.2 L613.7 59.4 L611.2 58.6 L608.8 57.7 L606.4 56.8 L604.2 55.9 L602.1 55.0 L600.1 54.0 L598.3 53.0 L596.6 52.0 L594.9 50.9 L593.4 49.8 L592.0 48.7 L590.7 47.6 L589.5 46.5 L588.4 45.4 L587.5 44.3 L586.7 43.2 L586.1 42.2 L585.6 41.3 L585.3 40.3 L585.0 39.4 L584.8 38.6 L584.7 37.7 L584.7 37.0 L584.7 36.2 L584.7 35.6 L584.8 35.0 L584.8 34.5 L585.0 34.0 L585.2 33.4 L585.5 32.7 L585.9 32.1 L586.4 31.4 L587.0 30.7 L587.6 30.0 L588.3 29.4 L589.0 28.8 L589.8 28.2 L590.7 27.7 L591.7 27.2 L592.8 26.7 L593.9 26.3 L595.1 25.9 L596.4 25.6 L597.6 25.4 L598.8 25.2 L600.0 25.0 L601.2 24.9 L602.4 24.9 L603.7 24.9 L605.0 25.2 L606.2 25.6 L607.4 26.0 L608.5 26.5 L609.6 27.0 L610.5 27.6 L611.3 28.2 L612.0 28.9 L612.8 29.5 L613.4 30.2 L614.0 31.0 L614.5 31.7 L614.9 32.5 L615.1 33.2 L615.3 33.9 L615.4 34.5 L615.4 35.0 L615.4 35.6 L615.3 36.2 L615.3 36.9 L615.2 37.7 L615.0 38.5 L614.7 39.3 L614.4 40.2 L614.0 41.1 L613.6 42.0 L613.0 42.9 L612.2 43.9 L611.2 45.0 L610.2 46.0 L609.0 47.1 L607.7 48.2 L606.3 49.3 L604.7 50.4 L603.1 51.4 L601.4 52.4 L599.6 53.4 L597.6 54.3 L595.5 55.3 L593.3 56.2 L591.0 57.1 L588.6 57.9 L586.1 58.7 L583.6 59.5 L580.9 60.2 L578.3 60.9 L575.6 61.5 L572.9 62.1 L570.2 62.6 L567.5 63.0 L564.8 63.3 L561.9 63.7 L559.0 63.9 L555.9 64.2 L552.7 64.4 L549.2 64.6 L545.6 64.7 L542.0 64.9 L538.7 64.9 L535.4 64.9 L532.1 64.8 L528.4 64.6 L524.4 64.4 L519.6 64.3 L514.1 64.3 L507.6 64.4 L499.9 64.7 L491.2 65.2 L481.6 66.0 L471.2 67.0 L460.1 68.1 L448.3 69.2 L435.8 70.3 L422.7 71.4 L409.0 72.2 L394.7 72.8 L380.0 73.0 L364.5 72.7 L348.0 72.1 L330.8 71.0 L312.9 69.8 L294.4 68.4 L275.6 67.0 L256.7 65.7 L237.6 64.6 L218.7 63.8 L200.0 63.4 L180.5 63.3 L159.6 63.7 L137.7 64.2 L115.6 65.0 L93.7 65.9 L72.8 66.8 L53.3 67.7 L36.0 68.5 L21.3 69.2 L10.0 69.7 L10.0 70.3 L21.4 69.9 L36.0 69.3 L53.4 68.6 L72.8 67.7 L93.8 66.9 L115.6 66.1 L137.8 65.4 L159.6 64.9 L180.6 64.6 L200.0 64.6 L218.7 65.1 L237.6 65.9 L256.6 67.0 L275.6 68.4 L294.3 69.8 L312.7 71.3 L330.7 72.6 L348.0 73.7 L364.4 74.6 L380.0 75.0 L394.8 75.0 L409.1 74.6 L422.8 74.0 L436.0 73.1 L448.5 72.0 L460.4 70.9 L471.5 69.8 L481.9 68.8 L491.4 67.9 L500.1 67.3 L507.7 67.0 L514.1 66.8 L519.6 66.7 L524.3 66.7 L528.4 66.8 L532.0 66.9 L535.3 67.0 L538.6 67.2 L542.0 67.3 L545.6 67.3 L549.3 67.1 L552.8 67.0 L556.1 66.8 L559.2 66.7 L562.2 66.5 L565.1 66.2 L567.9 66.0 L570.7 65.6 L573.5 65.3 L576.2 64.8 L579.0 64.3 L581.8 63.7 L584.5 63.1 L587.2 62.4 L589.8 61.7 L592.3 60.9 L594.8 60.1 L597.1 59.2 L599.4 58.4 L601.5 57.5 L603.5 56.6 L605.5 55.7 L607.4 54.7 L609.1 53.6 L610.8 52.5 L612.4 51.4 L613.9 50.3 L615.2 49.2 L616.5 48.1 L617.6 46.9 L618.7 45.7 L619.7 44.5 L620.5 43.2 L621.1 41.8 L621.6 40.5 L622.0 39.1 L622.2 37.7 L622.3 36.4 L622.2 35.1 L622.0 33.8 L621.5 32.5 L620.9 31.3 L620.1 30.2 L619.3 29.2 L618.3 28.4 L617.3 27.5 L616.3 26.8 L615.3 26.2 L614.2 25.6 L613.0 25.1 L611.9 24.7 L610.6 24.4 L609.3 24.1 L608.0 23.8 L606.7 23.6 L605.3 23.4 L603.9 23.3 L602.6 23.0 L601.3 22.8 L600.0 22.7 L598.7 22.6 L597.3 22.5 L596.0 22.6 L594.6 22.7 L593.2 22.9 L591.8 23.1 L590.4 23.4 L589.1 23.7 L587.8 24.1 L586.6 24.5 L585.5 25.1 L584.4 25.7 L583.3 26.4 L582.3 27.2 L581.3 28.0 L580.4 29.0 L579.6 30.0 L578.8 31.2 L578.3 32.4 L577.9 33.8 L577.7 35.1 L577.7 36.4 L577.9 37.7 L578.1 39.1 L578.6 40.4 L579.1 41.7 L579.8 43.0 L580.7 44.3 L581.6 45.5 L582.7 46.6 L583.9 47.7 L585.1 48.8 L586.5 49.9 L588.0 51.0 L589.5 52.0 L591.2 53.1 L593.0 54.1 L594.8 55.1 L596.8 56.0 L598.8 56.9 L600.9 57.8 L603.1 58.6 L605.5 59.4 L607.9 60.2 L610.4 61.0 L613.0 61.7 L615.7 62.4 L618.4 63.0 L621.1 63.6 L623.9 64.1 L626.7 64.5 L629.4 64.9 L632.2 65.3 L635.0 65.7 L637.8 66.0 L640.8 66.3 L643.9 66.5 L647.2 66.7 L650.7 66.9 L654.4 67.1 L658.0 67.2 L661.4 67.3 L664.7 67.2 L668.0 67.1 L671.6 66.9 L675.7 66.8 L680.4 66.7 L685.9 66.7 L692.3 66.8 L699.9 67.0 L708.6 67.5 L718.2 68.3 L728.6 69.3 L739.7 70.4 L751.5 71.6 L764.0 72.7 L777.2 73.6 L790.9 74.4 L805.2 74.9 L820.0 75.0 L835.6 74.7 L852.1 74.0 L869.3 72.9 L887.3 71.6 L905.7 70.1 L924.5 68.6 L943.4 67.3 L962.4 66.1 L981.4 65.2 L1000.0 64.7 L1019.4 64.6 L1040.4 64.8 L1062.2 65.3 L1084.4 66.0 L1106.2 66.8 L1127.2 67.7 L1146.6 68.5 L1164.0 69.3 L1178.6 69.9 L1190.0 70.3Z", "line": "M1190.0 70.0 L1146.7 68.1 L1084.4 65.5 L1019.4 64.0 L962.4 65.3 L905.6 69.1 L852.0 72.9 L805.2 73.9 L764.1 71.7 L728.6 68.4 L700.0 66.0 L680.4 65.5 L668.0 65.8 L658.0 66.1 L647.3 65.7 L637.9 65.1 L629.5 64.1 L621.3 62.6 L613.4 60.6 L605.9 58.1 L599.5 55.5 L593.9 52.5 L589.3 49.3 L585.7 46.0 L583.1 42.8 L581.7 39.5 L581.2 36.3 L581.6 33.5 L582.9 30.9 L585.1 28.5 L587.8 26.7 L591.1 25.3 L594.9 24.3 L598.8 23.9 L602.5 24.0 L606.4 24.6 L610.1 25.7 L613.1 27.2 L615.7 29.3 L617.6 31.7 L618.7 34.4 L618.7 37.3 L617.9 40.6 L616.1 43.9 L613.2 47.1 L609.2 50.4 L604.3 53.5 L598.5 56.4 L591.7 59.0 L584.0 61.3 L575.9 63.2 L567.7 64.5 L559.1 65.3 L549.3 65.9 L538.6 66.1 L528.4 65.7 L514.1 65.5 L491.3 66.6 L460.2 69.5 L422.8 72.7 L380.0 74.0 L330.7 71.8 L275.6 67.7 L218.7 64.4 L159.6 64.3 L93.8 66.4 L36.0 68.9 L10.0 70.0"}, "swash": {"vb": "0 0 320 70", "fill": "M309.9 29.5 L305.8 30.1 L300.6 31.0 L294.6 32.1 L287.8 33.3 L280.4 34.6 L272.6 35.9 L264.4 37.2 L256.2 38.4 L247.9 39.5 L239.8 40.4 L231.6 41.1 L223.0 41.9 L214.1 42.6 L204.9 43.1 L195.6 43.6 L186.2 44.1 L176.9 44.4 L167.7 44.6 L158.7 44.7 L150.0 44.7 L141.5 44.6 L132.8 44.4 L124.2 44.0 L115.6 43.5 L107.2 42.9 L99.0 42.2 L91.1 41.5 L83.6 40.7 L76.6 39.9 L70.1 39.2 L64.1 38.4 L58.5 37.4 L53.2 36.4 L48.3 35.4 L43.8 34.3 L39.6 33.2 L35.8 32.0 L32.4 30.8 L29.3 29.6 L26.7 28.4 L24.7 27.0 L23.2 25.6 L22.3 24.2 L21.8 23.0 L21.7 22.0 L21.7 21.3 L21.9 20.8 L22.0 20.4 L22.0 20.1 L21.8 20.0 L21.5 19.7 L21.8 18.9 L22.7 17.9 L24.1 16.9 L25.7 15.9 L27.4 15.1 L29.2 14.3 L30.9 13.7 L32.4 13.1 L33.8 13.0 L35.0 13.9 L36.3 14.9 L37.6 16.0 L38.9 17.2 L40.1 18.5 L41.0 19.9 L41.6 21.2 L41.8 22.4 L41.7 23.1 L41.5 23.5 L41.4 24.2 L40.9 25.6 L40.1 27.3 L38.8 29.3 L37.3 31.3 L35.5 33.4 L33.6 35.5 L31.6 37.6 L29.6 39.5 L27.9 41.4 L26.1 43.3 L23.9 45.2 L21.5 47.1 L18.8 48.9 L16.2 50.7 L13.5 52.3 L11.1 53.8 L8.9 55.2 L7.0 56.4 L5.6 57.3 L6.4 58.7 L7.9 58.0 L9.9 57.2 L12.3 56.2 L15.0 55.1 L17.8 53.8 L20.8 52.5 L23.8 51.1 L26.7 49.6 L29.6 48.1 L32.1 46.6 L34.5 44.9 L36.7 42.9 L38.9 40.8 L41.1 38.7 L43.2 36.4 L45.2 34.2 L47.0 31.9 L48.5 29.6 L49.7 27.2 L50.5 24.5 L50.2 21.7 L49.1 19.2 L47.5 17.3 L45.8 15.6 L43.9 14.2 L41.9 13.1 L39.9 12.1 L37.9 11.4 L36.0 11.0 L34.2 11.0 L32.5 10.6 L30.5 10.2 L28.3 10.2 L26.1 10.6 L23.8 11.1 L21.7 11.7 L19.6 12.5 L17.7 13.4 L15.8 14.5 L14.2 16.0 L13.3 17.9 L13.0 19.7 L13.1 21.7 L13.7 23.6 L14.8 25.5 L16.3 27.1 L18.1 28.5 L20.2 29.7 L22.6 30.7 L25.3 31.6 L28.2 32.6 L31.5 33.6 L35.0 34.6 L39.0 35.5 L43.2 36.5 L47.9 37.4 L52.8 38.3 L58.2 39.2 L63.9 40.0 L69.9 40.8 L76.4 41.7 L83.4 42.5 L90.9 43.3 L98.8 44.1 L107.0 44.9 L115.5 45.6 L124.1 46.2 L132.7 46.7 L141.4 47.0 L150.0 47.3 L158.7 47.4 L167.7 47.3 L176.9 47.2 L186.3 46.9 L195.7 46.6 L205.0 46.2 L214.3 45.7 L223.2 45.1 L231.9 44.4 L240.2 43.6 L248.3 42.6 L256.6 41.4 L264.9 40.0 L273.0 38.5 L280.8 36.9 L288.2 35.4 L295.0 33.9 L301.0 32.5 L306.0 31.4 L310.1 30.5Z", "line": "M310.0 30.0 L294.8 33.0 L272.8 37.2 L248.1 41.1 L223.1 43.5 L195.6 45.1 L167.7 46.0 L141.4 45.8 L115.6 44.5 L91.0 42.4 L70.0 40.0 L53.0 37.4 L39.3 34.3 L28.8 31.1 L21.7 27.6 L18.2 23.8 L17.5 20.0 L18.6 17.1 L22.9 14.3 L28.7 12.3 L34.0 12.0 L38.8 14.0 L43.4 17.8 L46.0 22.4 L44.7 27.6 L40.2 33.9 L34.2 40.3 L27.8 45.7 L19.8 50.7 L11.7 55.0 L6.0 58.0 L6.0 58.0"}, "thread": {"vb": "0 0 1200 200", "fill": "M1195.0 110.7 L1193.8 110.7 L1192.8 110.7 L1191.7 110.6 L1190.4 110.6 L1188.8 110.6 L1186.6 110.6 L1183.8 110.6 L1180.2 110.6 L1175.7 110.6 L1170.0 110.5 L1162.7 110.5 L1153.7 110.5 L1143.3 110.5 L1132.0 110.4 L1120.3 110.4 L1108.5 110.4 L1097.2 110.4 L1086.7 110.4 L1077.5 110.4 L1070.0 110.4 L1064.2 110.4 L1059.7 110.5 L1056.1 110.6 L1053.4 110.7 L1051.2 110.9 L1049.4 111.0 L1047.6 111.2 L1045.8 111.3 L1043.6 111.3 L1040.8 111.3 L1037.6 111.2 L1034.3 111.0 L1030.8 110.9 L1027.3 110.6 L1023.8 110.4 L1020.3 110.1 L1016.8 109.7 L1013.4 109.3 L1010.2 108.8 L1007.0 108.2 L1004.0 107.5 L1001.0 106.7 L998.1 105.9 L995.2 105.0 L992.4 104.1 L989.7 103.1 L987.1 102.1 L984.6 101.0 L982.2 100.0 L980.0 98.9 L978.0 97.8 L976.0 96.6 L974.2 95.3 L972.5 94.1 L970.9 92.8 L969.4 91.6 L968.1 90.3 L966.9 89.0 L965.9 87.8 L965.1 86.6 L964.4 85.5 L964.0 84.3 L963.6 83.3 L963.3 82.3 L963.1 81.3 L963.0 80.4 L962.9 79.5 L962.9 78.7 L963.0 78.0 L963.1 77.4 L963.1 76.8 L963.3 76.3 L963.5 75.6 L963.8 74.9 L964.3 74.1 L964.8 73.3 L965.5 72.6 L966.2 71.8 L966.9 71.1 L967.7 70.4 L968.6 69.8 L969.6 69.2 L970.7 68.6 L971.9 68.1 L973.2 67.6 L974.6 67.2 L975.9 66.9 L977.3 66.6 L978.7 66.3 L980.0 66.1 L981.3 66.0 L982.7 66.0 L984.2 66.0 L985.6 66.3 L987.0 66.8 L988.3 67.2 L989.6 67.8 L990.7 68.4 L991.8 69.0 L992.7 69.7 L993.5 70.5 L994.3 71.2 L995.0 72.0 L995.6 72.9 L996.2 73.7 L996.6 74.6 L996.9 75.4 L997.1 76.1 L997.1 76.8 L997.1 77.3 L997.1 78.0 L997.0 78.7 L997.0 79.5 L996.9 80.4 L996.7 81.2 L996.4 82.2 L996.1 83.1 L995.6 84.1 L995.1 85.1 L994.4 86.2 L993.6 87.3 L992.5 88.4 L991.3 89.6 L990.0 90.9 L988.6 92.1 L987.0 93.3 L985.3 94.5 L983.5 95.7 L981.6 96.8 L979.5 97.9 L977.4 99.0 L975.0 100.0 L972.6 101.0 L970.0 102.0 L967.3 103.0 L964.5 103.9 L961.6 104.8 L958.7 105.6 L955.7 106.4 L952.7 107.0 L949.7 107.7 L946.4 108.2 L943.1 108.7 L939.6 109.1 L936.1 109.5 L932.6 109.8 L929.1 110.1 L925.7 110.3 L922.4 110.5 L919.2 110.7 L916.4 110.8 L914.2 110.9 L912.4 110.9 L910.7 110.9 L908.8 110.7 L906.6 110.5 L903.9 110.3 L900.3 110.1 L895.8 109.9 L890.0 109.8 L882.4 109.7 L872.9 109.7 L862.1 109.7 L850.3 109.7 L838.2 109.7 L826.2 109.7 L814.9 109.7 L804.7 109.7 L796.3 109.7 L790.0 109.8 L786.4 109.8 L785.2 109.8 L785.8 112.2 L787.6 112.2 L790.0 112.2 L792.4 112.2 L794.2 112.2 L794.8 109.8 L793.6 109.8 L790.0 109.8 L783.7 109.8 L775.3 109.7 L765.1 109.7 L753.8 109.7 L741.8 109.7 L729.7 109.7 L717.9 109.7 L707.1 109.7 L697.6 109.7 L690.0 109.7 L684.2 109.8 L679.7 109.8 L676.1 110.0 L673.3 110.1 L671.1 110.2 L669.3 110.4 L667.6 110.6 L665.8 110.7 L663.6 110.9 L660.8 110.9 L657.6 110.8 L654.3 110.6 L650.8 110.5 L647.4 110.3 L643.8 110.1 L640.3 109.8 L636.9 109.5 L633.5 109.1 L630.2 108.5 L627.1 107.9 L624.1 107.2 L621.1 106.4 L618.2 105.6 L615.3 104.7 L612.5 103.8 L609.8 102.8 L607.2 101.8 L604.7 100.8 L602.3 99.7 L600.1 98.6 L598.1 97.5 L596.2 96.4 L594.3 95.1 L592.6 93.9 L591.0 92.7 L589.6 91.4 L588.2 90.2 L587.0 88.9 L586.0 87.7 L585.1 86.5 L584.5 85.4 L584.0 84.3 L583.6 83.3 L583.3 82.3 L583.1 81.3 L583.0 80.4 L582.9 79.5 L582.9 78.7 L583.0 78.0 L583.1 77.4 L583.1 76.8 L583.3 76.3 L583.5 75.6 L583.8 74.9 L584.3 74.1 L584.8 73.3 L585.5 72.6 L586.2 71.8 L586.9 71.1 L587.7 70.4 L588.6 69.8 L589.6 69.2 L590.7 68.6 L591.9 68.1 L593.2 67.6 L594.6 67.2 L595.9 66.9 L597.3 66.6 L598.7 66.3 L600.0 66.1 L601.3 66.0 L602.7 66.0 L604.2 66.0 L605.6 66.3 L607.0 66.8 L608.3 67.2 L609.6 67.8 L610.7 68.4 L611.8 69.0 L612.7 69.7 L613.5 70.5 L614.3 71.2 L615.0 72.0 L615.6 72.9 L616.2 73.7 L616.6 74.6 L616.9 75.4 L617.1 76.1 L617.1 76.8 L617.1 77.3 L617.1 78.0 L617.0 78.7 L617.0 79.5 L616.9 80.4 L616.7 81.2 L616.4 82.2 L616.1 83.1 L615.6 84.1 L615.1 85.1 L614.4 86.2 L613.6 87.3 L612.5 88.4 L611.3 89.6 L610.0 90.9 L608.6 92.1 L607.0 93.3 L605.3 94.5 L603.5 95.7 L601.6 96.8 L599.5 97.9 L597.4 99.0 L595.0 100.0 L592.6 101.0 L590.0 102.0 L587.3 103.0 L584.5 103.9 L581.6 104.8 L578.7 105.6 L575.7 106.4 L572.7 107.0 L569.7 107.7 L566.4 108.2 L563.1 108.7 L559.6 109.1 L556.1 109.5 L552.6 109.8 L549.1 110.1 L545.7 110.3 L542.4 110.5 L539.2 110.7 L536.4 110.8 L534.2 110.9 L532.4 110.9 L530.7 110.9 L528.8 110.7 L526.6 110.5 L523.9 110.3 L520.3 110.1 L515.8 109.9 L510.0 109.8 L502.4 109.7 L492.9 109.7 L482.1 109.7 L470.3 109.7 L458.2 109.7 L446.2 109.7 L434.9 109.7 L424.7 109.7 L416.3 109.7 L410.0 109.8 L406.4 109.8 L405.2 109.8 L405.8 112.2 L407.6 112.2 L410.0 112.2 L412.4 112.2 L414.2 112.2 L414.8 109.8 L413.6 109.8 L410.0 109.8 L403.7 109.8 L395.3 109.7 L385.1 109.7 L373.8 109.7 L361.8 109.7 L349.7 109.7 L337.9 109.7 L327.1 109.7 L317.6 109.7 L310.0 109.7 L304.2 109.8 L299.7 109.8 L296.1 110.0 L293.3 110.1 L291.1 110.2 L289.3 110.4 L287.6 110.6 L285.8 110.7 L283.6 110.9 L280.8 110.9 L277.6 110.8 L274.3 110.6 L270.8 110.5 L267.4 110.3 L263.8 110.1 L260.3 109.8 L256.9 109.5 L253.5 109.1 L250.2 108.5 L247.1 107.9 L244.1 107.2 L241.1 106.4 L238.2 105.6 L235.3 104.7 L232.5 103.8 L229.8 102.8 L227.2 101.8 L224.7 100.8 L222.3 99.7 L220.1 98.6 L218.1 97.5 L216.2 96.4 L214.3 95.1 L212.6 93.9 L211.0 92.7 L209.6 91.4 L208.2 90.2 L207.0 88.9 L206.0 87.7 L205.1 86.5 L204.5 85.4 L204.0 84.3 L203.6 83.3 L203.3 82.3 L203.1 81.3 L203.0 80.4 L202.9 79.5 L202.9 78.7 L203.0 78.0 L203.1 77.4 L203.1 76.8 L203.3 76.3 L203.5 75.6 L203.8 74.9 L204.3 74.1 L204.8 73.3 L205.5 72.6 L206.2 71.8 L206.9 71.1 L207.7 70.4 L208.6 69.8 L209.6 69.2 L210.7 68.6 L211.9 68.1 L213.2 67.6 L214.6 67.2 L215.9 66.9 L217.3 66.6 L218.7 66.3 L220.0 66.1 L221.3 66.0 L222.7 66.0 L224.2 66.0 L225.6 66.3 L227.0 66.8 L228.3 67.2 L229.6 67.8 L230.7 68.4 L231.8 69.0 L232.7 69.7 L233.5 70.5 L234.3 71.2 L235.0 72.0 L235.6 72.9 L236.2 73.7 L236.6 74.6 L236.9 75.4 L237.1 76.1 L237.1 76.8 L237.1 77.3 L237.1 78.0 L237.0 78.7 L237.0 79.5 L236.9 80.4 L236.7 81.2 L236.4 82.2 L236.1 83.1 L235.7 84.1 L235.2 85.2 L234.5 86.2 L233.7 87.4 L232.6 88.6 L231.5 89.8 L230.2 91.0 L228.7 92.3 L227.1 93.5 L225.4 94.8 L223.6 96.0 L221.7 97.1 L219.7 98.3 L217.5 99.3 L215.2 100.4 L212.7 101.4 L210.1 102.5 L207.4 103.4 L204.6 104.4 L201.7 105.2 L198.8 106.1 L195.8 106.8 L192.8 107.5 L189.7 108.2 L186.5 108.7 L183.1 109.2 L179.7 109.6 L176.2 110.0 L172.7 110.3 L169.2 110.6 L165.7 110.8 L162.4 111.0 L159.2 111.2 L156.4 111.3 L154.2 111.4 L152.4 111.4 L150.6 111.3 L148.8 111.2 L146.6 111.0 L143.8 110.8 L140.3 110.6 L135.8 110.5 L130.0 110.4 L122.5 110.4 L113.3 110.4 L102.8 110.4 L91.5 110.4 L79.7 110.4 L68.0 110.4 L56.7 110.5 L46.3 110.5 L37.3 110.5 L30.0 110.5 L24.4 110.6 L19.8 110.6 L16.2 110.6 L13.4 110.6 L11.2 110.6 L9.6 110.6 L8.3 110.6 L7.2 110.7 L6.1 110.7 L5.0 110.7 L5.0 111.3 L6.1 111.3 L7.2 111.3 L8.3 111.4 L9.6 111.4 L11.2 111.4 L13.4 111.4 L16.2 111.4 L19.8 111.4 L24.4 111.4 L30.0 111.5 L37.3 111.5 L46.3 111.5 L56.7 111.5 L68.0 111.5 L79.7 111.5 L91.5 111.5 L102.8 111.5 L113.3 111.5 L122.5 111.5 L130.0 111.6 L135.8 111.7 L140.3 111.8 L143.8 111.9 L146.5 112.1 L148.7 112.2 L150.5 112.4 L152.3 112.6 L154.2 112.7 L156.4 112.8 L159.2 112.8 L162.5 112.7 L165.8 112.6 L169.3 112.5 L172.8 112.3 L176.3 112.0 L179.9 111.8 L183.4 111.4 L186.8 111.1 L190.1 110.6 L193.3 110.2 L196.4 109.6 L199.5 109.0 L202.6 108.3 L205.5 107.5 L208.5 106.7 L211.3 105.9 L214.0 105.0 L216.6 104.1 L219.1 103.1 L221.5 102.2 L223.8 101.2 L226.0 100.2 L228.1 99.1 L230.1 97.9 L232.0 96.8 L233.7 95.6 L235.4 94.3 L236.9 93.1 L238.4 91.9 L239.7 90.6 L240.9 89.3 L242.0 88.0 L243.0 86.5 L243.7 85.0 L244.3 83.5 L244.7 81.9 L244.9 80.4 L245.0 78.9 L244.9 77.4 L244.6 76.0 L244.1 74.5 L243.4 73.2 L242.5 72.0 L241.5 70.9 L240.5 69.9 L239.4 69.0 L238.2 68.2 L237.0 67.5 L235.8 66.9 L234.6 66.3 L233.2 65.9 L231.9 65.5 L230.4 65.2 L228.9 64.9 L227.4 64.7 L225.9 64.5 L224.4 64.4 L222.9 64.1 L221.4 63.8 L220.0 63.6 L218.5 63.5 L217.0 63.5 L215.5 63.5 L213.9 63.6 L212.4 63.8 L210.8 64.1 L209.3 64.4 L207.8 64.7 L206.4 65.2 L205.1 65.6 L203.8 66.2 L202.5 66.9 L201.3 67.7 L200.2 68.6 L199.1 69.5 L198.0 70.6 L197.1 71.7 L196.3 73.0 L195.6 74.4 L195.2 75.9 L195.0 77.4 L195.0 78.9 L195.2 80.4 L195.5 81.9 L196.0 83.4 L196.6 84.9 L197.4 86.3 L198.3 87.7 L199.4 89.1 L200.7 90.3 L202.0 91.6 L203.4 92.8 L204.9 94.0 L206.6 95.2 L208.3 96.4 L210.2 97.6 L212.1 98.7 L214.2 99.8 L216.4 100.8 L218.7 101.8 L221.0 102.7 L223.5 103.7 L226.1 104.6 L228.9 105.5 L231.7 106.3 L234.6 107.1 L237.5 107.9 L240.6 108.6 L243.6 109.2 L246.7 109.8 L249.9 110.3 L253.3 110.7 L256.7 111.2 L260.1 111.6 L263.7 112.0 L267.2 112.3 L270.7 112.6 L274.2 112.8 L277.5 113.0 L280.8 113.1 L283.6 113.3 L285.8 113.4 L287.8 113.4 L289.5 113.3 L291.4 113.2 L293.5 113.0 L296.3 112.8 L299.8 112.6 L304.3 112.4 L310.0 112.3 L317.6 112.2 L327.1 112.2 L337.9 112.2 L349.7 112.2 L361.8 112.2 L373.8 112.2 L385.1 112.2 L395.3 112.2 L403.7 112.2 L410.0 112.2 L413.6 112.2 L414.8 112.2 L414.2 109.8 L412.4 109.8 L410.0 109.8 L407.6 109.8 L405.8 109.8 L405.2 112.2 L406.4 112.2 L410.0 112.2 L416.3 112.2 L424.7 112.2 L434.9 112.2 L446.2 112.2 L458.2 112.2 L470.3 112.2 L482.1 112.2 L492.9 112.2 L502.4 112.2 L510.0 112.2 L515.7 112.3 L520.3 112.3 L523.8 112.4 L526.5 112.6 L528.7 112.7 L530.5 112.8 L532.3 113.0 L534.2 113.2 L536.4 113.3 L539.2 113.3 L542.5 113.3 L545.9 113.1 L549.3 113.0 L552.8 112.8 L556.4 112.5 L559.9 112.3 L563.4 111.9 L566.9 111.6 L570.2 111.1 L573.4 110.6 L576.5 110.1 L579.6 109.4 L582.7 108.7 L585.7 108.0 L588.6 107.2 L591.4 106.3 L594.2 105.4 L596.8 104.5 L599.3 103.5 L601.7 102.5 L604.0 101.5 L606.2 100.5 L608.2 99.3 L610.2 98.2 L612.1 97.0 L613.9 95.7 L615.5 94.5 L617.1 93.2 L618.5 92.0 L619.8 90.7 L621.0 89.4 L622.1 88.0 L623.0 86.5 L623.7 85.0 L624.3 83.5 L624.7 81.9 L624.9 80.4 L625.0 78.9 L624.9 77.4 L624.6 76.0 L624.1 74.5 L623.4 73.2 L622.5 72.0 L621.5 70.9 L620.5 69.9 L619.4 69.0 L618.2 68.2 L617.0 67.5 L615.8 66.9 L614.6 66.3 L613.2 65.9 L611.9 65.5 L610.4 65.2 L608.9 64.9 L607.4 64.7 L605.9 64.5 L604.4 64.4 L602.9 64.1 L601.4 63.8 L600.0 63.6 L598.5 63.5 L597.0 63.5 L595.5 63.5 L593.9 63.6 L592.4 63.8 L590.8 64.1 L589.3 64.4 L587.8 64.7 L586.4 65.2 L585.1 65.6 L583.8 66.2 L582.5 66.9 L581.3 67.7 L580.2 68.6 L579.1 69.5 L578.0 70.6 L577.1 71.7 L576.3 73.0 L575.6 74.4 L575.2 75.9 L575.0 77.4 L575.0 78.9 L575.2 80.4 L575.5 81.9 L576.0 83.4 L576.6 84.9 L577.4 86.3 L578.3 87.7 L579.4 89.1 L580.7 90.3 L582.0 91.6 L583.4 92.8 L584.9 94.0 L586.6 95.2 L588.3 96.4 L590.2 97.6 L592.1 98.7 L594.2 99.8 L596.4 100.8 L598.7 101.8 L601.0 102.7 L603.5 103.7 L606.1 104.6 L608.9 105.5 L611.7 106.3 L614.6 107.1 L617.5 107.9 L620.6 108.6 L623.6 109.2 L626.7 109.8 L629.9 110.3 L633.3 110.7 L636.7 111.2 L640.1 111.6 L643.7 112.0 L647.2 112.3 L650.7 112.6 L654.2 112.8 L657.5 113.0 L660.8 113.1 L663.6 113.3 L665.8 113.4 L667.8 113.4 L669.5 113.3 L671.4 113.2 L673.5 113.0 L676.3 112.8 L679.8 112.6 L684.3 112.4 L690.0 112.3 L697.6 112.2 L707.1 112.2 L717.9 112.2 L729.7 112.2 L741.8 112.2 L753.8 112.2 L765.1 112.2 L775.3 112.2 L783.7 112.2 L790.0 112.2 L793.6 112.2 L794.8 112.2 L794.2 109.8 L792.4 109.8 L790.0 109.8 L787.6 109.8 L785.8 109.8 L785.2 112.2 L786.4 112.2 L790.0 112.2 L796.3 112.2 L804.7 112.2 L814.9 112.2 L826.2 112.2 L838.2 112.2 L850.3 112.2 L862.1 112.2 L872.9 112.2 L882.4 112.2 L890.0 112.2 L895.7 112.3 L900.3 112.3 L903.8 112.4 L906.5 112.6 L908.7 112.7 L910.5 112.8 L912.3 113.0 L914.2 113.2 L916.4 113.3 L919.2 113.3 L922.5 113.3 L925.9 113.1 L929.3 113.0 L932.8 112.8 L936.4 112.5 L939.9 112.3 L943.4 111.9 L946.9 111.6 L950.2 111.1 L953.4 110.6 L956.5 110.1 L959.6 109.4 L962.7 108.7 L965.7 108.0 L968.6 107.2 L971.4 106.3 L974.2 105.4 L976.8 104.5 L979.3 103.5 L981.7 102.5 L984.0 101.5 L986.2 100.5 L988.2 99.3 L990.2 98.2 L992.1 97.0 L993.9 95.7 L995.5 94.5 L997.1 93.2 L998.5 92.0 L999.8 90.7 L1001.0 89.4 L1002.1 88.0 L1003.0 86.5 L1003.7 85.0 L1004.3 83.5 L1004.7 81.9 L1004.9 80.4 L1005.0 78.9 L1004.9 77.4 L1004.6 76.0 L1004.1 74.5 L1003.4 73.2 L1002.5 72.0 L1001.5 70.9 L1000.5 69.9 L999.4 69.0 L998.2 68.2 L997.0 67.5 L995.8 66.9 L994.6 66.3 L993.2 65.9 L991.9 65.5 L990.4 65.2 L988.9 64.9 L987.4 64.7 L985.9 64.5 L984.4 64.4 L982.9 64.1 L981.4 63.8 L980.0 63.6 L978.5 63.5 L977.0 63.5 L975.5 63.5 L973.9 63.6 L972.4 63.8 L970.8 64.1 L969.3 64.4 L967.8 64.7 L966.4 65.2 L965.1 65.6 L963.8 66.2 L962.5 66.9 L961.3 67.7 L960.2 68.6 L959.1 69.5 L958.0 70.6 L957.1 71.7 L956.3 73.0 L955.6 74.4 L955.2 75.9 L955.0 77.4 L955.0 78.9 L955.2 80.4 L955.5 81.9 L956.0 83.4 L956.6 84.9 L957.4 86.3 L958.4 87.7 L959.5 89.0 L960.7 90.3 L962.1 91.5 L963.5 92.7 L965.0 93.9 L966.7 95.1 L968.4 96.2 L970.3 97.4 L972.3 98.5 L974.3 99.6 L976.5 100.6 L978.8 101.6 L981.1 102.5 L983.6 103.4 L986.2 104.3 L988.9 105.2 L991.8 106.1 L994.6 106.9 L997.6 107.6 L1000.6 108.3 L1003.7 109.0 L1006.8 109.5 L1010.0 110.0 L1013.3 110.5 L1016.7 110.9 L1020.2 111.3 L1023.7 111.7 L1027.2 112.0 L1030.7 112.2 L1034.2 112.4 L1037.5 112.6 L1040.8 112.7 L1043.6 112.8 L1045.8 112.8 L1047.7 112.8 L1049.5 112.7 L1051.3 112.5 L1053.5 112.3 L1056.2 112.1 L1059.7 111.9 L1064.2 111.7 L1070.0 111.6 L1077.5 111.6 L1086.7 111.5 L1097.2 111.5 L1108.5 111.5 L1120.3 111.5 L1132.0 111.5 L1143.3 111.5 L1153.7 111.5 L1162.7 111.5 L1170.0 111.5 L1175.7 111.4 L1180.2 111.4 L1183.8 111.4 L1186.6 111.4 L1188.8 111.4 L1190.4 111.4 L1191.7 111.4 L1192.8 111.3 L1193.8 111.3 L1195.0 111.3Z", "line": "M1195.0 111.0 L1191.7 111.0 L1186.6 111.0 L1175.7 111.0 L1153.7 111.0 L1120.3 110.9 L1086.7 110.9 L1064.2 111.1 L1053.4 111.5 L1047.7 112.0 L1040.8 112.0 L1030.8 111.5 L1020.2 110.7 L1010.1 109.4 L1000.8 107.5 L992.1 105.1 L984.1 102.2 L977.2 99.2 L971.4 95.7 L966.6 92.1 L962.9 88.4 L960.5 84.8 L959.2 81.1 L959.0 77.7 L959.8 74.6 L961.7 71.8 L964.3 69.4 L967.5 67.5 L971.4 66.1 L975.7 65.2 L980.0 64.9 L984.3 65.2 L988.6 66.1 L992.5 67.5 L995.7 69.4 L998.3 71.8 L1000.2 74.6 L1001.0 77.7 L1000.8 81.1 L999.5 84.8 L997.1 88.4 L993.4 92.1 L988.6 95.7 L982.8 99.2 L975.9 102.2 L967.9 105.1 L959.2 107.5 L949.9 109.4 L939.8 110.7 L929.2 111.5 L919.2 112.0 L912.3 112.0 L906.6 111.5 L895.8 111.1 L872.9 110.9 L838.2 110.9 L804.7 111.0 L786.4 111.0 L787.6 111.0 L794.2 111.0 L790.0 111.0 L765.1 111.0 L729.7 110.9 L697.6 111.0 L679.7 111.2 L671.3 111.7 L665.8 112.1 L657.6 111.9 L647.3 111.3 L636.8 110.3 L626.9 108.8 L617.8 106.8 L609.3 104.2 L601.7 101.2 L595.2 98.1 L589.7 94.5 L585.2 90.8 L582.0 87.2 L579.9 83.6 L579.1 80.0 L579.1 76.7 L580.3 73.7 L582.5 70.9 L585.4 68.7 L588.7 67.0 L592.8 65.7 L597.2 65.0 L601.4 64.9 L605.8 65.4 L610.0 66.5 L613.6 68.0 L616.6 70.1 L619.1 72.7 L620.6 75.6 L621.0 78.8 L620.5 82.4 L618.8 86.0 L616.0 89.6 L611.9 93.3 L606.8 96.9 L600.6 100.2 L593.4 103.2 L585.1 105.9 L576.1 108.2 L566.6 109.9 L556.2 111.0 L545.8 111.7 L536.4 112.1 L530.6 111.9 L523.8 111.4 L510.0 111.0 L482.1 110.9 L446.2 111.0 L416.3 111.0 L405.2 111.0 L410.0 111.0 L414.8 111.0 L403.7 111.0 L373.8 111.0 L337.9 110.9 L310.0 111.0 L296.2 111.4 L289.4 111.9 L283.6 112.1 L274.2 111.7 L263.8 111.0 L253.4 109.9 L243.9 108.2 L234.9 105.9 L226.6 103.2 L219.4 100.2 L213.2 96.9 L208.1 93.3 L204.0 89.6 L201.2 86.0 L199.5 82.4 L199.0 78.8 L199.4 75.6 L200.9 72.7 L203.4 70.1 L206.4 68.0 L210.0 66.5 L214.2 65.4 L218.6 64.9 L222.8 65.0 L227.2 65.7 L231.3 67.0 L234.6 68.7 L237.5 70.9 L239.7 73.7 L240.9 76.7 L240.9 80.0 L240.1 83.6 L238.0 87.2 L234.8 90.8 L230.3 94.5 L224.8 98.1 L218.3 101.2 L210.7 104.2 L202.2 106.8 L193.1 108.8 L183.2 110.3 L172.7 111.3 L162.4 111.9 L154.2 112.1 L148.7 111.7 L140.3 111.2 L122.5 111.0 L91.5 110.9 L56.7 111.0 L30.0 111.0 L16.2 111.0 L9.6 111.0 L6.1 111.0 L5.0 111.0"}, "tick": {"vb": "0 0 140 50", "fill": "M134.0 29.8 L131.9 29.7 L129.1 29.4 L125.8 29.1 L122.0 28.8 L118.0 28.5 L114.0 28.2 L110.0 27.9 L106.2 27.7 L102.8 27.6 L100.0 27.5 L97.6 27.6 L95.4 27.8 L93.4 28.2 L91.6 28.6 L90.0 29.0 L88.6 29.5 L87.2 30.0 L86.0 30.4 L84.9 30.8 L83.8 31.1 L82.8 31.3 L82.0 31.4 L81.3 31.6 L80.7 31.6 L80.2 31.7 L79.6 31.7 L79.1 31.6 L78.4 31.5 L77.7 31.4 L76.8 31.3 L75.9 31.2 L74.8 31.1 L73.6 31.1 L72.4 31.0 L71.2 30.9 L70.0 30.9 L68.7 30.8 L67.5 30.7 L66.4 30.5 L65.3 30.2 L64.3 30.0 L63.3 29.7 L62.3 29.4 L61.3 29.1 L60.4 28.8 L59.5 28.4 L58.6 28.1 L57.8 27.7 L57.0 27.3 L56.3 26.9 L55.6 26.5 L55.0 26.1 L54.4 25.7 L53.8 25.3 L53.3 24.8 L52.9 24.4 L52.5 23.9 L52.1 23.5 L51.8 23.1 L51.6 22.7 L51.4 22.4 L51.3 22.0 L51.3 21.7 L51.2 21.5 L51.2 21.2 L51.2 21.0 L51.3 20.8 L51.3 20.6 L51.3 20.4 L51.3 20.4 L51.3 20.3 L51.3 20.2 L51.3 20.1 L51.3 19.9 L51.4 19.7 L51.5 19.5 L51.6 19.2 L51.8 19.0 L52.0 18.7 L52.2 18.5 L52.4 18.2 L52.7 18.0 L53.0 17.8 L53.4 17.6 L53.8 17.4 L54.2 17.2 L54.7 17.1 L55.1 17.0 L55.6 16.8 L56.0 16.7 L56.4 16.7 L56.9 16.6 L57.4 16.6 L57.8 16.7 L58.3 16.9 L58.7 17.1 L59.1 17.3 L59.5 17.6 L59.8 17.8 L60.0 18.1 L60.2 18.4 L60.5 18.6 L60.6 18.9 L60.8 19.2 L60.9 19.5 L61.0 19.7 L61.0 20.0 L60.9 20.1 L60.9 20.3 L60.8 20.3 L60.7 20.4 L60.7 20.6 L60.7 20.8 L60.7 21.0 L60.6 21.2 L60.6 21.4 L60.5 21.6 L60.4 21.9 L60.3 22.2 L60.2 22.5 L59.9 22.9 L59.6 23.2 L59.3 23.6 L58.9 24.1 L58.4 24.5 L57.9 24.9 L57.4 25.3 L56.8 25.7 L56.2 26.1 L55.5 26.5 L54.8 26.9 L54.0 27.2 L53.2 27.6 L52.3 27.9 L51.4 28.3 L50.5 28.6 L49.5 28.9 L48.6 29.2 L47.6 29.5 L46.6 29.7 L45.5 30.0 L44.4 30.2 L43.3 30.4 L42.1 30.6 L40.9 30.8 L39.7 30.9 L38.5 31.0 L37.4 31.1 L36.2 31.2 L35.2 31.3 L34.2 31.4 L33.4 31.5 L32.6 31.5 L31.9 31.5 L31.1 31.5 L30.4 31.4 L29.5 31.4 L28.5 31.4 L27.3 31.4 L26.0 31.5 L24.3 31.6 L22.3 31.8 L20.1 32.1 L17.8 32.3 L15.4 32.6 L13.0 32.9 L10.8 33.1 L8.9 33.4 L7.2 33.6 L6.0 33.7 L6.0 34.3 L7.3 34.2 L8.9 34.0 L10.9 33.8 L13.1 33.6 L15.5 33.4 L17.9 33.2 L20.2 33.0 L22.4 32.8 L24.4 32.6 L26.0 32.5 L27.4 32.4 L28.5 32.4 L29.5 32.4 L30.3 32.4 L31.1 32.4 L31.8 32.5 L32.6 32.5 L33.4 32.6 L34.2 32.7 L35.2 32.7 L36.3 32.7 L37.4 32.6 L38.6 32.6 L39.8 32.6 L41.1 32.5 L42.3 32.5 L43.5 32.4 L44.7 32.3 L45.9 32.2 L47.0 32.1 L48.1 31.9 L49.2 31.7 L50.2 31.5 L51.3 31.3 L52.3 31.0 L53.3 30.7 L54.2 30.4 L55.2 30.1 L56.1 29.8 L56.9 29.5 L57.7 29.1 L58.5 28.8 L59.3 28.4 L60.0 28.0 L60.7 27.6 L61.3 27.2 L61.9 26.7 L62.5 26.3 L63.0 25.8 L63.5 25.4 L64.0 24.9 L64.5 24.3 L64.8 23.8 L65.1 23.2 L65.4 22.6 L65.6 21.9 L65.7 21.3 L65.7 20.7 L65.6 20.1 L65.5 19.5 L65.3 18.9 L64.9 18.3 L64.5 17.8 L64.1 17.4 L63.7 17.0 L63.2 16.7 L62.7 16.4 L62.3 16.2 L61.8 16.0 L61.3 15.8 L60.8 15.7 L60.2 15.6 L59.7 15.5 L59.2 15.5 L58.6 15.4 L58.1 15.4 L57.5 15.4 L57.0 15.2 L56.5 15.1 L56.0 15.0 L55.5 14.9 L54.9 14.9 L54.4 14.9 L53.8 14.9 L53.3 14.9 L52.7 15.0 L52.1 15.1 L51.6 15.2 L51.0 15.3 L50.5 15.4 L50.0 15.6 L49.5 15.9 L49.0 16.1 L48.5 16.4 L48.1 16.8 L47.7 17.2 L47.2 17.7 L46.9 18.2 L46.6 18.8 L46.4 19.5 L46.3 20.1 L46.3 20.7 L46.4 21.3 L46.6 21.9 L46.8 22.5 L47.0 23.1 L47.4 23.7 L47.8 24.2 L48.2 24.7 L48.7 25.1 L49.2 25.6 L49.8 26.0 L50.3 26.4 L50.9 26.8 L51.6 27.2 L52.3 27.6 L53.0 28.0 L53.7 28.4 L54.5 28.7 L55.3 29.0 L56.1 29.3 L57.0 29.6 L57.9 29.9 L58.9 30.2 L59.9 30.5 L60.9 30.8 L61.9 31.0 L62.9 31.2 L64.0 31.4 L65.1 31.6 L66.2 31.7 L67.4 31.9 L68.6 32.1 L69.8 32.2 L71.1 32.4 L72.3 32.5 L73.5 32.6 L74.7 32.6 L75.8 32.7 L76.8 32.7 L77.6 32.7 L78.3 32.8 L78.9 32.8 L79.5 32.9 L80.1 33.0 L80.7 33.1 L81.4 33.1 L82.1 33.1 L83.1 33.0 L84.2 32.9 L85.4 32.7 L86.7 32.3 L87.9 31.8 L89.2 31.3 L90.6 30.7 L92.1 30.2 L93.8 29.6 L95.6 29.1 L97.7 28.7 L100.0 28.5 L102.8 28.4 L106.2 28.4 L109.9 28.5 L113.9 28.8 L118.0 29.0 L122.0 29.3 L125.7 29.6 L129.1 29.8 L131.9 30.1 L134.0 30.2Z", "line": "M134.0 30.0 L125.7 29.4 L113.9 28.5 L102.8 28.0 L95.5 28.5 L90.3 29.9 L86.3 31.4 L82.9 32.2 L80.7 32.3 L79.0 32.2 L76.8 32.0 L73.6 31.8 L69.9 31.5 L66.3 31.1 L63.1 30.5 L60.1 29.6 L57.4 28.7 L55.1 27.6 L53.1 26.4 L51.4 25.2 L50.2 23.9 L49.3 22.7 L48.9 21.4 L48.8 20.3 L49.1 19.2 L49.7 18.3 L50.6 17.4 L51.7 16.8 L53.0 16.3 L54.5 16.0 L56.0 15.9 L57.5 16.0 L59.0 16.3 L60.3 16.8 L61.4 17.4 L62.3 18.3 L62.9 19.2 L63.2 20.3 L63.1 21.4 L62.7 22.7 L61.9 23.9 L60.6 25.2 L58.9 26.4 L56.9 27.6 L54.6 28.7 L51.9 29.6 L48.9 30.5 L45.7 31.1 L42.2 31.5 L38.6 31.8 L35.2 32.0 L32.6 32.0 L30.3 31.9 L27.3 31.9 L22.4 32.3 L15.4 33.0 L8.9 33.7 L6.0 34.0"}, "mark": {"vb": "0 0 775 845", "fill": "M766.0 840.2C770.6 837.7 773.4 832.1 772.5 827.2C771.8 823.1 770.7 822.0 726.7 779.5C693.8 747.8 674.6 725.4 654.3 695.0C644.2 679.9 630.0 654.9 630.0 652.2C630.0 651.7 633.3 649.1 637.2 646.5C672.4 623.2 701.5 591.2 715.5 560.6C742.3 501.7 735.3 435.1 696.3 377.0C675.5 346.1 656.4 328.3 614.6 300.6C572.1 272.4 546.4 257.8 513.5 242.9C503.3 238.3 495.1 234.2 495.3 233.7C495.4 233.3 500.0 230.9 505.5 228.4C560.5 203.7 599.1 172.4 616.1 138.7C639.1 93.2 603.4 60.7 514.8 46.4C502.2 44.3 458.3 44.1 430.5 45.9C370.5 49.9 307.5 60.7 222.5 81.5C189.3 89.6 154.3 99.3 150.1 101.5C140.8 106.3 142.3 120.6 152.5 124.0C155.5 125.0 158.0 124.5 173.7 120.1C292.2 86.7 398.0 69.0 478.5 69.0C521.4 69.0 571.1 82.2 589.8 98.6C599.0 106.7 600.2 113.9 594.5 125.8C582.4 151.1 554.5 175.6 514.0 196.7C499.8 204.1 462.4 220.3 459.5 220.3C458.4 220.3 451.1 218.2 443.5 215.7C431.6 211.8 411.6 206.6 396.5 203.4L392.5 202.5L392.8 188.5C393.0 180.8 393.8 163.2 394.7 149.5C396.8 115.3 396.8 114.9 394.5 111.8C388.8 104.0 377.8 104.7 373.4 113.2C371.4 117.0 369.2 143.6 368.4 173.0C368.1 184.3 367.7 195.0 367.4 196.8L366.9 200.0L356.5 200.0C313.0 200.0 281.2 218.9 279.3 245.7C278.6 254.5 280.1 259.7 284.9 265.8C298.0 282.4 323.1 287.3 358.3 280.1L366.9 278.4L367.4 282.5C368.3 289.6 369.2 322.0 368.5 322.0C368.1 322.0 361.1 318.1 352.8 313.4C317.5 293.2 298.4 287.6 272.8 290.0C244.6 292.7 227.2 301.5 215.9 318.7C202.1 339.8 196.6 366.5 196.7 412.0C196.7 460.1 201.2 479.7 222.0 521.5C274.6 627.5 376.6 694.2 486.0 694.0C526.1 694.0 557.7 686.6 599.4 667.5C603.7 665.6 607.4 664.1 607.5 664.2C607.6 664.4 610.3 669.5 613.5 675.5C630.5 707.5 656.5 743.3 683.2 771.5C689.5 778.1 695.2 784.3 696.0 785.3C700.1 790.2 753.2 840.1 755.2 840.9C758.8 842.4 762.2 842.2 766.0 840.2ZM471.5 669.0C369.0 662.4 275.8 591.5 234.5 488.6C223.8 462.0 221.8 449.7 221.8 413.0C221.8 366.9 227.5 341.7 241.4 327.2C247.9 320.3 255.0 317.6 273.3 314.9C287.3 312.8 305.5 316.7 323.0 325.5C329.3 328.7 351.9 341.6 365.0 349.6L371.5 353.5L372.7 364.0C373.3 369.8 374.4 379.4 375.0 385.5C378.6 418.4 387.2 470.7 389.8 475.7C395.7 486.6 413.0 482.5 413.0 470.2C413.0 468.5 412.1 462.8 411.1 457.4C407.7 440.0 404.3 418.1 401.0 392.9C398.8 375.6 398.6 371.0 399.9 371.0C404.5 371.0 441.5 406.8 460.2 429.3C502.0 479.6 557.3 564.0 588.4 625.0C591.1 630.2 593.9 635.4 594.6 636.5C597.3 640.4 596.3 641.6 586.2 646.2C548.5 663.7 509.8 671.4 471.5 669.0ZM613.0 617.9C596.5 585.1 562.2 527.5 536.1 489.0C486.0 414.9 443.5 368.0 405.7 345.0C400.8 342.0 396.5 338.9 396.1 338.1C395.3 336.5 393.3 303.2 392.8 282.6L392.5 271.8L416.5 263.6C429.7 259.1 444.8 253.6 450.0 251.5L459.5 247.7L466.0 249.9C487.4 257.4 530.8 278.2 557.0 293.6C575.0 304.1 616.0 331.0 628.1 340.1C664.6 367.7 692.1 408.6 702.0 450.3C717.7 516.5 692.6 577.0 631.1 620.6C625.4 624.7 620.1 628.0 619.4 628.0C618.6 628.0 615.7 623.5 613.0 617.9ZM316.5 257.0C307.8 254.2 303.5 250.4 304.4 246.3C305.4 241.7 311.8 235.7 319.2 232.2C329.4 227.4 337.8 225.7 353.0 225.6L366.5 225.5L366.8 238.7C367.1 254.2 368.2 252.8 353.0 256.0C338.1 259.2 324.2 259.6 316.5 257.0ZM392.0 236.5C392.0 228.2 392.1 228.0 394.2 228.5C404.6 230.7 419.7 234.3 420.4 234.8C420.9 235.0 420.6 235.6 419.9 236.0C418.2 237.0 393.9 245.0 392.8 245.0C392.4 245.0 392.0 241.2 392.0 236.5Z", "strokes": ["M157 112 L163 109 L169 107 L175 106 L181 104 L187 102 L193 101 L199 99 L205 98 L211 96 L217 95 L223 93 L229 92 L235 91 L241 89 L247 88 L253 86 L259 85 L265 83 L271 82 L277 81 L283 80 L289 78 L295 77 L301 76 L307 75 L313 73 L319 72 L325 71 L331 70 L337 69 L343 68 L349 67 L355 66 L361 65 L367 64 L373 63 L379 62 L385 62 L391 61 L397 61 L403 60 L409 60 L415 59 L421 58 L427 58 L433 58 L439 57 L445 57 L451 56 L457 56 L463 56 L469 56 L475 56 L481 56 L487 56 L493 56 L499 57 L505 57 L511 58 L517 59 L523 60 L529 61 L535 62 L541 64 L547 65 L553 67 L559 69 L565 71 L571 73 L577 76 L583 79 L589 82 L595 86 L601 92 L605 98 L608 104 L609 110 L609 116 L608 122 L606 128 L604 134 L600 140 L597 146 L592 152 L587 158 L581 164 L575 170 L569 175 L563 180 L557 184 L551 189 L545 193 L539 196 L533 200 L527 203 L521 206 L515 210 L509 212 L503 215 L497 218 L491 220 L485 223 L482 229 L476 234 L470 234 L464 234 L458 234 L452 234 L446 234 L440 234 L434 230 L430 224 L424 222 L418 221 L412 219 L406 218 L400 217 L394 216 L388 215 L382 215 L374 212 L368 212 L362 212 L356 212 L350 212 L344 213 L338 213 L332 214 L326 216 L320 217 L314 220 L308 223 L302 227 L297 233 L293 239 L292 245 L292 251 L294 257 L300 262 L306 266 L312 268 L318 269 L324 270 L330 270 L336 270 L342 269 L348 269 L354 268 L360 267 L366 267 L372 266 L378 265 L379 271 L379 277 L379 283 L379 289 L380 295 L380 301 L380 307 L380 313 L381 319 L381 325 L381 331 L381 338 L383 344 L384 350 L386 358 L386 364 L386 370 L386 376 L387 382 L387 388 L388 394 L389 400 L389 406 L390 412 L391 418 L392 424 L393 430 L394 436 L395 442 L396 448 L397 454 L398 460 L400 466 L401 468", "M378 212 L379 206 L379 200 L379 194 L379 188 L379 182 L380 176 L380 170 L380 164 L381 158 L381 152 L381 146 L382 140 L382 134 L383 128 L384 122 L385 116", "M379 256 L379 250 L379 244 L379 238 L379 232 L379 226 L379 220 L379 216", "M380 257 L386 257 L392 256 L398 255 L404 254 L410 252 L416 250 L422 248 L428 246 L433 240 L436 234", "M479 234 L483 240 L487 244 L493 247 L499 250 L505 252 L511 255 L517 258 L523 261 L529 264 L535 267 L541 270 L547 273 L553 276 L559 280 L565 283 L571 287 L577 291 L583 294 L589 298 L595 302 L601 306 L607 310 L613 314 L619 318 L625 322 L631 326 L637 331 L643 336 L649 341 L655 347 L661 353 L667 359 L672 365 L677 371 L681 377 L685 383 L689 389 L693 395 L696 401 L699 407 L702 413 L704 419 L707 425 L709 431 L711 437 L712 443 L714 449 L715 455 L716 461 L717 467 L718 473 L718 479 L718 485 L718 491 L718 497 L718 503 L717 509 L716 515 L715 521 L713 527 L711 533 L710 539 L708 545 L705 551 L703 557 L699 563 L696 569 L692 575 L688 581 L684 587 L679 593 L674 599 L668 605 L662 611 L656 616 L650 621 L644 626 L638 630 L632 634 L626 637 L620 638 L614 643 L606 652 L600 653 L594 656 L588 658 L582 661 L576 663 L570 666 L564 668 L558 670 L552 671 L546 673 L540 675 L534 676 L528 677 L522 678 L516 679 L510 680 L504 680 L498 681 L492 681 L486 681 L480 681 L474 681 L468 680 L462 680 L456 679 L450 678 L444 677 L438 677 L432 675 L426 674 L420 672 L414 671 L408 669 L402 667 L396 665 L390 663 L384 660 L378 658 L372 655 L366 652 L360 649 L354 646 L348 642 L342 638 L336 634 L330 630 L324 626 L318 621 L312 616 L306 611 L300 606 L294 600 L288 594 L282 588 L277 582 L271 576 L267 570 L262 564 L258 558 L253 552 L249 546 L246 540 L242 534 L239 528 L236 522 L233 516 L230 510 L227 504 L224 498 L222 492 L220 486 L217 480 L215 474 L214 468 L213 462 L211 456 L210 450 L210 444 L209 438 L209 432 L208 426 L208 420 L208 414 L208 408 L208 402 L208 396 L209 390 L210 384 L210 378 L210 372 L211 366 L213 360 L214 354 L215 348 L217 342 L220 336 L223 330 L227 324 L232 318 L238 312 L244 309 L250 306 L256 305 L262 304 L268 302 L274 302 L280 301 L286 302 L292 302 L298 303 L304 304 L310 306 L316 309 L322 311 L328 314 L334 317 L340 320 L346 323 L352 327 L358 330 L364 332 L370 333 L376 335 L379 335", "M612 644 L606 638 L605 632 L603 626 L600 620 L597 614 L593 608 L590 602 L587 596 L583 590 L580 584 L576 578 L573 572 L569 566 L566 560 L562 554 L559 548 L555 542 L551 536 L547 530 L544 524 L540 518 L536 512 L532 506 L528 500 L524 494 L520 488 L516 482 L511 476 L507 470 L503 464 L499 458 L494 452 L489 446 L485 440 L480 434 L475 428 L470 422 L465 416 L460 410 L455 404 L449 398 L443 392 L437 386 L431 380 L425 374 L419 369 L413 365 L407 361 L401 359 L395 358 L389 357 L387 356", "M613 647 L618 653 L619 659 L622 665 L625 671 L628 677 L631 683 L635 689 L639 695 L643 701 L647 707 L651 713 L656 719 L660 725 L665 731 L670 737 L674 743 L680 749 L685 755 L690 761 L696 767 L702 773 L708 779 L714 785 L720 791 L726 797 L732 803 L738 808 L744 814 L750 820 L756 825 L760 829"]}};
+  var NS = 'http://www.w3.org/2000/svg', uid = 0;
+
+  function pen(kind, color, opts){
+    opts = opts || {};
+    var sh = SH[kind], svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', opts.vb || sh.vb);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'sig-pen ' + (opts.cls || ''));
+    var lines = sh.strokes || [sh.line], fill = sh.fill, width = opts.width || 22;
+    var durs = lines.map(function(d){ return sh.strokes ? Math.max(.35, Math.min(1.5, d.split(' ').length / 160)) : (opts.dur || 1.6); });
+    var id = 'sigm' + (uid++), t = 0;
+    var m = '<defs><mask id="' + id + '" maskUnits="userSpaceOnUse" x="-60" y="-60" width="2000" height="2000">';
+    lines.forEach(function(d, i){
+      m += '<path class="ink" d="' + d + '" pathLength="1" fill="none" stroke="#fff" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" style="transition-duration:' + durs[i] + 's;transition-delay:' + t + 's"/>';
+      t += durs[i] * .92;
+    });
+    svg.innerHTML = m + '</mask></defs><path d="' + fill + '" fill="' + color + '"' + (sh.strokes ? ' fill-rule="evenodd"' : '') + ' mask="url(#' + id + ')"/>';
+    return svg;
+  }
+  function after(el, node){ if (el && el.parentNode) el.parentNode.insertBefore(node, el.nextSibling); return node; }
+  function before(el, node){ if (el && el.parentNode) el.parentNode.insertBefore(node, el); return node; }
+
+  // hero: the B writes itself over the faded side of the photo
+  var media = document.querySelector('.hero-media');
+  if (media) media.appendChild(pen('mark', 'var(--purple)', {cls: 'sig-heroB', width: 84}));
+
+  // divider between the focus strip and the impact section
+  var ws = document.querySelector('.work-swoosh');
+  if (ws) after(ws, pen('divider', 'var(--terracotta)', {cls: 'sig-divider'}));
+
+  // "impact that lasts": the B instead of the grey monogram
+  var mini = document.querySelector('.lasting-impact .monogram-mini');
+  if (mini) mini.appendChild(pen('mark', 'var(--purple)', {width: 84}));
+
+  // the plum statement band
+  var it = document.querySelector('.impact .impact-text');
+  if (it){
+    after(it, pen('swash', 'var(--terracotta)', {cls: 'sig-swash'}));
+    document.querySelector('.impact').appendChild(pen('mark', 'var(--terracotta)', {cls: 'sig-impactB', width: 84}));
+  }
+
+  // Beri's life line above the three stations
+  var tl = document.querySelector('.story-timeline');
+  if (tl) before(tl, pen('thread', 'var(--terracotta)', {cls: 'sig-thread', vb: '0 55 1200 80', width: 26, dur: 3.2}));
+
+  var fin = document.querySelector('.story-final h3');
+  if (fin) before(fin, pen('divider', 'var(--terracotta)', {cls: 'sig-divider'}));
+
+  var cite = document.querySelector('.quote cite');
+  if (cite) after(cite, pen('swash', 'var(--terracotta)', {cls: 'sig-swash'}));
+
+  // write each stroke when it scrolls into view
+  var all = document.querySelectorAll('.sig-pen');
+  if (!('IntersectionObserver' in window)) { all.forEach(function(e){ e.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, {threshold: .3});
+  all.forEach(function(e){ io.observe(e); });
+})();
+
+</script>
+</body>
+</html>
