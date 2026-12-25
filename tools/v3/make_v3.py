@@ -1,0 +1,57 @@
+# Builds home-v3.html = the live home.html + the editorial layer (editorial-layer.css).
+# home.html itself is never touched. Run again after home.html changes.
+import io, sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
+src = io.open(os.path.join(SITE, "home.html"), encoding="utf-8").read()
+layer = io.open(os.path.join(HERE, "editorial-layer.css"), encoding="utf-8").read().strip()
+assert src.count("</style>") >= 1
+i = src.index("</style>")
+out = src[:i] + layer + "\n" + src[i:]
+# The framed hero needs the photo without the baked-in fade to cream.
+assert 'src="beri-cover-2026.jpg"' in out
+out = out.replace('src="beri-cover-2026.jpg"', 'src="beri-hero-2026.jpg"', 1)
+out = out.replace("</style>", ".hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}\n@media(max-width:760px){.hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}}\n</style>", 1)
+# Header logo: horizontal lockup. The B mark alone, with the name as live text beside it,
+# so the header stays slim and the name stays readable.
+old_logo = '<img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">'
+assert old_logo in out
+out = out.replace(old_logo, '<img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">', 1)
+out = out.replace("</style>", """.hdr-in{min-height:76px;padding-block:8px}
+.brand{gap:12px;direction:ltr;text-decoration:none}
+.brand-logo{width:auto;height:56px}
+.brand-name{height:34px;width:auto;display:block}
+.hdr-tagline{border-inline-start:1px solid var(--purple-35);padding-inline-start:18px;max-width:none;white-space:nowrap;font-weight:400;color:var(--purple-75)}
+section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
+@media(max-width:760px){.hdr-in{min-height:64px}.brand-logo{width:auto;height:44px}.brand-name{height:27px}.hdr-tagline{display:none}.nav{inset:64px 0 auto 0}}
+</style>""", 1)
+# Hero photo: no hard frame. The photo melts into the cream on the text side and at the bottom,
+# like the blend on the live home page (Liron, 25.12: the blend was nicer than the frame).
+out = out.replace("</style>", """.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible}
+.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%)}
+.hero-media:hover img{transform:none}
+.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:center}
+@media(max-width:760px){.hero-media figcaption{padding:0 2px}}
+</style>""", 1)
+# Partner logos: cleaned transparent copies (clean_logos.py), each sized to the same visual area.
+import json, math, re
+sizes = json.load(open(os.path.join(HERE, "logo-sizes.json")))
+AREA, MAXW, MAXH = 7000.0, 150.0, 66.0
+def _logo(m):
+    f = m.group(1)
+    if f not in sizes: return m.group(0)
+    out_name, w, h = sizes[f]
+    ar = w / h
+    W = math.sqrt(AREA * ar); H = W / ar
+    k = min(1, MAXW / W, MAXH / H); W *= k; H *= k
+    return 'src="partners/clean/%s" style="--w:%.0fpx;--h:%.0fpx"' % (out_name, W, H)
+out = re.sub(r'src="partners/([^"/]+)"', _logo, out)
+out = out.replace("</style>", """.logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
+.logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
+@media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
+</style>""", 1)
+if 'name="robots"' not in out:
+    out = out.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+io.open(os.path.join(SITE, "home-v3.html"), "w", encoding="utf-8", newline="\n").write(out)
+print("home-v3.html", len(out))

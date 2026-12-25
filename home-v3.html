@@ -1006,11 +1006,21 @@ body.lang-en .hdr-tagline{text-align:left}
 @media(prefers-reduced-motion:reduce){.hero-media img,.focus-item,.focus-item .tlink{transition:none}.hero-media:hover img,.focus-item:hover{transform:none}}
 .hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}
 @media(max-width:760px){.hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}}
-.brand-logo{width:clamp(98px,7.6vw,118px)}
-.hdr-in{padding-block:9px}
-section{scroll-margin-top:140px}.hero{scroll-margin-top:140px}
-@media(min-width:761px) and (max-width:1000px){.brand-logo{width:92px}}
-@media(max-width:760px){.brand-logo{width:70px}.nav{inset:96px 0 auto 0}}
+.hdr-in{min-height:76px;padding-block:8px}
+.brand{gap:12px;direction:ltr;text-decoration:none}
+.brand-logo{width:auto;height:56px}
+.brand-name{height:34px;width:auto;display:block}
+.hdr-tagline{border-inline-start:1px solid var(--purple-35);padding-inline-start:18px;max-width:none;white-space:nowrap;font-weight:400;color:var(--purple-75)}
+section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
+@media(max-width:760px){.hdr-in{min-height:64px}.brand-logo{width:auto;height:44px}.brand-name{height:27px}.hdr-tagline{display:none}.nav{inset:64px 0 auto 0}}
+.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible}
+.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%)}
+.hero-media:hover img{transform:none}
+.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:center}
+@media(max-width:760px){.hero-media figcaption{padding:0 2px}}
+.logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
+.logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
+@media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
 </style>
 </head>
 <body class="loading">
@@ -1029,7 +1039,7 @@ section{scroll-margin-top:140px}.hero{scroll-margin-top:140px}
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳ — לעמוד הבית">
-      <img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+      <img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
     <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">HE <span>|</span> EN</button>
@@ -1366,32 +1376,32 @@ section{scroll-margin-top:140px}.hero{scroll-margin-top:140px}
       <span class="partners-dot terracotta" aria-hidden="true"></span>
       <span class="partners-dot mustard" aria-hidden="true"></span>
       <div class="logo-wall">
-      <a class="logo-cell" href="https://www.120plus1.org.il/" target="_blank" rel="noopener" title="עמותת 121 מנוע לשינוי חברתי"><img src="partners/121-engine.jpg" alt="עמותת 121 מנוע לשינוי חברתי" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.aluma.org.il/" target="_blank" rel="noopener" title="אלומה — עושות חיל"><img src="partners/aluma.png" alt="אלומה — עושות חיל" loading="lazy"></a>
-      <a class="logo-cell" href="https://basecamp.org.il/" target="_blank" rel="noopener" title="בייסקאמפ"><img src="partners/basecamp.png" alt="בייסקאמפ" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.bly.org.il/" target="_blank" rel="noopener" title="בית לחם יהודה"><img src="partners/beit-lechem-yehuda.png" alt="בית לחם יהודה" loading="lazy"></a>
-      <a class="logo-cell" href="https://bnai-zion.co.il/" target="_blank" rel="noopener" title="אגודת הידידים בני ציון"><img src="partners/bnai-zion.svg" alt="אגודת הידידים בני ציון" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.boomerang.org.il/" target="_blank" rel="noopener" title="בומרנג"><img src="partners/boomerang.png" alt="בומרנג" loading="lazy"></a>
-      <a class="logo-cell" href="https://galil-leadership.org/he/" target="_blank" rel="noopener" title="המדרשה למנהיגות — מכינת גליל עליון"><img src="partners/galil-leadership.png" alt="המדרשה למנהיגות — מכינת גליל עליון" loading="lazy"></a>
-      <a class="logo-cell" href="https://neurim.org.il/" target="_blank" rel="noopener" title="כפר הנוער הדסה נעורים"><img src="partners/hadassah-neurim.svg" alt="כפר הנוער הדסה נעורים" loading="lazy"></a>
-      <a class="logo-cell" href="https://keshev.org/" target="_blank" rel="noopener" title="עמותת קווים ומחשבות"><img src="partners/kavim-umachshavot.png" alt="עמותת קווים ומחשבות" loading="lazy"></a>
-      <a class="logo-cell" href="https://kibbutz.org.il/" target="_blank" rel="noopener" title="ברית התנועה הקיבוצית"><img src="partners/kibbutz-movement.png" alt="ברית התנועה הקיבוצית" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.lodfoundation.org/" target="_blank" rel="noopener" title="הקרן לפיתוח לוד"><img src="partners/lod-foundation.jpg" alt="הקרן לפיתוח לוד" loading="lazy"></a>
-      <a class="logo-cell" href="https://magenmishpacha.com/he/" target="_blank" rel="noopener" title="מגן המשפחה"><img src="partners/magen-hamishpacha.png" alt="מגן המשפחה" loading="lazy"></a>
-      <a class="logo-cell" href="https://matzmichim.org.il/" target="_blank" rel="noopener" title="אקדמיית מצמיחים"><img src="partners/matzmichim.png" alt="אקדמיית מצמיחים" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.nir.org.il/" target="_blank" rel="noopener" title="קיבוץ ניר יצחק"><img src="partners/nir-yitzhak.jpg" alt="קיבוץ ניר יצחק" loading="lazy"></a>
-      <a class="logo-cell" href="https://nirim.org/" target="_blank" rel="noopener" title="נירים"><img src="partners/nirim.png" alt="נירים" loading="lazy"></a>
-      <a class="logo-cell" href="https://patriziopaoletti.co.il/" target="_blank" rel="noopener" title="עמותת פטריציו פאולטי"><img src="partners/patrizio-paoletti.png" alt="עמותת פטריציו פאולטי" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.peleyoetz.org/" target="_blank" rel="noopener" title="פלא יועץ"><img src="partners/pele-yoetz.png" alt="פלא יועץ" loading="lazy"></a>
-      <a class="logo-cell" href="https://planetherapyglobal.org/" target="_blank" rel="noopener" title="planetherapy"><img src="partners/planetherapy.png" alt="planetherapy" loading="lazy"></a>
-      <a class="logo-cell" href="https://sahar.org.il/" target="_blank" rel="noopener" title="סה״ר — סיוע והקשבה ברשת"><img src="partners/sahar.svg" alt="סה״ר — סיוע והקשבה ברשת" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.shinua.net/" target="_blank" rel="noopener" title="שינוע חברתי"><img src="partners/shinua-chevrati.png" alt="שינוע חברתי" loading="lazy"></a>
-      <a class="logo-cell" href="https://spca.co.il/" target="_blank" rel="noopener" title="אגודת צער בעלי חיים בישראל"><img src="partners/spca.svg" alt="אגודת צער בעלי חיים בישראל" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.tashtit.org/" target="_blank" rel="noopener" title="תשתית — לחיזוק השירות הציבורי"><img src="partners/tashtit.png" alt="תשתית — לחיזוק השירות הציבורי" loading="lazy"></a>
-      <a class="logo-cell" href="https://tvuna.org.il/" target="_blank" rel="noopener" title="תבונה — הדרך לכלכלה נבונה"><img src="partners/tvuna.png" alt="תבונה — הדרך לכלכלה נבונה" loading="lazy"></a>
-      <a class="logo-cell" href="https://vertigo.org.il/" target="_blank" rel="noopener" title="עמותת ורטיגו למחול"><img src="partners/vertigo.png" alt="עמותת ורטיגו למחול" loading="lazy"></a>
-      <a class="logo-cell" href="https://yedidim-il.org/" target="_blank" rel="noopener" title="ידידים — סיוע בדרכים"><img src="partners/yedidim.png" alt="ידידים — סיוע בדרכים" loading="lazy"></a>
-      <a class="logo-cell" href="https://tikunolam.adi-il.org/" target="_blank" rel="noopener" title="יום אחד — תיקון עולם"><img src="partners/yom-echad-tikun-olam.png" alt="יום אחד — תיקון עולם" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.120plus1.org.il/" target="_blank" rel="noopener" title="עמותת 121 מנוע לשינוי חברתי"><img src="partners/clean/121-engine.png" style="--w:66px;--h:66px" alt="עמותת 121 מנוע לשינוי חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.aluma.org.il/" target="_blank" rel="noopener" title="אלומה — עושות חיל"><img src="partners/clean/aluma.png" style="--w:131px;--h:53px" alt="אלומה — עושות חיל" loading="lazy"></a>
+      <a class="logo-cell" href="https://basecamp.org.il/" target="_blank" rel="noopener" title="בייסקאמפ"><img src="partners/clean/basecamp.png" style="--w:143px;--h:49px" alt="בייסקאמפ" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.bly.org.il/" target="_blank" rel="noopener" title="בית לחם יהודה"><img src="partners/clean/beit-lechem-yehuda.png" style="--w:130px;--h:54px" alt="בית לחם יהודה" loading="lazy"></a>
+      <a class="logo-cell" href="https://bnai-zion.co.il/" target="_blank" rel="noopener" title="אגודת הידידים בני ציון"><img src="partners/clean/bnai-zion.svg" style="--w:150px;--h:26px" alt="אגודת הידידים בני ציון" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.boomerang.org.il/" target="_blank" rel="noopener" title="בומרנג"><img src="partners/clean/boomerang.png" style="--w:78px;--h:66px" alt="בומרנג" loading="lazy"></a>
+      <a class="logo-cell" href="https://galil-leadership.org/he/" target="_blank" rel="noopener" title="המדרשה למנהיגות — מכינת גליל עליון"><img src="partners/clean/galil-leadership.png" style="--w:108px;--h:65px" alt="המדרשה למנהיגות — מכינת גליל עליון" loading="lazy"></a>
+      <a class="logo-cell" href="https://neurim.org.il/" target="_blank" rel="noopener" title="כפר הנוער הדסה נעורים"><img src="partners/clean/hadassah-neurim.svg" style="--w:150px;--h:8px" alt="כפר הנוער הדסה נעורים" loading="lazy"></a>
+      <a class="logo-cell" href="https://keshev.org/" target="_blank" rel="noopener" title="עמותת קווים ומחשבות"><img src="partners/clean/kavim-umachshavot.png" style="--w:122px;--h:57px" alt="עמותת קווים ומחשבות" loading="lazy"></a>
+      <a class="logo-cell" href="https://kibbutz.org.il/" target="_blank" rel="noopener" title="ברית התנועה הקיבוצית"><img src="partners/clean/kibbutz-movement.png" style="--w:132px;--h:53px" alt="ברית התנועה הקיבוצית" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.lodfoundation.org/" target="_blank" rel="noopener" title="הקרן לפיתוח לוד"><img src="partners/clean/lod-foundation.png" style="--w:131px;--h:54px" alt="הקרן לפיתוח לוד" loading="lazy"></a>
+      <a class="logo-cell" href="https://magenmishpacha.com/he/" target="_blank" rel="noopener" title="מגן המשפחה"><img src="partners/clean/magen-hamishpacha.png" style="--w:150px;--h:26px" alt="מגן המשפחה" loading="lazy"></a>
+      <a class="logo-cell" href="https://matzmichim.org.il/" target="_blank" rel="noopener" title="אקדמיית מצמיחים"><img src="partners/clean/matzmichim.png" style="--w:136px;--h:52px" alt="אקדמיית מצמיחים" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.nir.org.il/" target="_blank" rel="noopener" title="קיבוץ ניר יצחק"><img src="partners/clean/nir-yitzhak.png" style="--w:150px;--h:33px" alt="קיבוץ ניר יצחק" loading="lazy"></a>
+      <a class="logo-cell" href="https://nirim.org/" target="_blank" rel="noopener" title="נירים"><img src="partners/clean/nirim.png" style="--w:105px;--h:66px" alt="נירים" loading="lazy"></a>
+      <a class="logo-cell" href="https://patriziopaoletti.co.il/" target="_blank" rel="noopener" title="עמותת פטריציו פאולטי"><img src="partners/clean/patrizio-paoletti.png" style="--w:150px;--h:40px" alt="עמותת פטריציו פאולטי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.peleyoetz.org/" target="_blank" rel="noopener" title="פלא יועץ"><img src="partners/clean/pele-yoetz.png" style="--w:150px;--h:42px" alt="פלא יועץ" loading="lazy"></a>
+      <a class="logo-cell" href="https://planetherapyglobal.org/" target="_blank" rel="noopener" title="planetherapy"><img src="partners/clean/planetherapy.png" style="--w:148px;--h:47px" alt="planetherapy" loading="lazy"></a>
+      <a class="logo-cell" href="https://sahar.org.il/" target="_blank" rel="noopener" title="סה״ר — סיוע והקשבה ברשת"><img src="partners/clean/sahar.svg" style="--w:134px;--h:52px" alt="סה״ר — סיוע והקשבה ברשת" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.shinua.net/" target="_blank" rel="noopener" title="שינוע חברתי"><img src="partners/clean/shinua-chevrati.png" style="--w:101px;--h:66px" alt="שינוע חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://spca.co.il/" target="_blank" rel="noopener" title="אגודת צער בעלי חיים בישראל"><img src="partners/clean/spca.svg" style="--w:148px;--h:47px" alt="אגודת צער בעלי חיים בישראל" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.tashtit.org/" target="_blank" rel="noopener" title="תשתית — לחיזוק השירות הציבורי"><img src="partners/clean/tashtit.png" style="--w:122px;--h:57px" alt="תשתית — לחיזוק השירות הציבורי" loading="lazy"></a>
+      <a class="logo-cell" href="https://tvuna.org.il/" target="_blank" rel="noopener" title="תבונה — הדרך לכלכלה נבונה"><img src="partners/clean/tvuna.png" style="--w:63px;--h:66px" alt="תבונה — הדרך לכלכלה נבונה" loading="lazy"></a>
+      <a class="logo-cell" href="https://vertigo.org.il/" target="_blank" rel="noopener" title="עמותת ורטיגו למחול"><img src="partners/clean/vertigo.png" style="--w:64px;--h:66px" alt="עמותת ורטיגו למחול" loading="lazy"></a>
+      <a class="logo-cell" href="https://yedidim-il.org/" target="_blank" rel="noopener" title="ידידים — סיוע בדרכים"><img src="partners/clean/yedidim.png" style="--w:141px;--h:50px" alt="ידידים — סיוע בדרכים" loading="lazy"></a>
+      <a class="logo-cell" href="https://tikunolam.adi-il.org/" target="_blank" rel="noopener" title="יום אחד — תיקון עולם"><img src="partners/clean/yom-echad-tikun-olam.png" style="--w:86px;--h:66px" alt="יום אחד — תיקון עולם" loading="lazy"></a>
       </div>
     </div>
   </div>
