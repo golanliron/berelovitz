@@ -42,7 +42,7 @@ jobs:
           fi
           git config user.name "berelowitz-site-bot"
           git config user.email "berelowitz-site-bot@users.noreply.github.com"
-          git add home.html home-v3.html
+          git add home.html home-v3.html story-v3.html
           # תיקיות של קבצים שהורדו מהמערכת: לוגואים של שותפים ותמונות מספריית המדיה
           for d in partners/uploaded media; do if [ -d "$d" ]; then git add "$d"; fi; done
           git commit -m "Site content from the system (publish ${{ github.event.client_payload.publishId || 'scheduled' }})"

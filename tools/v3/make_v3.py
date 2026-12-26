@@ -193,6 +193,102 @@ assert "\u2014" not in _rest and "\u05be" not in _rest, "dash left in text"
 out = _head + _sep + _rest
 print("dashes removed:", _n)
 
+# --- מבנה האתר (לירון אישרה 26.12): עמוד בית מקוצר + עמוד נפרד לסיפור של ברי + הדר שקוף ---
+# שני הקבצים נבנים מאותו home.html, כך ששניהם עוקבים אחרי האדמין.
+# תוויות חדשות שעוד אין להן מפתח באדמין נמצאות ב-data-he / data-en; תוויות קיימות ב-data-t.
+_nb = '[".nav a:nth-child(1)","navStory"],[".nav a:nth-child(2)","navImpact"],[".nav a:nth-child(3)","navPartners"],'
+assert _nb in out
+out = out.replace(_nb, "", 1)
+_nav = re.search(r'(<nav class="nav"[^>]*>).*?(</nav>)', out, flags=re.S)
+assert _nav
+out = out.replace(_nav.group(0), _nav.group(1) + """
+      <a href="#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
+      <a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+      <a href="#partners" onclick="closeNav()" data-t="navPartners">שותפים</a>
+      <a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a>
+    """ + _nav.group(2), 1)
+_lg = '<img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">'
+assert _lg in out
+out = out.replace(_lg, '<img class="brand-logo dk" src="bff-mark-ink.png" alt=""><img class="brand-name dk" src="bff-name-ink.png" alt="Berelowitz Family Foundation"><img class="brand-logo lt" src="bff-mark-light.png" alt=""><img class="brand-name lt" src="bff-name-light.png" alt="">', 1)
+# script: remember the language between pages, fill data-t / data-he labels, keep #anchors working
+_cl = 'currentLang = "he";'
+assert _cl in out
+out = out.replace(_cl, 'currentLang = (function(){try{return localStorage.getItem("bffLang")==="en"?"en":"he"}catch(e){return "he"}})();', 1)
+_tg = 'function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); closeNav(); }'
+assert _tg in out
+out = out.replace(_tg, 'function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); try{localStorage.setItem("bffLang",currentLang)}catch(e){} closeNav(); }', 1)
+_bt = 'if(btn) btn.textContent=currentLang==="he"?"English":"עברית";'
+assert _bt in out
+out = out.replace(_bt, _bt + """
+  document.querySelectorAll("[data-t]").forEach(function(e){ var v=t[e.getAttribute("data-t")]; if(v) e.textContent=v; });
+  document.querySelectorAll("[data-he]").forEach(function(e){ e.textContent=e.getAttribute(currentLang==="he"?"data-he":"data-en"); });
+  if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];""", 1)
+_ld = """    if(location.hash){
+      history.replaceState(null,"",location.pathname + location.search);
+    }
+    window.scrollTo({top:0,left:0,behavior:"auto"});"""
+assert _ld in out
+out = out.replace(_ld, """    var _tg=null; try{ _tg=location.hash.length>1?document.querySelector(location.hash):null; }catch(e){}
+    if(_tg) _tg.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:"auto"});""", 1)
+assert out.count("},4200);") == 1
+out = out.replace("},4200);", '},(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);', 1)
+out = out.replace("</style>", """.hdr-tagline{display:none}
+.brand .lt{display:none}
+.story-more{margin-top:30px}
+body.page-home .hdr{position:fixed;inset:0 0 auto 0}
+body.page-home .hdr:not(.stuck){background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.page-home .hdr:not(.stuck) .brand .dk{display:none}
+body.page-home .hdr:not(.stuck) .brand .lt{display:block}
+body.page-home .hdr:not(.stuck) .lang-toggle{color:var(--ivory);border-color:rgba(243,240,232,.5)}
+body.page-home .hdr:not(.stuck) .burger{color:var(--ivory)}
+body.page-home .hdr:not(.stuck) .burger svg{stroke:var(--ivory)}
+body.page-home .hero{padding-top:76px}
+body.page-home .story{padding:84px 0 70px}
+body.page-home .story-hero{padding-bottom:0}
+body.page-story .story{padding-top:64px}
+@media(min-width:761px){body.page-home .hdr:not(.stuck) .nav a{color:var(--ivory)}
+body.page-home .hero-media figure,body.page-home.lang-en .hero-media figure{inset-block:-76px 0}
+body.page-home .hero-media::after{bottom:0}
+.hdr-in .nav{margin-inline:auto}}
+@media(max-width:760px){body.page-home .hero{padding-top:64px}}
+</style>""", 1)
+
+def _cut(html, start_marker, end_marker):
+    """Remove html from start_marker up to (not including) end_marker."""
+    i = html.index(start_marker); j = html.index(end_marker, i)
+    return html[:i] + html[j:]
+
+_sec_i = out.index('<section class="story"')
+_sec_j = out.index("</section>", _sec_i)
+_ms = out.index('<div class="memory-strip', _sec_i)
+assert _ms < _sec_j
+# the story section ends with: </div> (story-grid) </div> (wrap) </section>
+_c2 = out.rfind("</div>", _sec_i, _sec_j); _c1 = out.rfind("</div>", _sec_i, _c2)
+
+# ---------- עמוד הבית ----------
+home = out[:_ms] + out[_c1:]
+_p_end = home.index("</p>", home.index('class="story-hero-copy"')) + 4
+home = home[:_p_end] + '\n          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>' + home[_p_end:]
+home = home.replace('href="#story"', 'href="story-v3.html"')
+home = home.replace('<body class="loading">', '<body class="loading page-home">', 1)
+
+# ---------- עמוד הסיפור של ברי ----------
+story = out
+story = _cut(story, '<div class="intro-loader"', "<!-- ===================== HEADER")
+story = _cut(story, '<header class="hero"', '<svg class="thread t-plum"')          # hero, activity, impact, statement
+story = _cut(story, '<svg class="thread t-plum"', '<section class="story"')        # the thread above the story
+story = _cut(story, '<svg class="thread t-mustard"', '<section class="quote"')     # partners
+story = story.replace('<body class="loading">', '<body class="page-story">', 1)
+story = story.replace('<section class="story" id="story">', '<section class="story" id="top">', 1)
+for _h in ("#impact", "#partners", "#work"):
+    story = story.replace('href="%s"' % _h, 'href="home-v3.html%s"' % _h)
+story = story.replace('href="#top"', 'href="home-v3.html"').replace('href="#story"', 'href="story-v3.html"')
+story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
+story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
+io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(story)
+print("story-v3.html", len(story))
+out = home
+
 if 'name="robots"' not in out:
     out = out.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
 io.open(os.path.join(SITE, "home-v3.html"), "w", encoding="utf-8", newline="\n").write(out)

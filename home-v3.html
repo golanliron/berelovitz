@@ -1094,9 +1094,28 @@ body.lang-en{--serif:'Cormorant Garamond','David Libre',Georgia,serif}
 body:not(.lang-en) .hero h1{font-size:clamp(42px,3.8vw,74px);letter-spacing:-.02em}
 body.lang-en .hero h1{letter-spacing:-.02em}
 @media(max-width:760px){body:not(.lang-en) .hero h1{font-size:clamp(38px,10.5vw,54px)}}
+.hdr-tagline{display:none}
+.brand .lt{display:none}
+.story-more{margin-top:30px}
+body.page-home .hdr{position:fixed;inset:0 0 auto 0}
+body.page-home .hdr:not(.stuck){background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.page-home .hdr:not(.stuck) .brand .dk{display:none}
+body.page-home .hdr:not(.stuck) .brand .lt{display:block}
+body.page-home .hdr:not(.stuck) .lang-toggle{color:var(--ivory);border-color:rgba(243,240,232,.5)}
+body.page-home .hdr:not(.stuck) .burger{color:var(--ivory)}
+body.page-home .hdr:not(.stuck) .burger svg{stroke:var(--ivory)}
+body.page-home .hero{padding-top:76px}
+body.page-home .story{padding:84px 0 70px}
+body.page-home .story-hero{padding-bottom:0}
+body.page-story .story{padding-top:64px}
+@media(min-width:761px){body.page-home .hdr:not(.stuck) .nav a{color:var(--ivory)}
+body.page-home .hero-media figure,body.page-home.lang-en .hero-media figure{inset-block:-76px 0}
+body.page-home .hero-media::after{bottom:0}
+.hdr-in .nav{margin-inline:auto}}
+@media(max-width:760px){body.page-home .hero{padding-top:64px}}
 </style>
 </head>
-<body class="loading">
+<body class="loading page-home">
 <div class="intro-loader" id="introLoader" aria-label="טעינת האתר">
   <div class="intro-inner">
     <div class="intro-stage">
@@ -1112,7 +1131,7 @@ body.lang-en .hero h1{letter-spacing:-.02em}
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳, לעמוד הבית">
-      <img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">
+      <img class="brand-logo dk" src="bff-mark-ink.png" alt=""><img class="brand-name dk" src="bff-name-ink.png" alt="Berelowitz Family Foundation"><img class="brand-logo lt" src="bff-mark-light.png" alt=""><img class="brand-name lt" src="bff-name-light.png" alt="">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
     <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language to English">English</button>
@@ -1120,9 +1139,10 @@ body.lang-en .hero h1{letter-spacing:-.02em}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
-      <a href="#story" onclick="closeNav()">אודות</a>
-      <a href="#impact" onclick="closeNav()">האימפקט שלנו</a>
-      <a href="#partners" onclick="closeNav()">שותפים</a>
+      <a href="#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
+      <a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+      <a href="#partners" onclick="closeNav()" data-t="navPartners">שותפים</a>
+      <a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a>
     </nav>
   </div>
   <svg class="hdr-thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1171,7 +1191,7 @@ body.lang-en .hero h1{letter-spacing:-.02em}
           <h3>הגישה שלנו</h3>
           <p>רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.</p>
         </div>
-        <a class="tlink" href="#story">קראו עוד
+        <a class="tlink" href="story-v3.html">קראו עוד
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
       </div>
       <div class="focus-item fu">
@@ -1310,127 +1330,11 @@ body.lang-en .hero h1{letter-spacing:-.02em}
           <span class="eyebrow">הסיפור שלנו</span>
           <h2>לזכר ברי ברלוביץ׳</h2>
           <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.</p>
+          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>
         </div>
       </div>
 
-      <div class="memory-strip fu">
-        <div class="memory-mini">
-          <span class="focus-ic mustard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
-          </span>
-          <div>
-            <h3>רוח של פתרון</h3>
-            <p>L.I.T.B.: תשאירו את זה לברי, בגישה אנושית ומעשית.</p>
-          </div>
-        </div>
-        <div class="memory-mini">
-          <span class="focus-ic terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div>
-            <h3>נתינה פעילה</h3>
-            <p>מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.</p>
-          </div>
-        </div>
-        <div class="memory-mini">
-          <span class="focus-ic sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div>
-            <h3>חוסן אישי</h3>
-            <p>סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.</p>
-          </div>
-        </div>
       </div>
-
-      <svg class="story-swoosh" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,64 C240,20 430,64 650,52 C840,42 950,96 1120,57 C1240,30 1304,52 1440,18"/>
-      </svg>
-
-      <p class="story-quote-main fu">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</p>
-
-      <div class="story-timeline fu">
-        <div class="timepoint sage">
-          <strong>1938</strong>
-          <span>תחילת הדרך ביוהנסבורג</span>
-        </div>
-        <div class="timepoint terracotta">
-          <strong>1978</strong>
-          <span>פרק חדש בלוס אנג׳לס</span>
-        </div>
-        <div class="timepoint mustard">
-          <strong>L.I.T.B.</strong>
-          <span>רוח של פתרון ונתינה</span>
-        </div>
-      </div>
-
-      <div class="story-rows fu">
-        <article class="story-row">
-          <div class="row-num">01</div>
-          <span class="row-icon sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>התחלה שלא ויתרה</h3>
-            <p>ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">02</div>
-          <span class="row-icon terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>מחווה קטנה, חיים שלמים</h3>
-            <p>באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">03</div>
-          <span class="row-icon mustard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>מצוינות עם תעוזה</h3>
-            <p>כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס בשנת 1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">04</div>
-          <span class="row-icon sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>נתינה שהולכת לשטח</h3>
-            <p>ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם, ובשותפות שמחזיקה לאורך זמן.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">05</div>
-          <span class="row-icon terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>L.I.T.B.</h3>
-            <p><em>Leave It To Barry</em>: תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-      </div>
-
-      <div class="story-final fu">
-        <svg class="brand-line" style="--len:560" viewBox="0 0 560 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4,42 C110,8 178,62 270,36 C360,12 440,46 556,24"/>
-        </svg>
-        <h3>זיכרון חי</h3>
-        <p>ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.</p>
-        <div class="final-mark" aria-hidden="true"></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1506,7 +1410,7 @@ body.lang-en .hero h1{letter-spacing:-.02em}
     </div>
     <div class="ftr-col">
       <h4>ניווט</h4>
-      <a href="#story">אודות</a>
+      <a href="story-v3.html">אודות</a>
       <a href="#impact">האימפקט שלנו</a>
       <a href="#partners">שותפים</a>
     </div>
@@ -1544,7 +1448,7 @@ var API = "https://script.google.com/macros/s/AKfycbwb2wcoYoYyBdr2y0F8BYnevM7n0J
 var TARGET = "app.html";
 var SESSION_KEY = "berelovitz_gate_ok";
 var OWNER_HASH = -1637438633;
-var currentLang = "he";
+var currentLang = (function(){try{return localStorage.getItem("bffLang")==="en"?"en":"he"}catch(e){return "he"}})();
 
 var TEXT = {
   he: {
@@ -1755,7 +1659,7 @@ var TEXT = {
 
 var BINDINGS = [
   [".intro-loader","introAria","aria-label"],[".brand","brandAria","aria-label"],[".burger","menuAria","aria-label"],[".nav","navAria","aria-label"],[".lg-close","closeAria","aria-label"],
-  [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],[".nav a:nth-child(1)","navStory"],[".nav a:nth-child(2)","navImpact"],[".nav a:nth-child(3)","navPartners"],
+  [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],
   [".hero h1","heroTitle","html"],[".hero .lead","heroLead"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
   [".focus-head .eyebrow","workEyebrow"],[".focus-head h2","workTitle","html"],
   [".focus-item:nth-child(1) h3","approachTitle"],[".focus-item:nth-child(1) p","approachText"],[".focus-item:nth-child(1) .tlink","readMore","contents"],
@@ -1800,8 +1704,11 @@ function applyLang(lang){
   var btn=document.querySelector(".lang-toggle");
   if(btn) btn.setAttribute("aria-label",currentLang==="he"?"Switch language to English":"החלפת שפה לעברית");
   if(btn) btn.textContent=currentLang==="he"?"English":"עברית";
+  document.querySelectorAll("[data-t]").forEach(function(e){ var v=t[e.getAttribute("data-t")]; if(v) e.textContent=v; });
+  document.querySelectorAll("[data-he]").forEach(function(e){ e.textContent=e.getAttribute(currentLang==="he"?"data-he":"data-en"); });
+  if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];
 }
-function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); closeNav(); }
+function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); try{localStorage.setItem("bffLang",currentLang)}catch(e){} closeNav(); }
 
 function hash(s){var x=0;for(var i=0;i<s.length;i++){x=((x<<5)-x+s.charCodeAt(i))|0}return x}
 applyLang(currentLang);
@@ -1812,12 +1719,10 @@ window.addEventListener("load",function(){
     document.body.classList.remove("loading");
     var intro=document.getElementById("introLoader");
     if(intro) intro.setAttribute("aria-hidden","true");
-    if(location.hash){
-      history.replaceState(null,"",location.pathname + location.search);
-    }
-    window.scrollTo({top:0,left:0,behavior:"auto"});
+    var _tg=null; try{ _tg=location.hash.length>1?document.querySelector(location.hash):null; }catch(e){}
+    if(_tg) _tg.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:"auto"});
     onScroll();
-  },4200);
+  },(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);
 });
 
 /* ---- nav ---- */
