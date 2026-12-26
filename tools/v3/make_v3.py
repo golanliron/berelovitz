@@ -38,10 +38,11 @@ out = out.replace("</style>", """.hero{max-width:none;--hp:max(var(--gutter),cal
 .hero .btn-primary{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
 .hero .btn-primary:hover{background:transparent;color:var(--ivory)}
 .hero-media{height:auto;z-index:1}
-.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible;inset-block:0;inset-inline:10% calc(-1*var(--hp))}
-.hero-media img{object-position:50% 6%;-webkit-mask-image:linear-gradient(to right,#000 70%,transparent 100%);mask-image:linear-gradient(to right,#000 70%,transparent 100%)}
-body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 70%,transparent 100%);mask-image:linear-gradient(to left,#000 70%,transparent 100%)}
-.hero-media::after{content:"";position:absolute;inset-inline:10% calc(-1*var(--hp));bottom:0;height:34%;background:linear-gradient(to top,rgba(53,45,74,.82),rgba(53,45,74,0));pointer-events:none}
+.hero-media{isolation:auto}
+.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible;inset-block:0;inset-inline:-12% calc(-1*var(--hp))}
+.hero-media img{object-position:50% 8%;opacity:.46;filter:grayscale(1) contrast(1.08) brightness(1.02) blur(.5px);-webkit-mask-image:linear-gradient(to right,#000 38%,transparent 100%);mask-image:linear-gradient(to right,#000 38%,transparent 100%)}
+body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 38%,transparent 100%);mask-image:linear-gradient(to left,#000 38%,transparent 100%)}
+.hero-media::after{content:"";position:absolute;inset-inline:-12% calc(-1*var(--hp));bottom:0;height:34%;background:linear-gradient(to top,rgba(53,45,74,.82),rgba(53,45,74,0));pointer-events:none}
 .hero-media:hover img{transform:none}
 .hero-media figcaption{background:none;color:rgba(243,240,232,.86);padding:0;text-align:start;bottom:26px;inset-inline:auto 0;z-index:3;letter-spacing:.02em}
 .hero>.brand-line{display:block;position:absolute;inset-inline:0;bottom:18px;width:100%;height:92px!important;margin:0!important;z-index:2;pointer-events:none;transform:none}
