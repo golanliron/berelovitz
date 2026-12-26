@@ -51,6 +51,15 @@ out = out.replace("</style>", """.logo-cell{--ls:1;flex-basis:190px;height:98px;
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
 </style>""", 1)
+# --- שפה: האתר נפתח בעברית, והכפתור מציג את השפה שאליה עוברים ---
+assert 'currentLang = "en";' in out
+out = out.replace('currentLang = "en";', 'currentLang = "he";', 1)
+_aria = 'if(btn) btn.setAttribute("aria-label",currentLang==="he"?"Switch language to English":"החלפת שפה לעברית");'
+assert _aria in out
+out = out.replace(_aria, _aria + '\n  if(btn) btn.textContent=currentLang==="he"?"English":"עברית";', 1)
+out = out.replace('<html lang="he" dir="ltr">', '<html lang="he" dir="rtl">', 1)
+out = out.replace('aria-label="Switch language">HE <span>|</span> EN</button>', 'aria-label="Switch language to English">English</button>', 1)
+
 if 'name="robots"' not in out:
     out = out.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
 io.open(os.path.join(SITE, "home-v3.html"), "w", encoding="utf-8", newline="\n").write(out)

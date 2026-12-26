@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="ltr">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1042,7 +1042,7 @@ section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
       <img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
-    <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">HE <span>|</span> EN</button>
+    <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language to English">English</button>
     <button class="burger" aria-label="פתיחת תפריט" aria-expanded="false" onclick="toggleNav(this)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
@@ -1468,7 +1468,7 @@ var API = "https://script.google.com/macros/s/AKfycbwb2wcoYoYyBdr2y0F8BYnevM7n0J
 var TARGET = "app.html";
 var SESSION_KEY = "berelovitz_gate_ok";
 var OWNER_HASH = -1637438633;
-var currentLang = "en";
+var currentLang = "he";
 
 var TEXT = {
   he: {
@@ -1723,6 +1723,7 @@ function applyLang(lang){
   BINDINGS.forEach(function(b){ setText(b[0],b[1],b[2]); });
   var btn=document.querySelector(".lang-toggle");
   if(btn) btn.setAttribute("aria-label",currentLang==="he"?"Switch language to English":"החלפת שפה לעברית");
+  if(btn) btn.textContent=currentLang==="he"?"English":"עברית";
 }
 function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); closeNav(); }
 
