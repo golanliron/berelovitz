@@ -8,7 +8,7 @@
 <meta name="description" content="קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Berelowitz Family Foundation — brand design system
@@ -899,8 +899,8 @@ body.lang-en .story-hero-copy{direction:ltr;text-align:left}
 .ftr-col h4{font-size:13px}
 .ftr-col a{font-size:16px}
 .ftr-bottom{margin-top:30px}
-body.lang-en .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,5.3vw,86px);line-height:1.06;letter-spacing:-.04em}
-body.lang-en h2,body.lang-en h3,body.lang-en .impact-text,body.lang-en .quote blockquote,body.lang-en .story-quote-main{font-family:'Playfair Display',Georgia,serif}
+body.lang-en .hero h1{font-family:'Cormorant Garamond','David Libre',Georgia,serif;font-size:clamp(48px,5.3vw,86px);line-height:1.06;letter-spacing:-.04em}
+body.lang-en h2,body.lang-en h3,body.lang-en .impact-text,body.lang-en .quote blockquote,body.lang-en .story-quote-main{font-family:'Cormorant Garamond','David Libre',Georgia,serif}
 body.lang-en .work-intro h2{max-width:14ch}
 body.lang-en .row-copy{text-align:left}
 body.lang-en .hdr-tagline{text-align:left}
@@ -1044,6 +1044,11 @@ body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 70%
 .logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
+:root{--serif:'David Libre','Cormorant Garamond',Georgia,serif;--sans:'Assistant',system-ui,sans-serif}
+body.lang-en{--serif:'Cormorant Garamond','David Libre',Georgia,serif}
+body:not(.lang-en) .hero h1{font-size:clamp(42px,3.8vw,74px);letter-spacing:-.02em}
+body.lang-en .hero h1{letter-spacing:-.02em}
+@media(max-width:760px){body:not(.lang-en) .hero h1{font-size:clamp(38px,10.5vw,54px)}}
 </style>
 </head>
 <body class="loading">
