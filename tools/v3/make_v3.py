@@ -12,7 +12,7 @@ out = src[:i] + layer + "\n" + src[i:]
 # The framed hero needs the photo without the baked-in fade to cream.
 assert 'src="beri-cover-2026.jpg"' in out
 out = out.replace('src="beri-cover-2026.jpg"', 'src="beri-hero-wide-2026.jpg"', 1)
-out = out.replace("</style>", ".hero-media img{object-position:50% 0%;filter:saturate(.9) contrast(1.02)}\n@media(max-width:760px){.hero-media img{object-position:50% 0%;filter:saturate(.9) contrast(1.02)}}\n</style>", 1)
+out = out.replace("</style>", ".hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}\n@media(max-width:760px){.hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}}\n</style>", 1)
 # Header logo: horizontal lockup. The B mark alone, with the name as live text beside it,
 # so the header stays slim and the name stays readable.
 old_logo = '<img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">'
