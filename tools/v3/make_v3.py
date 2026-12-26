@@ -11,8 +11,8 @@ i = src.index("</style>")
 out = src[:i] + layer + "\n" + src[i:]
 # The framed hero needs the photo without the baked-in fade to cream.
 assert 'src="beri-cover-2026.jpg"' in out
-out = out.replace('src="beri-cover-2026.jpg"', 'src="beri-hero-2026.jpg"', 1)
-out = out.replace("</style>", ".hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}\n@media(max-width:760px){.hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}}\n</style>", 1)
+out = out.replace('src="beri-cover-2026.jpg"', 'src="beri-hero-wide-2026.jpg"', 1)
+out = out.replace("</style>", ".hero-media img{object-position:50% 12%;filter:saturate(.9) contrast(1.02)}\n@media(max-width:760px){.hero-media img{object-position:50% 12%;filter:saturate(.9) contrast(1.02)}}\n</style>", 1)
 # Header logo: horizontal lockup. The B mark alone, with the name as live text beside it,
 # so the header stays slim and the name stays readable.
 old_logo = '<img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">'
@@ -26,13 +26,17 @@ out = out.replace("</style>", """.hdr-in{min-height:76px;padding-block:8px}
 section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
 @media(max-width:760px){.hdr-in{min-height:64px}.brand-logo{width:auto;height:44px}.brand-name{height:27px}.hdr-tagline{display:none}.nav{inset:64px 0 auto 0}}
 </style>""", 1)
-# Hero photo: no hard frame. The photo melts into the cream on the text side and at the bottom,
-# like the blend on the live home page (Liron, 25.12: the blend was nicer than the frame).
-out = out.replace("</style>", """.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible}
-.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%)}
+# Hero photo (Liron, 26.12: did not like the oval). Same blend as the live home page:
+# the photo runs to the edge of the page, from the header down, and melts into the cream toward the text.
+out = out.replace("</style>", """.hero{max-width:none;--hp:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));padding-inline:var(--hp);overflow:hidden}
+.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible;inset-block:-32px -60px;inset-inline:0 calc(-1*var(--hp))}
+.hero-media img{-webkit-mask-image:linear-gradient(to right,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to right,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to left,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%)}
 .hero-media:hover img{transform:none}
-.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:center}
-@media(max-width:760px){.hero-media figcaption{padding:0 2px}}
+.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:start;bottom:-34px}
+@media(max-width:760px){.hero-media figure,body.lang-en .hero-media figure{inset-block:0 -52px;inset-inline:calc(-1*var(--hp))}
+.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 86%,transparent 100%)}
+.hero-media figcaption{padding:0 2px;bottom:-30px;text-align:center}}
 </style>""", 1)
 # Partner logos: cleaned transparent copies (clean_logos.py), each sized to the same visual area.
 import json, math, re

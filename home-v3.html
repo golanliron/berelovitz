@@ -1004,8 +1004,8 @@ body.lang-en .hdr-tagline{text-align:left}
  .ftr-in{gap:22px}
 }
 @media(prefers-reduced-motion:reduce){.hero-media img,.focus-item,.focus-item .tlink{transition:none}.hero-media:hover img,.focus-item:hover{transform:none}}
-.hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}
-@media(max-width:760px){.hero-media img{object-position:50% 18%;filter:saturate(.9) contrast(1.02)}}
+.hero-media img{object-position:50% 12%;filter:saturate(.9) contrast(1.02)}
+@media(max-width:760px){.hero-media img{object-position:50% 12%;filter:saturate(.9) contrast(1.02)}}
 .hdr-in{min-height:76px;padding-block:8px}
 .brand{gap:12px;direction:ltr;text-decoration:none}
 .brand-logo{width:auto;height:56px}
@@ -1013,11 +1013,15 @@ body.lang-en .hdr-tagline{text-align:left}
 .hdr-tagline{border-inline-start:1px solid var(--purple-35);padding-inline-start:18px;max-width:none;white-space:nowrap;font-weight:400;color:var(--purple-75)}
 section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
 @media(max-width:760px){.hdr-in{min-height:64px}.brand-logo{width:auto;height:44px}.brand-name{height:27px}.hdr-tagline{display:none}.nav{inset:64px 0 auto 0}}
-.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible}
-.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 53% at 50% 47%,#000 0,#000 58%,transparent 100%)}
+.hero{max-width:none;--hp:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));padding-inline:var(--hp);overflow:hidden}
+.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible;inset-block:-32px -60px;inset-inline:0 calc(-1*var(--hp))}
+.hero-media img{-webkit-mask-image:linear-gradient(to right,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to right,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to left,#000 74%,transparent 100%),linear-gradient(to bottom,#000 84%,transparent 100%)}
 .hero-media:hover img{transform:none}
-.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:center}
-@media(max-width:760px){.hero-media figcaption{padding:0 2px}}
+.hero-media figcaption{background:none;color:var(--purple-75);padding:0 4px 2px;text-align:start;bottom:-34px}
+@media(max-width:760px){.hero-media figure,body.lang-en .hero-media figure{inset-block:0 -52px;inset-inline:calc(-1*var(--hp))}
+.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 86%,transparent 100%)}
+.hero-media figcaption{padding:0 2px;bottom:-30px;text-align:center}}
 .logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
@@ -1072,7 +1076,7 @@ section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
     </div>
     <div class="hero-media fu">
       <figure>
-        <img data-slot="heroPhoto" src="beri-hero-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+        <img data-slot="heroPhoto" src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
       </figure>
       <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
     </div>
