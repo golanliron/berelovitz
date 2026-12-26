@@ -75,6 +75,69 @@ out = out.replace("</style>", """.logo-cell{--ls:1;flex-basis:190px;height:98px;
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
 </style>""", 1)
+# --- שפת הקרן לאורך כל הדף (לירון, 26.12: "השפה של ברלוביץ עדיין לא באה לידי ביטוי") ---
+# 1. קו החתימה עובר כחוט בין האזורים, עם הלולאה של ה-B.
+# 2. לכל אזור צורה משלו: חרוזים על חוט, רשימה ממוספרת, מדרגות צמיחה.
+# 3. הסיפור של ברי כציר חיים שהקו מצייר.
+def _thread(cls, vb, d):
+    return '<svg class="thread %s" viewBox="%s" preserveAspectRatio="none" aria-hidden="true"><path d="%s"/></svg>\n' % (cls, vb, d)
+_T = [
+    ('<section class="work-detail"', _thread("t-terracotta", "0 0 1440 100", "M0,58 C220,34 360,70 560,48 C670,36 710,16 728,44 C750,80 680,82 684,48 C690,16 760,42 920,46 C1110,52 1260,48 1440,40")),
+    ('<section class="story"', _thread("t-plum", "0 0 1440 120", "M0,80 C560,80 722,78 852,82 C966,86 1010,98 1080,80 C1106,72 1116,54 1102,46 C1084,34 1062,58 1082,75 C1108,98 1214,78 1440,82")),
+    ('<section class="partners"', _thread("t-mustard", "0 20 1440 120", "M0,86 C135,62 250,72 396,82 C520,90 610,88 650,66 C688,45 720,52 718,82 C716,116 652,112 655,84 C662,52 738,78 850,76 C1050,72 1180,84 1440,82")),
+]
+for _k, _svg in _T:
+    if out.count(_k) == 1:
+        out = out.replace(_k, _svg + _k, 1)
+    else:
+        print("thread anchor not found:", _k)
+_WAVE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,30 C240,6 420,54 720,30 C1020,6 1200,54 1440,30' fill='none' stroke='%23352D4A' stroke-opacity='.5' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")"
+out = out.replace("</style>", """body{overflow-x:clip}
+.thread{display:block;width:100%;height:max(54px,7vw);margin:calc(max(54px,7vw)/-2) 0;position:relative;z-index:3;overflow:visible;pointer-events:none}
+.thread path{fill:none;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.t-terracotta path{stroke:var(--terracotta)}.t-plum path{stroke:var(--purple)}.t-mustard path{stroke:var(--mustard)}
+.focus-item p,.success-copy p,.build-card p,.memory-mini p{font-size:17px;line-height:1.6;color:var(--purple);opacity:.82}
+@media(min-width:761px){
+.focus{padding-bottom:110px}
+.focus-grid{gap:0;position:relative;margin-top:54px}
+.focus-grid::before{content:"";position:absolute;inset-inline:calc(-1*var(--gutter));top:14px;height:60px;background:WAVE center/100% 100% no-repeat;pointer-events:none}
+.focus-item,.focus-item:not(:last-child),.focus-item:nth-child(2),.focus-item:nth-child(3){background:none;padding:0 30px;min-height:0;display:block;text-align:center}
+.focus-item::after{display:none}
+.focus-item:hover{transform:none}
+.focus-item .focus-ic{width:88px;height:88px;margin:0 auto 26px;border:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 0 0 12px var(--ivory)}
+.focus-item .focus-ic.sage{background:var(--sage)}.focus-item .focus-ic.terracotta{background:var(--terracotta)}.focus-item .focus-ic.mustard{background:var(--mustard)}
+.focus-item .focus-ic svg{width:40px;height:40px}
+.focus-item h3{font-size:clamp(27px,2.4vw,36px)}
+.focus-item p{max-width:30ch;margin-inline:auto}
+.focus-item .tlink{margin:20px auto 0;display:inline-flex;align-items:center;justify-content:center}
+.success-flow{display:block}
+.success-row,.success-row:last-child{grid-template-columns:clamp(110px,12vw,180px) minmax(0,1fr);gap:28px;align-items:center;min-height:0;padding:30px 0}
+.success-num{display:block;grid-column:1;grid-row:1;font-family:var(--serif);font-size:clamp(64px,6.4vw,104px);line-height:.9;color:transparent;-webkit-text-stroke:1.3px var(--terracotta);direction:ltr;text-align:start;letter-spacing:-.02em}
+.success-row .success-ic{display:none}
+.success-copy{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.success-copy h4{font-size:clamp(27px,2.5vw,36px);margin:0}
+.success-copy p{margin:0}
+.build-grid{align-items:end;gap:0;border-bottom:1.5px solid var(--purple);background:none}
+.build-card,.build-card:last-child{display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px}
+.build-card:nth-child(1){min-height:210px}.build-card:nth-child(2){min-height:285px}.build-card:nth-child(3){min-height:360px}
+.build-card.mustard{background:var(--mustard)}.build-card.terracotta{background:var(--terracotta)}.build-card.sage{background:var(--sage)}
+.build-card h4{font-size:clamp(26px,2.3vw,33px)}
+.build-card p{opacity:.92}
+.story-timeline{position:relative;max-width:none;margin-bottom:74px}
+.story-timeline::before{content:"";position:absolute;inset-inline:calc(50% - 50vw);top:-26px;height:60px;background:WAVE center/100% 100% no-repeat;pointer-events:none}
+.timepoint{position:relative}
+.timepoint strong{font-size:clamp(50px,5.2vw,82px)}
+.timepoint span{font-size:17px}
+.story-rows{display:block;max-width:880px;margin-inline:auto;position:relative;padding-inline-start:70px}
+.story-rows::before{content:"";position:absolute;inset-block:12px 30px;inset-inline-start:17px;width:1.5px;background:var(--purple-35)}
+.story-row,.story-row:nth-child(even),.story-row:last-child{display:block;grid-column:auto;border:0;background:none;margin:0;padding:0 0 46px;position:relative}
+.story-row::before{content:"";position:absolute;inset-inline-start:-61px;top:9px;width:17px;height:17px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 8px var(--ivory)}
+.story-row:nth-child(3n+2)::before{background:var(--terracotta)}.story-row:nth-child(3n)::before{background:var(--mustard)}
+.row-copy h3{font-size:clamp(28px,2.6vw,38px)}
+.row-copy p{font-size:17.5px;color:var(--purple);opacity:.84}
+}
+</style>""".replace("WAVE", _WAVE), 1)
+
 # --- שפה: האתר נפתח בעברית, והכפתור מציג את השפה שאליה עוברים ---
 assert 'currentLang = "en";' in out
 out = out.replace('currentLang = "en";', 'currentLang = "he";', 1)
