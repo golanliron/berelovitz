@@ -84,6 +84,11 @@ out = out.replace(_aria, _aria + '\n  if(btn) btn.textContent=currentLang==="he"
 out = out.replace('<html lang="he" dir="ltr">', '<html lang="he" dir="rtl">', 1)
 out = out.replace('aria-label="Switch language">HE <span>|</span> EN</button>', 'aria-label="Switch language to English">English</button>', 1)
 
+# --- טקסט הפתיחה בעברית (הנוסח שלירון שלחה, 26.12) ---
+_old_lead = "שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר."
+assert out.count(_old_lead) == 2, out.count(_old_lead)
+out = out.replace(_old_lead, "משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.")
+
 # --- בלי מקפים בטקסט של האתר (לירון, 26.12). נשאר רק טווח השנים 1938–2022 ---
 _head, _sep, _rest = out.partition("</style>")
 _n = _rest.count("\u2014")
