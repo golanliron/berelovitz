@@ -28,6 +28,11 @@ jobs:
           node-version: 22
       - name: Build home.html from the system
         run: node tools/build-home.mjs
+      # גרסה 3 (home-v3.html) נבנית מתוך home.html, כך שכל פרסום מהמערכת מגיע גם אליה.
+      # כישלון כאן לא עוצר את פרסום האתר החי.
+      - name: Build home-v3.html from home.html
+        continue-on-error: true
+        run: python3 tools/v3/make_v3.py
       - name: Commit and publish if changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,7 +42,7 @@ jobs:
           fi
           git config user.name "berelowitz-site-bot"
           git config user.email "berelowitz-site-bot@users.noreply.github.com"
-          git add home.html
+          git add home.html home-v3.html
           # תיקיות של קבצים שהורדו מהמערכת: לוגואים של שותפים ותמונות מספריית המדיה
           for d in partners/uploaded media; do if [ -d "$d" ]; then git add "$d"; fi; done
           git commit -m "Site content from the system (publish ${{ github.event.client_payload.publishId || 'scheduled' }})"

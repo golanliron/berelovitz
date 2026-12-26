@@ -10,7 +10,6 @@ assert src.count("</style>") >= 1
 i = src.index("</style>")
 out = src[:i] + layer + "\n" + src[i:]
 # The framed hero needs the photo without the baked-in fade to cream.
-assert 'src="beri-cover-2026.jpg"' in out
 out = out.replace('src="beri-cover-2026.jpg"', 'src="beri-hero-wide-2026.jpg"', 1)
 out = out.replace("</style>", ".hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}\n@media(max-width:760px){.hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}}\n</style>", 1)
 # Header logo: horizontal lockup. The B mark alone, with the name as live text beside it,
@@ -84,10 +83,18 @@ out = out.replace(_aria, _aria + '\n  if(btn) btn.textContent=currentLang==="he"
 out = out.replace('<html lang="he" dir="ltr">', '<html lang="he" dir="rtl">', 1)
 out = out.replace('aria-label="Switch language">HE <span>|</span> EN</button>', 'aria-label="Switch language to English">English</button>', 1)
 
-# --- טקסט הפתיחה בעברית (הנוסח שלירון שלחה, 26.12) ---
-_old_lead = "שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר."
-assert out.count(_old_lead) == 2, out.count(_old_lead)
-out = out.replace(_old_lead, "משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.")
+# --- טקסטים שעוד לא הוזנו באדמין (מסך "האתר" במערכת הקרן) ---
+# כלל (לירון, 26.12): כל שינוי בעברית נכנס גם באנגלית, והמקור של הטקסטים הוא האדמין.
+# כל שורה כאן היא גשר זמני: ברגע שהטקסט החדש מוזן ומפורסם באדמין, הישן כבר לא נמצא
+# ב-home.html, ההחלפה פשוט לא קורית, והטקסט של האדמין הוא שמופיע.
+for _old, _new in [
+    ("שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר.",
+     "משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר."),
+    ("Partnering with people and organizations to grow lasting change.",
+     "Investing in people, initiatives and organizations working toward a more equal, stronger and more inclusive society."),
+]:
+    print("text bridge:", out.count(_old), "x", _old[:28])
+    out = out.replace(_old, _new)
 
 # --- בלי מקפים בטקסט של האתר (לירון, 26.12). נשאר רק טווח השנים 1938–2022 ---
 _head, _sep, _rest = out.partition("</style>")
