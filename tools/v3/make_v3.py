@@ -2,6 +2,7 @@
 # home.html itself is never touched. Run again after home.html changes.
 import io, sys
 import site_content as SC
+import story_scroll as SS
 
 # לירון, 27.12: נוסח חדש למסר ("מחווה אחת..."), שלוש שורות, בכל העמודים שבהם הוא מופיע
 _QUOTE_TEXT = {
@@ -410,7 +411,7 @@ for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#
 story = story.replace('href="#top"', 'href="home-v3-video3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
 story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
-io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(_quote(story))
+io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(_quote(SS.apply(story)))
 
 # ---------- עמודי "תרומות ומענקים" ו"קול קורא" (טיוטת נוסח, ממתינה לאישור לירון) ----------
 # ⚠️ הנוסח כאן הוא טיוטה. התאריכים חסרים בכוונה ([...]) עד שלירון תמסור אותם. אין לטקסטים האלה מפתחות באדמין עדיין.
