@@ -43,7 +43,7 @@ CHAPTERS = [
      ""),
     ("final", None, "", "finalTitle", "זיכרון חי", "finalText",
      "ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
-     ""),
+     '<span class="sc-tok sc-tok-photo"><img src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל" loading="lazy" decoding="async"></span>'),
 ]
 
 
@@ -73,7 +73,7 @@ def _stage():
         '<span class="sc-num">1978</span>' + K("span", "time2", "פרק חדש בלוס אנג׳לס", "sc-cap"),
         '<span class="sc-words">' + words + "</span>",
         '<span class="sc-litb" dir="ltr">' + litb + "</span>" + K("span", "time3", "רוח של פתרון ונתינה", "sc-cap"),
-        '<img class="sc-mark" src="bff-mark-light.png" alt="">' + K("span", "finalTitle", "זיכרון חי", "sc-living"),
+        '<img class="sc-photo" src="beri-hero-wide-2026.jpg" alt="" loading="lazy" decoding="async"><span class="sc-veil"></span>' + K("span", "finalTitle", "זיכרון חי", "sc-living"),
     ]
     return "".join('<div class="sc-scene s%d%s">%s</div>' % (i, " on" if i == 0 else "", s) for i, s in enumerate(scenes))
 
@@ -195,7 +195,11 @@ body.lang-en .sc-words{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-litb b{font-weight:600;font-size:1.9em;line-height:.8;margin-right:.03em}
 .sc-scene:not(.on) .sc-litb span{opacity:0;transform:translateX(-36px)}
 .sc-scene.on .sc-litb span:nth-child(2){transition-delay:.14s}.sc-scene.on .sc-litb span:nth-child(3){transition-delay:.28s}.sc-scene.on .sc-litb span:nth-child(4){transition-delay:.42s}
-.sc-mark{width:clamp(120px,13vw,240px);height:auto}
+.sc-scene.s5{padding:0;justify-content:flex-end}
+.sc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.06)!important;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)!important}
+.sc-scene.on .sc-photo{transform:none!important}
+.sc-veil{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,#352D4A 8%,rgba(53,45,74,0));transform:none!important}
+.sc-scene.s5 .sc-living{position:relative;z-index:2;margin-bottom:clamp(120px,22vh,230px)}
 .sc-living{font-family:var(--serif);font-weight:200;font-size:clamp(46px,5.4vw,104px);line-height:1.05;letter-spacing:-.03em}
 body.lang-en .sc-living{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-line{position:absolute;inset-inline:6%;bottom:5%;width:88%;height:auto;max-height:26%;pointer-events:none;overflow:visible}
@@ -214,6 +218,7 @@ body.lang-en .sc-line{transform:scaleX(-1)}
 .sc-ch-in>*{opacity:1;transform:none}
 .sc-tok{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;margin-bottom:18px}
 .sc-tok-num{font-family:'Heebo',sans-serif;font-weight:200;font-size:96px;line-height:.9;letter-spacing:-.05em;color:var(--purple)}
+.sc-tok-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
 .sc-tok-quote{font-family:var(--serif);font-weight:300;font-size:27px;line-height:1.2;color:#C68E74}
 .sc-h{font-size:36px}
 }
