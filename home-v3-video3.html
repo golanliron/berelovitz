@@ -8,7 +8,7 @@
 <meta name="description" content="קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Berelowitz Family Foundation — brand design system
@@ -1298,6 +1298,37 @@ body.lang-en .x-msg p{font-weight:400}
 .x-list,.x-cards,.x-cards.x-three,.x-prize>div:last-child .x-names{grid-template-columns:1fr}
 .x-list li{border-inline-start:0;padding-inline-start:0}
 }
+
+/* ---- the opening, final composition ---- */
+.hero-film .hero-veil{background:
+  linear-gradient(to top,rgba(53,45,74,.80) 0%,rgba(53,45,74,.30) 46%,rgba(53,45,74,0) 70%),
+  linear-gradient(to bottom,rgba(53,45,74,.62) 0%,rgba(53,45,74,0) 22%),
+  rgba(53,45,74,.36)}
+.hero-film .hero-copy{display:block;padding:0 0 clamp(72px,13vh,170px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(46px,5.7vw,108px);line-height:1.1;letter-spacing:-.02em;white-space:normal;margin:0 0 clamp(20px,2.6vh,34px)}
+body:not(.lang-en) .hero-film h1{font-family:'Heebo','Assistant',system-ui,sans-serif;font-weight:400!important}
+body.lang-en .hero-film h1{font-weight:500}
+.hero-film h1 .hl{display:block;white-space:nowrap}
+body .hero-film .lead{display:block;border:0;padding:0;margin:0;max-width:38em;font-size:clamp(18px,1.55vw,28px);line-height:1.5;color:rgba(243,240,232,.96)}
+body .hero-film .lead strong{font-weight:700;color:var(--ivory)}
+.hero-film .hero-cta{display:block;border:0;padding:0;margin:clamp(28px,4vh,46px) 0 0}
+body .hero-film .hero-cta .btn{font-size:21px;padding:22px 40px;gap:16px}
+/* gentle, staggered entrance once the intro is over */
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:0}
+body:not(.loading) .hero-film h1 .hl,body:not(.loading) .hero-film .lead,body:not(.loading) .hero-film .hero-cta{animation:heroIn .95s cubic-bezier(.2,.7,.2,1) both}
+body:not(.loading) .hero-film h1 .hl:nth-child(1){animation-delay:.10s}
+body:not(.loading) .hero-film h1 .hl:nth-child(2){animation-delay:.30s}
+body:not(.loading) .hero-film .lead{animation-delay:.52s}
+body:not(.loading) .hero-film .hero-cta{animation-delay:.70s}
+@media(max-width:900px){
+.hero-film .hero-copy{padding-bottom:clamp(48px,9vh,90px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(38px,10.4vw,66px);line-height:1.12}
+.hero-film h1 .hl{white-space:normal}
+body .hero-film .lead{font-size:17.5px;max-width:none}
+body .hero-film .hero-cta .btn{font-size:17px;padding:17px 28px}
+}
+@media(prefers-reduced-motion:reduce){.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:1;animation:none!important}}
 </style>
 </head>
 <body class="loading page-home">
@@ -1354,8 +1385,8 @@ body.lang-en .x-msg p{font-weight:400}
   <div class="monogram" aria-hidden="true"></div>
   <div class="hero-grid">
     <div class="hero-copy fu">
-      <h1>בונים הזדמנות.<br><span class="accent">מצמיחים שינוי</span> שנשאר.</h1>
-      <p class="lead">משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.</p>
+      <h1><span class="hl">משקיעים באנשים.</span><span class="hl">מצמיחים <span class="accent">השפעה לדורות.</span></span></h1>
+      <p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#impact">האימפקט שלנו
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -1372,10 +1403,7 @@ body.lang-en .x-msg p{font-weight:400}
   <svg class="brand-line" style="--len:1500;margin-top:-30px;height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,64 C260,26 420,104 660,66 C860,34 980,6 1140,44 C1250,70 1300,110 1440,72"/>
   </svg>
-  <svg class="hero-cut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="cut-fill" d="M0,70 C260,32 420,110 660,72 C860,40 980,12 1140,50 C1250,76 1300,116 1440,78 L1440,121 L0,121 Z"/>
-        <path class="cut-line" d="M0,70 C260,32 420,110 660,72 C860,40 980,12 1140,50 C1250,76 1300,116 1440,78"/>
-      </svg>
+  
     </header>
 
 
@@ -1576,9 +1604,9 @@ var TEXT = {
     navWork:"הפעילות שלנו",
     navImpact:"האימפקט שלנו",
     navPartners:"שותפים",
-    heroTitle:"בונים הזדמנות.<br><span class=\"accent\">מצמיחים שינוי</span> שנשאר.",
-    heroLead:"משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.",
-    heroBtn:"האימפקט שלנו",
+    heroTitle:"<span class=\"hl\">משקיעים באנשים.</span><span class=\"hl\">מצמיחים <span class=\"accent\">השפעה לדורות.</span></span>",
+    heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.",
+    heroBtn:"הכירו את העשייה שלנו",
     heroCaption:"ברי ברלוביץ׳ ז״ל · 1938–2022",
     heroAlt:"ברי ברלוביץ׳ ז״ל, מייסד הקרן",
     workEyebrow:"הפעילות שלנו",
@@ -1678,9 +1706,9 @@ var TEXT = {
     navWork:"Our Work",
     navImpact:"Our Impact",
     navPartners:"Partners",
-    heroTitle:"Building opportunity<br><span class=\"accent\">Growing lasting</span> change.",
-    heroLead:"Investing in people, initiatives and organizations working toward a more equal, stronger and more inclusive society.",
-    heroBtn:"Our Impact",
+    heroTitle:"<span class=\"hl\">Investing in people.</span><span class=\"hl\">Growing <span class=\"accent\">impact for generations.</span></span>",
+    heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations advancing education, equal opportunity and social resilience.",
+    heroBtn:"Explore our work",
     heroCaption:"Barry Berelowitz, of blessed memory · 1938-2022",
     heroAlt:"Barry Berelowitz, of blessed memory, founder of the foundation",
     workEyebrow:"Our Work",
@@ -1771,7 +1799,7 @@ var TEXT = {
 var BINDINGS = [
   [".intro-loader","introAria","aria-label"],[".brand","brandAria","aria-label"],[".burger","menuAria","aria-label"],[".nav","navAria","aria-label"],[".lg-close","closeAria","aria-label"],
   [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],
-  [".hero h1","heroTitle","html"],[".hero .lead","heroLead"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
+  [".hero h1","heroTitle","html"],[".hero .lead","heroLead","html"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
   [".focus-head .eyebrow","workEyebrow"],[".focus-head h2","workTitle","html"],
   [".focus-item:nth-child(1) h3","approachTitle"],[".focus-item:nth-child(1) p","approachText"],[".focus-item:nth-child(1) .tlink","readMore","contents"],
   [".focus-item:nth-child(2) h3","focusTitle"],[".focus-item:nth-child(2) p","focusText"],[".focus-item:nth-child(2) .tlink","readMore","contents"],

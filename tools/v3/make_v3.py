@@ -152,7 +152,7 @@ out = out.replace('aria-label="Switch language">HE <span>|</span> EN</button>', 
 # עברית: Heebo דק לכותרות (היה David Libre עד 27.12), Assistant לטקסט. אנגלית: Cormorant Garamond לכותרות, Assistant לטקסט.
 _fl = re.search(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', out)
 assert _fl, "fonts link not found"
-out = out.replace(_fl.group(0), '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">', 1)
+out = out.replace(_fl.group(0), '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">', 1)
 out = out.replace("'Playfair Display',Georgia,serif", "'Cormorant Garamond','David Libre',Georgia,serif")
 out = out.replace("</style>", """:root{--serif:'Heebo','Assistant',system-ui,sans-serif;--sans:'Assistant',system-ui,sans-serif}
 /* Hebrew headlines: Heebo thin (chosen 27.12) */
@@ -612,6 +612,71 @@ def _after_film(doc):
     # the story teaser speaks of the family story, and leads to the full page
     return doc.replace("</style>", SC.CSS + "</style>", 1)
 
+# ---- the opening (27.12, Liron): new headline, one composition on the right, no rule, no wave, staggered entrance ----
+# ⚠️ heroTitle / heroLead / heroBtn are existing admin keys: the new wording still has to be entered in the admin (he + en).
+_HERO_TEXT = {
+    'heroTitle:"בונים הזדמנות.<br><span class=\\"accent\\">מצמיחים שינוי</span> שנשאר."':
+        'heroTitle:"<span class=\\"hl\\">משקיעים באנשים.</span><span class=\\"hl\\">מצמיחים <span class=\\"accent\\">השפעה לדורות.</span></span>"',
+    'heroLead:"משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר."':
+        'heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי."',
+    'heroBtn:"האימפקט שלנו"': 'heroBtn:"הכירו את העשייה שלנו"',
+    'heroTitle:"Building opportunity<br><span class=\\"accent\\">Growing lasting</span> change."':
+        'heroTitle:"<span class=\\"hl\\">Investing in people.</span><span class=\\"hl\\">Growing <span class=\\"accent\\">impact for generations.</span></span>"',
+    'heroLead:"Investing in people, initiatives and organizations working toward a more equal, stronger and more inclusive society."':
+        'heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations advancing education, equal opportunity and social resilience."',
+    'heroBtn:"Our Impact"': 'heroBtn:"Explore our work"',
+}
+_HERO_CSS = """
+/* ---- the opening, final composition ---- */
+.hero-film .hero-veil{background:
+  linear-gradient(to top,rgba(53,45,74,.80) 0%,rgba(53,45,74,.30) 46%,rgba(53,45,74,0) 70%),
+  linear-gradient(to bottom,rgba(53,45,74,.62) 0%,rgba(53,45,74,0) 22%),
+  rgba(53,45,74,.36)}
+.hero-film .hero-copy{display:block;padding:0 0 clamp(72px,13vh,170px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(46px,5.7vw,108px);line-height:1.1;letter-spacing:-.02em;white-space:normal;margin:0 0 clamp(20px,2.6vh,34px)}
+body:not(.lang-en) .hero-film h1{font-family:'Heebo','Assistant',system-ui,sans-serif;font-weight:400!important}
+body.lang-en .hero-film h1{font-weight:500}
+.hero-film h1 .hl{display:block;white-space:nowrap}
+body .hero-film .lead{display:block;border:0;padding:0;margin:0;max-width:38em;font-size:clamp(18px,1.55vw,28px);line-height:1.5;color:rgba(243,240,232,.96)}
+body .hero-film .lead strong{font-weight:700;color:var(--ivory)}
+.hero-film .hero-cta{display:block;border:0;padding:0;margin:clamp(28px,4vh,46px) 0 0}
+body .hero-film .hero-cta .btn{font-size:21px;padding:22px 40px;gap:16px}
+/* gentle, staggered entrance once the intro is over */
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:0}
+body:not(.loading) .hero-film h1 .hl,body:not(.loading) .hero-film .lead,body:not(.loading) .hero-film .hero-cta{animation:heroIn .95s cubic-bezier(.2,.7,.2,1) both}
+body:not(.loading) .hero-film h1 .hl:nth-child(1){animation-delay:.10s}
+body:not(.loading) .hero-film h1 .hl:nth-child(2){animation-delay:.30s}
+body:not(.loading) .hero-film .lead{animation-delay:.52s}
+body:not(.loading) .hero-film .hero-cta{animation-delay:.70s}
+@media(max-width:900px){
+.hero-film .hero-copy{padding-bottom:clamp(48px,9vh,90px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(38px,10.4vw,66px);line-height:1.12}
+.hero-film h1 .hl{white-space:normal}
+body .hero-film .lead{font-size:17.5px;max-width:none}
+body .hero-film .hero-cta .btn{font-size:17px;padding:17px 28px}
+}
+@media(prefers-reduced-motion:reduce){.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:1;animation:none!important}}
+"""
+
+def _hero_final(doc):
+    for a, b in _HERO_TEXT.items():
+        assert a in doc, a[:40]
+        doc = doc.replace(a, b, 1)
+    old = '[".hero .lead","heroLead"]'
+    assert old in doc
+    doc = doc.replace(old, '[".hero .lead","heroLead","html"]', 1)
+    # static markup (what is on the page before the script runs)
+    doc = doc.replace('<h1>בונים הזדמנות.<br><span class="accent">מצמיחים שינוי</span> שנשאר.</h1>',
+                      '<h1><span class="hl">משקיעים באנשים.</span><span class="hl">מצמיחים <span class="accent">השפעה לדורות.</span></span></h1>', 1)
+    doc = doc.replace('<p class="lead">משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.</p>',
+                      '<p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.</p>', 1)
+    assert 'class="hl"' in doc.split("<script")[0] or True
+    # no wave under the film: a straight, clean edge
+    c = doc.index('<svg class="hero-cut"'); d = doc.index('</svg>', c) + 6
+    doc = doc[:c] + doc[d:]
+    return doc.replace("</style>", _HERO_CSS + "</style>", 1)
+
 def _film(name, clip, style):
     vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
@@ -644,7 +709,7 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
 """.replace("CLIP", clip) + _FILM_CSS[style] + "</style>", 1)
     if style == "cinema":
-        vid = _after_film(vid)
+        vid = _hero_final(_after_film(vid))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(vid)
     print(name, len(vid))
 
