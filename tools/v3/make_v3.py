@@ -17,6 +17,8 @@ def _quote(doc):
     for a, b in _QUOTE_TEXT.items():
         doc = doc.replace(a, b)
     doc = doc.replace(_QUOTE_HE_OLD, _QUOTE_HE_NEW)
+    # 27.12: לירון: "התחלה שלא ויתרה" משפט מוזר, הנוסח שלה: "בסיס של אחריות והתמדה"
+    doc = doc.replace("התחלה שלא ויתרה", "בסיס של אחריות והתמדה").replace("A beginning that did not give up", "A foundation of responsibility and perseverance")
     doc = doc.replace("2-3 פרויקטים אסטרטגיים שמובילים", "פרויקטים אסטרטגיים שמובילים")
     doc = doc.replace("Two to three strategic projects that can drive", "Strategic projects that can drive")
     return doc.replace("</style>", "blockquote{white-space:pre-line}</style>", 1)

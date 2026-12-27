@@ -26,7 +26,7 @@ LINES = [_line(-150, .7), _line(-40, 1.5), _line(90, 1.0), _line(0, .45, 10), _l
 
 CHAPTERS = [
     # (id, kicker key or None, title key, title he, text key, text he, token html for phones)
-    ("row1", "time1", "תחילת הדרך ביוהנסבורג", "row1Title", "התחלה שלא ויתרה", "row1Text",
+    ("row1", "time1", "תחילת הדרך ביוהנסבורג", "row1Title", "בסיס של אחריות והתמדה", "row1Text",
      "ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
      '<span class="sc-tok sc-tok-num">1938</span>'),
     ("row2", None, "", "row2Title", "מחווה קטנה, חיים שלמים", "row2Text",
