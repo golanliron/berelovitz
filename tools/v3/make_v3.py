@@ -333,15 +333,12 @@ body.lang-en .hero-film .hero-video,body.lang-en .hero-film .hero-veil{left:auto
 def _film(name, clip, style):
     vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
-      <div class="hero-veil" aria-hidden="true"></div>
-      <p class="hero-place" data-he="הנגרייה, מרכז ברלוביץ׳" data-en="The Carpentry, Berelowitz Center">הנגרייה, מרכז ברלוביץ׳</p>''' % (clip, clip), 1)
+      <div class="hero-veil" aria-hidden="true"></div>''' % (clip, clip), 1)
     assert vid != out
     vid = vid.replace("</style>", """
 /* ---- hero film (trial) ---- */
 .hero-film .hero-media{visibility:hidden}
 .hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
-.hero-film .hero-place{position:absolute;z-index:2;bottom:12px;inset-inline-end:var(--hp);margin:0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:rgba(243,240,232,.92);padding-inline-start:14px;border-inline-start:2px solid var(--mustard)}
-@media(max-width:760px){.hero-film .hero-place{bottom:8px;font-size:12px}}
 /* bigger, tighter, more current type for the opening */
 .hero-film .hero-copy::before{display:none}
 @media(min-width:761px){
