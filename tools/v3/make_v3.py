@@ -524,22 +524,18 @@ body.lang-en .hero-film .hero-video,body.lang-en .hero-film .hero-veil{left:auto
 # ---- what comes right after the film: one big sentence, the numbers, then a quiet numbered list ----
 _AFTER_CSS = """
 /* ---- after the film (editorial) ---- */
-.hero-film::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;background:linear-gradient(0deg,rgb(53,45,74),rgba(53,45,74,0));z-index:1;pointer-events:none}
-@media(min-width:901px){body .hero-film .hero-copy{padding-bottom:clamp(40px,4vw,72px)}}
-.after-film{position:relative;margin-top:-1px;background:var(--purple);color:var(--ivory);padding:clamp(56px,7vw,130px) 0 calc(clamp(64px,8.5vw,150px) + clamp(36px,4.5vw,84px))}
+.after-film{position:relative;background:var(--ivory);color:var(--purple);padding:clamp(40px,5vw,96px) 0 clamp(40px,5vw,90px)}
 .after-film .focus-head{display:block;margin:0 0 clamp(48px,6vw,104px);max-width:none}
-.after-film .focus-head .eyebrow{display:block;color:rgba(243,240,232,.66);font-size:15px;letter-spacing:.04em;margin-bottom:24px}
-.after-film .focus-head h2{color:var(--ivory);font-size:clamp(42px,6.4vw,128px);line-height:1.03;letter-spacing:-.03em;font-weight:400;max-width:none;margin:0}
+.after-film .focus-head .eyebrow{display:block;color:var(--purple-60);font-size:15px;letter-spacing:.04em;margin-bottom:24px}
+.after-film .focus-head h2{color:var(--purple);font-size:clamp(42px,6.4vw,128px);line-height:1.03;letter-spacing:-.03em;font-weight:400;max-width:none;margin:0}
 body.lang-en .after-film .focus-head h2{font-size:clamp(42px,6.2vw,124px);font-weight:300;letter-spacing:-.025em}
-.after-film .work-metrics{background:none;padding:0;margin:0;border:0;border-top:1px solid rgba(243,240,232,.3)}
+.after-film .work-metrics{background:none;padding:0;margin:0;border:0;border-top:1px solid rgba(53,45,74,.24)}
 .after-film .work-metrics::before{display:none}
-.after-film .work-metric{min-height:0;align-items:flex-start;justify-content:flex-start;text-align:start;padding:clamp(26px,3vw,52px) clamp(20px,2.6vw,48px) 0}
+.after-film .work-metric{min-height:0;align-items:flex-start;justify-content:flex-start;text-align:start;color:var(--purple);border-inline-end-color:rgba(53,45,74,.2);padding:clamp(26px,3vw,52px) clamp(20px,2.6vw,48px) 0}
 .after-film .work-metric:first-child{padding-inline-start:0}
-.after-film .work-metric strong{font-size:clamp(54px,7vw,132px)}
+.after-film .work-metric strong{color:var(--purple);font-size:clamp(54px,7vw,132px)}
 .after-film .work-metric strong::after{margin:16px 0 0;width:64px}
-.after-film .work-metric span{max-width:24ch;font-size:clamp(16px,1.2vw,20px)}
-.after-film .hero-cut{display:block;position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:clamp(64px,8.5vw,150px);pointer-events:none}
-body.lang-en .after-film .hero-cut{transform:scaleX(-1)}
+.after-film .work-metric span{color:var(--purple);max-width:24ch;font-size:clamp(16px,1.2vw,20px)}
 .focus-ed{padding:clamp(30px,4vw,70px) 0 clamp(80px,9vw,150px)}
 @media(max-width:900px){.after-film .work-metric,.after-film .work-metric:first-child{padding:24px 0}}
 .focus-ed .focus-grid{display:block;margin:0 calc(-1*clamp(16px,2vw,36px));counter-reset:fe;border-bottom:1px solid rgba(53,45,74,.22)}
@@ -576,10 +572,7 @@ def _after_film(doc):
     b = doc.index('<div class="success-flow', a)
     metrics = doc[a:b].rstrip()
     doc = doc[:a] + doc[b:]
-    # the wavy cut leaves the film: the dark chapter continues below it
-    c = doc.index('<svg class="hero-cut"'); d = doc.index('</svg>', c) + 6
-    cut = doc[c:d]
-    doc = doc[:c] + doc[d:]
+    cut = ''
     # the big sentence leaves the cream section
     h = doc.index('<div class="focus-head fu">'); g = doc.index('<div class="focus-grid">', h)
     head = doc[h:g].rstrip()
@@ -587,7 +580,7 @@ def _after_film(doc):
     sec = '<section class="focus" id="work">'
     assert sec in doc
     doc = doc.replace(sec, '<section class="after-film" id="work">\n  <div class="wrap">\n    ' + head + '\n    ' + metrics
-                      + '\n  </div>\n  ' + cut + '\n</section>\n<section class="focus focus-ed" id="work-list">', 1)
+                      + '\n  </div>\n</section>\n<section class="focus focus-ed" id="work-list">', 1)
     return doc.replace("</style>", _AFTER_CSS + "</style>", 1)
 
 def _film(name, clip, style):
