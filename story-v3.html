@@ -1427,12 +1427,13 @@ body.page-home .story-photo{max-width:none;width:min(49vw,84vh,880px);justify-se
 body.lang-en .sc-open,body.lang-en .sc-story{direction:ltr}
 .sc-wrap{max-width:1600px;margin:0 auto;padding-inline:var(--gutter)}
 .sc-open{background:var(--ivory);color:var(--purple);padding:clamp(48px,6vw,110px) 0 clamp(48px,5.5vw,96px)}
-.sc-open-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,110px);align-items:center}
+.sc-open-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,60px);align-items:center}
 .sc-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--purple);margin:0 0 22px}
-.sc-title{font-size:clamp(44px,6vw,116px);line-height:1.02;letter-spacing:-.035em;margin:0 0 clamp(22px,2.6vw,44px);color:var(--purple)}
+.sc-title{font-size:clamp(40px,4.2vw,84px);white-space:nowrap;line-height:1.02;letter-spacing:-.035em;margin:0 0 clamp(22px,2.6vw,44px);color:var(--purple)}
 .sc-lead{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;margin:0;max-width:30em;color:var(--purple)}
-.sc-figure{margin:0;justify-self:center;width:100%;max-width:520px}
-.sc-figure img{display:block;width:100%;height:auto}
+body.lang-en .sc-title{font-size:clamp(36px,3.5vw,70px)}
+.sc-figure{margin:clamp(-50px,-2.5vw,-16px) 0;justify-self:end;width:min(46vw,80vh,840px);max-width:none}
+.sc-figure img{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%)}
 .sc-mems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin-top:clamp(44px,5.5vw,96px)}
 .sc-mem{padding-top:20px;border-top:3px solid #B79B67}
 .sc-mem.m2{border-top-color:#C68E74}.sc-mem.m3{border-top-color:#AAB19A}
@@ -1498,7 +1499,9 @@ body.lang-en .sc-line{transform:scaleX(-1)}
 
 @media(max-width:900px){
 .sc-open-grid{grid-template-columns:1fr}
-.sc-figure{order:-1;max-width:300px;justify-self:start}
+.sc-figure{order:-1;width:100%;max-width:320px;justify-self:start;margin:0}
+.sc-title{font-size:clamp(28px,8.6vw,52px)}
+body.lang-en .sc-title{font-size:clamp(30px,9vw,50px);white-space:normal}
 .sc-mems{grid-template-columns:1fr;gap:26px}
 .sc-story{display:block}
 .sc-stage,.sc-prog{display:none}
