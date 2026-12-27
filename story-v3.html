@@ -1120,9 +1120,15 @@ body.page-home .hero-media::after{bottom:0}
 @media(max-width:760px){body.page-home .hero{padding-top:64px}}
 
 /* ---- mega menu ---- */
-#success,#build,#lasting,#row1,#row2,#row3,#row4,#final{scroll-margin-top:120px}
-.nav-item{display:contents}
-.nav-panel{display:none}
+#success,#build,#lasting,#row1,#row2,#row3,#row4,#final,#focus,#work-list,#numbers,#vision,#stories,#partners{scroll-margin-top:120px}
+@media(max-width:760px){
+.nav{max-height:calc(100svh - 64px);overflow-y:auto}
+.nav-item{display:block}
+.nav-item>a{display:block}
+.nav-panel{display:block;padding:2px 0 8px;padding-inline-start:18px;border-bottom:1px solid var(--purple-08)}
+.nav .nav-panel a{display:block;font-size:14.5px;font-weight:400;padding:8px 6px;border-bottom:0;opacity:.82}
+.nav-item.has-panel>a{border-bottom:0;padding-bottom:6px}
+}
 @media(min-width:761px){
 .hdr{--hl:rgba(53,45,74,.16)}
 body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px solid var(--hl)}
@@ -1154,7 +1160,7 @@ body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px sol
 <!-- ===================== HEADER ===================== -->
 <header class="hdr" id="hdr">
   <div class="hdr-in">
-    <a href="home-v3.html" class="brand" aria-label="קרן משפחת ברלוביץ׳, לעמוד הבית">
+    <a href="home-v3-video3.html" class="brand" aria-label="קרן משפחת ברלוביץ׳, לעמוד הבית">
       <img class="brand-logo dk" src="bff-mark-ink.png" alt=""><img class="brand-name dk" src="bff-name-ink.png" alt="Berelowitz Family Foundation"><img class="brand-logo lt" src="bff-mark-light.png" alt=""><img class="brand-name lt" src="bff-name-light.png" alt="">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
@@ -1163,19 +1169,21 @@ body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px sol
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
-      <div class="nav-item has-panel"><a href="home-v3.html#work" onclick="closeNav()" data-t="navWork">הפעילות שלנו</a>
-        <div class="nav-panel"><a href="home-v3.html#work" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="home-v3.html#work" onclick="closeNav()" data-t="focusTitle">המיקוד שלנו</a><a href="home-v3.html#partners" onclick="closeNav()" data-t="partnersCardTitle">השותפים שלנו</a></div>
+      <div class="nav-item has-panel"><a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he="על הקרן" data-en="About the Foundation">על הקרן</a>
+        <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="home-v3-video3.html#vision" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
       </div>
-      <div class="nav-item has-panel"><a href="home-v3.html#work" onclick="closeNav()" data-he="תחומי השפעה" data-en="Areas of Impact">תחומי השפעה</a>
-        <div class="nav-panel"><a href="home-v3.html#work" onclick="closeNav()" data-he="חינוך" data-en="Education">חינוך</a><a href="home-v3.html#work" onclick="closeNav()" data-he="הזדמנות" data-en="Opportunity">הזדמנות</a><a href="home-v3.html#work" onclick="closeNav()" data-he="רווחה" data-en="Well-being">רווחה</a></div>
+      <div class="nav-item has-panel"><a href="home-v3-video3.html#work-list" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a>
+        <div class="nav-panel"><a href="home-v3-video3.html#work-list" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="home-v3-video3.html#build" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a><a href="home-v3-video3.html#partners" onclick="closeNav()" data-t="partnersCardTitle">השותפים שלנו</a></div>
       </div>
-      <div class="nav-item has-panel"><a href="home-v3.html#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
-        <div class="nav-panel"><a href="home-v3.html#success" onclick="closeNav()" data-t="successTitle">כך אנחנו מודדים הצלחה</a><a href="home-v3.html#build" onclick="closeNav()" data-t="buildTitle">מה אנחנו בונים</a><a href="home-v3.html#lasting" onclick="closeNav()" data-t="lastingTitle">השפעה שנשארת</a></div>
+      <div class="nav-item has-panel"><a href="home-v3-video3.html#focus" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
+        <div class="nav-panel"><a href="home-v3-video3.html#focus" onclick="closeNav()" data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</a><a href="home-v3-video3.html#focus" onclick="closeNav()" data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</a><a href="home-v3-video3.html#focus" onclick="closeNav()" data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</a></div>
       </div>
-      <div class="nav-item has-panel"><a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
-        <div class="nav-panel"><a href="story-v3.html#row1" onclick="closeNav()" data-t="row1Title">התחלה שלא ויתרה</a><a href="story-v3.html#row2" onclick="closeNav()" data-t="row2Title">מחווה קטנה, חיים שלמים</a><a href="story-v3.html#row3" onclick="closeNav()" data-t="row3Title">מצוינות עם תעוזה</a><a href="story-v3.html#row4" onclick="closeNav()" data-t="row4Title">נתינה שהולכת לשטח</a><a href="story-v3.html#final" onclick="closeNav()" data-t="finalTitle">זיכרון חי</a></div>
+      <div class="nav-item has-panel"><a href="home-v3-video3.html#impact" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a>
+        <div class="nav-panel"><a href="home-v3-video3.html#numbers" onclick="closeNav()" data-he="העשייה במספרים" data-en="Our work in numbers">העשייה במספרים</a><a href="#stories" onclick="closeNav()" data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</a><a href="home-v3-video3.html#impact" onclick="closeNav()" data-he="פרס ברלוביץ׳" data-en="The Berelowitz Prize">פרס ברלוביץ׳</a></div>
       </div>
-      <div class="nav-item"><a href="grants-v3.html" onclick="closeNav()" data-he="תרומות ומענקים" data-en="Giving and grants">תרומות ומענקים</a></div>
+      <div class="nav-item has-panel"><a href="grants-v3.html" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a>
+        <div class="nav-panel"><a href="call-v3.html" onclick="closeNav()" data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</a><a href="grants-v3.html#top" onclick="closeNav()" data-he="הגשת בקשות" data-en="Submitting a request">הגשת בקשות</a></div>
+      </div>
       <div class="nav-item"><a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a></div>
     </nav>
   </div>
@@ -1345,8 +1353,8 @@ body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px sol
     <div class="ftr-col">
       <h4>ניווט</h4>
       <a href="story-v3.html">אודות</a>
-      <a href="home-v3.html#impact">האימפקט שלנו</a>
-      <a href="home-v3.html#partners">שותפים</a>
+      <a href="home-v3-video3.html#impact">האימפקט שלנו</a>
+      <a href="home-v3-video3.html#partners">שותפים</a>
     </div>
     <div class="ftr-col">
       <h4>יצירת קשר</h4>

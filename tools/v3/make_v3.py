@@ -267,6 +267,9 @@ def _ids(html, needle, ids):
     return html
 out = out.replace("<h3>כך אנחנו מודדים הצלחה</h3>", '<h3 id="success">כך אנחנו מודדים הצלחה</h3>', 1)
 out = _ids(out, '<h3 class="build-title fu">', ["build"])
+_fi = out.index('<div class="focus-item fu">', out.index('<div class="focus-item fu">') + 5)
+out = out[:_fi] + '<div class="focus-item fu" id="focus">' + out[_fi + len('<div class="focus-item fu">'):]
+out = out.replace('<div class="focus-grid">', '<div class="focus-grid" id="work-list">', 1)
 out = _ids(out, '<h3 class="lasting-title">', ["lasting"])
 out = _ids(out, '<article class="story-row">', ["row1", "row2", "row3", "row4"])
 out = _ids(out, '<div class="story-final fu">', ["final"])
@@ -276,28 +279,49 @@ def _cell(href, key, he):
     return '<a href="%s" onclick="closeNav()" data-t="%s">%s</a>' % (href, key, he)
 _n0 = out.index('<nav class="nav" id="nav"'); _n1 = out.index("</nav>", _n0)
 _n0b = out.index(">", _n0) + 1
-out = out[:_n0b] + """
-      <div class="nav-item has-panel">""" + _cell("#work", "navWork", "הפעילות שלנו") + """
-        <div class="nav-panel">""" + _cell("#work", "approachTitle", "הגישה שלנו") + _cell("#work", "focusTitle", "המיקוד שלנו") + _cell("#partners", "partnersCardTitle", "השותפים שלנו") + """</div>
-      </div>
-      <div class="nav-item has-panel"><a href="#work" onclick="closeNav()" data-he="תחומי השפעה" data-en="Areas of Impact">תחומי השפעה</a>
-        <div class="nav-panel"><a href="#work" onclick="closeNav()" data-he="חינוך" data-en="Education">חינוך</a><a href="#work" onclick="closeNav()" data-he="הזדמנות" data-en="Opportunity">הזדמנות</a><a href="#work" onclick="closeNav()" data-he="רווחה" data-en="Well-being">רווחה</a></div>
-      </div>
-      <div class="nav-item has-panel">""" + _cell("#impact", "navImpact", "האימפקט שלנו") + """
-        <div class="nav-panel">""" + _cell("#success", "successTitle", "כך אנחנו מודדים הצלחה") + _cell("#build", "buildTitle", "מה אנחנו בונים") + _cell("#lasting", "lastingTitle", "השפעה שנשארת") + """</div>
-      </div>
-      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
-        <div class="nav-panel">""" + _cell("story-v3.html#row1", "row1Title", "התחלה שלא ויתרה") + _cell("story-v3.html#row2", "row2Title", "מחווה קטנה, חיים שלמים") + _cell("story-v3.html#row3", "row3Title", "מצוינות עם תעוזה") + _cell("story-v3.html#row4", "row4Title", "נתינה שהולכת לשטח") + _cell("story-v3.html#final", "finalTitle", "זיכרון חי") + """</div>
-      </div>
-      <div class="nav-item"><a href="grants-v3.html" onclick="closeNav()" data-he="תרומות ומענקים" data-en="Giving and grants">תרומות ומענקים</a></div>
-      <div class="nav-item">""" + _cell("#contact", "footerContact", "יצירת קשר") + """</div>
-    """ + out[_n1:]
+def _lit(href, he, en):
+    return '<a href="%s" onclick="closeNav()" data-he="%s" data-en="%s">%s</a>' % (href, he, en, he)
+def _item(top, cells):
+    return '\n      <div class="nav-item%s">%s%s</div>' % (" has-panel" if cells else "", top,
+        ('\n        <div class="nav-panel">' + "".join(cells) + '</div>\n      ') if cells else "")
+# היררכיית הניווט (27.12, לפי לירון): זהות הקרן · דרך הפעולה · תחומי המיקוד · ההשפעה · מענקים · קשר
+# ⚠️ חסר תוכן (מוביל בינתיים לחלק הקרוב ביותר): החזון והערכים · שלושת תחומי המיקוד · פרס ברלוביץ׳ · אפיקי התמיכה (מופה ל"מה אנחנו בונים", לאישור)
+out = out.replace('<div class="work-metrics fu">', '<div class="work-metrics fu" id="numbers">', 1)
+out = out.replace('<section class="impact">', '<section class="impact" id="vision">', 1)
+assert 'id="numbers"' in out and 'id="vision"' in out
+out = out[:_n0b] + (
+    _item(_lit("story-v3.html", "על הקרן", "About the Foundation"), [
+        _lit("story-v3.html#top", "הסיפור המשפחתי", "The family story"),
+        _lit("#vision", "החזון והערכים", "Vision and values")]) +
+    _item(_lit("#work-list", "דרך הפעולה", "How We Work"), [
+        _cell("#work-list", "approachTitle", "הגישה שלנו"),
+        _lit("#build", "אפיקי התמיכה", "Avenues of support"),
+        _cell("#partners", "partnersCardTitle", "השותפים שלנו")]) +
+    _item(_lit("#focus", "תחומי המיקוד", "Focus Areas"), [
+        _lit("#focus", "חינוך ונוער", "Education and youth"),
+        _lit("#focus", "שוויון הזדמנויות", "Equal opportunity"),
+        _lit("#focus", "רווחה וחוסן", "Well-being and resilience")]) +
+    _item(_lit("#impact", "ההשפעה שלנו", "Our Impact"), [
+        _lit("#numbers", "העשייה במספרים", "Our work in numbers"),
+        _lit("#stories", "סיפורי עשייה", "Stories of impact"),
+        _lit("#impact", "פרס ברלוביץ׳", "The Berelowitz Prize")]) +
+    _item(_lit("grants-v3.html", "מענקים", "Grants"), [
+        _lit("call-v3.html", "קולות קוראים", "Calls for proposals"),
+        _lit("grants-v3.html#top", "הגשת בקשות", "Submitting a request")]) +
+    _item(_cell("#contact", "footerContact", "יצירת קשר"), []) + """
+    """) + out[_n1:]
 
 out = out.replace("</style>", """
 /* ---- mega menu ---- */
-#success,#build,#lasting,#row1,#row2,#row3,#row4,#final{scroll-margin-top:120px}
-.nav-item{display:contents}
-.nav-panel{display:none}
+#success,#build,#lasting,#row1,#row2,#row3,#row4,#final,#focus,#work-list,#numbers,#vision,#stories,#partners{scroll-margin-top:120px}
+@media(max-width:760px){
+.nav{max-height:calc(100svh - 64px);overflow-y:auto}
+.nav-item{display:block}
+.nav-item>a{display:block}
+.nav-panel{display:block;padding:2px 0 8px;padding-inline-start:18px;border-bottom:1px solid var(--purple-08)}
+.nav .nav-panel a{display:block;font-size:14.5px;font-weight:400;padding:8px 6px;border-bottom:0;opacity:.82}
+.nav-item.has-panel>a{border-bottom:0;padding-bottom:6px}
+}
 @media(min-width:761px){
 .hdr{--hl:rgba(53,45,74,.16)}
 body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px solid var(--hl)}
@@ -365,9 +389,9 @@ story = _cut(story, '<svg class="thread t-plum"', '<section class="story"')     
 story = _cut(story, '<svg class="thread t-mustard"', '<section class="quote"')     # partners
 story = story.replace('<body class="loading">', '<body class="page-story">', 1)
 story = story.replace('<section class="story" id="story">', '<section class="story" id="top">', 1)
-for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting"):
-    story = story.replace('href="%s"' % _h, 'href="home-v3.html%s"' % _h)
-story = story.replace('href="#top"', 'href="home-v3.html"').replace('href="#story"', 'href="story-v3.html"')
+for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#work-list", "#focus", "#numbers", "#vision"):
+    story = story.replace('href="%s"' % _h, 'href="home-v3-video3.html%s"' % _h)
+story = story.replace('href="#top"', 'href="home-v3-video3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
 story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
 io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(story)
@@ -409,7 +433,7 @@ def _inner(name, main, title_he, title_en, current_href):
     i = pg.index('<section class="story" id="top">'); j = pg.index('<footer class="ftr"', i)
     pg = pg[:i] + main + "\n\n" + pg[j:]
     pg = pg.replace('<body class="page-story">', '<body class="page-inner">', 1)
-    pg = pg.replace(' aria-current="page"', "")
+    pg = pg.replace(' aria-current="page"', "").replace('href="#stories"', 'href="home-v3-video3.html#stories"')
     pg = pg.replace('<a href="%s" onclick="closeNav()"' % current_href, '<a href="%s" aria-current="page" onclick="closeNav()"' % current_href, 1)
     pg = pg.replace("</style>", _INNER_CSS, 1)
     pg = pg.replace("</body>", """<script>
@@ -427,18 +451,18 @@ def _inner(name, main, title_he, title_en, current_href):
 _DRAFT = _t("span", "טיוטה לאישור", "Draft for approval", "gr-draft")
 _inner("grants-v3.html", """<section class="gr" id="top">
   <div class="wrap">
-    <p class="gr-eyebrow">""" + _t("span", "תרומות ומענקים", "Giving and grants") + _DRAFT + """</p>
+    <p class="gr-eyebrow">""" + _t("span", "מענקים", "Grants") + _DRAFT + """</p>
     """ + _t("h1", "מענקים לארגונים", "Grants for organizations") + """
     <div class="gr-row">
       """ + _t("p", "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי ההשפעה שלה: חינוך, הזדמנות ורווחה. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.", "The foundation supports organizations and nonprofits working in its areas of impact: education, opportunity and well-being. Requests are submitted through a call for proposals published by the foundation.") + """
       <div class="gr-cta"><a class="gr-btn" href="call-v3.html">""" + _t("span", "איך זה עובד", "How it works") + _ARROW + """</a></div>
     </div>
   </div>
-</section>""", "תרומות ומענקים", "Giving and grants", "grants-v3.html")
+</section>""", "מענקים", "Grants", "grants-v3.html")
 
 _inner("call-v3.html", """<section class="gr" id="top">
   <div class="wrap">
-    <p class="gr-eyebrow"><a href="grants-v3.html" data-he="תרומות ומענקים" data-en="Giving and grants">תרומות ומענקים</a>""" + _DRAFT + """</p>
+    <p class="gr-eyebrow"><a href="grants-v3.html" data-he="מענקים" data-en="Grants">מענקים</a>""" + _DRAFT + """</p>
     """ + _t("h1", "קול קורא", "Call for proposals") + """
     """ + _t("p", "כרגע אין קול קורא פתוח.", "There is no open call at the moment.", "gr-status") + """
     <div class="gr-cells">
@@ -573,19 +597,19 @@ body.lang-en .focus-ed .focus-grid .focus-item:hover .tlink{transform:translateX
 
 def _after_film(doc):
     # the numbers leave the impact section
-    a = doc.index('<div class="work-metrics fu">')
+    a = doc.index('<div class="work-metrics fu" id="numbers">')
     b = doc.index('<div class="success-flow', a)
     metrics = doc[a:b].rstrip()
     doc = doc[:a] + doc[b:]
     cut = ''
     # the big sentence leaves the cream section
-    h = doc.index('<div class="focus-head fu">'); g = doc.index('<div class="focus-grid">', h)
+    h = doc.index('<div class="focus-head fu">'); g = doc.index('<div class="focus-grid" id="work-list">', h)
     head = doc[h:g].rstrip()
     doc = doc[:h] + doc[g:]
     sec = '<section class="focus" id="work">'
     assert sec in doc
     doc = doc.replace(sec, '<section class="after-film" id="work">\n  <div class="wrap">\n    ' + head + '\n    ' + metrics
-                      + '\n  </div>\n</section>\n<section class="focus focus-ed" id="work-list">', 1)
+                      + '\n  </div>\n</section>\n<section class="focus focus-ed">', 1)
     return doc.replace("</style>", _AFTER_CSS + "</style>", 1)
 
 def _film(name, clip, style):
