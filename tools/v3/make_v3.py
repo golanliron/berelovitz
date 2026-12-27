@@ -23,7 +23,11 @@ def _quote(doc):
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
-src = io.open(os.path.join(SITE, "home.html"), encoding="utf-8").read()
+# 27.12.2026: גרסה 3 היא האתר החי. home-base.html = הבסיס שהמערכת (האדמין) מעדכנת, home.html = גרסה 3 שנבנית כאן.
+src = io.open(os.path.join(SITE, "home-base.html"), encoding="utf-8").read()
+def _live(doc):
+    """The live copy: links point to home.html and search engines may index it."""
+    return doc.replace("home-v3-video3.html", "home.html").replace('<meta name="robots" content="noindex">\n', "")
 layer = io.open(os.path.join(HERE, "editorial-layer.css"), encoding="utf-8").read().strip()
 assert src.count("</style>") >= 1
 i = src.index("</style>")
@@ -413,7 +417,7 @@ for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#
 story = story.replace('href="#top"', 'href="home-v3-video3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
 story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
-io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(_quote(SS.apply(story)))
+io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(_live(_quote(SS.apply(story))))
 
 # ---------- עמודי "תרומות ומענקים" ו"קול קורא" (טיוטת נוסח, ממתינה לאישור לירון) ----------
 # ⚠️ הנוסח כאן הוא טיוטה. התאריכים חסרים בכוונה ([...]) עד שלירון תמסור אותם. אין לטקסטים האלה מפתחות באדמין עדיין.
@@ -464,7 +468,7 @@ def _inner(name, main, title_he, title_en, current_href):
 })();
 </script>
 </body>""" % (title_he, title_en), 1)
-    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(pg))
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_live(_quote(pg)))
     print(name, len(pg))
 
 def _inner_new():
@@ -729,6 +733,8 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
     if style == "cinema":
         vid = _hero_final(_after_film(vid))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
+    if name == "home-v3-video3.html":
+        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(_live(_quote(vid)))
     print(name, len(vid))
 
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד

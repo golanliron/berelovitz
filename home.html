@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="ltr">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
 <meta name="description" content="קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Berelowitz Family Foundation — brand design system
@@ -744,9 +744,692 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
   .fu{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
   .fu.in{opacity:1;transform:none}
 }
-</style>
+/* Editorial refresh — original BFF brand palette, photography and content. */
+:root{--gutter:clamp(24px,6vw,104px);--paper:#F3F0E8;--ink:#352D4A}
+body{background:var(--ivory)}
+body::before{opacity:.018}
+.intro-loader{display:none}
+body.loading{overflow:visible}
+.fu,.fu.in{opacity:1;transform:none}
+section{scroll-margin-top:100px}
+.wrap{max-width:1440px;padding-inline:var(--gutter)}
+.eyebrow{font-size:13px;letter-spacing:.075em;color:var(--purple);font-weight:600}
+h1,h2,h3{font-weight:500}
+.hdr{background:rgba(243,240,232,.97);border-bottom:1px solid var(--purple-15);backdrop-filter:blur(14px)}
+.hdr.stuck{background:rgba(243,240,232,.96)}
+.hdr-in{padding:11px var(--gutter);max-width:1600px;align-items:center;gap:28px;min-height:94px}
+.brand-logo{width:66px}
+.hdr-tagline{position:static;transform:none;font-family:var(--sans);color:var(--purple);font-size:13px;font-weight:500;white-space:normal;max-width:155px;padding:0;text-align:start;line-height:1.45;margin-inline-end:auto}
+.hdr-tagline::before,.hdr-tagline::after{display:none}
+.nav{gap:32px;margin-inline-start:auto}
+.nav a{font-size:15px;font-weight:500;padding:10px 0 8px;white-space:nowrap}
+.lang-toggle{order:3;border:1px solid var(--purple-35);background:transparent;border-radius:999px;padding:8px 12px;font-size:12px}
+.hero{scroll-margin-top:94px;padding:32px var(--gutter) 60px;max-width:1600px;margin:auto;min-height:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(26px,5vw,92px);align-items:center;direction:rtl;min-height:0}
+body.lang-en .hero-grid{direction:ltr}
+.hero-copy{padding:35px 0 42px;background:none;position:relative;text-align:start;direction:inherit;min-width:0}
+.hero-copy::before{content:"";display:block;width:66px;height:3px;background:var(--terracotta);margin-bottom:30px}
+.hero-copy::after{display:none}
+.hero h1{font-size:clamp(53px,6.3vw,104px);font-weight:500;line-height:.99;letter-spacing:-.045em;color:var(--purple);max-width:8.4em}
+.hero h1 .accent{font-style:normal;color:var(--purple);font-weight:400}
+.hero .lead{font-size:clamp(18px,1.65vw,23px);line-height:1.55;color:var(--purple-75);margin:26px 0 0;text-align:start;max-width:31em}
+.hero-cta{margin-top:34px}
+.btn{border-radius:0;padding:14px 23px;font-size:15px;letter-spacing:0;min-height:50px}
+.btn-primary:hover{background:transparent}
+.btn svg{width:16px}
+.hero-media{height:clamp(460px,44vw,650px);min-width:0;align-self:stretch;position:relative;isolation:isolate}
+.hero-media figure{position:absolute;inset:0;overflow:hidden;background:var(--sage);border-radius:clamp(85px,15vw,215px) 0 0 0;margin:0}
+body.lang-en .hero-media figure{border-radius:0 clamp(85px,15vw,215px) 0 0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% center;filter:saturate(.78) contrast(1.03);mask-image:none;-webkit-mask-image:none;transition:transform .9s ease}
+.hero-media:hover img{transform:scale(1.025)}
+.hero-media figcaption{position:absolute;bottom:0;right:0;left:0;display:block;text-align:start;color:var(--ivory);background:linear-gradient(0deg,rgba(53,45,74,.78),transparent);padding:55px 24px 19px;border-radius:0;backdrop-filter:none;font-size:13px;max-width:none;pointer-events:none}
+.hero>.brand-line,.hero-connect,.hero .monogram,.work-swoosh,.story-swoosh,.story-final .brand-line{display:none}
+.focus{border:0;background:var(--ivory);padding:14px 0 92px}
+.focus .wrap{max-width:1440px;padding-inline:var(--gutter)}
+.focus-head{display:block;margin:0 0 26px;max-width:none}
+.focus-head .eyebrow{display:block;margin-bottom:10px;color:var(--purple-60)}
+.focus-head h2{font-size:clamp(32px,3.8vw,50px);line-height:1.08;max-width:28ch;margin:0}
+.focus-head h2 br{display:initial}
+.focus-grid{display:grid;border:0;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.focus-item,.focus-item:not(:last-child){border:0;position:relative;display:grid;grid-template-columns:1fr auto;gap:20px 12px;padding:28px;align-items:start;min-height:210px;background:rgba(170,177,154,.18);transition:background .3s,transform .3s}
+.focus-item:nth-child(2){background:rgba(198,142,116,.14)}
+.focus-item:nth-child(3){background:rgba(183,155,103,.16)}
+.focus-item::after{content:"";height:2px;position:absolute;inset:0 0 auto;background:var(--sage)}
+.focus-item:nth-child(2)::after{background:var(--terracotta)}
+.focus-item:nth-child(3)::after{background:var(--mustard)}
+.focus-item:hover{transform:translateY(-4px)}
+.focus-item .focus-ic{width:51px;height:51px;border-radius:50%;background:transparent;box-shadow:none;border:1px solid var(--purple-35);grid-column:1/-1}
+.focus-item .focus-ic svg{stroke:var(--purple);width:30px;height:30px}
+.focus-item h3{font-size:clamp(24px,2.2vw,32px);line-height:1.13;margin-bottom:8px}
+.focus-item p{font-size:16px;line-height:1.55;color:var(--purple-75);max-width:24ch}
+.focus-item .tlink{align-self:end;width:36px;height:36px;border:1px solid var(--purple-35);border-radius:50%;background:transparent;transition:background .25s,color .25s;flex:none}
+.focus-item .tlink svg{width:20px;height:20px}
+.focus-item:hover .tlink{background:var(--purple);color:var(--ivory)}
+.work-detail{background:var(--ivory);border-top:1px solid var(--purple-15);padding-block:88px 92px}
+.work-detail::before{display:none}
+.work-intro{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:56px;align-items:end;margin-bottom:44px;text-align:start}
+.work-intro h2{font-size:clamp(42px,5.2vw,78px);line-height:1.03;margin:12px 0 0;max-width:12ch}
+.work-intro .lead{font-size:18px;line-height:1.7;max-width:46ch;margin:0;color:var(--purple-75)}
+.work-metrics{background:var(--purple);border:0;padding:42px clamp(14px,3vw,46px);gap:0;position:relative;isolation:isolate}
+.work-metrics::before{content:"";position:absolute;inset:0;background:url("bff-mark-ink.png") center right / 290px no-repeat;filter:brightness(0) invert(1);opacity:.055;z-index:-1}
+.work-metric{min-height:168px;padding:18px 26px;color:var(--ivory);border-inline-end:1px solid rgba(243,240,232,.2);align-items:center;justify-content:center}
+.work-metric strong{color:var(--ivory);font-size:clamp(52px,6.5vw,100px);font-weight:400;line-height:1.02;letter-spacing:-.045em;direction:ltr}
+.work-metric strong::after{width:56px;height:3px;opacity:1;margin:12px auto 0}
+.work-metric span{font-size:16px;line-height:1.5;color:var(--ivory);opacity:.88;max-width:26ch;margin-top:18px}
+.success-flow{max-width:none;margin:76px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.success-flow h3,.build-title,.lasting-title{text-align:start;font-size:clamp(33px,3.8vw,52px);margin-bottom:28px}
+.success-flow h3{grid-column:1/-1}
+.success-row,.success-row:last-child{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;min-height:142px;padding:24px 0;border-top:1px solid var(--purple-15);border-bottom:none;align-items:start}
+.success-num{display:none}
+.success-row .success-ic{width:50px;height:50px;grid-column:1;grid-row:1;align-self:start;margin:2px 0;color:var(--purple)}
+.success-row.sage .success-ic,.success-row.terracotta .success-ic,.success-row.mustard .success-ic{color:var(--purple)}
+.success-copy{grid-column:2;grid-row:1;text-align:start}
+.success-copy h4{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.14;margin:0 0 10px}
+.success-copy p{font-size:16px;line-height:1.6}
+.build-title{margin-top:80px}
+.build-grid{border:0;gap:14px}
+.build-card,.build-card:last-child{padding:34px 28px;min-height:210px;border:0;text-align:start;background:rgba(170,177,154,.12);color:var(--purple);box-shadow:none}
+.build-card.terracotta{background:rgba(198,142,116,.12)}
+.build-card.mustard{background:rgba(183,155,103,.12)}
+.build-card::before,.build-card::after{display:none}
+.build-card.sage .success-ic,.build-card.terracotta .success-ic,.build-card.mustard .success-ic{color:var(--purple);width:42px;height:42px;margin:0 0 24px}
+.build-card h4{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.18;color:var(--purple)}
+.build-card p{font-size:16px;line-height:1.55}
+.lasting-impact{margin:76px 0 0;padding-top:36px;border-top:1px solid var(--purple-15);text-align:start;display:grid;grid-template-columns:1fr 2fr;align-items:center;column-gap:32px}
+.lasting-title{margin:0;align-self:center}
+.lasting-impact .monogram-mini{display:none}
+.lasting-list{display:flex;flex-wrap:wrap;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;background:none;border:none}
+.lasting-list span,.lasting-list span:nth-child(2n){min-height:0;display:block;text-align:start;background:none;border:0;border-top:2px solid var(--sage);padding:14px 0 0;margin:0;box-shadow:none;font-size:16px;font-weight:500;color:var(--purple);line-height:1.45}
+.lasting-list span:nth-child(2){border-color:var(--terracotta)}
+.lasting-list span:nth-child(3){border-color:var(--mustard)}
+.lasting-list span::before,.lasting-list span::after{display:none}
+.impact{background:rgba(170,177,154,.34);padding-block:78px;text-align:center}
+.impact .impact-text{font-size:clamp(34px,4.7vw,64px);line-height:1.15;max-width:22ch}
+.impact .brand-line{height:28px;margin-top:26px;max-width:160px;opacity:.55}
+.story{padding:76px 0 85px;background:var(--ivory);border:none}
+.story::before{display:none}
+.story .wrap{max-width:1440px}
+.story-hero{padding:0 0 46px;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:clamp(36px,7vw,115px);direction:ltr;align-items:center}
+body.lang-en .story-hero{direction:rtl}
+.story-photo{width:100%;max-width:490px;background:rgba(183,155,103,.12);aspect-ratio:1;overflow:hidden;border-radius:50% 50% 0 0}
+.story-photo img{width:100%;height:100%;object-fit:cover;mask-image:none;-webkit-mask-image:none;mix-blend-mode:multiply}
+.story-hero-copy{direction:rtl;text-align:right}
+body.lang-en .story-hero-copy{direction:ltr;text-align:left}
+.story-hero-copy .eyebrow{color:var(--purple-60);margin-bottom:10px}
+.story-hero-copy h2{font-size:clamp(46px,5vw,76px);line-height:1.0;margin-bottom:24px}
+.story-hero-copy p{font-family:var(--sans);font-size:19px;line-height:1.75;margin:0;max-width:38ch}
+.memory-strip{margin:12px 0 58px;border:0;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.memory-mini,.memory-mini:last-child{display:grid;grid-template-columns:45px 1fr;gap:14px;min-height:0;border:0;border-top:1px solid var(--purple-35);padding:24px 0 0}
+.memory-mini .focus-ic{width:44px;height:44px;background:none;border:1px solid var(--purple-35);box-shadow:none}
+.memory-mini .focus-ic svg{stroke:var(--purple);width:25px;height:25px}
+.memory-mini h3{font-size:25px;margin-bottom:8px}
+.memory-mini p{font-size:16px}
+.story-quote-main{font-size:clamp(31px,4vw,56px);line-height:1.16;margin:12px auto 46px;max-width:22ch}
+.story-timeline{margin:0 auto 48px;max-width:1000px;gap:0;grid-template-columns:repeat(3,1fr)}
+.timepoint strong{font-size:44px;letter-spacing:-.03em}
+.timepoint span{font-size:15px;line-height:1.4}
+.story-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;max-width:none;border:0}
+.story-row,.story-row:nth-child(even){display:block;min-height:0;border-top:1px solid var(--purple-15);border-bottom:none;padding:26px 0 29px;direction:inherit}
+.story-row:last-child{grid-column:1/-1;background:rgba(183,155,103,.13);padding:30px;margin-top:10px;border:0}
+.story-row .row-num,.story-row .row-icon,.story-row>[aria-hidden="true"]{display:none!important}
+.story-row .row-copy,.story-row:nth-child(even) .row-copy{direction:inherit;text-align:start}
+.row-copy h3{font-size:30px;line-height:1.15;margin:0 0 12px}
+.row-copy p{margin:0;max-width:66ch;font-size:16px;line-height:1.7}
+.story-final{margin-top:36px;padding:34px 0 0;text-align:center}
+.story-final h3{font-size:38px;line-height:1.15}
+.story-final p{font-size:18px}
+.story-final .final-mark{width:70px;height:70px;background-size:58px 58px;opacity:.65}
+.partners{padding-block:76px;background:rgba(183,155,103,.08);border-top:1px solid var(--purple-15)}
+.partners::before,.partners-thread,.partners-dot{display:none}
+.partners-head{max-width:1440px;text-align:start;margin:0 auto 28px}
+.partners-head h2{font-size:clamp(40px,4.7vw,68px);line-height:1.05;margin:12px 0 0}
+.partners-head .lead{font:400 18px/1.65 var(--sans);max-width:44ch;margin-inline-start:0}
+.partners-track{padding:20px 0;overflow:hidden;border-block:1px solid var(--purple-15);background:rgba(243,240,232,.6)}
+.logo-cell{flex-basis:180px;height:94px;padding:16px 28px}
+.logo-cell img{max-height:58px;filter:none;opacity:.88}
+.quote{border:0;background:var(--purple);padding-block:80px}
+.quote-mark{color:var(--terracotta);font-size:105px;line-height:.8;height:66px}
+.quote blockquote{color:var(--ivory);font-size:clamp(32px,4vw,56px);line-height:1.2;max-width:23ch;margin-top:15px}
+.quote cite{color:rgba(243,240,232,.75);font-size:15px;margin-top:24px}
+.quote .brand-line{display:none}
+.ftr{padding-block:46px 36px;border-top:1px solid rgba(243,240,232,.15)}
+.ftr-in,.ftr-bottom{max-width:1440px}
+.ftr-brand .fb-name{font-size:27px}
+.ftr-col h4{font-size:13px}
+.ftr-col a{font-size:16px}
+.ftr-bottom{margin-top:30px}
+body.lang-en .hero h1{font-family:'Cormorant Garamond','David Libre',Georgia,serif;font-size:clamp(48px,5.3vw,86px);line-height:1.06;letter-spacing:-.04em}
+body.lang-en h2,body.lang-en h3,body.lang-en .impact-text,body.lang-en .quote blockquote,body.lang-en .story-quote-main{font-family:'Cormorant Garamond','David Libre',Georgia,serif}
+body.lang-en .work-intro h2{max-width:14ch}
+body.lang-en .row-copy{text-align:left}
+body.lang-en .hdr-tagline{text-align:left}
+@media(min-width:761px) and (max-width:1000px){
+ .hdr-in{gap:18px}.hdr-tagline{display:none}.nav{gap:22px}
+ .hero{padding-top:26px}.hero-grid{gap:28px}
+ .hero h1{font-size:clamp(49px,6.8vw,68px)}
+ .hero-media{height:475px}
+ .focus-item,.focus-item:not(:last-child){padding:22px;min-height:225px}
+ .focus-item p{font-size:15px}
+ .memory-mini,.memory-mini:last-child{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ :root{--gutter:22px}
+ .hdr-in{min-height:72px;padding:7px var(--gutter);gap:12px;direction:ltr}
+ .brand-logo{width:48px}.hdr-tagline{display:block;max-width:130px;font-size:11px}
+ .lang-toggle{order:2;margin:0 0 0 auto;padding:7px 9px;font-size:11px}
+ .burger{order:3;flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid var(--purple-35)}
+ .nav{inset:72px 0 auto 0;padding:12px 22px 20px}
+ .nav a{padding:16px 8px}
+ .hero{padding:20px 22px 52px}
+ .hero-grid{grid-template-columns:1fr;gap:25px;direction:inherit}
+ .hero-copy{order:1;display:block;text-align:start;padding:9px 0 0;align-items:start;direction:inherit}
+ .hero-copy::before{width:44px;height:2px;margin-bottom:19px}
+ .hero h1,body.lang-en .hero h1{font-size:clamp(42px,12vw,61px);line-height:1.02;max-width:11ch}
+ .hero .lead{font-size:17px;text-align:start;max-width:30ch;margin:18px 0 0}
+ body.lang-en .hero .lead{max-width:37ch}
+ .hero-cta{margin-top:22px}
+ .hero-cta .btn{padding:12px 19px;min-height:45px}
+ .hero-media{order:2;height:clamp(300px,85vw,480px)}
+ .hero-media figure,body.lang-en .hero-media figure{position:absolute;inset:0;border-radius:100px 0 0 0}
+ .hero-media img{object-position:72% center;filter:saturate(.78) contrast(1.03)}
+ .hero-media figcaption{bottom:0;right:0;left:0;max-width:none;font-size:12px;padding:39px 14px 12px}
+ .focus{padding:0 0 55px}
+ .focus-head h2{font-size:37px;line-height:1.1}
+ .focus-grid{grid-template-columns:1fr;gap:11px}
+ .focus-item,.focus-item:not(:last-child){min-height:0;display:grid;grid-template-columns:42px 1fr 34px;align-items:center;gap:13px;padding:23px 17px;border:none}
+ .focus-item .focus-ic{grid-column:1;width:42px;height:42px;align-self:start}
+ .focus-item .focus-ic svg{width:25px;height:25px}
+ .focus-item .focus-copy{grid-column:2}
+ .focus-item h3{font-size:26px}
+ .focus-item p{font-size:15.5px;max-width:none}
+ .focus-item .tlink{grid-column:3;align-self:center}
+ .work-detail{padding:53px 0 56px}
+ .work-intro{grid-template-columns:1fr;gap:16px;text-align:start;margin-bottom:28px}
+ .work-intro h2{font-size:43px}
+ .work-intro .lead{font-size:17px;line-height:1.6}
+ .work-metrics{grid-template-columns:1fr;padding:20px 26px}
+ .work-metric{border:0;border-bottom:1px solid rgba(243,240,232,.2);padding:24px 0;min-height:0}
+ .work-metric:last-child{border-bottom:0}
+ .work-metric strong{font-size:66px}
+ .work-metric span{font-size:16px;margin-top:13px}
+ .success-flow{grid-template-columns:1fr;gap:0;margin-top:49px}
+ .success-flow h3,.build-title,.lasting-title{font-size:36px;text-align:start;margin-bottom:15px}
+ .success-row,.success-row:last-child{display:grid;grid-template-columns:40px 1fr;gap:16px;min-height:0;padding:22px 0}
+ .success-row .success-ic{width:38px;height:38px;grid-column:1;grid-row:1}
+ .success-copy{grid-column:2;grid-row:1;text-align:start}
+ .success-copy h4{font-size:25px}
+ .success-copy p{font-size:16px}
+ .build-title{margin-top:42px}.build-grid{grid-template-columns:1fr;gap:12px}
+ .build-card,.build-card:last-child{min-height:0;padding:25px 23px}
+ .build-card .success-ic{margin-bottom:16px!important}
+ .lasting-impact{display:block;margin-top:46px;padding-top:24px}
+ .lasting-title{margin-bottom:20px}
+ .lasting-list{grid-template-columns:1fr;gap:17px}
+ .lasting-list span,.lasting-list span:nth-child(2n){border-inline:0;border-bottom:0;padding:12px 0 0;font-size:16px;min-height:0}
+ .impact{padding-block:58px}
+ .impact .impact-text{font-size:36px}
+ .story{padding:52px 0 56px}
+ .story-hero,body.lang-en .story-hero{display:flex;flex-direction:column;gap:25px;align-items:start;direction:inherit;padding:0 0 30px}
+ .story-hero-copy,body.lang-en .story-hero-copy{order:1;text-align:start}
+ .story-photo{order:2;max-width:360px;align-self:center}
+ .story-hero-copy h2{font-size:46px;margin-bottom:18px}
+ .story-hero-copy p{font-size:18px}
+ .memory-strip{grid-template-columns:1fr;gap:18px;margin:16px 0 40px}
+ .memory-mini,.memory-mini:last-child{grid-template-columns:43px 1fr;padding:17px 0 0;border-top:1px solid var(--purple-15);border-bottom:0}
+ .memory-mini p{font-size:16px}
+ .story-quote-main{font-size:34px;margin:8px auto 35px}
+ .story-timeline{display:grid;grid-template-columns:1fr;gap:18px;text-align:start;margin-bottom:35px}
+ .timepoint{padding:8px 28px}
+ .timepoint::before{top:19px;left:auto;right:0;transform:none;width:12px;height:12px}
+ body.lang-en .timepoint::before{left:0;right:auto}
+ .timepoint strong{font-size:35px}.timepoint span{font-size:15px}
+ .story-rows{grid-template-columns:1fr}
+ .story-row,.story-row:nth-child(even){padding:25px 0}
+ .story-row:last-child{padding:24px}
+ .story-row .row-copy,.story-row:nth-child(even) .row-copy{text-align:start;direction:inherit}
+ .row-copy h3{font-size:28px;margin:0 0 10px}
+ .row-copy p{font-size:16px}
+ .story-final{padding:18px 0 0;margin-top:25px}
+ .story-final p{font-size:17px}
+ .partners{padding:52px 0}
+ .partners-head{text-align:start;margin-bottom:28px}
+ .partners-head h2{font-size:41px}
+ .partners-head .lead{font-size:17px;line-height:1.6;margin-inline:0}
+ .partners-track{padding:10px 0}
+ .logo-cell{flex-basis:140px;height:76px;padding:9px 22px}
+ .quote{padding:59px 0}
+ .quote blockquote{font-size:33px}
+ .ftr{padding:42px 0 30px}
+ .ftr-in{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.hero-media img,.focus-item,.focus-item .tlink{transition:none}.hero-media:hover img,.focus-item:hover{transform:none}}
+.hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}
+@media(max-width:760px){.hero-media img{object-position:50% 0%;filter:grayscale(1) sepia(.12) contrast(.96) brightness(1.03)}}
+.hdr-in{min-height:76px;padding-block:8px}
+.brand{gap:12px;direction:ltr;text-decoration:none}
+.brand-logo{width:auto;height:56px}
+.brand-name{height:34px;width:auto;display:block}
+.hdr-tagline{border-inline-start:1px solid var(--purple-35);padding-inline-start:18px;max-width:none;white-space:nowrap;font-weight:400;color:var(--purple-75)}
+section{scroll-margin-top:86px}.hero{scroll-margin-top:86px}
+@media(max-width:760px){.hdr-in{min-height:64px}.brand-logo{width:auto;height:44px}.brand-name{height:27px}.hdr-tagline{display:none}.nav{inset:64px 0 auto 0}}
+.hero{max-width:none;--hp:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));padding:0 var(--hp);overflow:hidden;background:var(--purple);position:relative}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;min-height:clamp(540px,calc(100vh - 150px),720px);align-items:stretch}
+.hero-copy{align-self:center;padding:48px 0 96px;z-index:3}
+.hero-copy::before{background:var(--terracotta);width:72px;height:2px}
+.hero h1{color:var(--ivory);font-size:clamp(50px,5.6vw,92px);line-height:1.04;max-width:none}
+.hero h1 .accent{color:var(--terracotta);font-weight:400}
+.hero .lead{color:rgba(243,240,232,.78)}
+.hero .btn-primary{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+.hero .btn-primary:hover{background:transparent;color:var(--ivory)}
+.hero-media{height:auto;z-index:1}
+.hero-media{isolation:auto}
+.hero-media figure,body.lang-en .hero-media figure{background:none;border-radius:0;overflow:visible;inset-block:0;inset-inline:-12% calc(-1*var(--hp))}
+.hero-media img{object-position:50% 8%;opacity:.46;filter:grayscale(1) contrast(1.08) brightness(1.02) blur(.5px);-webkit-mask-image:linear-gradient(to right,#000 38%,transparent 100%);mask-image:linear-gradient(to right,#000 38%,transparent 100%)}
+body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 38%,transparent 100%);mask-image:linear-gradient(to left,#000 38%,transparent 100%)}
+.hero-media::after{content:"";position:absolute;inset-inline:-12% calc(-1*var(--hp));bottom:0;height:34%;background:linear-gradient(to top,rgba(53,45,74,.82),rgba(53,45,74,0));pointer-events:none}
+.hero-media:hover img{transform:none}
+.hero-media figcaption{background:none;color:rgba(243,240,232,.86);padding:0;text-align:start;bottom:26px;inset-inline:auto 0;z-index:3;letter-spacing:.02em}
+.hero>.brand-line{display:block;position:absolute;inset-inline:0;bottom:18px;width:100%;height:92px!important;margin:0!important;z-index:2;pointer-events:none;transform:none}
+.hero>.brand-line path{stroke:var(--mustard,#B79B67);stroke-width:1.4;opacity:.85}
+@media(max-width:760px){.hero{padding:0 22px}
+.hero-grid{min-height:0}
+.hero-copy{padding:34px 0 30px}
+.hero h1,body.lang-en .hero h1{color:var(--ivory)}
+.hero-media{height:clamp(320px,92vw,480px)}
+.hero-media figure,body.lang-en .hero-media figure{inset-block:0;inset-inline:-22px}
+.hero-media::after{inset-inline:-22px}
+.hero-media img,body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%)}
+.hero-media figcaption{bottom:16px;inset-inline:0 auto}
+.hero>.brand-line{display:none}}
+.logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
+.logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
+@media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
+body{overflow-x:clip}
+.thread{display:block;width:100%;height:max(54px,7vw);margin:calc(max(54px,7vw)/-2) 0;position:relative;z-index:3;overflow:visible;pointer-events:none}
+.thread path{fill:none;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.t-terracotta path{stroke:var(--terracotta)}.t-plum path{stroke:var(--purple)}.t-mustard path{stroke:var(--mustard)}
+.focus-item p,.success-copy p,.build-card p,.memory-mini p{font-size:17px;line-height:1.6;color:var(--purple);opacity:.82}
+@media(min-width:761px){
+.focus{padding-bottom:110px}
+.focus-grid{gap:0;position:relative;margin-top:54px}
+.focus-grid::before{content:"";position:absolute;inset-inline:calc(-1*var(--gutter));top:14px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,30 C240,6 420,54 720,30 C1020,6 1200,54 1440,30' fill='none' stroke='%23352D4A' stroke-opacity='.5' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.focus-item,.focus-item:not(:last-child),.focus-item:nth-child(2),.focus-item:nth-child(3){background:none;padding:0 30px;min-height:0;display:block;text-align:center}
+.focus-item::after{display:none}
+.focus-item:hover{transform:none}
+.focus-item .focus-ic{width:88px;height:88px;margin:0 auto 26px;border:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 0 0 12px var(--ivory)}
+.focus-item .focus-ic.sage{background:var(--sage)}.focus-item .focus-ic.terracotta{background:var(--terracotta)}.focus-item .focus-ic.mustard{background:var(--mustard)}
+.focus-item .focus-ic svg{width:40px;height:40px}
+.focus-item h3{font-size:clamp(27px,2.4vw,36px)}
+.focus-item p{max-width:30ch;margin-inline:auto}
+.focus-item .tlink{margin:20px auto 0;display:inline-flex;align-items:center;justify-content:center}
+.success-flow{display:block}
+.success-row,.success-row:last-child{grid-template-columns:clamp(110px,12vw,180px) minmax(0,1fr);gap:28px;align-items:center;min-height:0;padding:30px 0}
+.success-num{display:block;grid-column:1;grid-row:1;font-family:var(--serif);font-size:clamp(64px,6.4vw,104px);line-height:.9;color:transparent;-webkit-text-stroke:1.3px var(--terracotta);direction:ltr;text-align:start;letter-spacing:-.02em}
+.success-row .success-ic{display:none}
+.success-copy{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.success-copy h4{font-size:clamp(27px,2.5vw,36px);margin:0}
+.success-copy p{margin:0}
+.build-grid{align-items:end;gap:0;border-bottom:1.5px solid var(--purple);background:none}
+.build-card,.build-card:last-child{display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px}
+.build-card:nth-child(1){min-height:210px}.build-card:nth-child(2){min-height:285px}.build-card:nth-child(3){min-height:360px}
+.build-card.mustard{background:var(--mustard)}.build-card.terracotta{background:var(--terracotta)}.build-card.sage{background:var(--sage)}
+.build-card h4{font-size:clamp(26px,2.3vw,33px)}
+.build-card p{opacity:.92}
+.story-timeline{position:relative;max-width:none;margin-bottom:74px}
+.story-timeline::before{content:"";position:absolute;inset-inline:calc(50% - 50vw);top:-26px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,30 C240,6 420,54 720,30 C1020,6 1200,54 1440,30' fill='none' stroke='%23352D4A' stroke-opacity='.5' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.timepoint{position:relative}
+.timepoint strong{font-size:clamp(50px,5.2vw,82px)}
+.timepoint span{font-size:17px}
+.story-rows{display:block;max-width:880px;margin-inline:auto;position:relative;padding-inline-start:70px}
+.story-rows::before{content:"";position:absolute;inset-block:12px 30px;inset-inline-start:17px;width:1.5px;background:var(--purple-35)}
+.story-row,.story-row:nth-child(even),.story-row:last-child{display:block;grid-column:auto;border:0;background:none;margin:0;padding:0 0 46px;position:relative}
+.story-row::before{content:"";position:absolute;inset-inline-start:-61px;top:9px;width:17px;height:17px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 8px var(--ivory)}
+.story-row:nth-child(3n+2)::before{background:var(--terracotta)}.story-row:nth-child(3n)::before{background:var(--mustard)}
+.row-copy h3{font-size:clamp(28px,2.6vw,38px)}
+.row-copy p{font-size:17.5px;color:var(--purple);opacity:.84}
+}
+:root{--serif:'Heebo','Assistant',system-ui,sans-serif;--sans:'Assistant',system-ui,sans-serif}
+/* Hebrew headlines: Heebo thin (chosen 27.12) */
+body:not(.lang-en) h1,body:not(.lang-en) h2{font-weight:200!important}
+body:not(.lang-en) h1 *,body:not(.lang-en) h2 *{font-weight:inherit!important}
+body:not(.lang-en) h3,body:not(.lang-en) .nav-panel a,body:not(.lang-en) .gr-cell p{font-weight:300!important}
+body:not(.lang-en) .work-metric strong,body:not(.lang-en) .success-num{font-weight:200!important}
+body.lang-en{--serif:'Cormorant Garamond','David Libre',Georgia,serif}
+body:not(.lang-en) .hero h1{font-size:clamp(42px,3.8vw,74px);letter-spacing:-.02em}
+body.lang-en .hero h1{letter-spacing:-.02em}
+@media(max-width:760px){body:not(.lang-en) .hero h1{font-size:clamp(38px,10.5vw,54px)}}
+.hdr-tagline{display:none}
+.brand .lt{display:none}
+.story-more{margin-top:30px}
+body.page-home .hdr{position:fixed;inset:0 0 auto 0}
+body.page-home .hdr:not(.stuck){background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.page-home .hdr:not(.stuck) .brand .dk{display:none}
+body.page-home .hdr:not(.stuck) .brand .lt{display:block}
+body.page-home .hdr:not(.stuck) .lang-toggle{color:var(--ivory);border-color:rgba(243,240,232,.5)}
+body.page-home .hdr:not(.stuck) .burger{color:var(--ivory)}
+body.page-home .hdr:not(.stuck) .burger svg{stroke:var(--ivory)}
+body.page-home .hero{padding-top:76px}
+body.page-home .story{padding:84px 0 70px}
+body.page-home .story-hero{padding-bottom:0}
+body.page-story .story{padding-top:64px}
+@media(min-width:761px){body.page-home .hdr:not(.stuck) .nav a{color:var(--ivory)}
+body.page-home .hero-media figure,body.page-home.lang-en .hero-media figure{inset-block:-76px 0}
+body.page-home .hero-media::after{bottom:0}
+.hdr-in .nav{margin-inline:auto}}
+@media(max-width:760px){body.page-home .hero{padding-top:64px}}
+
+/* ---- mega menu ---- */
+#success,#build,#lasting,#row1,#row2,#row3,#row4,#final,#focus,#work-list,#numbers,#vision,#stories,#partners{scroll-margin-top:120px}
+@media(max-width:760px){
+.nav{max-height:calc(100svh - 64px);overflow-y:auto}
+.nav-item{display:block}
+.nav-item>a{display:block}
+.nav-panel{display:block;padding:2px 0 8px;padding-inline-start:18px;border-bottom:1px solid var(--purple-08)}
+.nav .nav-panel a{display:block;font-size:14.5px;font-weight:400;padding:8px 6px;border-bottom:0;opacity:.82}
+.nav-item.has-panel>a{border-bottom:0;padding-bottom:6px}
+}
+@media(min-width:761px){
+.hdr{--hl:rgba(53,45,74,.16)}
+body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px solid var(--hl)}
+.hdr-in{position:static;align-items:stretch;gap:0;padding-block:0;min-height:76px}
+.hdr-in .brand{padding-right:clamp(20px,2.4vw,40px);border-right:1px solid var(--hl)}
+.hdr-in .nav{flex:1;margin:0;justify-content:center;align-self:stretch;align-items:stretch;gap:0;border-right:1px solid var(--hl)}
+.hdr-in .lang-toggle{align-self:center;margin-left:clamp(18px,2.2vw,36px)}
+.nav-item{display:flex;align-items:stretch}
+.nav-item>a{display:flex;align-items:center;gap:9px;padding:0 clamp(12px,1.5vw,26px);border-bottom:2px solid transparent;font-size:clamp(14px,1.05vw,16px)}
+.nav-item:hover>a,.nav-item:focus-within>a{border-bottom-color:var(--terracotta)}
+.has-panel>a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .25s ease}
+.has-panel:hover>a::after,.has-panel:focus-within>a::after{transform:translateY(1px) rotate(225deg)}
+.nav-panel{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:absolute;top:100%;left:0;right:0;direction:inherit;
+  padding-inline:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));background:var(--ivory);border-top:1px solid var(--hl);border-bottom:1px solid rgba(53,45,74,.16);
+  box-shadow:0 34px 60px rgba(53,45,74,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .28s ease,visibility .22s}
+.has-panel:hover .nav-panel,.has-panel:focus-within .nav-panel{opacity:1;visibility:visible;transform:none}
+.hdr .nav .nav-panel a{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:132px;padding:26px clamp(16px,1.8vw,32px) 28px;margin:0;
+  font-family:var(--serif);font-size:clamp(19px,1.55vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.01em;color:var(--purple);opacity:1;white-space:normal;
+  border:0;border-inline-start:1px solid rgba(53,45,74,.16);border-radius:0;transition:background .2s ease,color .2s ease}
+.hdr .nav .nav-panel a:first-child{border-inline-start:0}
+.hdr .nav .nav-panel a::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:1.5px solid var(--terracotta);border-bottom:1.5px solid var(--terracotta);transform:rotate(-45deg);margin-bottom:8px;opacity:.0;transition:opacity .2s ease,translate .25s ease}
+[dir="rtl"] .hdr .nav .nav-panel a::after{transform:rotate(45deg)}
+.hdr .nav .nav-panel a:hover{background:rgba(170,177,154,.22)}
+.hdr .nav .nav-panel a:hover::after{opacity:1}
+}
+
+/* ---- hero film (trial) ---- */
+.hero-film .hero-media{visibility:hidden}
+/* the opening text is in place from the first moment */
+.hero-film .fu,.hero-film .hero-copy{opacity:1!important;transform:none!important;transition:none!important}
+.hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
+.hero-cut{display:none}
+/* bigger, tighter, more current type for the opening */
+.hero-film .hero-copy::before{display:none}
+@media(min-width:761px){
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(52px,5vw,98px);line-height:1.02;letter-spacing:-.03em;font-weight:500;white-space:nowrap}
+body.lang-en .hero-film h1{font-size:clamp(52px,5vw,98px);font-weight:400;letter-spacing:-.025em}
+body .hero-film .lead{font-size:clamp(20px,1.5vw,27px);line-height:1.5;max-width:26em;margin-top:30px;color:rgba(243,240,232,.92)}
+.hero-film .hero-cta{margin-top:42px}
+body .hero-film .hero-cta .btn{font-size:21px;font-weight:600;padding:24px 44px;gap:14px;min-height:0}
+body .hero-film .hero-cta .btn svg{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/hero-nagaria-calm.jpg) center/cover}}
+
+.hero-film{padding-top:0!important}
+.hero-film .hero-media{display:none}
+.hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.05) brightness(1.08);z-index:0;animation:filmzoom 22s ease-in-out infinite alternate}
+@keyframes filmzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top,rgba(53,45,74,.94) 0%,rgba(53,45,74,.70) 24%,rgba(53,45,74,.18) 52%,rgba(53,45,74,0) 66%),
+  linear-gradient(to bottom,rgba(53,45,74,.62) 0%,rgba(53,45,74,0) 20%),
+  rgba(53,45,74,.12)}
+.hero-film .hero-grid{display:flex;align-items:flex-end;min-height:100vh;min-height:100svh}
+.hero-film .hero-copy{align-self:flex-end;width:100%;padding:0 0 calc(clamp(64px,8.5vw,150px) + 22px);direction:rtl;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+body.lang-en .hero-film .hero-copy{direction:ltr}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{grid-column:1/3;font-size:clamp(58px,8vw,160px);line-height:.98;letter-spacing:-.035em;font-weight:500;white-space:nowrap;color:var(--ivory);margin:0 0 clamp(26px,4.4vh,46px)}
+body.lang-en .hero-film h1{font-weight:400;letter-spacing:-.03em;font-size:clamp(58px,7.6vw,152px)}
+body .hero-film .lead{grid-column:1;margin:0;max-width:none;font-size:clamp(18px,1.45vw,26px);line-height:1.5;color:rgba(243,240,232,.95);text-align:start;padding-top:28px;padding-inline-end:40px;border-top:1px solid rgba(243,240,232,.42);align-self:stretch;display:flex;align-items:center}
+.hero-film .hero-cta{grid-column:2;margin:0;padding-top:28px;border-top:1px solid rgba(243,240,232,.42);align-self:stretch;display:flex;align-items:center}
+body .hero-film .hero-cta .btn{border-radius:999px;font-size:19px;font-weight:600;padding:20px 38px;gap:14px;background:var(--ivory);color:var(--purple);border:0;transition:transform .25s ease,background .25s ease}
+body .hero-film .hero-cta .btn:hover{transform:translateY(-2px);background:#fff}
+.hero-film>.brand-line{display:none!important}
+.hero-film .hero-cut{display:block;position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:clamp(64px,8.5vw,150px);pointer-events:none}
+body.lang-en .hero-film .hero-cut{transform:scaleX(-1)}
+.hero-cut .cut-fill{fill:var(--ivory)}
+.hero-cut .cut-line{fill:none;stroke:var(--mustard);stroke-width:2;vector-effect:non-scaling-stroke}
+@media(max-width:900px){
+.hero-film .hero-copy{display:block;padding-bottom:calc(8.5vw + 56px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{white-space:normal;font-size:clamp(44px,12.5vw,84px);line-height:1}
+body .hero-film .lead{margin-top:22px;max-width:30ch;font-size:17px}
+body .hero-film .hero-cta .btn{font-size:16px;padding:16px 26px}
+.hero-film .hero-cta{border-top:0;padding-top:22px}body .hero-film .lead{padding-inline-end:0}}
+@media(prefers-reduced-motion:reduce){.hero-film .hero-video{animation:none}}
+
+/* ---- content hierarchy (27.12): home sections and inner pages ---- */
+#vision,#way,#focus,#impact,#grants,#aims,#unique,#approach,#channels,#edu,#equal,#well,#numbers,#stories,#prize,#measure{scroll-margin-top:90px}
+.x-sec{--ln:#AAB19A;position:relative;padding:clamp(64px,8vw,150px) 0;background:var(--ivory);color:var(--purple)}
+.x-sec .wrap{max-width:1600px;margin:0 auto;padding-inline:var(--gutter)}
+.x-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--purple);margin:0 0 22px}
+.x-h2{font-size:clamp(38px,5.4vw,104px);line-height:1.04;letter-spacing:-.03em;margin:0;max-width:24ch}
+.x-lead{font-family:var(--sans);font-size:clamp(18px,1.5vw,25px);line-height:1.55;color:var(--purple);margin:0;max-width:32em}
+.x-note{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--purple);margin:18px 0 0}
+.x-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
+.x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
+.x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
+body.lang-en .x-big{font-weight:400}
+.x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:18px;font-weight:600;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:17px 32px;text-decoration:none;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.x-link svg,.x-go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+body.lang-en .x-link svg,body.lang-en .x-go svg{transform:scaleX(-1)}
+.x-link:hover,.x-link.x-fill{background:var(--purple);color:var(--ivory);border-color:var(--purple)}
+.x-link.x-fill:hover{background:#2a2340}
+.x-link.x-light{color:var(--ivory);border-color:var(--ivory)}
+.x-link.x-light:hover{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+/* numbered rows */
+.x-rows{counter-reset:xr;border-bottom:1px solid var(--ln)}
+.x-row{counter-increment:xr;display:grid;grid-template-columns:clamp(54px,6vw,110px) minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;gap:0 clamp(20px,3vw,56px);padding:clamp(24px,2.8vw,46px) clamp(14px,1.6vw,28px);border-top:1px solid var(--ln);color:var(--purple);text-decoration:none;transition:background .35s ease,color .35s ease}
+.x-row::before{content:"0" counter(xr);font-family:var(--serif);font-size:clamp(19px,1.6vw,28px);color:var(--terracotta);direction:ltr;transition:color .35s ease}
+.x-row h3{font-size:clamp(27px,3.1vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0;color:inherit}
+.x-row p{font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);line-height:1.5;margin:0;color:inherit;max-width:34em}
+.x-go{display:grid;place-items:center;width:clamp(46px,4vw,66px);height:clamp(46px,4vw,66px);border:1px solid var(--purple);border-radius:50%;transition:background .35s ease,color .35s ease,border-color .35s ease}
+@media(hover:hover){
+a.x-row:hover,.x-area:hover{background:var(--purple);color:var(--ivory)}
+a.x-row:hover::before{color:var(--mustard)}
+a.x-row:hover .x-go,.x-area:hover .x-go{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+}
+/* focus areas on the home page */
+
+.x-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.x-area{display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,50px) clamp(18px,2.2vw,40px);color:var(--purple);text-decoration:none;border-inline-start:1px solid var(--ln);transition:background .35s ease,color .35s ease}
+.x-area:first-child{border-inline-start:0}
+.x-area h3{font-size:clamp(28px,3vw,54px);line-height:1.06;letter-spacing:-.025em;margin:0;color:inherit}
+.x-area p{font-family:var(--sans);font-size:clamp(16.5px,1.2vw,20px);line-height:1.55;margin:0;color:inherit;flex:1}
+/* numbers */
+.x-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid currentColor}
+.x-nums.x-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x-num{padding:clamp(24px,3vw,48px) clamp(16px,2vw,36px) 0;border-inline-start:1px solid var(--ln)}
+.x-num:first-child{border-inline-start:0;padding-inline-start:0}
+.x-num strong{display:block;font-family:var(--serif);font-weight:200;font-size:clamp(54px,7.4vw,140px);line-height:1;letter-spacing:-.04em;direction:ltr;text-align:start}
+[dir="rtl"] .x-num strong{text-align:right}
+.x-num span{display:block;font-family:var(--sans);font-size:clamp(16px,1.2vw,20px);line-height:1.45;margin-top:14px;max-width:22ch}
+/* impact band */
+.x-impact,.x-dark{background:var(--purple);color:var(--ivory);--ln:#B79B67}
+.x-impact .x-eyebrow,.x-dark .x-eyebrow{color:#B79B67!important}
+.x-impact .x-num strong,.x-dark .x-num strong{color:#B79B67}
+.x-impact .x-eyebrow,.x-impact .x-h2,.x-dark .x-eyebrow,.x-dark .x-h2{color:var(--ivory)}
+.x-impact .x-nums,.x-dark .x-nums{border-top-color:var(--ln)}
+.x-msg{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(28px,5vw,90px);align-items:end;margin-top:clamp(52px,6.5vw,120px)}
+.x-msg p{white-space:pre-line;max-width:none!important;font-family:var(--serif);font-weight:200;font-size:clamp(25px,2.9vw,52px);line-height:1.22;letter-spacing:-.02em;color:var(--ivory);margin:0;max-width:26ch}
+body.lang-en .x-msg p{font-weight:400}
+.x-grants{background:#AAB19A;--ln:#352D4A}
+.x-vision{padding:clamp(48px,5.5vw,104px) 0 clamp(40px,4.5vw,84px)}
+.x-vision .x-big{font-size:clamp(32px,4.8vw,92px);line-height:1.1}
+/* inner pages */
+.x-top{padding-bottom:clamp(40px,5vw,80px)}
+.x-lead-top{margin-top:clamp(28px,3.4vw,54px)}
+.x-in{padding:clamp(52px,6.5vw,116px) 0;border-top:1px solid var(--ln)}
+.x-in .x-h2{font-size:clamp(34px,4.4vw,84px)}
+.x-in .x-head{margin-bottom:clamp(30px,4vw,62px)}
+.x-tint{background:#AAB19A;--ln:#352D4A}
+.x-after{margin-top:clamp(30px,3.6vw,56px)}
+.x-cta{padding-top:0;border-top:0}
+.x-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ln)}
+.x-list li{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.9vw,32px);line-height:1.25;padding:clamp(20px,2.2vw,34px) clamp(14px,1.6vw,26px);border-bottom:1px solid var(--ln);border-inline-start:1px solid var(--ln)}
+.x-list li:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}
+.x-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.x-cards.x-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.x-card{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,42px);background:var(--ivory);border-top:2px solid var(--terracotta)}
+.x-card h3{font-size:clamp(24px,2.2vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0}
+.x-card p{font-family:var(--sans);font-size:clamp(16.5px,1.15vw,19px);line-height:1.55;margin:0;color:var(--purple)}
+.x-card .x-proj{font-weight:600;font-size:15.5px;letter-spacing:.02em}
+.x-card .x-res{margin-top:auto;padding-top:16px;border-top:1px solid var(--ln);font-weight:600}
+.x-prize{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,90px)}
+.x-prize h3{font-family:var(--sans);font-size:15px;font-weight:600!important;letter-spacing:.05em;margin:0 0 14px}
+.x-names{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.x-names li{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.9vw,32px);line-height:1.25;padding:16px 0;border-bottom:1px solid var(--ln)}
+.x-prize>div:last-child .x-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,50px)}
+.x-prize>div:last-child .x-names li{font-size:clamp(18px,1.5vw,25px)}
+@media(max-width:900px){
+.x-head,.x-msg,.x-prize{grid-template-columns:1fr;align-items:start}
+.x-row{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:start}
+.x-row::before{padding-top:.35em}
+.x-row p{grid-column:2;grid-row:2}
+.x-row .x-go{grid-column:3;grid-row:1;width:42px;height:42px}
+.x-areas{grid-template-columns:1fr}
+.x-area{border-inline-start:0;border-top:1px solid var(--ln)}
+.x-area:first-child{border-top:0}
+.x-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x-num{border-inline-start:0;padding-inline:0 12px;padding-bottom:22px}
+.x-list,.x-cards,.x-cards.x-three,.x-prize>div:last-child .x-names{grid-template-columns:1fr}
+.x-list li{border-inline-start:0;padding-inline-start:0}
+}
+
+/* ── דרך הפעולה בעמוד הבית: צילום + שלושה אפיקים ── */
+.x-way2{--acc:#C68E74;overflow:hidden;padding:clamp(72px,8.5vw,160px) 0 clamp(80px,9vw,170px)}
+.x-way2[data-acc="1"]{--acc:#AAB19A}.x-way2[data-acc="2"]{--acc:#B79B67}
+.w2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,7vw,130px);align-items:center}
+.w2-head{margin-bottom:clamp(30px,3.6vw,60px)}
+.x-way2 .x-h2{font-size:clamp(34px,3.7vw,72px);max-width:none;line-height:1.1}
+.w2-l{display:block}
+.w2-tabs{border-top:1px solid var(--ln)}
+.w2-item{position:relative;border-bottom:1px solid var(--ln)}
+.w2-item::before{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.2,.7,.2,1),background .6s ease}
+body.lang-en .w2-item::before{transform-origin:left}
+.w2-item.on::before{transform:scaleX(1)}
+.w2-tab{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:clamp(16px,2vw,34px);width:100%;padding:clamp(20px,2vw,32px) 0;cursor:pointer;color:var(--purple)}
+.w2-tab:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+.w2-n{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.06em;opacity:.5;min-width:2.2em;transition:color .6s ease,opacity .4s ease}
+.w2-item.on .w2-n{color:var(--acc);opacity:1}
+.w2-title{flex:1;font-family:var(--serif);font-size:clamp(24px,2.5vw,44px);font-weight:300;line-height:1.15;letter-spacing:-.015em;transition:color .4s ease}
+body.lang-en .w2-title{font-family:'Cormorant Garamond',serif;font-weight:500}
+.w2-mark{width:22px;height:22px;align-self:center;flex:none;color:var(--purple);transition:transform .5s cubic-bezier(.2,.7,.2,1),color .5s ease}
+.w2-mark svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.w2-item.on .w2-mark{transform:rotate(180deg);color:var(--acc)}
+.w2-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.w2-panel>div{overflow:hidden;min-height:0}
+.w2-item.on .w2-panel{grid-template-rows:1fr}
+.w2-panel p{font-family:var(--sans);font-size:clamp(18px,1.45vw,24px);line-height:1.55;margin:0;padding:0 0 clamp(22px,2.2vw,34px);max-width:30em;opacity:0;transform:translateY(8px);transition:opacity .5s ease .1s,transform .6s ease .1s}
+.w2-item.on .w2-panel p{opacity:1;transform:none}
+.w2-media{position:relative;margin-block:clamp(0px,2vw,40px);width:100%;max-width:560px;justify-self:end}
+.w2-block{position:absolute;inset-inline-end:clamp(-22px,-1.3vw,-12px);top:clamp(-22px,-1.3vw,-12px);width:34%;height:26%;background:var(--acc);transition:background .7s ease}
+.w2-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--purple)}
+.w2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.w2-img.on{opacity:1;transform:none}
+.w2-credit{position:absolute;inset-inline-end:12px;bottom:10px;font-family:var(--sans);font-size:12px;color:var(--ivory);opacity:0;transition:opacity .5s ease;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.x-way2[data-acc="2"] .w2-credit{opacity:.85}
+.w2-line{position:absolute;z-index:2;bottom:11%;left:34%;width:calc(66% + clamp(40px,7vw,130px));overflow:visible;pointer-events:none}
+body.lang-en .w2-line{left:auto;right:34%;transform:scaleX(-1)}
+.w2-line path{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .7s ease}
+.w2-media.in .w2-line path{animation:w2draw 1.7s cubic-bezier(.4,0,.2,1) .15s both}
+@keyframes w2draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:900px){
+.w2{grid-template-columns:1fr;gap:0}
+.w2-copy{display:contents}
+.w2-head{order:1;margin-bottom:28px}.w2-media{order:2;max-width:none;width:auto;justify-self:stretch;margin:14px 0 34px;margin-inline-start:18px}.w2-tabs{order:3}.w2-end{order:4}
+.w2-frame{aspect-ratio:5/4}
+.w2-block{top:-10px;inset-inline-end:-10px;width:34%;height:30%}
+.w2-line{left:8%;width:88%;bottom:8%}body.lang-en .w2-line{right:8%}
+.w2-panel p{padding-inline-start:0;font-size:17px}
+.w2-title{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.w2-img,.w2-panel,.w2-panel p,.w2-item::before{transition:none}.w2-media .w2-line path{animation:none!important;stroke-dashoffset:0}}
+
+/* ── תחומי המיקוד בעמוד הבית: פסיפס מגזיני בגריד אחד ── */
+.x-focus2{overflow:hidden;padding:clamp(40px,5vw,96px) 0 clamp(72px,8vw,150px)}
+.f2-head{position:relative;margin-bottom:clamp(30px,3.6vw,64px)}
+.x-focus2 .x-h2{font-size:clamp(34px,3.7vw,72px);max-width:none}
+.f2-line{position:absolute;inset-inline-end:0;bottom:-6px;width:min(44%,620px);overflow:visible;pointer-events:none}
+body.lang-en .f2-line{transform:scaleX(-1)}
+.f2-line path{fill:none;stroke:#B79B67;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.f2-head.in .f2-line path{animation:w2draw 2s cubic-bezier(.4,0,.2,1) .2s both}
+.f2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:stretch}
+.f2-col{display:flex;flex-direction:column;gap:clamp(28px,3vw,56px);min-width:0}
+.f2-item{color:var(--purple);text-decoration:none;--acc:#C68E74;min-width:0}
+.f2-b{--acc:#AAB19A}.f2-c{--acc:#B79B67}
+.f2-t{position:relative;font-size:clamp(34px,3.3vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0;padding-bottom:.26em;color:var(--purple)}
+.f2-t::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:4px;width:1.5em;background:var(--acc);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.f2-item:hover .f2-t::after,.f2-item:focus-visible .f2-t::after{width:100%}
+.f2-p{font-family:var(--sans);font-size:clamp(16.5px,1.2vw,20px);line-height:1.5;color:var(--purple);max-width:30em}
+.f2-go{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15.5px;font-weight:700;color:var(--purple);align-self:flex-start;border-bottom:1.5px solid transparent;padding-bottom:2px;transition:border-color .4s ease,gap .4s ease}
+.f2-item:hover .f2-go,.f2-item:focus-visible .f2-go{border-color:var(--acc);gap:16px}
+.f2-go svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+body.lang-en .f2-go svg{transform:scaleX(-1)}
+.f2-item:focus-visible{outline:2px solid var(--purple);outline-offset:6px}
+.f2-ph{position:relative;display:block;overflow:hidden;background:var(--purple)}
+.f2-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.f2-a .f2-ph img{object-position:50% 70%}.f2-c .f2-ph img{object-position:50% 40%}
+.f2-item:hover .f2-ph img,.f2-item:focus-visible .f2-ph img{transform:scale(1.04)}
+/* ימין: חינוך ונוער. כותרת גדולה, תמונה, תיאור */
+.f2-a{display:flex;flex-direction:column;gap:clamp(16px,1.6vw,26px)}
+.f2-a .f2-cap{display:contents}
+.f2-a .f2-t{order:1;font-size:clamp(40px,4.4vw,86px)}
+.f2-a .f2-ph{order:2;aspect-ratio:16/10}
+.f2-a .f2-p{order:3}.f2-a .f2-go{order:4}
+/* שמאל: שני תחומים, טקסט לצד תמונה קטנה */
+.f2-b,.f2-c{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:clamp(18px,2vw,36px);align-items:stretch}
+.f2-b .f2-ph,.f2-c .f2-ph{grid-column:2;grid-row:1;min-height:clamp(190px,15vw,280px)}
+.f2-b .f2-cap,.f2-c .f2-cap{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:clamp(12px,1.2vw,20px);justify-content:center}
+@media(max-width:900px){
+.f2-grid{grid-template-columns:1fr;gap:44px}
+.f2-col{gap:44px}
+.f2-item,.f2-b,.f2-c{display:flex;flex-direction:column;gap:14px;flex:none}
+.f2-item .f2-cap{display:contents}
+.f2-item .f2-t,.f2-a .f2-t{order:1;font-size:38px}
+.f2-item .f2-ph{order:2;aspect-ratio:16/10;min-height:0}
+.f2-item .f2-p{order:3}.f2-item .f2-go{order:4}
+.f2-line{width:60%;bottom:-18px}
+}
+@media(prefers-reduced-motion:reduce){.f2-ph img,.f2-go,.f2-t::after{transition:none}.f2-line path{animation:none!important;stroke-dashoffset:0}}
+
+/* ---- the opening, final composition ---- */
+.hero-film .hero-veil{background:
+  linear-gradient(to top,rgba(53,45,74,.80) 0%,rgba(53,45,74,.30) 46%,rgba(53,45,74,0) 70%),
+  linear-gradient(to bottom,rgba(53,45,74,.62) 0%,rgba(53,45,74,0) 22%),
+  rgba(53,45,74,.36)}
+.hero-film .hero-copy{display:block;padding:0 0 clamp(72px,13vh,170px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(46px,5.7vw,108px);line-height:1.1;letter-spacing:-.02em;white-space:normal;margin:0 0 clamp(20px,2.6vh,34px)}
+body:not(.lang-en) .hero-film h1{font-family:'Heebo','Assistant',system-ui,sans-serif;font-weight:400!important}
+body.lang-en .hero-film h1{font-weight:500}
+.hero-film h1 .hl{display:block;white-space:nowrap}
+body .hero-film .lead{display:block;border:0;padding:0;margin:0;max-width:38em;font-size:clamp(18px,1.55vw,28px);line-height:1.5;color:rgba(243,240,232,.96)}
+body .hero-film .lead strong{font-weight:700;color:var(--ivory)}
+.hero-film .hero-cta{display:block;border:0;padding:0;margin:clamp(28px,4vh,46px) 0 0}
+body .hero-film .hero-cta .btn{font-size:21px;padding:22px 40px;gap:16px}
+/* gentle, staggered entrance once the intro is over */
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:0}
+body:not(.loading) .hero-film h1 .hl,body:not(.loading) .hero-film .lead,body:not(.loading) .hero-film .hero-cta{animation:heroIn .95s cubic-bezier(.2,.7,.2,1) both}
+body:not(.loading) .hero-film h1 .hl:nth-child(1){animation-delay:.10s}
+body:not(.loading) .hero-film h1 .hl:nth-child(2){animation-delay:.30s}
+body:not(.loading) .hero-film .lead{animation-delay:.52s}
+body:not(.loading) .hero-film .hero-cta{animation-delay:.70s}
+@media(max-width:900px){
+.hero-film .hero-copy{padding-bottom:clamp(48px,9vh,90px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(38px,10.4vw,66px);line-height:1.12}
+.hero-film h1 .hl{white-space:normal}
+body .hero-film .lead{font-size:17.5px;max-width:none}
+body .hero-film .hero-cta .btn{font-size:17px;padding:17px 28px}
+}
+@media(prefers-reduced-motion:reduce){.hero-film h1 .hl,.hero-film .lead,.hero-film .hero-cta{opacity:1;animation:none!important}}
+blockquote{white-space:pre-line}</style>
 </head>
-<body class="loading">
+<body class="loading page-home">
 <div class="intro-loader" id="introLoader" aria-label="טעינת האתר">
   <div class="intro-inner">
     <div class="intro-stage">
@@ -761,18 +1444,31 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
 <!-- ===================== HEADER ===================== -->
 <header class="hdr" id="hdr">
   <div class="hdr-in">
-    <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳ — לעמוד הבית">
-      <img class="brand-logo" data-slot="logo" src="bff-logo-ink.png" alt="Berelowitz Family Foundation">
+    <a href="#top" class="brand" aria-label="קרן משפחת ברלוביץ׳, לעמוד הבית">
+      <img class="brand-logo dk" src="bff-mark-ink.png" alt=""><img class="brand-name dk" src="bff-name-ink.png" alt="Berelowitz Family Foundation"><img class="brand-logo lt" src="bff-mark-light.png" alt=""><img class="brand-name lt" src="bff-name-light.png" alt="">
     </a>
     <div class="hdr-tagline" aria-hidden="true">מצמיחים השפעה לדורות</div>
-    <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">HE <span>|</span> EN</button>
+    <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language to English">English</button>
     <button class="burger" aria-label="פתיחת תפריט" aria-expanded="false" onclick="toggleNav(this)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
-      <a href="#story" onclick="closeNav()">אודות</a>
-      <a href="#impact" onclick="closeNav()">האימפקט שלנו</a>
-      <a href="#partners" onclick="closeNav()">שותפים</a>
+      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="על הקרן" data-en="About the Foundation">על הקרן</a>
+        <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a>
+        <div class="nav-panel"><a href="way-v3.html#approach" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="way-v3.html#channels" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a><a href="#partners" onclick="closeNav()" data-t="partnersCardTitle">השותפים שלנו</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
+        <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</a><a href="focus-v3.html#equal" onclick="closeNav()" data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</a><a href="focus-v3.html#well" onclick="closeNav()" data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="impact-v3.html" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a>
+        <div class="nav-panel"><a href="impact-v3.html#numbers" onclick="closeNav()" data-he="העשייה במספרים" data-en="Our work in numbers">העשייה במספרים</a><a href="impact-v3.html#stories" onclick="closeNav()" data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</a><a href="impact-v3.html#prize" onclick="closeNav()" data-he="פרס ברלוביץ׳" data-en="The Berelowitz Prize">פרס ברלוביץ׳</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="grants-v3.html" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a>
+        <div class="nav-panel"><a href="call-v3.html" onclick="closeNav()" data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</a><a href="grants-v3.html#top" onclick="closeNav()" data-he="הגשת בקשות" data-en="Submitting a request">הגשת בקשות</a></div>
+      </div>
+      <div class="nav-item"><a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a></div>
     </nav>
   </div>
   <svg class="hdr-thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -781,12 +1477,14 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
 </header>
 
 <!-- ===================== HERO ===================== -->
-<header class="hero" id="top">
+<header class="hero hero-film" id="top">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-nagaria-calm.jpg" aria-hidden="true"><source src="video/hero-nagaria-calm.mp4" type="video/mp4"></video>
+      <div class="hero-veil" aria-hidden="true"></div>
   <div class="monogram" aria-hidden="true"></div>
   <div class="hero-grid">
     <div class="hero-copy fu">
-      <h1>בונים הזדמנות.<br><span class="accent">מצמיחים שינוי</span> שנשאר.</h1>
-      <p class="lead">שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר.</p>
+      <h1><span class="hl">משקיעים באנשים.</span><span class="hl">מצמיחים <span class="accent">השפעה לדורות.</span></span></h1>
+      <p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#impact">האימפקט שלנו
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -795,7 +1493,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     </div>
     <div class="hero-media fu">
       <figure>
-        <img data-slot="heroPhoto" src="beri-cover-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+        <img data-slot="heroPhoto" src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
       </figure>
       <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
     </div>
@@ -803,149 +1501,122 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
   <svg class="brand-line" style="--len:1500;margin-top:-30px;height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,64 C260,26 420,104 660,66 C860,34 980,6 1140,44 C1250,70 1300,110 1440,72"/>
   </svg>
-</header>
+  
+    </header>
 
-<!-- ===================== FOCUS AREAS ===================== -->
-<section class="focus" id="work">
-  <div class="wrap">
-    <div class="focus-head fu">
-      <span class="eyebrow">הפעילות שלנו</span>
-      <h2>שותפות לטווח ארוך.<br>שינוי משמעותי.</h2>
+
+
+<!-- ===================== 1 · HOW WE WORK ===================== -->
+<section class="x-sec x-way2" id="way" data-acc="0">
+  <div class="wrap w2">
+    <div class="w2-copy">
+      <div class="w2-head fu"><p class="x-eyebrow" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</p><h2 class="x-h2"><span class="w2-l" data-he="שותפות לטווח ארוך." data-en="Long-term partnership.">שותפות לטווח ארוך.</span> <span class="w2-l" data-he="שינוי משמעותי." data-en="Meaningful change.">שינוי משמעותי.</span></h2></div>
+      <div class="w2-tabs fu">
+        <div class="w2-item on" data-i="0">
+          <button class="w2-tab" type="button" id="w2-t0" aria-controls="w2-p0" aria-expanded="true"><span class="w2-title" data-he="טיפוח יזמות חברתית" data-en="Nurturing social entrepreneurship">טיפוח יזמות חברתית</span><span class="w2-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
+          <div class="w2-panel" id="w2-p0" role="region" aria-labelledby="w2-t0"><div><p data-t="build1Text">הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.</p></div></div>
+        </div>
+        <div class="w2-item" data-i="1">
+          <button class="w2-tab" type="button" id="w2-t1" aria-controls="w2-p1" aria-expanded="false"><span class="w2-title" data-he="חיזוק וצמיחת ארגונים" data-en="Strengthening and growing organizations">חיזוק וצמיחת ארגונים</span><span class="w2-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
+          <div class="w2-panel" id="w2-p1" role="region" aria-labelledby="w2-t1"><div><p data-t="build2Text">מענקי צמיחה, ליווי ומדידה לאורך זמן.</p></div></div>
+        </div>
+        <div class="w2-item" data-i="2">
+          <button class="w2-tab" type="button" id="w2-t2" aria-controls="w2-p2" aria-expanded="false"><span class="w2-title" data-he="קידום מהלכים אסטרטגיים" data-en="Advancing strategic initiatives">קידום מהלכים אסטרטגיים</span><span class="w2-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
+          <div class="w2-panel" id="w2-p2" role="region" aria-labelledby="w2-t2"><div><p data-t="build3Text">פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.</p></div></div>
+        </div>
+      </div>
+      <div class="x-end w2-end fu"><a class="x-link" href="way-v3.html#channels"><span data-he="לדרך הפעולה" data-en="How we work">לדרך הפעולה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div>
     </div>
-    <div class="focus-grid">
-      <div class="focus-item fu">
-        <span class="focus-ic sage">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20c-4-1-7-4-7-9a5 5 0 0 1 7-4"/><path d="M11 20c0-6 2-10 8-12"/><path d="M11 20v-6"/></svg>
-        </span>
-        <div class="focus-copy">
-          <h3>הגישה שלנו</h3>
-          <p>רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.</p>
-        </div>
-        <a class="tlink" href="#story">קראו עוד
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+    <div class="w2-media fu">
+      <span class="w2-block" aria-hidden="true"></span>
+      <div class="w2-frame"><img class="w2-img on" src="photos/way-1.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"><img class="w2-img" src="photos/way-2.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"><img class="w2-img" src="photos/way-3-family.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></div>
+      <svg class="w2-line" viewBox="0 0 900 160" aria-hidden="true"><path pathLength="1" d="M8,96 C150,70 250,112 400,92 C520,76 590,84 640,60 C676,42 704,46 704,78 C704,112 644,112 646,82 C650,50 730,74 800,78 C840,80 866,76 892,70"/></svg>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var sec=document.currentScript.parentNode,items=sec.querySelectorAll('.w2-item'),imgs=sec.querySelectorAll('.w2-img'),path=sec.querySelector('.w2-line path');
+    function pick(i){
+      if(+sec.getAttribute('data-acc')===i)return;
+      sec.setAttribute('data-acc',i);
+      for(var k=0;k<items.length;k++){var on=k===i;items[k].classList.toggle('on',on);items[k].querySelector('.w2-tab').setAttribute('aria-expanded',on?'true':'false');imgs[k].classList.toggle('on',on);}
+      path.style.animation='none';void path.getBoundingClientRect();path.style.animation='';
+    }
+    for(var k=0;k<items.length;k++)(function(i){
+      var b=items[i].querySelector('.w2-tab');
+      b.addEventListener('click',function(){pick(i)});
+      b.addEventListener('focus',function(){pick(i)});
+      if(window.matchMedia&&matchMedia('(hover:hover)').matches)items[i].addEventListener('mouseenter',function(){pick(i)});
+    })(k);
+  })();
+  </script>
+</section>
+
+
+
+<!-- ===================== 2 · FOCUS AREAS ===================== -->
+<section class="x-sec x-focus2" id="focus">
+  <div class="wrap">
+    <div class="f2-head fu"><p class="x-eyebrow" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</p><h2 class="x-h2" data-he="השקעה באנשים ובקהילות." data-en="Investment in people and communities.">השקעה באנשים ובקהילות.</h2>
+      <svg class="f2-line" viewBox="0 0 900 120" aria-hidden="true"><path pathLength="1" d="M8,78 C150,52 250,94 400,74 C520,58 590,66 640,42 C676,24 704,28 704,60 C704,94 644,94 646,64 C650,32 730,56 800,60 C840,62 866,58 892,52"/></svg>
+    </div>
+    <div class="f2-grid fu">
+      <div class="f2-col">
+        <a class="f2-item f2-a" href="focus-v3.html#edu">
+          <span class="f2-ph"><img src="photos/focus-1.jpg" alt="" width="1100" height="1375" loading="lazy" decoding="async"></span>
+          <span class="f2-cap"><h3 class="f2-t" data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</h3><span class="f2-p" data-he="מדריכי נוער, חינוך בלתי פורמלי וחוסן כיתתי, בעיקר ביישובי הצפון וקו העימות." data-en="Youth leaders, informal education and classroom resilience, mainly in northern and border communities.">מדריכי נוער, חינוך בלתי פורמלי וחוסן כיתתי, בעיקר ביישובי הצפון וקו העימות.</span><span class="f2-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span>
+        </a>
       </div>
-      <div class="focus-item fu">
-        <span class="focus-ic terracotta">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </span>
-        <div class="focus-copy">
-          <h3>המיקוד שלנו</h3>
-          <p>חינוך. הזדמנות. רווחה. השקעה באנשים ובקהילות.</p>
-        </div>
-        <a class="tlink" href="#impact">קראו עוד
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-      </div>
-      <div class="focus-item fu">
-        <span class="focus-ic mustard">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-4-6-9a4 4 0 0 1 6-3 4 4 0 0 1 6 3c0 5-6 9-6 9Z"/><path d="M12 9v4"/></svg>
-        </span>
-        <div class="focus-copy">
-          <h3>השותפים שלנו</h3>
-          <p>לצד עמותות ואנשים שפועלים קרוב לשטח.</p>
-        </div>
-        <a class="tlink" href="#partners">לשותפים שלנו
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      <div class="f2-col">
+        <a class="f2-item f2-b" href="focus-v3.html#equal">
+          <span class="f2-ph"><img src="photos/focus-2.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="f2-cap"><h3 class="f2-t" data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</h3><span class="f2-p" data-he="הכשרה מקצועית, צמצום פערים לימודיים ושילוב חברתי לנוער ולצעירים מהפריפריה החברתית והגיאוגרפית." data-en="Vocational training, closing learning gaps and social inclusion for young people from the social and geographic periphery.">הכשרה מקצועית, צמצום פערים לימודיים ושילוב חברתי לנוער ולצעירים מהפריפריה החברתית והגיאוגרפית.</span><span class="f2-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span>
+        </a>
+        <a class="f2-item f2-c" href="focus-v3.html#well">
+          <span class="f2-ph"><img src="photos/focus-3.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></span>
+          <span class="f2-cap"><h3 class="f2-t" data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</h3><span class="f2-p" data-he="תמיכה רגשית וטיפולית לילדים, לצעירים ולמשפחות שנפגעו מהמלחמה וממצבי משבר." data-en="Emotional and therapeutic support for children, young people and families affected by war and crisis.">תמיכה רגשית וטיפולית לילדים, לצעירים ולמשפחות שנפגעו מהמלחמה וממצבי משבר.</span><span class="f2-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== WORK DETAIL / IMPACT ===================== -->
-<section class="work-detail" id="impact">
+
+<!-- ===================== 4 · OUR IMPACT ===================== -->
+<section class="x-sec x-impact" id="impact">
   <div class="wrap">
-    <div class="work-intro fu">
-      <div>
-        <span class="eyebrow">האימפקט שלנו</span>
-        <h2>מצמיחים השפעה לדורות</h2>
-      </div>
-      <p class="lead">אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן — דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.</p>
+    <div class="x-head fu">
+      <div><p class="x-eyebrow" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</p><h2 class="x-h2" data-t="impactTitle">מצמיחים השפעה לדורות</h2></div>
     </div>
-
-    <svg class="work-swoosh" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,58 C220,34 360,70 560,48 C670,36 710,16 728,44 C750,80 680,82 684,48 C690,16 760,42 920,46 C1110,52 1260,48 1440,40"/>
-    </svg>
-
-    <div class="work-metrics fu">
-      <div class="work-metric terracotta">
-        <strong>100+</strong>
-        <span>ארגונים חזקים ומקצועיים</span>
-      </div>
-      <div class="work-metric">
-        <strong>100K+</strong>
-        <span>בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן</span>
-      </div>
-      <div class="work-metric mustard">
-        <strong>2036</strong>
-        <span>חזון עשר שנים קדימה</span>
-      </div>
-    </div>
-
-    <div class="success-flow fu">
-      <h3>כך אנחנו מודדים הצלחה</h3>
-      <div class="success-row sage">
-        <div class="success-num">01</div>
-        <div class="success-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 3l2 2 2-2"/></svg></div>
-        <div class="success-copy"><h4>שינוי בחיי אנשים וקהילות</h4><p>אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></div>
-      </div>
-      <div class="success-row terracotta">
-        <div class="success-num">02</div>
-        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 21V9l6-4 6 4v12"/><path d="M10 21v-6h4v6"/><path d="M9 11h1M14 11h1"/></svg></div>
-        <div class="success-copy"><h4>חיזוק ארגונים ותשתיות</h4><p>אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></div>
-      </div>
-      <div class="success-row mustard">
-        <div class="success-num">03</div>
-        <div class="success-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M7 7.5l3.4 3M16.8 7.5l-3.4 3M7.8 17.6l2.8-4M16.2 17.6l-2.8-4"/></svg></div>
-        <div class="success-copy"><h4>השפעה מערכתית</h4><p>אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></div>
-      </div>
-      <div class="success-row sage">
-        <div class="success-num">04</div>
-        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg></div>
-        <div class="success-copy"><h4>למידה מתמדת ושינוי</h4><p>אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></div>
-      </div>
-    </div>
-
-    <h3 class="build-title fu">מה אנחנו בונים</h3>
-    <div class="build-grid fu">
-      <div class="build-card mustard">
-        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 20l5-5M14 4l6 6-9 3-3 3-3-3 3-3 3-9z"/></svg></div>
-        <h4>תשתית ליזמות ורעיונות</h4>
-        <p>הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.</p>
-      </div>
-      <div class="build-card terracotta">
-        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 21h16"/><path d="M6 21V9l6-4 6 4v12"/></svg></div>
-        <h4>תשתית לצמיחת עמותות</h4>
-        <p>מענקי צמיחה, ליווי ומדידה לאורך זמן.</p>
-      </div>
-      <div class="build-card sage">
-        <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18l4-8 4 8"/><path d="M11 18l4-11 4 11"/></svg></div>
-        <h4>אבנים גדולות</h4>
-        <p>2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.</p>
-      </div>
-    </div>
-
-    <div class="lasting-impact fu">
-      <h3 class="lasting-title">השפעה שנשארת</h3>
-      <div class="monogram-mini" aria-hidden="true"></div>
-      <div class="lasting-list">
-        <span>פתרונות בני קיימא</span>
-        <span>אנשים שמובילים שינוי</span>
-        <span>תשתיות שממשיכות להשפיע</span>
-      </div>
+    <div class="x-nums fu"><div class="x-num"><strong>97</strong><span data-he="מענקים בסך הכול בשנת 2026" data-en="grants in total in 2026">מענקים בסך הכול בשנת 2026</span></div><div class="x-num"><strong>65</strong><span data-he="מענקי פעילות" data-en="activity grants">מענקי פעילות</span></div><div class="x-num"><strong>32</strong><span data-he="מענקי ייעוץ" data-en="consulting grants">מענקי ייעוץ</span></div><div class="x-num"><strong>15</strong><span data-he="מלגות אישיות" data-en="personal scholarships">מלגות אישיות</span></div></div>
+    <div class="x-msg fu">
+      <p data-t="quote">מחווה אחת יכולה לשנות מסלול חיים שלם.
+ברי ברלוביץ׳ ידע זאת מניסיון חייו.
+האמונה הזו מנחה את דרכנו עד היום.</p>
+      <a class="x-link x-light" href="impact-v3.html"><span data-he="לתוצאות ולסיפורי העשייה" data-en="Results and stories">לתוצאות ולסיפורי העשייה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
     </div>
   </div>
-</section>
-
-<!-- ===================== IMPACT STATEMENT ===================== -->
-<section class="impact">
-  <div class="wrap">
-    <p class="impact-text fu">אנו משקיעים באנשים וברעיונות היום — כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.</p>
-    <svg class="brand-line" style="--len:320" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M4,22 C70,4 110,36 160,20 C210,6 250,30 296,16"/>
-    </svg>
-  </div>
+  <script>
+  (function(){
+    var sec=document.currentScript.parentNode,els=sec.querySelectorAll('.x-num strong'),done=false;
+    if(!els.length||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+    var ends=[];for(var i=0;i<els.length;i++){ends.push(parseInt(els[i].textContent,10));if(isNaN(ends[i]))return;}
+    for(i=0;i<els.length;i++){els[i].setAttribute('aria-label',ends[i]);els[i].textContent='0';}
+    function run(){
+      if(done)return;done=true;var t0=null,D=1500;
+      function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+        for(var i=0;i<els.length;i++)els[i].textContent=Math.round(ends[i]*e);
+        if(k<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    }
+    var io=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){run();io.disconnect();}},{threshold:.35});
+    io.observe(sec.querySelector('.x-nums'));
+  })();
+  </script>
 </section>
 
 <!-- ===================== STORY ===================== -->
+<svg class="thread t-plum" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 C560,80 722,78 852,82 C966,86 1010,98 1080,80 C1106,72 1116,54 1102,46 C1084,34 1062,58 1082,75 C1108,98 1214,78 1440,82"/></svg>
 <section class="story" id="story">
   <div class="monogram" aria-hidden="true"></div>
   <div class="wrap">
@@ -957,138 +1628,23 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
         <div class="story-hero-copy">
           <span class="eyebrow">הסיפור שלנו</span>
           <h2>לזכר ברי ברלוביץ׳</h2>
-          <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות — ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.</p>
+          <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.</p>
+          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>
         </div>
       </div>
 
-      <div class="memory-strip fu">
-        <div class="memory-mini">
-          <span class="focus-ic mustard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
-          </span>
-          <div>
-            <h3>רוח של פתרון</h3>
-            <p>L.I.T.B. — תשאירו את זה לברי, בגישה אנושית ומעשית.</p>
-          </div>
-        </div>
-        <div class="memory-mini">
-          <span class="focus-ic terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div>
-            <h3>נתינה פעילה</h3>
-            <p>מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.</p>
-          </div>
-        </div>
-        <div class="memory-mini">
-          <span class="focus-ic sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div>
-            <h3>חוסן אישי</h3>
-            <p>סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.</p>
-          </div>
-        </div>
       </div>
-
-      <svg class="story-swoosh" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,64 C240,20 430,64 650,52 C840,42 950,96 1120,57 C1240,30 1304,52 1440,18"/>
-      </svg>
-
-      <p class="story-quote-main fu">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</p>
-
-      <div class="story-timeline fu">
-        <div class="timepoint sage">
-          <strong>1938</strong>
-          <span>תחילת הדרך ביוהנסבורג</span>
-        </div>
-        <div class="timepoint terracotta">
-          <strong>1978</strong>
-          <span>פרק חדש בלוס אנג׳לס</span>
-        </div>
-        <div class="timepoint mustard">
-          <strong>L.I.T.B.</strong>
-          <span>רוח של פתרון ונתינה</span>
-        </div>
-      </div>
-
-      <div class="story-rows fu">
-        <article class="story-row">
-          <div class="row-num">01</div>
-          <span class="row-icon sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>התחלה שלא ויתרה</h3>
-            <p>ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה — ולמד מוקדם מהי אחריות, התמדה ומשפחה.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">02</div>
-          <span class="row-icon terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>מחווה קטנה, חיים שלמים</h3>
-            <p>באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">03</div>
-          <span class="row-icon mustard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 15c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M5 21h14"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>מצוינות עם תעוזה</h3>
-            <p>כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס ב־1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">04</div>
-          <span class="row-icon sage">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c6-1 10-5 12-13"/><path d="M6 19c-2-5 0-10 5-12 3-1 5-1 7-1 0 5-1 9-4 12-2 2-5 2-8 1Z"/><path d="M10 15c-1-3-1-5 0-8"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>נתינה שהולכת לשטח</h3>
-            <p>ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם — ובשותפות שמחזיקה לאורך זמן.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-        <article class="story-row">
-          <div class="row-num">05</div>
-          <span class="row-icon terracotta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5.8" cy="11" r="2.1"/><circle cx="18.2" cy="11" r="2.1"/><path d="M2.5 20a4.5 4.5 0 0 1 5-4"/><path d="M16.5 16a4.5 4.5 0 0 1 5 4"/></svg>
-          </span>
-          <div class="row-copy">
-            <h3>L.I.T.B.</h3>
-            <p><em>Leave It To Barry</em> — תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.</p>
-          </div>
-          <div aria-hidden="true"></div>
-        </article>
-      </div>
-
-      <div class="story-final fu">
-        <svg class="brand-line" style="--len:560" viewBox="0 0 560 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4,42 C110,8 178,62 270,36 C360,12 440,46 556,24"/>
-        </svg>
-        <h3>זיכרון חי</h3>
-        <p>ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו — לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.</p>
-        <div class="final-mark" aria-hidden="true"></div>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ===================== PARTNERS ===================== -->
+<svg class="thread t-mustard" viewBox="0 20 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,86 C135,62 250,72 396,82 C520,90 610,88 650,66 C688,45 720,52 718,82 C716,116 652,112 655,84 C662,52 738,78 850,76 C1050,72 1180,84 1440,82"/></svg>
 <section class="partners" id="partners">
   <div class="wrap">
     <div class="partners-head fu">
       <span class="eyebrow">שותפויות</span>
       <h2>הארגונים שאיתם אנו פועלים</h2>
-      <p class="lead" style="margin-top:16px">אנו פועלים בשותפות — עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.</p>
+      <p class="lead" style="margin-top:16px">אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.</p>
     </div>
     <div class="partners-track fu">
       <svg class="partners-thread" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
@@ -1099,46 +1655,46 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
       <span class="partners-dot terracotta" aria-hidden="true"></span>
       <span class="partners-dot mustard" aria-hidden="true"></span>
       <div class="logo-wall">
-      <a class="logo-cell" href="https://www.120plus1.org.il/" target="_blank" rel="noopener" title="עמותת 121 מנוע לשינוי חברתי"><img src="partners/121-engine.jpg" alt="עמותת 121 מנוע לשינוי חברתי" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.aluma.org.il/" target="_blank" rel="noopener" title="אלומה — עושות חיל"><img src="partners/aluma.png" alt="אלומה — עושות חיל" loading="lazy"></a>
-      <a class="logo-cell" href="https://basecamp.org.il/" target="_blank" rel="noopener" title="בייסקאמפ"><img src="partners/basecamp.png" alt="בייסקאמפ" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.bly.org.il/" target="_blank" rel="noopener" title="בית לחם יהודה"><img src="partners/beit-lechem-yehuda.png" alt="בית לחם יהודה" loading="lazy"></a>
-      <a class="logo-cell" href="https://bnai-zion.co.il/" target="_blank" rel="noopener" title="אגודת הידידים בני ציון"><img src="partners/bnai-zion.svg" alt="אגודת הידידים בני ציון" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.boomerang.org.il/" target="_blank" rel="noopener" title="בומרנג"><img src="partners/boomerang.png" alt="בומרנג" loading="lazy"></a>
-      <a class="logo-cell" href="https://galil-leadership.org/he/" target="_blank" rel="noopener" title="המדרשה למנהיגות — מכינת גליל עליון"><img src="partners/galil-leadership.png" alt="המדרשה למנהיגות — מכינת גליל עליון" loading="lazy"></a>
-      <a class="logo-cell" href="https://neurim.org.il/" target="_blank" rel="noopener" title="כפר הנוער הדסה נעורים"><img src="partners/hadassah-neurim.svg" alt="כפר הנוער הדסה נעורים" loading="lazy"></a>
-      <a class="logo-cell" href="https://keshev.org/" target="_blank" rel="noopener" title="עמותת קווים ומחשבות"><img src="partners/kavim-umachshavot.png" alt="עמותת קווים ומחשבות" loading="lazy"></a>
-      <a class="logo-cell" href="https://kibbutz.org.il/" target="_blank" rel="noopener" title="ברית התנועה הקיבוצית"><img src="partners/kibbutz-movement.png" alt="ברית התנועה הקיבוצית" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.lodfoundation.org/" target="_blank" rel="noopener" title="הקרן לפיתוח לוד"><img src="partners/lod-foundation.jpg" alt="הקרן לפיתוח לוד" loading="lazy"></a>
-      <a class="logo-cell" href="https://magenmishpacha.com/he/" target="_blank" rel="noopener" title="מגן המשפחה"><img src="partners/magen-hamishpacha.png" alt="מגן המשפחה" loading="lazy"></a>
-      <a class="logo-cell" href="https://matzmichim.org.il/" target="_blank" rel="noopener" title="אקדמיית מצמיחים"><img src="partners/matzmichim.png" alt="אקדמיית מצמיחים" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.nir.org.il/" target="_blank" rel="noopener" title="קיבוץ ניר יצחק"><img src="partners/nir-yitzhak.jpg" alt="קיבוץ ניר יצחק" loading="lazy"></a>
-      <a class="logo-cell" href="https://nirim.org/" target="_blank" rel="noopener" title="נירים"><img src="partners/nirim.png" alt="נירים" loading="lazy"></a>
-      <a class="logo-cell" href="https://patriziopaoletti.co.il/" target="_blank" rel="noopener" title="עמותת פטריציו פאולטי"><img src="partners/patrizio-paoletti.png" alt="עמותת פטריציו פאולטי" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.peleyoetz.org/" target="_blank" rel="noopener" title="פלא יועץ"><img src="partners/pele-yoetz.png" alt="פלא יועץ" loading="lazy"></a>
-      <a class="logo-cell" href="https://planetherapyglobal.org/" target="_blank" rel="noopener" title="planetherapy"><img src="partners/planetherapy.png" alt="planetherapy" loading="lazy"></a>
-      <a class="logo-cell" href="https://sahar.org.il/" target="_blank" rel="noopener" title="סה״ר — סיוע והקשבה ברשת"><img src="partners/sahar.svg" alt="סה״ר — סיוע והקשבה ברשת" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.shinua.net/" target="_blank" rel="noopener" title="שינוע חברתי"><img src="partners/shinua-chevrati.png" alt="שינוע חברתי" loading="lazy"></a>
-      <a class="logo-cell" href="https://spca.co.il/" target="_blank" rel="noopener" title="אגודת צער בעלי חיים בישראל"><img src="partners/spca.svg" alt="אגודת צער בעלי חיים בישראל" loading="lazy"></a>
-      <a class="logo-cell" href="https://www.tashtit.org/" target="_blank" rel="noopener" title="תשתית — לחיזוק השירות הציבורי"><img src="partners/tashtit.png" alt="תשתית — לחיזוק השירות הציבורי" loading="lazy"></a>
-      <a class="logo-cell" href="https://tvuna.org.il/" target="_blank" rel="noopener" title="תבונה — הדרך לכלכלה נבונה"><img src="partners/tvuna.png" alt="תבונה — הדרך לכלכלה נבונה" loading="lazy"></a>
-      <a class="logo-cell" href="https://vertigo.org.il/" target="_blank" rel="noopener" title="עמותת ורטיגו למחול"><img src="partners/vertigo.png" alt="עמותת ורטיגו למחול" loading="lazy"></a>
-      <a class="logo-cell" href="https://yedidim-il.org/" target="_blank" rel="noopener" title="ידידים — סיוע בדרכים"><img src="partners/yedidim.png" alt="ידידים — סיוע בדרכים" loading="lazy"></a>
-      <a class="logo-cell" href="https://tikunolam.adi-il.org/" target="_blank" rel="noopener" title="יום אחד — תיקון עולם"><img src="partners/yom-echad-tikun-olam.png" alt="יום אחד — תיקון עולם" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.120plus1.org.il/" target="_blank" rel="noopener" title="עמותת 121 מנוע לשינוי חברתי"><img src="partners/clean/121-engine.png" style="--w:66px;--h:66px" alt="עמותת 121 מנוע לשינוי חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.aluma.org.il/" target="_blank" rel="noopener" title="אלומה: עושות חיל"><img src="partners/clean/aluma.png" style="--w:131px;--h:53px" alt="אלומה: עושות חיל" loading="lazy"></a>
+      <a class="logo-cell" href="https://basecamp.org.il/" target="_blank" rel="noopener" title="בייסקאמפ"><img src="partners/clean/basecamp.png" style="--w:143px;--h:49px" alt="בייסקאמפ" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.bly.org.il/" target="_blank" rel="noopener" title="בית לחם יהודה"><img src="partners/clean/beit-lechem-yehuda.png" style="--w:130px;--h:54px" alt="בית לחם יהודה" loading="lazy"></a>
+      <a class="logo-cell" href="https://bnai-zion.co.il/" target="_blank" rel="noopener" title="אגודת הידידים בני ציון"><img src="partners/clean/bnai-zion.svg" style="--w:150px;--h:26px" alt="אגודת הידידים בני ציון" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.boomerang.org.il/" target="_blank" rel="noopener" title="בומרנג"><img src="partners/clean/boomerang.png" style="--w:78px;--h:66px" alt="בומרנג" loading="lazy"></a>
+      <a class="logo-cell" href="https://galil-leadership.org/he/" target="_blank" rel="noopener" title="המדרשה למנהיגות: מכינת גליל עליון"><img src="partners/clean/galil-leadership.png" style="--w:108px;--h:65px" alt="המדרשה למנהיגות: מכינת גליל עליון" loading="lazy"></a>
+      <a class="logo-cell" href="https://neurim.org.il/" target="_blank" rel="noopener" title="כפר הנוער הדסה נעורים"><img src="partners/clean/hadassah-neurim.svg" style="--w:150px;--h:8px" alt="כפר הנוער הדסה נעורים" loading="lazy"></a>
+      <a class="logo-cell" href="https://keshev.org/" target="_blank" rel="noopener" title="עמותת קווים ומחשבות"><img src="partners/clean/kavim-umachshavot.png" style="--w:122px;--h:57px" alt="עמותת קווים ומחשבות" loading="lazy"></a>
+      <a class="logo-cell" href="https://kibbutz.org.il/" target="_blank" rel="noopener" title="ברית התנועה הקיבוצית"><img src="partners/clean/kibbutz-movement.png" style="--w:132px;--h:53px" alt="ברית התנועה הקיבוצית" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.lodfoundation.org/" target="_blank" rel="noopener" title="הקרן לפיתוח לוד"><img src="partners/clean/lod-foundation.png" style="--w:131px;--h:54px" alt="הקרן לפיתוח לוד" loading="lazy"></a>
+      <a class="logo-cell" href="https://magenmishpacha.com/he/" target="_blank" rel="noopener" title="מגן המשפחה"><img src="partners/clean/magen-hamishpacha.png" style="--w:150px;--h:26px" alt="מגן המשפחה" loading="lazy"></a>
+      <a class="logo-cell" href="https://matzmichim.org.il/" target="_blank" rel="noopener" title="אקדמיית מצמיחים"><img src="partners/clean/matzmichim.png" style="--w:136px;--h:52px" alt="אקדמיית מצמיחים" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.nir.org.il/" target="_blank" rel="noopener" title="קיבוץ ניר יצחק"><img src="partners/clean/nir-yitzhak.png" style="--w:150px;--h:33px" alt="קיבוץ ניר יצחק" loading="lazy"></a>
+      <a class="logo-cell" href="https://nirim.org/" target="_blank" rel="noopener" title="נירים"><img src="partners/clean/nirim.png" style="--w:105px;--h:66px" alt="נירים" loading="lazy"></a>
+      <a class="logo-cell" href="https://patriziopaoletti.co.il/" target="_blank" rel="noopener" title="עמותת פטריציו פאולטי"><img src="partners/clean/patrizio-paoletti.png" style="--w:150px;--h:40px" alt="עמותת פטריציו פאולטי" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.peleyoetz.org/" target="_blank" rel="noopener" title="פלא יועץ"><img src="partners/clean/pele-yoetz.png" style="--w:150px;--h:42px" alt="פלא יועץ" loading="lazy"></a>
+      <a class="logo-cell" href="https://planetherapyglobal.org/" target="_blank" rel="noopener" title="planetherapy"><img src="partners/clean/planetherapy.png" style="--w:148px;--h:47px" alt="planetherapy" loading="lazy"></a>
+      <a class="logo-cell" href="https://sahar.org.il/" target="_blank" rel="noopener" title="סה״ר: סיוע והקשבה ברשת"><img src="partners/clean/sahar.svg" style="--w:134px;--h:52px" alt="סה״ר: סיוע והקשבה ברשת" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.shinua.net/" target="_blank" rel="noopener" title="שינוע חברתי"><img src="partners/clean/shinua-chevrati.png" style="--w:101px;--h:66px" alt="שינוע חברתי" loading="lazy"></a>
+      <a class="logo-cell" href="https://spca.co.il/" target="_blank" rel="noopener" title="אגודת צער בעלי חיים בישראל"><img src="partners/clean/spca.svg" style="--w:148px;--h:47px" alt="אגודת צער בעלי חיים בישראל" loading="lazy"></a>
+      <a class="logo-cell" href="https://www.tashtit.org/" target="_blank" rel="noopener" title="תשתית: לחיזוק השירות הציבורי"><img src="partners/clean/tashtit.png" style="--w:122px;--h:57px" alt="תשתית: לחיזוק השירות הציבורי" loading="lazy"></a>
+      <a class="logo-cell" href="https://tvuna.org.il/" target="_blank" rel="noopener" title="תבונה: הדרך לכלכלה נבונה"><img src="partners/clean/tvuna.png" style="--w:63px;--h:66px" alt="תבונה: הדרך לכלכלה נבונה" loading="lazy"></a>
+      <a class="logo-cell" href="https://vertigo.org.il/" target="_blank" rel="noopener" title="עמותת ורטיגו למחול"><img src="partners/clean/vertigo.png" style="--w:64px;--h:66px" alt="עמותת ורטיגו למחול" loading="lazy"></a>
+      <a class="logo-cell" href="https://yedidim-il.org/" target="_blank" rel="noopener" title="ידידים: סיוע בדרכים"><img src="partners/clean/yedidim.png" style="--w:141px;--h:50px" alt="ידידים: סיוע בדרכים" loading="lazy"></a>
+      <a class="logo-cell" href="https://tikunolam.adi-il.org/" target="_blank" rel="noopener" title="יום אחד: תיקון עולם"><img src="partners/clean/yom-echad-tikun-olam.png" style="--w:86px;--h:66px" alt="יום אחד: תיקון עולם" loading="lazy"></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== QUOTE / STORIES ===================== -->
-<section class="quote" id="stories">
-  <div class="wrap fu">
-    <span class="quote-mark" aria-hidden="true">״</span>
-    <blockquote>מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו — וזה מה שמנחה אותנו עד היום.</blockquote>
-    <cite>— מתוך רוח הקרן</cite>
-    <svg class="brand-line" style="--len:260" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M4,18 C60,4 90,30 130,16 C170,4 200,26 236,14"/>
-    </svg>
+
+<!-- ===================== 7 · GRANTS ===================== -->
+<section class="x-sec x-grants" id="grants">
+  <div class="wrap">
+    <div class="x-head fu">
+      <div><p class="x-eyebrow" data-he="מענקים" data-en="Grants">מענקים</p><h2 class="x-h2" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</h2></div>
+      <div><p class="x-lead" data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת." data-en="The foundation supports organizations and nonprofits working in its focus areas: education and youth, equal opportunity, well-being and resilience. Requests are submitted through a call for proposals published by the foundation.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.</p>
+        <div class="x-end"><a class="x-link x-fill" href="grants-v3.html"><span data-he="למענקים ולקולות הקוראים" data-en="Grants and calls">למענקים ולקולות הקוראים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div></div>
+    </div>
   </div>
 </section>
 
@@ -1153,7 +1709,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     </div>
     <div class="ftr-col">
       <h4>ניווט</h4>
-      <a href="#story">אודות</a>
+      <a href="story-v3.html">אודות</a>
       <a href="#impact">האימפקט שלנו</a>
       <a href="#partners">שותפים</a>
     </div>
@@ -1175,7 +1731,7 @@ body.lang-en .ftr-in,body.lang-en .ftr-bottom{text-align:left}
     <button type="button" class="lg-close" aria-label="סגירה" onclick="closeLogin()">×</button>
     <div class="lg-logo"><img data-slot="logo" src="bff-logo-ink.png" alt="קרן ברלוביץ׳" style="width:100%;height:100%;object-fit:contain"></div>
     <h2>כניסה למורשים</h2>
-    <div class="lg-hint">גישה למאגר העמותות ומדידת האימפקט — לחברי דירקטוריון וצוות הקרן</div>
+    <div class="lg-hint">גישה למאגר העמותות ומדידת האימפקט, לחברי דירקטוריון וצוות הקרן</div>
     <div class="lg-field">
       <label for="pw">תעודת זהות</label>
       <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="• • • • • • • • •" maxlength="9">
@@ -1191,14 +1747,14 @@ var API = "https://script.google.com/macros/s/AKfycbwb2wcoYoYyBdr2y0F8BYnevM7n0J
 var TARGET = "app.html";
 var SESSION_KEY = "berelovitz_gate_ok";
 var OWNER_HASH = -1637438633;
-var currentLang = "en";
+var currentLang = (function(){try{return localStorage.getItem("bffLang")==="en"?"en":"he"}catch(e){return "he"}})();
 
 var TEXT = {
   he: {
-    title:"קרן משפחת ברלוביץ׳ — מצמיחים השפעה לדורות",
+    title:"קרן משפחת ברלוביץ׳ | מצמיחים השפעה לדורות",
     desc:"קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.",
     introAria:"טעינת האתר",
-    brandAria:"קרן משפחת ברלוביץ׳ — לעמוד הבית",
+    brandAria:"קרן משפחת ברלוביץ׳, לעמוד הבית",
     menuAria:"פתיחת תפריט",
     navAria:"ניווט ראשי",
     closeAria:"סגירה",
@@ -1208,9 +1764,9 @@ var TEXT = {
     navWork:"הפעילות שלנו",
     navImpact:"האימפקט שלנו",
     navPartners:"שותפים",
-    heroTitle:"בונים הזדמנות.<br><span class=\"accent\">מצמיחים שינוי</span> שנשאר.",
-    heroLead:"שותפים לאנשים וארגונים שמצמיחים שינוי שנשאר.",
-    heroBtn:"האימפקט שלנו",
+    heroTitle:"<span class=\"hl\">משקיעים באנשים.</span><span class=\"hl\">מצמיחים <span class=\"accent\">השפעה לדורות.</span></span>",
+    heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.",
+    heroBtn:"הכירו את העשייה שלנו",
     heroCaption:"ברי ברלוביץ׳ ז״ל · 1938–2022",
     heroAlt:"ברי ברלוביץ׳ ז״ל, מייסד הקרן",
     workEyebrow:"הפעילות שלנו",
@@ -1225,7 +1781,7 @@ var TEXT = {
     toPartners:"לשותפים שלנו",
     impactEyebrow:"האימפקט שלנו",
     impactTitle:"מצמיחים השפעה לדורות",
-    impactLead:"אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן — דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
+    impactLead:"אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
     metric1:"ארגונים חזקים ומקצועיים",
     metric2:"בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן",
     metric3:"חזון עשר שנים קדימה",
@@ -1244,18 +1800,18 @@ var TEXT = {
     build2Title:"תשתית לצמיחת עמותות",
     build2Text:"מענקי צמיחה, ליווי ומדידה לאורך זמן.",
     build3Title:"אבנים גדולות",
-    build3Text:"2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.",
+    build3Text:"פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.",
     lastingTitle:"השפעה שנשארת",
     lasting1:"פתרונות בני קיימא",
     lasting2:"אנשים שמובילים שינוי",
     lasting3:"תשתיות שממשיכות להשפיע",
-    statement:"אנו משקיעים באנשים וברעיונות היום — כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
+    statement:"אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
     storyEyebrow:"הסיפור שלנו",
     storyTitle:"לזכר ברי ברלוביץ׳",
-    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות — ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
+    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
     storyAlt:"איור של ברי ברלוביץ׳ ז״ל",
     memory1Title:"רוח של פתרון",
-    memory1Text:"L.I.T.B. — תשאירו את זה לברי, בגישה אנושית ומעשית.",
+    memory1Text:"L.I.T.B.: תשאירו את זה לברי, בגישה אנושית ומעשית.",
     memory2Title:"נתינה פעילה",
     memory2Text:"מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.",
     memory3Title:"חוסן אישי",
@@ -1265,21 +1821,21 @@ var TEXT = {
     time2:"פרק חדש בלוס אנג׳לס",
     time3:"רוח של פתרון ונתינה",
     row1Title:"התחלה שלא ויתרה",
-    row1Text:"ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה — ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
+    row1Text:"ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
     row2Title:"מחווה קטנה, חיים שלמים",
     row2Text:"באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.",
     row3Title:"מצוינות עם תעוזה",
-    row3Text:"כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס ב־1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
+    row3Text:"כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס בשנת 1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
     row4Title:"נתינה שהולכת לשטח",
-    row4Text:"ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם — ובשותפות שמחזיקה לאורך זמן.",
-    row5Text:"<em>Leave It To Barry</em> — תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.",
+    row4Text:"ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם, ובשותפות שמחזיקה לאורך זמן.",
+    row5Text:"<em>Leave It To Barry</em>: תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.",
     finalTitle:"זיכרון חי",
-    finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו — לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
+    finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
     partnersEyebrow:"שותפויות",
     partnersTitle:"הארגונים שאיתם אנו פועלים",
-    partnersLead:"אנו פועלים בשותפות — עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
-    quote:"מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו — וזה מה שמנחה אותנו עד היום.",
-    quoteCite:"— מתוך רוח הקרן",
+    partnersLead:"אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
+    quote:"מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.",
+    quoteCite:"מתוך רוח הקרן",
     footerName:"קרן משפחת ברלוביץ׳",
     footerTag:"מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל",
     footerNav:"ניווט",
@@ -1287,7 +1843,7 @@ var TEXT = {
     loginLink:"כניסה למורשים",
     copyright:"© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות",
     loginTitle:"כניסה למורשים",
-    loginHint:"גישה למאגר העמותות ומדידת האימפקט — לחברי דירקטוריון וצוות הקרן",
+    loginHint:"גישה למאגר העמותות ומדידת האימפקט, לחברי דירקטוריון וצוות הקרן",
     idLabel:"תעודת זהות",
     loginBtn:"כניסה למערכת",
     checking:"בודק...",
@@ -1297,10 +1853,10 @@ var TEXT = {
     network:"שגיאת חיבור. נסי שוב."
   },
   en: {
-    title:"Berelowitz Family Foundation — Growing Impact for Generations",
+    title:"Berelowitz Family Foundation | Growing Impact for Generations",
     desc:"A family foundation strengthening people and organizations to create lasting social change, in memory of Barry Berelowitz.",
     introAria:"Loading the website",
-    brandAria:"Berelowitz Family Foundation — home",
+    brandAria:"Berelowitz Family Foundation, home",
     menuAria:"Open menu",
     navAria:"Main navigation",
     closeAria:"Close",
@@ -1310,9 +1866,9 @@ var TEXT = {
     navWork:"Our Work",
     navImpact:"Our Impact",
     navPartners:"Partners",
-    heroTitle:"Building opportunity<br><span class=\"accent\">Growing lasting</span> change.",
-    heroLead:"Partnering with people and organizations to grow lasting change.",
-    heroBtn:"Our Impact",
+    heroTitle:"<span class=\"hl\">Investing in people.</span><span class=\"hl\">Growing <span class=\"accent\">impact for generations.</span></span>",
+    heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations advancing education, equal opportunity and social resilience.",
+    heroBtn:"Explore our work",
     heroCaption:"Barry Berelowitz, of blessed memory · 1938-2022",
     heroAlt:"Barry Berelowitz, of blessed memory, founder of the foundation",
     workEyebrow:"Our Work",
@@ -1346,7 +1902,7 @@ var TEXT = {
     build2Title:"Infrastructure for nonprofit growth",
     build2Text:"Growth grants, guidance, and long-term measurement.",
     build3Title:"Big bets",
-    build3Text:"Two to three strategic projects that can drive systemic change.",
+    build3Text:"Strategic projects that can drive systemic change.",
     lastingTitle:"Impact that lasts",
     lasting1:"Sustainable solutions",
     lasting2:"People who lead change",
@@ -1357,7 +1913,7 @@ var TEXT = {
     storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
     storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
     memory1Title:"A spirit of solutions",
-    memory1Text:"L.I.T.B. — Leave It To Barry, with a practical and deeply human approach.",
+    memory1Text:"L.I.T.B.: Leave It To Barry, with a practical and deeply human approach.",
     memory2Title:"Active giving",
     memory2Text:"A deep commitment to education, community, and projects in Israel.",
     memory3Title:"Personal resilience",
@@ -1380,8 +1936,8 @@ var TEXT = {
     partnersEyebrow:"Partnerships",
     partnersTitle:"Organizations we work with",
     partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
-    quote:"A small gesture can change the course of an entire life. Barry experienced that himself, and it continues to guide us today.",
-    quoteCite:"— From the spirit of the foundation",
+    quote:"A single gesture can change the course of an entire life.\nBarry Berelowitz knew this from his own life experience.\nThat belief guides our way to this day.",
+    quoteCite:"From the spirit of the foundation",
     footerName:"Berelowitz Family Foundation",
     footerTag:"Growing impact for generations · In memory of Barry Berelowitz",
     footerNav:"Navigation",
@@ -1402,8 +1958,8 @@ var TEXT = {
 
 var BINDINGS = [
   [".intro-loader","introAria","aria-label"],[".brand","brandAria","aria-label"],[".burger","menuAria","aria-label"],[".nav","navAria","aria-label"],[".lg-close","closeAria","aria-label"],
-  [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],[".nav a:nth-child(1)","navStory"],[".nav a:nth-child(2)","navImpact"],[".nav a:nth-child(3)","navPartners"],
-  [".hero h1","heroTitle","html"],[".hero .lead","heroLead"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
+  [".intro-tag","introTag","html"],[".hdr-tagline","tagline"],
+  [".hero h1","heroTitle","html"],[".hero .lead","heroLead","html"],[".hero-cta .btn","heroBtn","contents"],[".hero-media img","heroAlt","alt"],[".hero-media figcaption","heroCaption"],
   [".focus-head .eyebrow","workEyebrow"],[".focus-head h2","workTitle","html"],
   [".focus-item:nth-child(1) h3","approachTitle"],[".focus-item:nth-child(1) p","approachText"],[".focus-item:nth-child(1) .tlink","readMore","contents"],
   [".focus-item:nth-child(2) h3","focusTitle"],[".focus-item:nth-child(2) p","focusText"],[".focus-item:nth-child(2) .tlink","readMore","contents"],
@@ -1446,8 +2002,12 @@ function applyLang(lang){
   BINDINGS.forEach(function(b){ setText(b[0],b[1],b[2]); });
   var btn=document.querySelector(".lang-toggle");
   if(btn) btn.setAttribute("aria-label",currentLang==="he"?"Switch language to English":"החלפת שפה לעברית");
+  if(btn) btn.textContent=currentLang==="he"?"English":"עברית";
+  document.querySelectorAll("[data-t]").forEach(function(e){ var v=t[e.getAttribute("data-t")]; if(v) e.textContent=v; });
+  document.querySelectorAll("[data-he]").forEach(function(e){ e.textContent=e.getAttribute(currentLang==="he"?"data-he":"data-en"); });
+  if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];
 }
-function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); closeNav(); }
+function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); try{localStorage.setItem("bffLang",currentLang)}catch(e){} closeNav(); }
 
 function hash(s){var x=0;for(var i=0;i<s.length;i++){x=((x<<5)-x+s.charCodeAt(i))|0}return x}
 applyLang(currentLang);
@@ -1458,12 +2018,10 @@ window.addEventListener("load",function(){
     document.body.classList.remove("loading");
     var intro=document.getElementById("introLoader");
     if(intro) intro.setAttribute("aria-hidden","true");
-    if(location.hash){
-      history.replaceState(null,"",location.pathname + location.search);
-    }
-    window.scrollTo({top:0,left:0,behavior:"auto"});
+    var _tg=null; try{ _tg=location.hash.length>1?document.querySelector(location.hash):null; }catch(e){}
+    if(_tg) _tg.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:"auto"});
     onScroll();
-  },4200);
+  },(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);
 });
 
 /* ---- nav ---- */
@@ -1528,6 +2086,17 @@ window.doLogin=function(ev){
   return false;
 };
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin(); });
+</script>
+<script>
+(function(){
+  var hdr=document.getElementById("hdr"); if(!hdr) return;
+  function open(){ hdr.classList.add("stuck"); }
+  function shut(){ if(window.scrollY<=40 && !hdr.querySelector(".has-panel:hover,.has-panel:focus-within")) hdr.classList.remove("stuck"); }
+  hdr.querySelectorAll(".has-panel").forEach(function(it){
+    it.addEventListener("mouseenter",open); it.addEventListener("mouseleave",function(){ setTimeout(shut,0); });
+    it.addEventListener("focusin",open); it.addEventListener("focusout",function(){ setTimeout(shut,0); });
+  });
+})();
 </script>
 </body>
 </html>

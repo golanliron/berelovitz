@@ -12,7 +12,8 @@ import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const FILE = path.join(ROOT, "home.html");
+// home.html הוא עכשיו גרסה 3 החיה (נבנית ב-tools/v3/make_v3.py). הבסיס שהמערכת מעדכנת הוא home-base.html.
+const FILE = path.join(ROOT, "home-base.html");
 const API = process.env.SITE_API ?? "https://berelovitz-system.vercel.app/api/public/site";
 
 const args = process.argv.slice(2);
