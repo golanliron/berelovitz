@@ -17,6 +17,8 @@ def _quote(doc):
     for a, b in _QUOTE_TEXT.items():
         doc = doc.replace(a, b)
     doc = doc.replace(_QUOTE_HE_OLD, _QUOTE_HE_NEW)
+    doc = doc.replace("2-3 פרויקטים אסטרטגיים שמובילים", "פרויקטים אסטרטגיים שמובילים")
+    doc = doc.replace("Two to three strategic projects that can drive", "Strategic projects that can drive")
     return doc.replace("</style>", "blockquote{white-space:pre-line}</style>", 1)
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))

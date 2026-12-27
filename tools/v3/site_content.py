@@ -66,7 +66,7 @@ NUMS_2026 = [
 CHANNELS = [
     ("טיפוח יזמות חברתית", "Nurturing social entrepreneurship", "build1Text", "הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים."),
     ("חיזוק וצמיחת ארגונים", "Strengthening and growing organizations", "build2Text", "מענקי צמיחה, ליווי ומדידה לאורך זמן."),
-    ("קידום מהלכים אסטרטגיים", "Advancing strategic initiatives", "build3Text", "2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי."),
+    ("קידום מהלכים אסטרטגיים", "Advancing strategic initiatives", "build3Text", "פרויקטים אסטרטגיים שמובילים לשינוי מערכתי."),
 ]
 
 # נוסח מורחב מתוך מצגת החזון 2036 ("השלד לחשיבה: מה נבנה"), בלי שמות התוכניות שבסוגריים
@@ -75,8 +75,8 @@ CHANNELS_FULL = [
      "We build infrastructure for entrepreneurial work and ideas we want to advance, through the Berelowitz Prize or another grant, alongside mentoring grants meant to grow small organizations, initiatives, ideas or people."),
     ("תשתית לעמותות שזיהינו שהיינו רוצים שיגדלו, בזכות מענקי צמיחה. נמדוד את עצמנו שנה ושלוש שנים מתום המענק: האם הייתה הצלחה למהלכים שביצענו?",
      "Infrastructure for nonprofits we identified as ones we want to grow, through growth grants. We measure ourselves one and three years after the grant ends: were our moves successful?"),
-    ("2 עד 3 פרויקטים אסטרטגיים שנעמוד מאחורי שינוי מערכתי: חקיקה, תוכנית שהמדינה מאמצת או שמאמצים בעולם. בזכות מענקים מתמשכים ותוכנית בנויה, ונגבה זאת בכנסים ארציים, מידע, מחקרים ותקשורת.",
-     "2 to 3 strategic projects where we stand behind a systemic change: legislation, a program the state adopts, or one adopted worldwide. Through sustained grants and a structured plan, backed by national conferences, information, research and media."),
+    ("פרויקטים אסטרטגיים שנעמוד מאחורי שינוי מערכתי: חקיקה, תוכנית שהמדינה מאמצת או שמאמצים בעולם. בזכות מענקים מתמשכים ותוכנית בנויה, ונגבה זאת בכנסים ארציים, מידע, מחקרים ותקשורת.",
+     "Strategic projects where we stand behind a systemic change: legislation, a program the state adopts, or one adopted worldwide. Through sustained grants and a structured plan, backed by national conferences, information, research and media."),
 ]
 
 AREAS = [
