@@ -148,12 +148,17 @@ out = out.replace('<html lang="he" dir="ltr">', '<html lang="he" dir="rtl">', 1)
 out = out.replace('aria-label="Switch language">HE <span>|</span> EN</button>', 'aria-label="Switch language to English">English</button>', 1)
 
 # --- פונטים (לירון בחרה אפשרות 2, 26.12; ההשוואה ב-docs/fonts.html) ---
-# עברית: David Libre לכותרות, Assistant לטקסט. אנגלית: Cormorant Garamond לכותרות, Assistant לטקסט.
+# עברית: Heebo דק לכותרות (היה David Libre עד 27.12), Assistant לטקסט. אנגלית: Cormorant Garamond לכותרות, Assistant לטקסט.
 _fl = re.search(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', out)
 assert _fl, "fonts link not found"
-out = out.replace(_fl.group(0), '<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">', 1)
+out = out.replace(_fl.group(0), '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">', 1)
 out = out.replace("'Playfair Display',Georgia,serif", "'Cormorant Garamond','David Libre',Georgia,serif")
-out = out.replace("</style>", """:root{--serif:'David Libre','Cormorant Garamond',Georgia,serif;--sans:'Assistant',system-ui,sans-serif}
+out = out.replace("</style>", """:root{--serif:'Heebo','Assistant',system-ui,sans-serif;--sans:'Assistant',system-ui,sans-serif}
+/* Hebrew headlines: Heebo thin (chosen 27.12) */
+body:not(.lang-en) h1,body:not(.lang-en) h2{font-weight:200!important}
+body:not(.lang-en) h1 *,body:not(.lang-en) h2 *{font-weight:inherit!important}
+body:not(.lang-en) h3,body:not(.lang-en) .nav-panel a,body:not(.lang-en) .gr-cell p{font-weight:300!important}
+body:not(.lang-en) .work-metric strong,body:not(.lang-en) .success-num{font-weight:200!important}
 body.lang-en{--serif:'Cormorant Garamond','David Libre',Georgia,serif}
 body:not(.lang-en) .hero h1{font-size:clamp(42px,3.8vw,74px);letter-spacing:-.02em}
 body.lang-en .hero h1{letter-spacing:-.02em}
