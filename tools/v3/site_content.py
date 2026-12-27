@@ -276,6 +276,15 @@ def home_focus_mosaic():
 """
 
 
+# עמוד הבית: מטרת ההשקעה בכל תחום (הנוסח של לירון, 27.12). הדוגמאות נשארות בעמודים הפנימיים.
+HOME_GOALS = [
+    ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
+     "Investing in education and in children and young people, so they can fulfil their potential and shape their future."),
+    ("צמצום פערים ופתיחת הזדמנויות להתפתחות ולהשתלבות, ללא תלות בנקודת הפתיחה בחיים.",
+     "Narrowing gaps and opening opportunities to grow and take part, regardless of one's starting point in life."),
+    ("חיזוק הרווחה האישית והקהילתית והיכולת של אנשים וקהילות להתמודד עם אתגרי החיים.",
+     "Strengthening personal and community well-being, and the ability of people and communities to cope with life's challenges."),
+]
 FOCUS_GO = [("לתחום החינוך", "To education"), ("לתחום ההזדמנות", "To equal opportunity"), ("לתחום הרווחה", "To well-being")]
 
 
@@ -292,7 +301,7 @@ def home_focus():
         %s
       </button>""" % (i, slots[i], "true" if i == 0 else "false", FOCUS_PHOTOS[i], FOCUS_DIMS[i][0], FOCUS_DIMS[i][1],
                       T("span", a[1], a[2], "fe-title"))
-    data = json.dumps([{"he": AREAS[i][3], "en": AREAS[i][4], "goHe": FOCUS_GO[i][0], "goEn": FOCUS_GO[i][1],
+    data = json.dumps([{"he": HOME_GOALS[i][0], "en": HOME_GOALS[i][1], "goHe": FOCUS_GO[i][0], "goEn": FOCUS_GO[i][1],
                         "url": "focus-v3.html#" + AREAS[i][0]} for i in range(3)], ensure_ascii=False)
     return """
 <!-- ===================== 2 · FOCUS AREAS ===================== -->
@@ -302,7 +311,7 @@ def home_focus():
     <div class="fe-stage fu" role="group" """ + 'data-he-label="בחירת תחום מיקוד" aria-label="בחירת תחום מיקוד"' + """>""" + posters + """
     </div>
     <div class="fe-detail fu" id="fe-detail" aria-live="polite">
-      """ + T("p", AREAS[0][3], AREAS[0][4], "fe-copy") + """
+      """ + T("p", HOME_GOALS[0][0], HOME_GOALS[0][1], "fe-copy") + """
       <a class="fe-more" href="focus-v3.html#edu">""" + T("span", FOCUS_GO[0][0], FOCUS_GO[0][1], "fe-more-t") + """<span class="fe-dot" aria-hidden="true">""" + ARROW + """</span></a>
     </div>
   </div>
