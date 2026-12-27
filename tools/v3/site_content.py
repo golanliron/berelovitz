@@ -858,7 +858,8 @@ def page_impact():
             "ההשפעה שלנו", "Our impact", "impact-v3.html")
 
 
-PAGES = {"vision-v3.html": page_vision, "way-v3.html": page_way, "focus-v3.html": page_focus, "impact-v3.html": page_impact,
+# 27.12 ערב: העיצובים החדשים של החזון ושל תחומי המיקוד עלו לאתר החי (page_vision / page_focus הישנים נשארים בקובץ לגיבוי)
+PAGES = {"vision-v3.html": page_vision_mag, "way-v3.html": page_way, "focus-v3.html": page_focus_mag, "impact-v3.html": page_impact,
          "focus-preview.html": lambda: page_focus_mag("focus-preview.html"),
          "vision-preview.html": lambda: page_vision_mag("vision-preview.html")}
 
