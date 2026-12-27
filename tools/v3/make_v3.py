@@ -17,6 +17,8 @@ def _quote(doc):
     for a, b in _QUOTE_TEXT.items():
         doc = doc.replace(a, b)
     doc = doc.replace(_QUOTE_HE_OLD, _QUOTE_HE_NEW)
+    # 27.12: לירון: ראשי התיבות בלי נקודות ובלי נקודתיים בעברית (הסימנים קפצו בגלל כיוון הכתיבה)
+    doc = doc.replace("L.I.T.B.: תשאירו", "LITB, תשאירו").replace("L.I.T.B.", "LITB")
     # 27.12: לירון: הכותרת מעל הלוגואים = "חלק מהארגונים שבהם תומכת הקרן"
     doc = doc.replace("הארגונים שאיתם אנו פועלים", "חלק מהארגונים שבהם תומכת הקרן").replace('partnersTitle:"Organizations we work with"', 'partnersTitle:"Some of the organizations the foundation supports"')
     # 27.12: לירון: "שהמלל בסרטון יופיע מהר יותר שנכנסים לאתר". בלי המתנה של 4.2 שניות ובלי לחכות לטעינת כל התמונות.
