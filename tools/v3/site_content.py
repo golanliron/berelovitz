@@ -142,8 +142,8 @@ AREAS = [
          ("סה״ר, סיוע והקשבה ברשת", "Sahar, Online Support and Listening", "סיירת סה״ר", "The Sahar patrol",
           "הכשרת מתנדבים שמאתרים פוסטים של מצוקה נפשית קשה ברשתות ופונים לכותבים באופן יזום.",
           "Training volunteers who locate posts expressing severe emotional distress online and proactively reach out to the writers.",
-          "17 מתנדבים סיימו הכשרה · 11,829 פוסטים במצוקה אותרו",
-          "17 volunteers completed training · 11,829 distress posts identified"),
+          "17 מתנדבים סיימו הכשרה",
+          "17 volunteers completed training"),
          ("עמותת ורטיגו למחול", "Vertigo Dance", "מרחב נשימה", "Breathing Space",
           "סדנאות תנועה, אמנות ושיח קבוצתי לנשות מילואימניקים וכוחות הביטחון.",
           "Movement, art and group discussion workshops for partners of reservists and security personnel.",
@@ -515,6 +515,210 @@ def page_way():
             "דרך הפעולה", "How we work", "way-v3.html")
 
 
+# עמוד תחומי המיקוד כמגזין אינטראקטיבי (27.12, לפי ההדמיה של לירון).
+# הנתון על היקף הפוסטים של סה״ר נשאר בחוץ עד לאימות.
+def _fs(org, title, text, number, unit, extra, tab=None):
+    return {"org": org, "tab": tab or org, "title": title, "text": text, "number": number, "unit": unit, "extra": extra}
+
+
+FOCUS_MAG = [
+    {"id": "edu", "tone": "#AAB19A", "photo": FOCUS_PHOTOS[0], "pos": "50% 30%",
+     "he": {"name": "חינוך ונוער", "desc": "מדריכי נוער, חינוך בלתי פורמלי וחוסן כיתתי, בעיקר ביישובי הצפון ובקהילות קו העימות.", "stories": [
+         _fs("קיבוץ דפנה", "מחזירים את החינוך לקהילה", "חמישה מדריכי שנת שירות השתלבו במערכת החינוך הבלתי פורמלי של הקיבוץ, שהושבתה בזמן הפינוי.", "111", "ילדים בכיתות א׳ עד ו׳", "המערכת פועלת 4 פעמים בשבוע במקום פעמיים."),
+         _fs("בייסקאמפ", "מדריכי נוער בגליל העליון", "גיוס, הכשרה וליווי של מדריכי נוער בקהילות קו העימות בתקופת חירום מתמשכת.", "30%", "עלייה בקירוב בהשתתפות בני נוער בפעילויות קהילתיות", "200+ מפגשים · פעילות רציפה ב-10+ קהילות."),
+         _fs("אקדמיית מצמיחים", "ממשבר לצמיחה", "הכשרת מחנכות ליצירת מרחב כיתתי מצמיח בבתי ספר על יסודיים ביישובי הצפון.", "69%", "מרגישים שייכים ובטוחים יותר בכיתה", "מתוך 258 תלמידים שענו על שאלון · 81% הכירו טוב יותר את חבריהם."),
+         _fs("המדרשה למנהיגות, מכינת גליל עליון", "שאגת הנוער", "חניכי המכינה משמשים מנטורים ומדריכים לבני נוער בקיבוצי הגליל העליון.", "200", "בני נוער השתתפו", "20 קבוצות קבועות · 10 יישובים קיבלו מענה קבוע.", "מכינת גליל עליון")]},
+     "en": {"name": "Education and youth", "desc": "Youth leaders, informal education and classroom resilience, mainly in northern and border communities.", "stories": [
+         _fs("Kibbutz Dafna", "Bringing education back to the community", "Five service-year leaders joined the kibbutz's informal education system, which had been shut down during the evacuation.", "111", "children in grades 1 to 6", "Activities run four times a week instead of twice."),
+         _fs("Basecamp", "Youth leaders in the Upper Galilee", "Recruiting, training and supporting youth leaders in border communities during a prolonged emergency.", "30%", "approximate rise in youth participation in community activities", "200+ sessions · continuous activity in 10+ communities."),
+         _fs("Matzmichim Academy", "From Crisis to Growth", "Training homeroom teachers to create a nurturing classroom space in secondary schools in northern communities.", "69%", "feel a greater sense of belonging and safety in class", "Of 258 students who answered a survey · 81% got to know their classmates better."),
+         _fs("The Leadership Academy, Upper Galilee pre-army academy", "Sha'agat HaNoar", "Academy trainees serve as mentors and leaders for teenagers in Upper Galilee kibbutzim.", "200", "teenagers took part", "20 regular groups · 10 communities received regular support.", "Upper Galilee Academy")]}},
+    {"id": "equal", "tone": "#C68E74", "photo": FOCUS_PHOTOS[1], "pos": "53% 50%",
+     "he": {"name": "שוויון הזדמנויות", "desc": "הכשרה מקצועית, צמצום פערים לימודיים ושילוב חברתי לנוער ולצעירים מהפריפריה החברתית והגיאוגרפית.", "stories": [
+         _fs("בית השם", "מעבדת חשמל", "מעבדת חשמל פעילה לתלמידי תיכון בבית שמש, להתנסות מעשית לצד הלימוד התיאורטי.", "78", "תלמידים", "עלייה של 22% בנוכחות בשיעורי המגמה · 87% השלימו פרויקטים מעשיים בהצלחה."),
+         _fs("אור שמחה", "צמצום פערים", "הוראה מתקנת בקבוצות קטנות לילדים בסיכון המתגוררים בפנימייה: קריאה, כתיבה ואיות.", "50%", "שיפור ממוצע במיומנויות הלימודיות, בקירוב", "לפי הערכת הצוות המקצועי."),
+         _fs("מגן המשפחה", "המפגש", "קבוצה חברתית בבאר שבע לשילוב בני נוער עם ובלי מוגבלויות וילדי עולים.", "20", "בני נוער משתתפים בקביעות", "נוכחות ממוצעת של כ-85% · 26 מפגשים בשנת 2025."),
+         _fs("פורום נראות", "ליווי תעסוקתי ברגישות מגדרית", "קורס הכשרה למלוות תעסוקתיות של צעירות במצבי סיכון.", "8", "מלוות תעסוקתיות עברו הכשרה", "מ-7 ארגונים · 15 שעות הכשרה.")]},
+     "en": {"name": "Equal opportunity", "desc": "Vocational training, closing learning gaps and social inclusion for young people from the social and geographic periphery.", "stories": [
+         _fs("Beit Hashem", "Electricity lab", "A working electricity lab for high-school students in Beit Shemesh, combining hands-on practice with theory.", "78", "students", "22% rise in attendance in the track's classes · 87% successfully completed practical projects."),
+         _fs("Or Simcha", "Closing gaps", "Remedial teaching in small groups for at-risk children living in a residential home: reading, writing and spelling.", "50%", "average improvement in learning skills, approximately", "According to the professional staff's assessment."),
+         _fs("Magen HaMishpacha", "HaMifgash", "A social group in Be'er Sheva bringing together teenagers with and without disabilities and children of immigrants.", "20", "teenagers take part regularly", "About 85% average attendance · 26 sessions in 2025."),
+         _fs("Visibility Forum", "Gender-sensitive employment guidance", "A training course for employment counsellors working with at-risk young women.", "8", "employment counsellors completed training", "From 7 organizations · 15 hours of training.")]}},
+    {"id": "well", "tone": "#B79B67", "photo": FOCUS_PHOTOS[2], "pos": "50% 37%",
+     "he": {"name": "רווחה וחוסן", "desc": "תמיכה רגשית וטיפולית לילדים, לצעירים ולמשפחות שנפגעו מהמלחמה וממצבי משבר.", "stories": [
+         _fs("פלא יועץ", "חוזרים הביתה, חוזרים לשגרה", "תמיכה טיפולית במשך שלושה חודשים לילדים ולבני נוער שחזרו לשלומי אחרי הפינוי.", "100", "ילדים ובני נוער", "94% העידו על חזרה לאיזון נפשי · 98% חשים שייכות לקהילה."),
+         _fs("סה״ר, סיוע והקשבה ברשת", "סיירת סה״ר", "הכשרת מתנדבים שמאתרים פוסטים של מצוקה נפשית קשה ברשת ופונים לכותבים באופן יזום.", "17", "מתנדבים סיימו הכשרה", "", "סה״ר"),
+         _fs("עמותת ורטיגו למחול", "מרחב נשימה", "סדנאות תנועה, אמנות ושיח קבוצתי לנשות מילואימניקים וכוחות הביטחון.", "136", "נשים השתתפו, בקירוב", "כ-90% דיווחו על שיפור במצב הרגשי, לפי משוב אישי.", "ורטיגו"),
+         _fs("ווסטה צגה", "טיפול נפשי מותאם תרבות", "טיפול נפשי מותאם תרבות לקהילה האתיופית.", "100", "מטופלים, בקירוב", "כ-75% השלימו לפחות 8 מפגשים · כ-60% דיווחו על ירידה במצוקה הנפשית.")]},
+     "en": {"name": "Well-being and resilience", "desc": "Emotional and therapeutic support for children, young people and families affected by war and crisis.", "stories": [
+         _fs("Pele Yoetz", "Coming home, back to routine", "Three months of therapeutic support for children and teenagers who returned to Shlomi after the evacuation.", "100", "children and teenagers", "94% reported regaining emotional balance · 98% feel they belong to the community."),
+         _fs("Sahar, Online Support and Listening", "The Sahar patrol", "Training volunteers who locate posts expressing severe emotional distress online and proactively reach out to the writers.", "17", "volunteers completed training", "", "Sahar"),
+         _fs("Vertigo Dance", "Breathing Space", "Movement, art and group discussion workshops for partners of reservists and security personnel.", "136", "women took part, approximately", "About 90% reported improved emotional well-being, according to personal feedback.", "Vertigo"),
+         _fs("Wuste Tsega", "Culturally adapted mental health care", "Culturally adapted mental health care for the Ethiopian community.", "100", "clients, approximately", "About 75% completed at least 8 sessions · about 60% reported reduced distress.")]}},
+]
+
+FOCUS_MAG_CSS = """<style>
+#fm{--tone:#AAB19A;direction:rtl;color:var(--purple);background:var(--ivory)}
+body.lang-en #fm{direction:ltr}
+#fm h1,#fm h2,#fm h3,#fm p,#fm figure{margin:0}
+#fm h1,#fm h2,#fm h3{font-family:var(--serif);letter-spacing:-.035em}
+body.lang-en #fm h1,body.lang-en #fm h2,body.lang-en #fm h3,body.lang-en .fm-tab{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+.fm-mast{background:var(--purple);color:var(--ivory);padding:clamp(44px,5vw,96px) var(--gutter) 0!important;margin:0}
+.fm-intro{display:grid;grid-template-columns:1.22fr .78fr;gap:7%;align-items:end;padding-bottom:clamp(30px,3.4vw,60px)}
+.fm-kicker{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin-bottom:clamp(12px,1.2vw,20px)!important}
+.fm-intro h1{font-size:clamp(44px,6.2vw,120px);font-weight:300;line-height:1.1;color:var(--ivory)}
+.fm-intro h1 span{display:block}
+.fm-intro h1 .fm-em{color:var(--tone);transition:color .45s ease}
+.fm-intro>p{font-size:clamp(17px,1.4vw,24px);line-height:1.7;max-width:24em;padding-bottom:8px}
+.fm-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fm-tab{--tt:#AAB19A;appearance:none;border:0;border-top:3px solid var(--tt);border-inline-end:1px solid #F3F0E8;color:var(--ivory);background:transparent;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;font-family:var(--serif);font-weight:400;font-size:clamp(17px,2vw,36px);line-height:1.25;padding:clamp(16px,1.7vw,30px) clamp(12px,1.6vw,30px);min-height:64px;cursor:pointer;transition:background .35s ease,color .35s ease;scroll-margin-top:62px}
+.fm-tab:nth-child(2){--tt:#C68E74}
+.fm-tab:nth-child(3){--tt:#B79B67;border-inline-end:0}
+.fm-tab[aria-pressed="true"]{background:var(--tt);color:var(--purple)}
+.fm-tab:not([aria-pressed="true"]):hover{background:#463D5E}
+.fm-tab:focus-visible{outline:2px solid var(--ivory);outline-offset:-5px}
+.fm-tab svg{width:clamp(18px,1.6vw,30px);height:auto;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .fm-tab svg,body.lang-en .fm-page svg{transform:scaleX(-1)}
+.fm-spread{padding:0!important;display:grid;grid-template-columns:39fr 61fr;min-height:min(72vh,780px);margin:0 var(--gutter);border-inline-end:1px solid #AAB19A;border-bottom:1px solid #AAB19A}
+.fm-cover{display:flex;flex-direction:column;min-width:0;background:var(--tone);transition:background .45s ease;overflow:hidden}
+.fm-photo{position:relative;min-height:300px;flex:1;overflow:hidden}
+.fm-photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.fm-photo img.on{opacity:1}
+.fm-cover-copy{padding:clamp(22px,2.2vw,40px) clamp(20px,2.6vw,48px) clamp(24px,2.4vw,44px);display:flex;flex-direction:column;gap:10px}
+.fm-cover-copy h2{font-size:clamp(27px,3vw,56px);font-weight:400;line-height:1.15}
+.fm-cover-copy p{font-size:clamp(15px,1.15vw,20px);line-height:1.6;max-width:30em}
+.fm-story{padding:clamp(28px,3.4vw,70px) clamp(22px,4.6vw,96px);display:flex;flex-direction:column;justify-content:center;min-width:0;gap:clamp(14px,1.5vw,26px)}
+.fm-story-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fm-org{font-size:clamp(15px,1.1vw,19px);font-weight:700;line-height:1.3}
+.fm-pos{font-size:clamp(13px,1vw,17px);white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr}
+.fm-story h2{font-size:clamp(28px,3.5vw,66px);line-height:1.13;font-weight:400;max-width:15em}
+.fm-text{font-size:clamp(16px,1.3vw,22px);line-height:1.7;max-width:34em}
+.fm-stat{display:grid;grid-template-columns:minmax(0,auto) minmax(110px,1fr);align-items:center;gap:clamp(16px,2.2vw,44px);padding:clamp(14px,1.5vw,26px) 0;border-top:1px solid var(--purple);border-bottom:1px solid var(--purple)}
+.fm-num{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(72px,10.5vw,210px);line-height:.98;letter-spacing:-.07em;direction:ltr;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;position:relative;padding:0 .06em .08em;z-index:0}
+.fm-num::after{content:"";height:.2em;background:var(--tone);position:absolute;bottom:.1em;inset-inline:0;z-index:-1;transition:background .45s ease}
+.fm-unit{font-size:clamp(16px,1.6vw,28px);line-height:1.35;font-weight:500;max-width:14em}
+.fm-extra{font-size:clamp(15px,1.15vw,20px);line-height:1.6;font-weight:500}
+.fm-extra:empty{display:none}
+.fm-index{padding:clamp(26px,3vw,56px) var(--gutter) clamp(34px,4vw,76px);display:grid;gap:clamp(12px,1.3vw,22px)}
+.fm-index-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fm-index-top h3{font-size:clamp(23px,2.1vw,38px);font-weight:400}
+.fm-pages{display:flex;gap:8px}
+.fm-page{appearance:none;border:1px solid var(--purple);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:transparent;color:var(--purple);cursor:pointer;transition:background .25s ease}
+.fm-page:hover{background:var(--tone)}
+.fm-page:focus-visible,.fm-stab:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.fm-page svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.fm-page.fm-prev svg{transform:scaleX(-1)}
+body.lang-en .fm-page.fm-prev svg{transform:none}
+.fm-stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--purple);border-bottom:1px solid var(--purple)}
+.fm-stab{appearance:none;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:8px;border:0;border-inline-end:1px solid #AAB19A;border-top:4px solid transparent;background:transparent;color:var(--purple);text-align:start;min-height:clamp(92px,7.4vw,140px);padding:clamp(12px,1.2vw,22px) clamp(12px,1.3vw,24px);font-family:var(--sans);cursor:pointer;transition:background .25s ease,border-color .25s ease;min-width:0}
+.fm-stab:last-child{border-inline-end:0}
+.fm-stab[aria-pressed="true"]{border-top-color:var(--tone);background:color-mix(in srgb,var(--tone) 30%,#F3F0E8)}
+.fm-stab:hover{background:color-mix(in srgb,var(--tone) 20%,#F3F0E8)}
+.fm-stab-org{font-size:clamp(13px,.95vw,16px);font-weight:700;line-height:1.25}
+.fm-stab-title{font-size:clamp(16px,1.3vw,23px);font-weight:500;line-height:1.3}
+.fm-source{font-size:clamp(13px,.95vw,16px);line-height:1.5}
+.fm-foot{padding:clamp(28px,3.2vw,58px) var(--gutter);background:var(--purple);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.fm-foot b{font-family:var(--serif);font-weight:300;font-size:clamp(23px,2.6vw,48px);letter-spacing:-.02em}
+body.lang-en .fm-foot b{font-family:'Cormorant Garamond',Georgia,serif}
+.fm-foot a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid var(--tone);color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.fm-foot a:hover{gap:22px}
+.fm-foot a svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .fm-foot a svg{transform:scaleX(-1)}
+.fm-change{animation:fmReveal .45s ease-out}
+@keyframes fmReveal{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+.fm-intro{grid-template-columns:1fr;gap:14px}
+.fm-tab{font-size:clamp(13px,3.6vw,19px);padding:12px 8px;gap:4px;min-height:58px}
+.fm-tab svg{width:14px}
+.fm-spread{grid-template-columns:1fr;min-height:0;border-inline-start:1px solid #AAB19A}
+.fm-photo{min-height:250px}
+.fm-stat{gap:14px}
+.fm-num{font-size:clamp(68px,19vw,120px)}
+.fm-stabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fm-stab:nth-child(2){border-inline-end:0}
+.fm-stab:nth-child(n+3){border-top:1px solid #AAB19A}
+.fm-stab:nth-child(n+3)[aria-pressed="true"]{border-top:4px solid var(--tone)}
+}
+@media(prefers-reduced-motion:reduce){#fm *{transition:none!important;animation:none!important}}
+</style>
+"""
+
+FOCUS_MAG_JS = """<script>(function(){
+var D=__DATA__,root=document.getElementById('fm'),ad=0,as=0,q=function(s){return root.querySelector(s)},qa=function(s){return [].slice.call(root.querySelectorAll(s))};
+var dbs=qa('.fm-tab'),sbs=qa('.fm-stab'),imgs=qa('.fm-photo img');
+function L(){return document.body.classList.contains('lang-en')?'en':'he'}
+function anim(el){el.classList.remove('fm-change');void el.offsetWidth;el.classList.add('fm-change')}
+function story(n,a){as=(n+4)%4;var s=D[ad][L()].stories[as];
+q('.fm-org').textContent=s.org;q('.fm-story h2').textContent=s.title;q('.fm-text').textContent=s.text;q('.fm-num').textContent=s.number;
+q('.fm-unit').textContent=s.unit;q('.fm-extra').textContent=s.extra;q('.fm-pos').textContent=(as+1)+' / 4';
+sbs.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===as))});if(a)anim(q('.fm-story'))}
+function domain(n,a){ad=n;var d=D[n],t=d[L()];root.style.setProperty('--tone',d.tone);
+dbs.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===n))});
+imgs.forEach(function(im,i){im.classList.toggle('on',i===n);im.alt=i===n?(L()==='en'?'Photograph from the '+t.name+' focus area':'תצלום מתוך תחום '+t.name):''});
+q('.fm-cover-copy h2').textContent=t.name;q('.fm-cover-copy p').textContent=t.desc;
+sbs.forEach(function(b,i){b.querySelector('.fm-stab-org').textContent=t.stories[i].tab;b.querySelector('.fm-stab-title').textContent=t.stories[i].title});
+q('.fm-prev').setAttribute('aria-label',L()==='en'?'Previous story':'הסיפור הקודם');q('.fm-next').setAttribute('aria-label',L()==='en'?'Next story':'הסיפור הבא');
+story(a?0:as,a);if(a)anim(q('.fm-cover'))}
+dbs.forEach(function(b,i){b.addEventListener('click',function(){domain(i,true);if(history.replaceState)history.replaceState(null,'','#'+D[i].id)})});
+sbs.forEach(function(b,i){b.addEventListener('click',function(){story(i,true)})});
+q('.fm-prev').addEventListener('click',function(){story(as-1,true)});q('.fm-next').addEventListener('click',function(){story(as+1,true)});
+function fromHash(){var h=location.hash.replace('#','');for(var i=0;i<D.length;i++)if(D[i].id===h){domain(i,true);return}}
+window.addEventListener('hashchange',fromHash);
+new MutationObserver(function(){domain(ad,false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+domain(0,false);fromHash();
+})();</script>
+"""
+
+
+def page_focus_mag(name="focus-v3.html"):
+    import json
+    tabs = "".join(
+        '<button class="fm-tab" id="%s" type="button" aria-pressed="%s" aria-controls="fm-content">%s%s</button>'
+        % (d["id"], "true" if i == 0 else "false", T("span", d["he"]["name"], d["en"]["name"]), WAY3_ARROW.replace(' class="w3-arrow"', ""))
+        for i, d in enumerate(FOCUS_MAG))
+    photos = "".join('<img%s src="%s" alt="" style="object-position:%s"%s>' % (
+        ' class="on"' if i == 0 else "", d["photo"], d["pos"], "" if i == 0 else ' loading="lazy"') for i, d in enumerate(FOCUS_MAG))
+    d0 = FOCUS_MAG[0]["he"]; s0 = d0["stories"][0]
+    stabs = "".join(
+        '<button type="button" class="fm-stab" aria-pressed="%s" aria-controls="fm-story"><span class="fm-stab-org">%s</span><span class="fm-stab-title">%s</span></button>'
+        % ("true" if i == 0 else "false", st["tab"], st["title"]) for i, st in enumerate(d0["stories"]))
+    data = json.dumps([{k: d[k] for k in ("id", "tone", "he", "en")} for d in FOCUS_MAG], ensure_ascii=False)
+    return (FOCUS_MAG_CSS + """<div id="fm">
+<section class="fm-mast" id="top">
+  <div class="fm-intro">
+    <div>""" + T("p", "תחומי המיקוד", "Focus areas", "fm-kicker") + """
+      <h1>""" + T("span", "שינוי שמתחיל", "Change that begins") + T("span", "באנשים.", "with people.", "fm-em") + """</h1></div>
+    """ + T("p", "הכירו את העשייה של הארגונים שבהם הקרן תומכת, בתחומי החינוך, ההזדמנות והחוסן.",
+            "Get to know the work of the organizations the foundation supports, in education, opportunity and resilience.") + """
+  </div>
+  <nav class="fm-tabs" aria-label="בחירת תחום מיקוד">""" + tabs + """</nav>
+</section>
+<section class="fm-spread" id="fm-content">
+  <div class="fm-cover"><figure class="fm-photo">""" + photos + """</figure>
+    <div class="fm-cover-copy"><h2>""" + d0["name"] + "</h2><p>" + d0["desc"] + """</p></div></div>
+  <article class="fm-story" id="fm-story" aria-live="polite">
+    <div class="fm-story-top"><span class="fm-org">""" + s0["org"] + """</span><span class="fm-pos">1 / 4</span></div>
+    <h2>""" + s0["title"] + """</h2>
+    <p class="fm-text">""" + s0["text"] + """</p>
+    <div class="fm-stat"><div class="fm-num">""" + s0["number"] + """</div><div class="fm-unit">""" + s0["unit"] + """</div></div>
+    <p class="fm-extra">""" + s0["extra"] + """</p>
+  </article>
+</section>
+<section class="fm-index">
+  <div class="fm-index-top">""" + T("h3", "סיפורי העשייה", "Stories of impact") + """
+    <div class="fm-pages"><button type="button" class="fm-page fm-prev" aria-label="הסיפור הקודם">""" + ARROW + """</button><button type="button" class="fm-page fm-next" aria-label="הסיפור הבא">""" + ARROW + """</button></div></div>
+  <div class="fm-stabs">""" + stabs + """</div>
+  """ + T("p", "הנתונים מבוססים על דיווחי הארגונים לקרן. התצלומים מוצגים לפי תחומי המיקוד, לא בהכרח לפי הפרויקט הנבחר.",
+          "Figures are based on the organizations' reports to the foundation. Photographs are shown by focus area, not necessarily by the selected project.", "fm-source") + """
+</section>
+<section class="fm-foot">""" + T("b", "מצמיחים השפעה לדורות.", "Growing impact for generations.")
+            + '<a href="impact-v3.html">' + T("span", "להשפעה שלנו", "Our impact") + ARROW + """</a></section>
+</div>
+""" + FOCUS_MAG_JS.replace("__DATA__", data),
+            "תחומי המיקוד", "Focus areas", name)
+
+
+# הגרסה החיה עד שלירון מאשרת את המגזין (focus-preview.html)
 def page_focus():
     secs = ""
     for i, a in enumerate(AREAS):
@@ -551,7 +755,8 @@ def page_impact():
             "ההשפעה שלנו", "Our impact", "impact-v3.html")
 
 
-PAGES = {"vision-v3.html": page_vision, "way-v3.html": page_way, "focus-v3.html": page_focus, "impact-v3.html": page_impact}
+PAGES = {"vision-v3.html": page_vision, "way-v3.html": page_way, "focus-v3.html": page_focus, "impact-v3.html": page_impact,
+         "focus-preview.html": lambda: page_focus_mag("focus-preview.html")}
 
 CSS = """
 /* ---- content hierarchy (27.12): home sections and inner pages ---- */

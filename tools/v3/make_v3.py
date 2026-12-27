@@ -470,7 +470,7 @@ def _inner(name, main, title_he, title_en, current_href):
 })();
 </script>
 </body>""" % (title_he, title_en), 1)
-    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_live(_quote(pg)))
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_live(_quote(pg)) if "preview" not in name else _quote(pg).replace("home-v3-video3.html", "home.html"))
     print(name, len(pg))
 
 def _inner_new():
