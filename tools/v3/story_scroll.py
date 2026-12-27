@@ -79,7 +79,7 @@ def _stage():
 
 
 def main_html():
-    mem = "".join('<div class="sc-mem m%d">%s%s</div>' % (i, K("h3", "memory%dTitle" % i, t), K("p", "memory%dText" % i, p))
+    mem = "".join('<div class="sc-mem m%d"><span class="sc-mem-n" aria-hidden="true">0%d</span>%s%s</div>' % (i, i, K("h3", "memory%dTitle" % i, t), K("p", "memory%dText" % i, p))
                   for i, t, p in [(1, "רוח של פתרון", "L.I.T.B.: תשאירו את זה לברי, בגישה אנושית ומעשית."),
                                   (2, "נתינה פעילה", "מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל."),
                                   (3, "חוסן אישי", "סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.")])
@@ -146,11 +146,25 @@ body.lang-en .sc-open,body.lang-en .sc-story{direction:ltr}
 body.lang-en .sc-title{font-size:clamp(36px,3.5vw,70px)}
 .sc-figure{margin:clamp(-50px,-2.5vw,-16px) 0;justify-self:end;width:min(46vw,80vh,840px);max-width:none}
 .sc-figure img{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%)}
-.sc-mems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin-top:clamp(44px,5.5vw,96px)}
-.sc-mem{padding-top:20px;border-top:3px solid #B79B67}
-.sc-mem.m2{border-top-color:#C68E74}.sc-mem.m3{border-top-color:#AAB19A}
-.sc-mem h3{font-size:clamp(24px,2.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;color:var(--purple)}
-.sc-mem p{font-family:var(--sans);font-size:clamp(16.5px,1.2vw,20px);line-height:1.5;margin:0;color:var(--purple)}
+.sc-mems{display:flex;gap:0;margin-top:clamp(44px,5.5vw,96px)}
+.sc-mem{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#B79B67;color:var(--purple);padding:clamp(26px,2.8vw,52px) clamp(22px,2.6vw,48px) clamp(30px,3vw,56px);min-height:clamp(230px,19vw,340px);display:flex;flex-direction:column;justify-content:flex-end;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sc-mem.m2{background:#C68E74}.sc-mem.m3{background:#AAB19A}
+.sc-mem-n{position:absolute;top:clamp(6px,1vw,18px);inset-inline-end:clamp(14px,1.8vw,32px);font-family:'Heebo',sans-serif;font-weight:200;font-size:clamp(84px,9.5vw,190px);line-height:.9;letter-spacing:-.05em;color:rgba(53,45,74,.2);direction:ltr;transition:color .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.sc-mem h3{position:relative;font-size:clamp(26px,2.5vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;color:var(--purple)}
+.sc-mem h3::after{content:"";display:block;width:44px;height:3px;background:var(--purple);margin-top:14px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.sc-mem p{position:relative;font-family:var(--sans);font-size:clamp(16.5px,1.25vw,21px);line-height:1.5;margin:0;color:var(--purple);max-width:26em}
+/* כניסה מדורגת */
+.sc-mems.fu{opacity:1;transform:none}
+.sc-mems.fu .sc-mem{opacity:0;transform:translateY(46px)}
+.sc-mems.fu.in .sc-mem{opacity:1;transform:none}
+.sc-mems.fu.in .sc-mem.m2{transition-delay:.14s}.sc-mems.fu.in .sc-mem.m3{transition-delay:.28s}
+@media(hover:hover){
+.sc-mems:hover .sc-mem{transition-delay:0s}
+.sc-mem:hover{flex-grow:1.35}
+.sc-mem:hover .sc-mem-n{color:rgba(53,45,74,.42);transform:translateY(6px)}
+.sc-mem:hover h3::after{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sc-mems.fu .sc-mem{opacity:1;transform:none;transition:none}}
 
 .sc-story{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--ivory);color:var(--purple);--acc:#AAB19A;--ink:#352D4A;--bg:#AAB19A}
 .sc-story[data-scene="1"]{--acc:#C68E74;--ink:#F3F0E8;--bg:#352D4A}
@@ -227,7 +241,9 @@ body.lang-en .sc-line{transform:scaleX(-1)}
 .sc-figure{order:-1;width:100%;max-width:320px;justify-self:start;margin:0}
 .sc-title{font-size:clamp(28px,8.6vw,52px)}
 body.lang-en .sc-title{font-size:clamp(30px,9vw,50px);white-space:normal}
-.sc-mems{grid-template-columns:1fr;gap:26px}
+.sc-mems{flex-direction:column}
+.sc-mem{min-height:0;padding-top:64px}
+.sc-mem-n{font-size:74px;top:8px}
 .sc-story{display:block}
 .sc-stage,.sc-prog{display:none}
 .sc-col{padding-inline:var(--gutter)}
@@ -247,6 +263,56 @@ body.lang-en .sc-title{font-size:clamp(30px,9vw,50px);white-space:normal}
 """
 
 
+# ── סיום עמוד הסיפור: הציטוט כפתק שקט שנכתב אות אחרי אות (27.12, לירון: "כמו משהו שנראה מוקלד ולא כזה גדול") ──
+QUOTE_CSS = """
+body.page-story .quote{background:var(--ivory);border:0;border-top:1px solid rgba(53,45,74,.18);padding:clamp(56px,6vw,110px) 0 clamp(64px,7vw,120px);text-align:start}
+body.page-story .quote .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(18px,2.4vw,44px);align-items:start;max-width:1100px}
+body.page-story .quote-mark{grid-row:1 / span 2;color:#C68E74;font-size:clamp(64px,6vw,104px);line-height:.72;height:auto;padding-top:.08em}
+body.page-story .quote blockquote{grid-column:2;margin:0;max-width:none;color:var(--purple);font-family:var(--serif);font-weight:300;font-size:clamp(21px,1.9vw,31px);line-height:1.65;letter-spacing:0;white-space:pre-line;text-align:start}
+body.lang-en.page-story .quote blockquote{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(23px,2.1vw,35px);line-height:1.5}
+body.page-story .quote cite{grid-column:2;margin-top:clamp(18px,1.8vw,28px);color:rgba(53,45,74,.66);font-size:15px;letter-spacing:.04em;text-align:start;opacity:0;transition:opacity .8s ease}
+body.page-story .quote.typed cite{opacity:1}
+body.page-story .quote .q-caret{display:inline-block;width:2px;height:1.05em;margin-inline-start:3px;background:#C68E74;vertical-align:-.16em;animation:qblink 1s steps(1) infinite}
+body.page-story .quote.typed .q-caret{animation-iteration-count:4;animation-fill-mode:forwards;opacity:0}
+@keyframes qblink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@media(max-width:700px){
+body.page-story .quote .wrap{grid-template-columns:1fr}
+body.page-story .quote-mark{grid-row:auto;font-size:60px;line-height:.6;height:30px}
+body.page-story .quote blockquote,body.page-story .quote cite{grid-column:1}
+body.page-story .quote blockquote{font-size:19.5px;line-height:1.6;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){body.page-story .quote cite{opacity:1}}
+"""
+QUOTE_JS = """<script>
+(function(){
+  var sec=document.querySelector('body.page-story .quote');if(!sec)return;
+  var bq=sec.querySelector('blockquote');if(!bq)return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(still||!('IntersectionObserver' in window)){sec.classList.add('typed');return;}
+  var started=false;
+  function type(){
+    if(started)return;started=true;
+    var full=bq.textContent,i=0,shown='';
+    bq.style.minHeight=bq.offsetHeight+'px';
+    var caret=document.createElement('span');caret.className='q-caret';
+    bq.textContent='';bq.appendChild(caret);
+    function done(){sec.classList.add('typed');bq.style.minHeight='';}
+    function step(){
+      if(bq.firstChild!==caret&&bq.textContent!==shown){done();return;}   /* the text was replaced (language switch): leave it as it is */
+      if(i>=full.length){done();return;}
+      var ch=full.charAt(i++);shown+=ch;
+      bq.textContent=shown;bq.appendChild(caret);
+      setTimeout(step,ch==='\\n'?420:(ch==='.'||ch===',')?170:34);
+    }
+    setTimeout(step,350);
+  }
+  var io=new IntersectionObserver(function(en){for(var k=0;k<en.length;k++)if(en[k].isIntersecting){type();io.disconnect();}},{threshold:.5});
+  io.observe(bq);
+})();
+</script>
+"""
+
+
 def apply(doc):
     """Replace the old story section with the scroll-driven one."""
     a = doc.index('<section class="story" id="top">')
@@ -255,4 +321,6 @@ def apply(doc):
     old = '[".story-row:nth-child(5) p","row5Text","html"]'
     assert old in doc
     doc = doc.replace(old, old + ',[".sc-p5","row5Text","html"],[".sc-quote-a","storyQuote","html"],[".sc-quote-b","storyQuote","html"],[".sc-portrait","storyAlt","alt"]', 1)
-    return doc.replace("</style>", SC.CSS + CSS + "</style>", 1)
+    k = doc.rindex("</body>")
+    doc = doc[:k] + QUOTE_JS + doc[k:]
+    return doc.replace("</style>", SC.CSS + CSS + QUOTE_CSS + "</style>", 1)
