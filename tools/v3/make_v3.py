@@ -17,6 +17,11 @@ def _quote(doc):
     for a, b in _QUOTE_TEXT.items():
         doc = doc.replace(a, b)
     doc = doc.replace(_QUOTE_HE_OLD, _QUOTE_HE_NEW)
+    # 27.12: לירון: הכותרת מעל הלוגואים = "חלק מהארגונים שבהם תומכת הקרן"
+    doc = doc.replace("הארגונים שאיתם אנו פועלים", "חלק מהארגונים שבהם תומכת הקרן").replace('partnersTitle:"Organizations we work with"', 'partnersTitle:"Some of the organizations the foundation supports"')
+    # 27.12: לירון: "שהמלל בסרטון יופיע מהר יותר שנכנסים לאתר". בלי המתנה של 4.2 שניות ובלי לחכות לטעינת כל התמונות.
+    doc = doc.replace(',(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);\n});', ',0);\n})();')
+    doc = doc.replace('window.addEventListener("load",function(){\n  window.setTimeout(function(){\n    document.body.classList.remove("loading");', '(function(){\n  window.setTimeout(function(){\n    document.body.classList.remove("loading");')
     # 27.12: לירון: "התחלה שלא ויתרה" משפט מוזר, הנוסח שלה: "בסיס של אחריות והתמדה"
     doc = doc.replace("התחלה שלא ויתרה", "בסיס של אחריות והתמדה").replace("A beginning that did not give up", "A foundation of responsibility and perseverance")
     doc = doc.replace("2-3 פרויקטים אסטרטגיים שמובילים", "פרויקטים אסטרטגיים שמובילים")

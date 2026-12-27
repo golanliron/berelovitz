@@ -1707,7 +1707,7 @@ var TEXT = {
     finalTitle:"זיכרון חי",
     finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
     partnersEyebrow:"שותפויות",
-    partnersTitle:"הארגונים שאיתם אנו פועלים",
+    partnersTitle:"חלק מהארגונים שבהם תומכת הקרן",
     partnersLead:"אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
     quote:"מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.",
     quoteCite:"מתוך רוח הקרן",
@@ -1809,7 +1809,7 @@ var TEXT = {
     finalTitle:"A living memory",
     finalText:"Barry was a loving father, a generous mentor, and a person of wide horizons. The foundation carries that spirit forward: giving people an opportunity, and growing from it change that lasts.",
     partnersEyebrow:"Partnerships",
-    partnersTitle:"Organizations we work with",
+    partnersTitle:"Some of the organizations the foundation supports",
     partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
     quote:"A single gesture can change the course of an entire life.\nBarry Berelowitz knew this from his own life experience.\nThat belief guides our way to this day.",
     quoteCite:"From the spirit of the foundation",
@@ -1888,7 +1888,7 @@ function hash(s){var x=0;for(var i=0;i<s.length;i++){x=((x<<5)-x+s.charCodeAt(i)
 applyLang(currentLang);
 
 /* ---- intro loader ---- */
-window.addEventListener("load",function(){
+(function(){
   window.setTimeout(function(){
     document.body.classList.remove("loading");
     var intro=document.getElementById("introLoader");
@@ -1896,8 +1896,8 @@ window.addEventListener("load",function(){
     var _tg=null; try{ _tg=location.hash.length>1?document.querySelector(location.hash):null; }catch(e){}
     if(_tg) _tg.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:"auto"});
     onScroll();
-  },(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);
-});
+  },0);
+})();
 
 /* ---- nav ---- */
 function toggleNav(btn){
