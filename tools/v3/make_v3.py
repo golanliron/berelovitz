@@ -521,6 +521,54 @@ body.lang-en .hero-film .hero-video,body.lang-en .hero-film .hero-veil{left:auto
 """,
 }
 
+# ---- what comes right after the film: one big sentence, the numbers, then a quiet numbered list ----
+_AFTER_CSS = """
+/* ---- after the film (editorial) ---- */
+.focus-ed{padding:clamp(70px,9vw,170px) 0 clamp(80px,9vw,150px)}
+.focus-ed .focus-head{margin:0 0 clamp(56px,7vw,120px)}
+.focus-ed .focus-head .eyebrow{font-size:15px;letter-spacing:.04em;margin-bottom:26px}
+.focus-ed .focus-head h2{font-size:clamp(46px,8vw,160px);line-height:.98;letter-spacing:-.035em;font-weight:500;max-width:none;margin:0}
+body.lang-en .focus-ed .focus-head h2{font-size:clamp(44px,7.2vw,146px);font-weight:400;letter-spacing:-.03em}
+.focus-ed .work-metrics{margin:0 0 clamp(56px,7vw,120px)}
+.focus-ed .focus-grid{display:block;margin:0 calc(-1*clamp(16px,2vw,36px));counter-reset:fe;border-bottom:1px solid rgba(53,45,74,.22)}
+.focus-ed .focus-grid::before{display:none}
+.focus-ed .focus-grid .focus-item{counter-increment:fe;position:relative;display:grid;grid-template-columns:clamp(60px,7vw,130px) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:0 clamp(20px,3vw,56px);text-align:start;min-height:0;margin:0;padding:clamp(28px,3.2vw,54px) clamp(16px,2vw,36px);border-top:1px solid rgba(53,45,74,.22);background:none;transition:background .35s ease,color .35s ease}
+.focus-ed .focus-grid .focus-item::before{content:"0" counter(fe);font-family:var(--serif);font-size:clamp(20px,1.7vw,30px);color:var(--terracotta);direction:ltr;text-align:start;transition:color .35s ease}
+.focus-ed .focus-item .focus-ic{display:none}
+.focus-ed .focus-grid .focus-copy{display:contents}
+.focus-ed .focus-grid .focus-item h3{font-size:clamp(34px,4.4vw,84px);line-height:1.02;letter-spacing:-.025em;font-weight:500;margin:0;white-space:nowrap;transition:color .35s ease}
+body.lang-en .focus-ed .focus-grid .focus-item h3{font-weight:400}
+.focus-ed .focus-grid .focus-item p{font-size:clamp(17px,1.35vw,23px);line-height:1.5;max-width:30ch;margin:0;opacity:1;color:var(--purple-75);transition:color .35s ease}
+.focus-ed .focus-grid .focus-item .tlink{position:static;margin:0;width:clamp(48px,4.2vw,72px);height:clamp(48px,4.2vw,72px);border:1px solid var(--purple-35);border-radius:50%;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease}
+.focus-ed .focus-grid .focus-item .tlink::before{content:"";position:absolute;inset:0}
+.focus-ed .focus-grid .focus-item .tlink svg{width:24px;height:24px}
+@media(hover:hover){
+.focus-ed .focus-grid .focus-item:hover{background:var(--purple)}
+.focus-ed .focus-grid .focus-item:hover h3,.focus-ed .focus-grid .focus-item:hover p{color:var(--ivory)}
+.focus-ed .focus-grid .focus-item:hover::before{color:var(--mustard)}
+.focus-ed .focus-grid .focus-item:hover .tlink{background:var(--ivory);color:var(--purple);border-color:var(--ivory);transform:translateX(-8px)}
+body.lang-en .focus-ed .focus-grid .focus-item:hover .tlink{transform:translateX(8px)}
+}
+@media(max-width:900px){
+.focus-ed .focus-grid .focus-item{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.focus-ed .focus-grid .focus-item::before{padding-top:.5em}
+.focus-ed .focus-grid .focus-item h3{white-space:normal;font-size:clamp(30px,8.4vw,46px)}
+.focus-ed .focus-grid .focus-item p{grid-column:2;grid-row:2;font-size:16.5px;max-width:none}
+.focus-ed .focus-grid .focus-item .tlink{grid-column:3;grid-row:1;width:42px;height:42px}
+}
+"""
+
+def _after_film(doc):
+    a = doc.index('<div class="work-metrics fu">')
+    b = doc.index('<div class="success-flow', a)
+    metrics = doc[a:b].rstrip()
+    doc = doc[:a] + doc[b:]
+    doc = doc.replace('<section class="focus" id="work">', '<section class="focus focus-ed" id="work">', 1)
+    f = doc.index('<section class="focus focus-ed"')
+    g = doc.index('<div class="focus-grid">', f)
+    doc = doc[:g] + metrics + "\n    " + doc[g:]
+    return doc.replace("</style>", _AFTER_CSS + "</style>", 1)
+
 def _film(name, clip, style):
     vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
@@ -552,6 +600,8 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
 """.replace("CLIP", clip) + _FILM_CSS[style] + "</style>", 1)
+    if style == "cinema":
+        vid = _after_film(vid)
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(vid)
     print(name, len(vid))
 

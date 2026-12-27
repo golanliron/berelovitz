@@ -1191,6 +1191,40 @@ body .hero-film .lead{margin-top:22px;max-width:30ch;font-size:17px}
 body .hero-film .hero-cta .btn{font-size:16px;padding:16px 26px}
 .hero-film .hero-cta{border-top:0;padding-top:22px}body .hero-film .lead{padding-inline-end:0}}
 @media(prefers-reduced-motion:reduce){.hero-film .hero-video{animation:none}}
+
+/* ---- after the film (editorial) ---- */
+.focus-ed{padding:clamp(70px,9vw,170px) 0 clamp(80px,9vw,150px)}
+.focus-ed .focus-head{margin:0 0 clamp(56px,7vw,120px)}
+.focus-ed .focus-head .eyebrow{font-size:15px;letter-spacing:.04em;margin-bottom:26px}
+.focus-ed .focus-head h2{font-size:clamp(46px,8vw,160px);line-height:.98;letter-spacing:-.035em;font-weight:500;max-width:none;margin:0}
+body.lang-en .focus-ed .focus-head h2{font-size:clamp(44px,7.2vw,146px);font-weight:400;letter-spacing:-.03em}
+.focus-ed .work-metrics{margin:0 0 clamp(56px,7vw,120px)}
+.focus-ed .focus-grid{display:block;margin:0 calc(-1*clamp(16px,2vw,36px));counter-reset:fe;border-bottom:1px solid rgba(53,45,74,.22)}
+.focus-ed .focus-grid::before{display:none}
+.focus-ed .focus-grid .focus-item{counter-increment:fe;position:relative;display:grid;grid-template-columns:clamp(60px,7vw,130px) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:0 clamp(20px,3vw,56px);text-align:start;min-height:0;margin:0;padding:clamp(28px,3.2vw,54px) clamp(16px,2vw,36px);border-top:1px solid rgba(53,45,74,.22);background:none;transition:background .35s ease,color .35s ease}
+.focus-ed .focus-grid .focus-item::before{content:"0" counter(fe);font-family:var(--serif);font-size:clamp(20px,1.7vw,30px);color:var(--terracotta);direction:ltr;text-align:start;transition:color .35s ease}
+.focus-ed .focus-item .focus-ic{display:none}
+.focus-ed .focus-grid .focus-copy{display:contents}
+.focus-ed .focus-grid .focus-item h3{font-size:clamp(34px,4.4vw,84px);line-height:1.02;letter-spacing:-.025em;font-weight:500;margin:0;white-space:nowrap;transition:color .35s ease}
+body.lang-en .focus-ed .focus-grid .focus-item h3{font-weight:400}
+.focus-ed .focus-grid .focus-item p{font-size:clamp(17px,1.35vw,23px);line-height:1.5;max-width:30ch;margin:0;opacity:1;color:var(--purple-75);transition:color .35s ease}
+.focus-ed .focus-grid .focus-item .tlink{position:static;margin:0;width:clamp(48px,4.2vw,72px);height:clamp(48px,4.2vw,72px);border:1px solid var(--purple-35);border-radius:50%;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease}
+.focus-ed .focus-grid .focus-item .tlink::before{content:"";position:absolute;inset:0}
+.focus-ed .focus-grid .focus-item .tlink svg{width:24px;height:24px}
+@media(hover:hover){
+.focus-ed .focus-grid .focus-item:hover{background:var(--purple)}
+.focus-ed .focus-grid .focus-item:hover h3,.focus-ed .focus-grid .focus-item:hover p{color:var(--ivory)}
+.focus-ed .focus-grid .focus-item:hover::before{color:var(--mustard)}
+.focus-ed .focus-grid .focus-item:hover .tlink{background:var(--ivory);color:var(--purple);border-color:var(--ivory);transform:translateX(-8px)}
+body.lang-en .focus-ed .focus-grid .focus-item:hover .tlink{transform:translateX(8px)}
+}
+@media(max-width:900px){
+.focus-ed .focus-grid .focus-item{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.focus-ed .focus-grid .focus-item::before{padding-top:.5em}
+.focus-ed .focus-grid .focus-item h3{white-space:normal;font-size:clamp(30px,8.4vw,46px)}
+.focus-ed .focus-grid .focus-item p{grid-column:2;grid-row:2;font-size:16.5px;max-width:none}
+.focus-ed .focus-grid .focus-item .tlink{grid-column:3;grid-row:1;width:42px;height:42px}
+}
 </style>
 </head>
 <body class="loading page-home">
@@ -1270,11 +1304,25 @@ body .hero-film .hero-cta .btn{font-size:16px;padding:16px 26px}
     </header>
 
 <!-- ===================== FOCUS AREAS ===================== -->
-<section class="focus" id="work">
+<section class="focus focus-ed" id="work">
   <div class="wrap">
     <div class="focus-head fu">
       <span class="eyebrow">הפעילות שלנו</span>
       <h2>שותפות לטווח ארוך.<br>שינוי משמעותי.</h2>
+    </div>
+    <div class="work-metrics fu">
+      <div class="work-metric terracotta">
+        <strong>100+</strong>
+        <span>ארגונים חזקים ומקצועיים</span>
+      </div>
+      <div class="work-metric">
+        <strong>100K+</strong>
+        <span>בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן</span>
+      </div>
+      <div class="work-metric mustard">
+        <strong>2036</strong>
+        <span>חזון עשר שנים קדימה</span>
+      </div>
     </div>
     <div class="focus-grid">
       <div class="focus-item fu">
@@ -1329,21 +1377,6 @@ body .hero-film .hero-cta .btn{font-size:16px;padding:16px 26px}
     <svg class="work-swoosh" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,58 C220,34 360,70 560,48 C670,36 710,16 728,44 C750,80 680,82 684,48 C690,16 760,42 920,46 C1110,52 1260,48 1440,40"/>
     </svg>
-
-    <div class="work-metrics fu">
-      <div class="work-metric terracotta">
-        <strong>100+</strong>
-        <span>ארגונים חזקים ומקצועיים</span>
-      </div>
-      <div class="work-metric">
-        <strong>100K+</strong>
-        <span>בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן</span>
-      </div>
-      <div class="work-metric mustard">
-        <strong>2036</strong>
-        <span>חזון עשר שנים קדימה</span>
-      </div>
-    </div>
 
     <div class="success-flow fu">
       <h3 id="success">כך אנחנו מודדים הצלחה</h3>
