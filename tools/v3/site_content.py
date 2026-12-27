@@ -378,20 +378,140 @@ def page_vision():
             "החזון והערכים", "Vision and values", "story-v3.html")
 
 
+WAY3_ARROW = '<svg class="w3-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>'
+
+WAY3_PATHS = [
+    ("טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם.",
+     "Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth.",
+     "פרס ברלוביץ׳, מענקים ומענקי ליווי.", "The Berelowitz Prize, grants and mentoring grants."),
+    ("תמיכה בעמותות בעלות פוטנציאל לצמיחה. במסגרת הגישה, הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.",
+     "Support for nonprofits with potential for growth. As part of this approach, the foundation plans to review the success of its moves one year and three years after the grant ends.",
+     "מענקי צמיחה, ליווי ומדידה לאורך זמן.", "Growth grants, mentoring and measurement over time."),
+    ("חתירה לקידום מהלכים אסטרטגיים לשינוי מערכתי, למשל באמצעות חקיקה או אימוץ תוכניות.",
+     "Working to advance strategic initiatives for systemic change, for example through legislation or the adoption of programs.",
+     "מענקים מתמשכים, תוכנית עבודה, מחקר, מידע, כנסים ותקשורת.", "Sustained grants, a work plan, research, information, conferences and media."),
+]
+
+WAY3_CSS = """<style>
+.w3-open,.w3-deep,.w3-methods,.w3-cta{direction:rtl;color:var(--purple)}
+body.lang-en .w3-open,body.lang-en .w3-deep,body.lang-en .w3-methods,body.lang-en .w3-cta{direction:ltr}
+.w3-open{padding:0!important;margin:0;display:grid;grid-template-columns:1.06fr .94fr;align-items:stretch;min-height:min(78vh,820px);background:var(--ivory)}
+.w3-intro{padding:clamp(48px,6vw,110px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,1.8vw,30px)}
+.w3-crumb{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin:0}
+.w3-intro h1{font-family:var(--serif);font-size:clamp(46px,6.3vw,124px);font-weight:300;line-height:1.1;letter-spacing:-.035em;margin:0}
+.w3-intro h1 span{display:block}
+.w3-intro h1 .w3-strong{font-weight:500}
+.w3-intro .w3-lead{font-size:clamp(17px,1.5vw,25px);line-height:1.7;max-width:30em;margin:0}
+.w3-model{background:var(--purple);color:var(--ivory);padding:clamp(40px,5vw,90px) var(--gutter);display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative;overflow:hidden}
+.w3-model::before{content:"";position:absolute;top:50%;inset-inline-start:-90px;height:min(70%,460px);width:280px;transform:translateY(-50%) rotate(-16deg);border:1px solid #B79B67;border-radius:50%;pointer-events:none}
+body.lang-en .w3-model::before{transform:translateY(-50%) rotate(16deg)}
+.w3-model-title{font-family:var(--sans);font-size:clamp(15px,1.1vw,19px);font-weight:400;margin:0 0 clamp(10px,1vw,18px);position:relative}
+.w3-routes{display:flex;flex-direction:column;position:relative}
+.w3-route{--route:#C68E74;appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;text-align:start;width:100%;padding:clamp(18px,2vw,34px) 0 clamp(16px,1.8vw,30px);background:none;border:0;border-bottom:1px solid #F3F0E8;font-family:inherit;color:var(--ivory);cursor:pointer;transition:transform .35s ease}
+.w3-route:nth-child(2){--route:#AAB19A}
+.w3-route:nth-child(3){--route:#B79B67;border-bottom:0}
+.w3-route:focus-visible{outline:2px solid var(--route);outline-offset:6px}
+.w3-route:hover{transform:translateX(-6px)}
+body.lang-en .w3-route:hover{transform:translateX(6px)}
+.w3-route-label{font-family:var(--serif);font-size:clamp(23px,2.7vw,52px);font-weight:300;line-height:1.25;letter-spacing:-.02em;display:block}
+.w3-track{display:block;height:3px;background:var(--route);width:24%;margin-top:clamp(10px,1vw,16px);transition:width .5s ease}
+.w3-route:hover .w3-track,.w3-route:focus-visible .w3-track,.w3-route[aria-pressed="true"] .w3-track{width:100%}
+.w3-arrow{width:clamp(24px,2.2vw,38px);height:auto;color:var(--route)}
+body.lang-en .w3-arrow{transform:scaleX(-1)}
+.w3-deep{background:var(--ivory);padding:clamp(60px,7vw,130px) var(--gutter) clamp(64px,7.5vw,140px);scroll-margin-top:62px}
+.w3-deep-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end;margin-bottom:clamp(30px,3.6vw,64px)}
+.w3-deep h2,.w3-methods h2{font-family:var(--serif);font-size:clamp(32px,4vw,76px);font-weight:300;line-height:1.15;letter-spacing:-.03em;margin:0}
+.w3-deep-head p{font-size:clamp(17px,1.35vw,23px);line-height:1.6;max-width:26em;margin:0}
+.w3-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #352D4A}
+.w3-path{--route:#C68E74;display:flex;flex-direction:column;gap:clamp(16px,1.6vw,28px);border-top:5px solid var(--route);padding:clamp(24px,2.4vw,44px) clamp(18px,2vw,40px) clamp(26px,2.6vw,46px);min-width:0;transition:background .5s ease;scroll-margin-top:110px;outline:1px solid transparent;outline-offset:-1px}
+.w3-path:nth-child(2){--route:#AAB19A}
+.w3-path:nth-child(3){--route:#B79B67}
+.w3-path+.w3-path{border-inline-start:1px solid #AAB19A}
+.w3-path.w3-selected{background:color-mix(in srgb,var(--route) 16%,#F3F0E8);outline-color:var(--route)}
+.w3-path h3{font-family:var(--serif);font-size:clamp(25px,2.7vw,50px);font-weight:400;line-height:1.18;letter-spacing:-.025em;min-height:2.4em;max-width:7.2em;margin:0}
+.w3-path>p{font-size:clamp(16px,1.25vw,21px);line-height:1.68;flex:1;margin:0}
+.w3-tools{border-top:1px solid var(--route);padding-top:clamp(13px,1.2vw,20px);min-height:5.6em;font-size:clamp(15px,1.15vw,19px);line-height:1.55}
+.w3-tools strong{display:block;font-weight:700;font-size:clamp(13px,.95vw,16px);letter-spacing:.04em;margin-bottom:5px}
+.w3-methods{background:#AAB19A;padding:clamp(54px,6vw,112px) var(--gutter);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,7vw,140px);align-items:center}
+.w3-method-intro{display:flex;flex-direction:column;gap:clamp(12px,1.2vw,20px)}
+.w3-method-intro p{font-size:clamp(17px,1.35vw,23px);line-height:1.6;max-width:20em;margin:0}
+.w3-method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,54px);list-style:none;padding:0;margin:0}
+.w3-method-list li{padding:clamp(14px,1.5vw,24px) 0;border-bottom:1px solid #352D4A;display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.3vw,22px);font-weight:500;line-height:1.4}
+.w3-method-list li::before{content:"";width:18px;height:2px;background:#352D4A;flex-shrink:0}
+.w3-cta{background:var(--purple);color:var(--ivory);padding:clamp(30px,3.4vw,60px) var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.w3-cta b{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.8vw,50px);letter-spacing:-.02em}
+.w3-cta a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #B79B67;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.w3-cta a:hover{gap:22px}
+.w3-cta a svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .w3-cta a svg{transform:scaleX(-1)}
+body.lang-en .w3-intro h1,body.lang-en .w3-route-label,body.lang-en .w3-deep h2,body.lang-en .w3-methods h2,body.lang-en .w3-path h3,body.lang-en .w3-cta b{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+body.lang-en .w3-intro h1{font-weight:400}
+body.lang-en .w3-intro h1 .w3-strong{font-weight:600}
+body.lang-en .w3-path h3{max-width:9em;font-weight:500}
+@media(max-width:900px){
+.w3-open,.w3-deep-head,.w3-methods{grid-template-columns:1fr}
+.w3-open{min-height:0}
+.w3-intro{padding-block:44px 48px}
+.w3-model{padding-block:36px 40px}
+.w3-deep-head{gap:12px;align-items:start}
+.w3-paths{grid-template-columns:1fr;border-bottom:0}
+.w3-path{padding:22px 0 30px;gap:12px}
+.w3-path.w3-selected{padding-inline:16px}
+.w3-path+.w3-path{border-inline-start:0}
+.w3-path h3{min-height:0;max-width:none}
+.w3-tools{min-height:0}
+.w3-methods{gap:22px}
+}
+@media(max-width:520px){.w3-method-list{gap:0 16px}.w3-method-list li{font-size:15px;gap:8px}.w3-method-list li::before{width:12px}}
+@media(prefers-reduced-motion:reduce){.w3-route,.w3-track,.w3-path,.w3-cta a{transition:none!important}.w3-route:hover{transform:none!important}}
+</style>
+"""
+
+WAY3_JS = """<script>(function(){var r=[].slice.call(document.querySelectorAll('.w3-route')),p=[].slice.call(document.querySelectorAll('.w3-path'));
+r.forEach(function(b,i){b.addEventListener('click',function(){p.forEach(function(x,j){x.classList.toggle('w3-selected',i===j)});
+r.forEach(function(x,j){x.setAttribute('aria-pressed',String(i===j))});
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,tall=p[i].offsetHeight>innerHeight-180;
+p[i].scrollIntoView({behavior:calm?'auto':'smooth',block:tall?'start':'center'});});});})();</script>
+"""
+
+
 def page_way():
-    do = [("מעניקים מענקים אסטרטגיים", "Award strategic grants"), ("מייצרים ידע וכלים לצמיחה", "Create knowledge and tools for growth"),
-          ("בונים תשתיות ארוכות טווח", "Build long-term infrastructure"), ("מאפשרים חדשנות וניסיונות", "Enable innovation and experimentation"),
-          ("מקדמים מדידה ולמידה", "Advance measurement and learning"), ("מחברים בין אנשים", "Connect people")]
-    do_html = '<ul class="x-list fu">' + "".join(T("li", he, en) for he, en in do) + "</ul>"
-    ch = [(T("h3", c[0], c[1]), T("p", f[0], f[1])) for c, f in zip(CHANNELS, CHANNELS_FULL)]
-    return (_top("דרך הפעולה", "How we work", "דרך הפעולה", "How we work",
-                 K("p", "impactLead", "אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.", "x-lead x-lead-top"))
-            + _sec("approach", K("p", "approachTitle", "הגישה שלנו", "x-eyebrow"),
-                   K("h2", "approachText", "רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.", "x-h2"), do_html, "x-tint")
-            + _sec("channels", T("p", "אפיקי התמיכה", "Avenues of support", "x-eyebrow"),
-                   T("h2", "שלושה אפיקי פעולה", "Three avenues of action", "x-h2"), rows(ch))
-            + """<section class="x-sec x-in x-cta"><div class="wrap"><div class="x-end fu">""" + link("home-v3-video3.html#partners", "השותפים שלנו", "Our partners", "x-link x-fill") + """</div></div></section>
-""",
+    do = [("מענקים אסטרטגיים", "Strategic grants"), ("ידע וכלים לצמיחה", "Knowledge and tools for growth"),
+          ("תשתיות ארוכות טווח", "Long-term infrastructure"), ("מרחב לחדשנות ולניסוי", "Room for innovation and experimentation"),
+          ("מדידה ולמידה", "Measurement and learning"), ("חיבורים בין אנשים", "Connections between people")]
+    routes = "".join(
+        '<button class="w3-route" type="button" aria-controls="w3-path-%d" aria-pressed="false"><span>%s<span class="w3-track"></span></span>%s</button>'
+        % (i + 1, T("span", c[0], c[1], "w3-route-label"), WAY3_ARROW) for i, c in enumerate(CHANNELS))
+    paths = "".join(
+        '<article class="w3-path fu" id="w3-path-%d">%s%s<div class="w3-tools">%s%s</div></article>'
+        % (i + 1, T("h3", c[0], c[1]), T("p", f[0], f[1]), T("strong", "כלי התמיכה", "Support tools"), T("span", f[2], f[3]))
+        for i, (c, f) in enumerate(zip(CHANNELS, WAY3_PATHS)))
+    return (WAY3_CSS + """<section class="w3-open" id="top">
+  <div class="w3-intro">
+    """ + T("p", "דרך הפעולה", "How we work", "w3-crumb") + """
+    <h1>""" + T("span", "מענקים הם רק", "Grants are only") + T("span", "ההתחלה.", "the beginning.", "w3-strong") + """</h1>
+    """ + T("p", "אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, באמצעות מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
+            "We strengthen people and organizations to create social change that lasts, through strategic grants, partnerships, learning and measurement.", "w3-lead") + """
+  </div>
+  <div class="w3-model">
+    """ + T("p", "שלושה אפיקי פעולה", "Three avenues of action", "w3-model-title") + """
+    <div class="w3-routes">""" + routes + """</div>
+  </div>
+</section>
+<section class="w3-deep" id="channels">
+  <div class="w3-deep-head fu">""" + T("h2", "כך אנחנו פועלים", "This is how we work")
+            + T("p", "מתאימים את אופי התמיכה לצרכים של יוזמות, ארגונים ומהלכים מערכתיים.",
+                "We match the kind of support to the needs of initiatives, organizations and systemic efforts.") + """</div>
+  <div class="w3-paths">""" + paths + """</div>
+</section>
+<section class="w3-methods" id="approach">
+  <div class="w3-method-intro fu">""" + T("h2", "שותפות לטווח ארוך.", "Long-term partnership.")
+            + T("p", "הכלים שמלווים את שלושת אפיקי הפעולה.", "The tools that accompany the three avenues of action.") + """</div>
+  <ul class="w3-method-list fu">""" + "".join(T("li", he, en) for he, en in do) + """</ul>
+</section>
+<section class="w3-cta">""" + T("b", "מהדרך אל העשייה.", "From the way to the work.")
+            + '<a href="impact-v3.html">' + T("span", "ההשפעה שלנו", "Our impact") + ARROW + """</a></section>
+""" + WAY3_JS,
             "דרך הפעולה", "How we work", "way-v3.html")
 
 

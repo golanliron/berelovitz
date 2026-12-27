@@ -1414,29 +1414,104 @@ blockquote{white-space:pre-line}</style>
 </header>
 
 <!-- ===================== HERO ===================== -->
-<section class="gr x-top" id="top">
-  <div class="wrap">
-    <p class="gr-eyebrow"><span data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</span></p>
-    <h1 data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</h1><p class="x-lead x-lead-top" data-t="impactLead">אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.</p>
+<style>
+.w3-open,.w3-deep,.w3-methods,.w3-cta{direction:rtl;color:var(--purple)}
+body.lang-en .w3-open,body.lang-en .w3-deep,body.lang-en .w3-methods,body.lang-en .w3-cta{direction:ltr}
+.w3-open{padding:0!important;margin:0;display:grid;grid-template-columns:1.06fr .94fr;align-items:stretch;min-height:min(78vh,820px);background:var(--ivory)}
+.w3-intro{padding:clamp(48px,6vw,110px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,1.8vw,30px)}
+.w3-crumb{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin:0}
+.w3-intro h1{font-family:var(--serif);font-size:clamp(46px,6.3vw,124px);font-weight:300;line-height:1.1;letter-spacing:-.035em;margin:0}
+.w3-intro h1 span{display:block}
+.w3-intro h1 .w3-strong{font-weight:500}
+.w3-intro .w3-lead{font-size:clamp(17px,1.5vw,25px);line-height:1.7;max-width:30em;margin:0}
+.w3-model{background:var(--purple);color:var(--ivory);padding:clamp(40px,5vw,90px) var(--gutter);display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative;overflow:hidden}
+.w3-model::before{content:"";position:absolute;top:50%;inset-inline-start:-90px;height:min(70%,460px);width:280px;transform:translateY(-50%) rotate(-16deg);border:1px solid #B79B67;border-radius:50%;pointer-events:none}
+body.lang-en .w3-model::before{transform:translateY(-50%) rotate(16deg)}
+.w3-model-title{font-family:var(--sans);font-size:clamp(15px,1.1vw,19px);font-weight:400;margin:0 0 clamp(10px,1vw,18px);position:relative}
+.w3-routes{display:flex;flex-direction:column;position:relative}
+.w3-route{--route:#C68E74;appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;text-align:start;width:100%;padding:clamp(18px,2vw,34px) 0 clamp(16px,1.8vw,30px);background:none;border:0;border-bottom:1px solid #F3F0E8;font-family:inherit;color:var(--ivory);cursor:pointer;transition:transform .35s ease}
+.w3-route:nth-child(2){--route:#AAB19A}
+.w3-route:nth-child(3){--route:#B79B67;border-bottom:0}
+.w3-route:focus-visible{outline:2px solid var(--route);outline-offset:6px}
+.w3-route:hover{transform:translateX(-6px)}
+body.lang-en .w3-route:hover{transform:translateX(6px)}
+.w3-route-label{font-family:var(--serif);font-size:clamp(23px,2.7vw,52px);font-weight:300;line-height:1.25;letter-spacing:-.02em;display:block}
+.w3-track{display:block;height:3px;background:var(--route);width:24%;margin-top:clamp(10px,1vw,16px);transition:width .5s ease}
+.w3-route:hover .w3-track,.w3-route:focus-visible .w3-track,.w3-route[aria-pressed="true"] .w3-track{width:100%}
+.w3-arrow{width:clamp(24px,2.2vw,38px);height:auto;color:var(--route)}
+body.lang-en .w3-arrow{transform:scaleX(-1)}
+.w3-deep{background:var(--ivory);padding:clamp(60px,7vw,130px) var(--gutter) clamp(64px,7.5vw,140px);scroll-margin-top:62px}
+.w3-deep-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end;margin-bottom:clamp(30px,3.6vw,64px)}
+.w3-deep h2,.w3-methods h2{font-family:var(--serif);font-size:clamp(32px,4vw,76px);font-weight:300;line-height:1.15;letter-spacing:-.03em;margin:0}
+.w3-deep-head p{font-size:clamp(17px,1.35vw,23px);line-height:1.6;max-width:26em;margin:0}
+.w3-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #352D4A}
+.w3-path{--route:#C68E74;display:flex;flex-direction:column;gap:clamp(16px,1.6vw,28px);border-top:5px solid var(--route);padding:clamp(24px,2.4vw,44px) clamp(18px,2vw,40px) clamp(26px,2.6vw,46px);min-width:0;transition:background .5s ease;scroll-margin-top:110px;outline:1px solid transparent;outline-offset:-1px}
+.w3-path:nth-child(2){--route:#AAB19A}
+.w3-path:nth-child(3){--route:#B79B67}
+.w3-path+.w3-path{border-inline-start:1px solid #AAB19A}
+.w3-path.w3-selected{background:color-mix(in srgb,var(--route) 16%,#F3F0E8);outline-color:var(--route)}
+.w3-path h3{font-family:var(--serif);font-size:clamp(25px,2.7vw,50px);font-weight:400;line-height:1.18;letter-spacing:-.025em;min-height:2.4em;max-width:7.2em;margin:0}
+.w3-path>p{font-size:clamp(16px,1.25vw,21px);line-height:1.68;flex:1;margin:0}
+.w3-tools{border-top:1px solid var(--route);padding-top:clamp(13px,1.2vw,20px);min-height:5.6em;font-size:clamp(15px,1.15vw,19px);line-height:1.55}
+.w3-tools strong{display:block;font-weight:700;font-size:clamp(13px,.95vw,16px);letter-spacing:.04em;margin-bottom:5px}
+.w3-methods{background:#AAB19A;padding:clamp(54px,6vw,112px) var(--gutter);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,7vw,140px);align-items:center}
+.w3-method-intro{display:flex;flex-direction:column;gap:clamp(12px,1.2vw,20px)}
+.w3-method-intro p{font-size:clamp(17px,1.35vw,23px);line-height:1.6;max-width:20em;margin:0}
+.w3-method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,54px);list-style:none;padding:0;margin:0}
+.w3-method-list li{padding:clamp(14px,1.5vw,24px) 0;border-bottom:1px solid #352D4A;display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.3vw,22px);font-weight:500;line-height:1.4}
+.w3-method-list li::before{content:"";width:18px;height:2px;background:#352D4A;flex-shrink:0}
+.w3-cta{background:var(--purple);color:var(--ivory);padding:clamp(30px,3.4vw,60px) var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.w3-cta b{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.8vw,50px);letter-spacing:-.02em}
+.w3-cta a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #B79B67;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.w3-cta a:hover{gap:22px}
+.w3-cta a svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .w3-cta a svg{transform:scaleX(-1)}
+body.lang-en .w3-intro h1,body.lang-en .w3-route-label,body.lang-en .w3-deep h2,body.lang-en .w3-methods h2,body.lang-en .w3-path h3,body.lang-en .w3-cta b{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+body.lang-en .w3-intro h1{font-weight:400}
+body.lang-en .w3-intro h1 .w3-strong{font-weight:600}
+body.lang-en .w3-path h3{max-width:9em;font-weight:500}
+@media(max-width:900px){
+.w3-open,.w3-deep-head,.w3-methods{grid-template-columns:1fr}
+.w3-open{min-height:0}
+.w3-intro{padding-block:44px 48px}
+.w3-model{padding-block:36px 40px}
+.w3-deep-head{gap:12px;align-items:start}
+.w3-paths{grid-template-columns:1fr;border-bottom:0}
+.w3-path{padding:22px 0 30px;gap:12px}
+.w3-path.w3-selected{padding-inline:16px}
+.w3-path+.w3-path{border-inline-start:0}
+.w3-path h3{min-height:0;max-width:none}
+.w3-tools{min-height:0}
+.w3-methods{gap:22px}
+}
+@media(max-width:520px){.w3-method-list{gap:0 16px}.w3-method-list li{font-size:15px;gap:8px}.w3-method-list li::before{width:12px}}
+@media(prefers-reduced-motion:reduce){.w3-route,.w3-track,.w3-path,.w3-cta a{transition:none!important}.w3-route:hover{transform:none!important}}
+</style>
+<section class="w3-open" id="top">
+  <div class="w3-intro">
+    <p class="w3-crumb" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</p>
+    <h1><span data-he="מענקים הם רק" data-en="Grants are only">מענקים הם רק</span><span class="w3-strong" data-he="ההתחלה." data-en="the beginning.">ההתחלה.</span></h1>
+    <p class="w3-lead" data-he="אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, באמצעות מענקים אסטרטגיים, שותפויות, למידה ומדידה." data-en="We strengthen people and organizations to create social change that lasts, through strategic grants, partnerships, learning and measurement.">אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, באמצעות מענקים אסטרטגיים, שותפויות, למידה ומדידה.</p>
+  </div>
+  <div class="w3-model">
+    <p class="w3-model-title" data-he="שלושה אפיקי פעולה" data-en="Three avenues of action">שלושה אפיקי פעולה</p>
+    <div class="w3-routes"><button class="w3-route" type="button" aria-controls="w3-path-1" aria-pressed="false"><span><span class="w3-route-label" data-he="טיפוח יזמות חברתית" data-en="Nurturing social entrepreneurship">טיפוח יזמות חברתית</span><span class="w3-track"></span></span><svg class="w3-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button><button class="w3-route" type="button" aria-controls="w3-path-2" aria-pressed="false"><span><span class="w3-route-label" data-he="חיזוק וצמיחת ארגונים" data-en="Strengthening and growing organizations">חיזוק וצמיחת ארגונים</span><span class="w3-track"></span></span><svg class="w3-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button><button class="w3-route" type="button" aria-controls="w3-path-3" aria-pressed="false"><span><span class="w3-route-label" data-he="קידום מהלכים אסטרטגיים" data-en="Advancing strategic initiatives">קידום מהלכים אסטרטגיים</span><span class="w3-track"></span></span><svg class="w3-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div>
   </div>
 </section>
-<section class="x-sec x-in x-tint" id="approach">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-t="approachTitle">הגישה שלנו</p><h2 class="x-h2" data-t="approachText">רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.</h2></div></div>
-    <ul class="x-list fu"><li data-he="מעניקים מענקים אסטרטגיים" data-en="Award strategic grants">מעניקים מענקים אסטרטגיים</li><li data-he="מייצרים ידע וכלים לצמיחה" data-en="Create knowledge and tools for growth">מייצרים ידע וכלים לצמיחה</li><li data-he="בונים תשתיות ארוכות טווח" data-en="Build long-term infrastructure">בונים תשתיות ארוכות טווח</li><li data-he="מאפשרים חדשנות וניסיונות" data-en="Enable innovation and experimentation">מאפשרים חדשנות וניסיונות</li><li data-he="מקדמים מדידה ולמידה" data-en="Advance measurement and learning">מקדמים מדידה ולמידה</li><li data-he="מחברים בין אנשים" data-en="Connect people">מחברים בין אנשים</li></ul>
-  </div>
+<section class="w3-deep" id="channels">
+  <div class="w3-deep-head fu"><h2 data-he="כך אנחנו פועלים" data-en="This is how we work">כך אנחנו פועלים</h2><p data-he="מתאימים את אופי התמיכה לצרכים של יוזמות, ארגונים ומהלכים מערכתיים." data-en="We match the kind of support to the needs of initiatives, organizations and systemic efforts.">מתאימים את אופי התמיכה לצרכים של יוזמות, ארגונים ומהלכים מערכתיים.</p></div>
+  <div class="w3-paths"><article class="w3-path fu" id="w3-path-1"><h3 data-he="טיפוח יזמות חברתית" data-en="Nurturing social entrepreneurship">טיפוח יזמות חברתית</h3><p data-he="טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם." data-en="Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth.">טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם.</p><div class="w3-tools"><strong data-he="כלי התמיכה" data-en="Support tools">כלי התמיכה</strong><span data-he="פרס ברלוביץ׳, מענקים ומענקי ליווי." data-en="The Berelowitz Prize, grants and mentoring grants.">פרס ברלוביץ׳, מענקים ומענקי ליווי.</span></div></article><article class="w3-path fu" id="w3-path-2"><h3 data-he="חיזוק וצמיחת ארגונים" data-en="Strengthening and growing organizations">חיזוק וצמיחת ארגונים</h3><p data-he="תמיכה בעמותות בעלות פוטנציאל לצמיחה. במסגרת הגישה, הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק." data-en="Support for nonprofits with potential for growth. As part of this approach, the foundation plans to review the success of its moves one year and three years after the grant ends.">תמיכה בעמותות בעלות פוטנציאל לצמיחה. במסגרת הגישה, הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.</p><div class="w3-tools"><strong data-he="כלי התמיכה" data-en="Support tools">כלי התמיכה</strong><span data-he="מענקי צמיחה, ליווי ומדידה לאורך זמן." data-en="Growth grants, mentoring and measurement over time.">מענקי צמיחה, ליווי ומדידה לאורך זמן.</span></div></article><article class="w3-path fu" id="w3-path-3"><h3 data-he="קידום מהלכים אסטרטגיים" data-en="Advancing strategic initiatives">קידום מהלכים אסטרטגיים</h3><p data-he="חתירה לקידום מהלכים אסטרטגיים לשינוי מערכתי, למשל באמצעות חקיקה או אימוץ תוכניות." data-en="Working to advance strategic initiatives for systemic change, for example through legislation or the adoption of programs.">חתירה לקידום מהלכים אסטרטגיים לשינוי מערכתי, למשל באמצעות חקיקה או אימוץ תוכניות.</p><div class="w3-tools"><strong data-he="כלי התמיכה" data-en="Support tools">כלי התמיכה</strong><span data-he="מענקים מתמשכים, תוכנית עבודה, מחקר, מידע, כנסים ותקשורת." data-en="Sustained grants, a work plan, research, information, conferences and media.">מענקים מתמשכים, תוכנית עבודה, מחקר, מידע, כנסים ותקשורת.</span></div></article></div>
 </section>
-<section class="x-sec x-in" id="channels">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</p><h2 class="x-h2" data-he="שלושה אפיקי פעולה" data-en="Three avenues of action">שלושה אפיקי פעולה</h2></div></div>
-    <div class="x-rows">
-<div class="x-row fu"><h3 data-he="טיפוח יזמות חברתית" data-en="Nurturing social entrepreneurship">טיפוח יזמות חברתית</h3><p data-he="נבנה תשתית לעשייה יזמית ולרעיונות שנרצה לקדם, באמצעות פרס ברלוביץ׳ או מענק אחר, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות או אנשים." data-en="We build infrastructure for entrepreneurial work and ideas we want to advance, through the Berelowitz Prize or another grant, alongside mentoring grants meant to grow small organizations, initiatives, ideas or people.">נבנה תשתית לעשייה יזמית ולרעיונות שנרצה לקדם, באמצעות פרס ברלוביץ׳ או מענק אחר, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות או אנשים.</p></div>
-<div class="x-row fu"><h3 data-he="חיזוק וצמיחת ארגונים" data-en="Strengthening and growing organizations">חיזוק וצמיחת ארגונים</h3><p data-he="תשתית לעמותות שזיהינו שהיינו רוצים שיגדלו, בזכות מענקי צמיחה. נמדוד את עצמנו שנה ושלוש שנים מתום המענק: האם הייתה הצלחה למהלכים שביצענו?" data-en="Infrastructure for nonprofits we identified as ones we want to grow, through growth grants. We measure ourselves one and three years after the grant ends: were our moves successful?">תשתית לעמותות שזיהינו שהיינו רוצים שיגדלו, בזכות מענקי צמיחה. נמדוד את עצמנו שנה ושלוש שנים מתום המענק: האם הייתה הצלחה למהלכים שביצענו?</p></div>
-<div class="x-row fu"><h3 data-he="קידום מהלכים אסטרטגיים" data-en="Advancing strategic initiatives">קידום מהלכים אסטרטגיים</h3><p data-he="פרויקטים אסטרטגיים שנעמוד מאחורי שינוי מערכתי: חקיקה, תוכנית שהמדינה מאמצת או שמאמצים בעולם. בזכות מענקים מתמשכים ותוכנית בנויה, ונגבה זאת בכנסים ארציים, מידע, מחקרים ותקשורת." data-en="Strategic projects where we stand behind a systemic change: legislation, a program the state adopts, or one adopted worldwide. Through sustained grants and a structured plan, backed by national conferences, information, research and media.">פרויקטים אסטרטגיים שנעמוד מאחורי שינוי מערכתי: חקיקה, תוכנית שהמדינה מאמצת או שמאמצים בעולם. בזכות מענקים מתמשכים ותוכנית בנויה, ונגבה זאת בכנסים ארציים, מידע, מחקרים ותקשורת.</p></div>
-</div>
-  </div>
+<section class="w3-methods" id="approach">
+  <div class="w3-method-intro fu"><h2 data-he="שותפות לטווח ארוך." data-en="Long-term partnership.">שותפות לטווח ארוך.</h2><p data-he="הכלים שמלווים את שלושת אפיקי הפעולה." data-en="The tools that accompany the three avenues of action.">הכלים שמלווים את שלושת אפיקי הפעולה.</p></div>
+  <ul class="w3-method-list fu"><li data-he="מענקים אסטרטגיים" data-en="Strategic grants">מענקים אסטרטגיים</li><li data-he="ידע וכלים לצמיחה" data-en="Knowledge and tools for growth">ידע וכלים לצמיחה</li><li data-he="תשתיות ארוכות טווח" data-en="Long-term infrastructure">תשתיות ארוכות טווח</li><li data-he="מרחב לחדשנות ולניסוי" data-en="Room for innovation and experimentation">מרחב לחדשנות ולניסוי</li><li data-he="מדידה ולמידה" data-en="Measurement and learning">מדידה ולמידה</li><li data-he="חיבורים בין אנשים" data-en="Connections between people">חיבורים בין אנשים</li></ul>
 </section>
-<section class="x-sec x-in x-cta"><div class="wrap"><div class="x-end fu"><a class="x-link x-fill" href="home-v3-video3.html#partners"><span data-he="השותפים שלנו" data-en="Our partners">השותפים שלנו</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div></div></section>
+<section class="w3-cta"><b data-he="מהדרך אל העשייה." data-en="From the way to the work.">מהדרך אל העשייה.</b><a href="impact-v3.html"><span data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></section>
+<script>(function(){var r=[].slice.call(document.querySelectorAll('.w3-route')),p=[].slice.call(document.querySelectorAll('.w3-path'));
+r.forEach(function(b,i){b.addEventListener('click',function(){p.forEach(function(x,j){x.classList.toggle('w3-selected',i===j)});
+r.forEach(function(x,j){x.setAttribute('aria-pressed',String(i===j))});
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,tall=p[i].offsetHeight>innerHeight-180;
+p[i].scrollIntoView({behavior:calm?'auto':'smooth',block:tall?'start':'center'});});});})();</script>
 
 
 <footer class="ftr" id="contact">
