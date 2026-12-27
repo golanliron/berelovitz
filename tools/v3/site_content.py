@@ -190,7 +190,7 @@ def card(o):
         T("h3", o[0], o[1]), T("p", o[2], o[3], "x-proj"), T("p", o[4], o[5]), T("span", o[6], o[7])))
 
 
-WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, מגרש ביתי
+WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ג׳סטה
 WAY_ACC = ["#C68E74", "#AAB19A", "#B79B67"]
 
 
@@ -289,7 +289,7 @@ def home_top():
     </div>
     """ + nums(NUMS_2026) + """
     <div class="x-msg fu">
-      """ + K("p", "quote", "מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו, וזה מה שמנחה אותנו עד היום.") + """
+      """ + K("p", "quote", "מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.") + """
       """ + link("impact-v3.html", "לתוצאות ולסיפורי העשייה", "Results and stories", "x-link x-light") + """
     </div>
   </div>
@@ -487,7 +487,7 @@ a.x-row:hover .x-go,.x-area:hover .x-go{background:var(--ivory);color:var(--purp
 .x-impact .x-eyebrow,.x-impact .x-h2,.x-dark .x-eyebrow,.x-dark .x-h2{color:var(--ivory)}
 .x-impact .x-nums,.x-dark .x-nums{border-top-color:var(--ln)}
 .x-msg{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(28px,5vw,90px);align-items:end;margin-top:clamp(52px,6.5vw,120px)}
-.x-msg p{font-family:var(--serif);font-weight:200;font-size:clamp(25px,2.9vw,52px);line-height:1.22;letter-spacing:-.02em;color:var(--ivory);margin:0;max-width:26ch}
+.x-msg p{white-space:pre-line;max-width:none!important;font-family:var(--serif);font-weight:200;font-size:clamp(25px,2.9vw,52px);line-height:1.22;letter-spacing:-.02em;color:var(--ivory);margin:0;max-width:26ch}
 body.lang-en .x-msg p{font-weight:400}
 .x-grants{background:#AAB19A;--ln:#352D4A}
 .x-vision{padding:clamp(48px,5.5vw,104px) 0 clamp(40px,4.5vw,84px)}

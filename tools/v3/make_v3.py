@@ -2,6 +2,21 @@
 # home.html itself is never touched. Run again after home.html changes.
 import io, sys
 import site_content as SC
+
+# לירון, 27.12: נוסח חדש למסר ("מחווה אחת..."), שלוש שורות, בכל העמודים שבהם הוא מופיע
+_QUOTE_TEXT = {
+    'quote:"מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו, וזה מה שמנחה אותנו עד היום."':
+        'quote:"מחווה אחת יכולה לשנות מסלול חיים שלם.\\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\\nהאמונה הזו מנחה את דרכנו עד היום."',
+    'quote:"A small gesture can change the course of an entire life. Barry experienced that himself, and it continues to guide us today."':
+        'quote:"A single gesture can change the course of an entire life.\\nBarry Berelowitz knew this from his own life experience.\\nThat belief guides our way to this day."',
+}
+_QUOTE_HE_OLD = "מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו, וזה מה שמנחה אותנו עד היום."
+_QUOTE_HE_NEW = "מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום."
+def _quote(doc):
+    for a, b in _QUOTE_TEXT.items():
+        doc = doc.replace(a, b)
+    doc = doc.replace(_QUOTE_HE_OLD, _QUOTE_HE_NEW)
+    return doc.replace("</style>", "blockquote{white-space:pre-line}</style>", 1)
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -395,7 +410,7 @@ for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#
 story = story.replace('href="#top"', 'href="home-v3-video3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
 story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
-io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(story)
+io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(_quote(story))
 
 # ---------- עמודי "תרומות ומענקים" ו"קול קורא" (טיוטת נוסח, ממתינה לאישור לירון) ----------
 # ⚠️ הנוסח כאן הוא טיוטה. התאריכים חסרים בכוונה ([...]) עד שלירון תמסור אותם. אין לטקסטים האלה מפתחות באדמין עדיין.
@@ -446,7 +461,7 @@ def _inner(name, main, title_he, title_en, current_href):
 })();
 </script>
 </body>""" % (title_he, title_en), 1)
-    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(pg)
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(pg))
     print(name, len(pg))
 
 def _inner_new():
@@ -710,7 +725,7 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 """.replace("CLIP", clip) + _FILM_CSS[style] + "</style>", 1)
     if style == "cinema":
         vid = _hero_final(_after_film(vid))
-    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(vid)
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
     print(name, len(vid))
 
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
