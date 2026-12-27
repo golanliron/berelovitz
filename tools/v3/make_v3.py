@@ -203,7 +203,7 @@ _nav = re.search(r'(<nav class="nav"[^>]*>).*?(</nav>)', out, flags=re.S)
 assert _nav
 out = out.replace(_nav.group(0), _nav.group(1) + """
       <a href="#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
-      <a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+      <a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
       <a href="#partners" onclick="closeNav()" data-t="navPartners">שותפים</a>
       <a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a>
     """ + _nav.group(2), 1)
@@ -278,7 +278,7 @@ out = out[:_n0b] + """
       <div class="nav-item has-panel">""" + _cell("#impact", "navImpact", "האימפקט שלנו") + """
         <div class="nav-panel">""" + _cell("#success", "successTitle", "כך אנחנו מודדים הצלחה") + _cell("#build", "buildTitle", "מה אנחנו בונים") + _cell("#lasting", "lastingTitle", "השפעה שנשארת") + """</div>
       </div>
-      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
         <div class="nav-panel">""" + _cell("story-v3.html#row1", "row1Title", "התחלה שלא ויתרה") + _cell("story-v3.html#row2", "row2Title", "מחווה קטנה, חיים שלמים") + _cell("story-v3.html#row3", "row3Title", "מצוינות עם תעוזה") + _cell("story-v3.html#row4", "row4Title", "נתינה שהולכת לשטח") + _cell("story-v3.html#final", "finalTitle", "זיכרון חי") + """</div>
       </div>
       <div class="nav-item">""" + _cell("#partners", "navPartners", "שותפים") + """</div>
@@ -454,6 +454,8 @@ def _film(name, clip, style):
     vid = vid.replace("</style>", """
 /* ---- hero film (trial) ---- */
 .hero-film .hero-media{visibility:hidden}
+/* the opening text is in place from the first moment */
+.hero-film .fu,.hero-film .hero-copy{opacity:1!important;transform:none!important;transition:none!important}
 .hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
 .hero-cut{display:none}
 /* bigger, tighter, more current type for the opening */
