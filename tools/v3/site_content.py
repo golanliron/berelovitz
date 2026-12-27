@@ -190,7 +190,7 @@ def card(o):
         T("h3", o[0], o[1]), T("p", o[2], o[3], "x-proj"), T("p", o[4], o[5]), T("span", o[6], o[7])))
 
 
-WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ג׳סטה
+WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3-family.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ג׳סטה
 WAY_ACC = ["#C68E74", "#AAB19A", "#B79B67"]
 
 
