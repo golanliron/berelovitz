@@ -318,6 +318,42 @@ body .hero-film .lead{color:#fff;font-weight:500;text-shadow:0 1px 16px rgba(53,
 .hero-film .hero-veil,body.lang-en .hero-film .hero-veil{background:linear-gradient(to bottom,rgba(53,45,74,.6) 0%,rgba(53,45,74,.3) 35%,rgba(53,45,74,.72) 100%)}
 .hero-film .hero-grid{min-height:76vh;align-items:end}}
 """,
+# "cinema": the film is the whole first screen; one giant headline sits at the bottom, the short text and a round button beside it
+"cinema": """
+.hero-film{padding-top:0!important}
+.hero-film .hero-media{display:none}
+.hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.05) brightness(1.08);z-index:0;animation:filmzoom 22s ease-in-out infinite alternate}
+@keyframes filmzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top,rgba(53,45,74,.94) 0%,rgba(53,45,74,.70) 24%,rgba(53,45,74,.18) 52%,rgba(53,45,74,0) 66%),
+  linear-gradient(to bottom,rgba(53,45,74,.62) 0%,rgba(53,45,74,0) 20%),
+  rgba(53,45,74,.12)}
+.hero-film .hero-grid{display:flex;align-items:flex-end;min-height:100vh;min-height:100svh}
+.hero-film .hero-copy{align-self:flex-end;width:100%;padding:0 0 calc(clamp(64px,8.5vw,150px) + 22px);direction:rtl;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+body.lang-en .hero-film .hero-copy{direction:ltr}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{grid-column:1/3;font-size:clamp(58px,8vw,160px);line-height:.98;letter-spacing:-.035em;font-weight:500;white-space:nowrap;color:var(--ivory);margin:0 0 clamp(26px,4.4vh,46px)}
+body.lang-en .hero-film h1{font-weight:400;letter-spacing:-.03em;font-size:clamp(58px,7.6vw,152px)}
+body .hero-film .lead{grid-column:1;margin:0;max-width:none;font-size:clamp(18px,1.45vw,26px);line-height:1.5;color:rgba(243,240,232,.95);text-align:start;padding-top:28px;padding-inline-end:40px;border-top:1px solid rgba(243,240,232,.42);align-self:stretch;display:flex;align-items:center}
+.hero-film .hero-cta{grid-column:2;margin:0;padding-top:28px;border-top:1px solid rgba(243,240,232,.42);align-self:stretch;display:flex;align-items:center}
+body .hero-film .hero-cta .btn{border-radius:999px;font-size:19px;font-weight:600;padding:20px 38px;gap:14px;background:var(--ivory);color:var(--purple);border:0;transition:transform .25s ease,background .25s ease}
+body .hero-film .hero-cta .btn:hover{transform:translateY(-2px);background:#fff}
+.hero-film>.brand-line{display:none!important}
+.hero-film .hero-cut{display:block;position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:clamp(64px,8.5vw,150px);pointer-events:none}
+body.lang-en .hero-film .hero-cut{transform:scaleX(-1)}
+.hero-cut .cut-fill{fill:var(--ivory)}
+.hero-cut .cut-line{fill:none;stroke:var(--mustard);stroke-width:2;vector-effect:non-scaling-stroke}
+/* the words rise into place once the intro is over */
+.hero-film h1,.hero-film .lead,.hero-film .hero-cta{transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+body.loading .hero-film h1,body.loading .hero-film .lead,body.loading .hero-film .hero-cta{opacity:0;transform:translateY(46px)}
+.hero-film .lead{transition-delay:.18s}.hero-film .hero-cta{transition-delay:.3s}
+@media(max-width:900px){
+.hero-film .hero-copy{display:block;padding-bottom:calc(8.5vw + 56px)}
+body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{white-space:normal;font-size:clamp(44px,12.5vw,84px);line-height:1}
+body .hero-film .lead{margin-top:22px;max-width:30ch;font-size:17px}
+body .hero-film .hero-cta .btn{font-size:16px;padding:16px 26px}
+.hero-film .hero-cta{border-top:0;padding-top:22px}body .hero-film .lead{padding-inline-end:0}}
+@media(prefers-reduced-motion:reduce){.hero-film .hero-video{animation:none}}
+""",
 # "window": clean text on plum; the film in its own bright window with one big round corner
 "window": """
 .hero-film .hero-video,.hero-film .hero-veil{position:absolute;top:104px;bottom:0;left:0;right:auto;width:38%;border-top-right-radius:min(22vw,340px);z-index:0}
@@ -335,10 +371,18 @@ def _film(name, clip, style):
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
       <div class="hero-veil" aria-hidden="true"></div>''' % (clip, clip), 1)
     assert vid != out
+    # the bottom of the film is cut along the signature curve instead of a straight line
+    _hi = vid.index('<header class="hero hero-film"'); _he = vid.index("</header>", _hi)
+    vid = vid[:_he] + '''  <svg class="hero-cut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="cut-fill" d="M0,70 C260,32 420,110 660,72 C860,40 980,12 1140,50 C1250,76 1300,116 1440,78 L1440,121 L0,121 Z"/>
+        <path class="cut-line" d="M0,70 C260,32 420,110 660,72 C860,40 980,12 1140,50 C1250,76 1300,116 1440,78"/>
+      </svg>
+    ''' + vid[_he:]
     vid = vid.replace("</style>", """
 /* ---- hero film (trial) ---- */
 .hero-film .hero-media{visibility:hidden}
 .hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
+.hero-cut{display:none}
 /* bigger, tighter, more current type for the opening */
 .hero-film .hero-copy::before{display:none}
 @media(min-width:761px){
@@ -356,4 +400,4 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
 _film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הרגועה, טקסט לבן על הסרטון
-_film("home-v3-video3.html", "hero-nagaria-calm", "window")   # הגרסה הרגועה, הסרטון ב"חלון" והטקסט על חציל
+_film("home-v3-video3.html", "hero-nagaria-calm", "cinema")   # הגרסה הרגועה, הסרטון על כל המסך הראשון וכותרת ענק בתחתית
