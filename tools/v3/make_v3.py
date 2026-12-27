@@ -284,6 +284,7 @@ out = out[:_n0b] + """
       <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
         <div class="nav-panel">""" + _cell("story-v3.html#row1", "row1Title", "התחלה שלא ויתרה") + _cell("story-v3.html#row2", "row2Title", "מחווה קטנה, חיים שלמים") + _cell("story-v3.html#row3", "row3Title", "מצוינות עם תעוזה") + _cell("story-v3.html#row4", "row4Title", "נתינה שהולכת לשטח") + _cell("story-v3.html#final", "finalTitle", "זיכרון חי") + """</div>
       </div>
+      <div class="nav-item"><a href="grants-v3.html" onclick="closeNav()" data-he="תרומות ומענקים" data-en="Giving and grants">תרומות ומענקים</a></div>
       <div class="nav-item">""" + _cell("#contact", "footerContact", "יצירת קשר") + """</div>
     """ + out[_n1:]
 
@@ -365,6 +366,85 @@ story = story.replace('href="#top"', 'href="home-v3.html"').replace('href="#stor
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
 story = story.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) if 'name="robots"' not in story else story
 io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n").write(story)
+
+# ---------- עמודי "תרומות ומענקים" ו"קול קורא" (טיוטת נוסח, ממתינה לאישור לירון) ----------
+# ⚠️ הנוסח כאן הוא טיוטה. התאריכים חסרים בכוונה ([...]) עד שלירון תמסור אותם. אין לטקסטים האלה מפתחות באדמין עדיין.
+def _t(tag, he, en, cls=""):
+    return '<%s%s data-he="%s" data-en="%s">%s</%s>' % (tag, (' class="%s"' % cls) if cls else "", he, en, he, tag)
+_INNER_CSS = """
+/* ---- inner pages: giving and grants, call for proposals ---- */
+.gr{padding:clamp(56px,7vw,120px) 0 clamp(70px,8vw,130px)}
+.gr .wrap{max-width:1600px;margin:0 auto;padding-inline:var(--gutter)}
+.gr-eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--purple);opacity:.72;margin:0 0 clamp(26px,3vw,44px)}
+.gr-eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.gr-draft{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--purple);background:rgba(198,142,116,.28);border:1px dashed var(--terracotta);border-radius:999px;padding:4px 12px}
+.gr h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6.4vw,124px);line-height:1;letter-spacing:-.035em;color:var(--purple);margin:0}
+.gr-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:end;margin-top:clamp(30px,4vw,60px);padding-top:clamp(26px,3vw,44px);border-top:1px solid rgba(53,45,74,.2)}
+.gr-row p{font-family:var(--sans);font-size:clamp(18px,1.5vw,25px);line-height:1.55;color:var(--purple);margin:0;max-width:34em}
+.gr-cta{display:flex;justify-content:flex-end}
+.gr-btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ivory);background:var(--purple);border-radius:999px;padding:20px 38px;text-decoration:none;transition:transform .25s ease,background .25s ease}
+.gr-btn:hover{transform:translateY(-2px);background:#2a2340}
+.gr-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+body.lang-en .gr-btn svg{transform:scaleX(-1)}
+.gr-status{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(24px,3vw,40px);font-family:var(--sans);font-size:clamp(17px,1.35vw,22px);font-weight:600;color:var(--purple)}
+.gr-status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--terracotta);box-shadow:0 0 0 6px rgba(198,142,116,.22)}
+.gr-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(34px,4.5vw,70px);border-top:1px solid rgba(53,45,74,.2);border-bottom:1px solid rgba(53,45,74,.2)}
+.gr-cell{padding:clamp(24px,2.6vw,42px) clamp(18px,2.2vw,38px) clamp(28px,3vw,48px);border-inline-start:1px solid rgba(53,45,74,.2)}
+.gr-cell:first-child{border-inline-start:0;padding-inline-start:0}
+.gr-cell h2{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--purple);opacity:.72;margin:0 0 18px}
+.gr-cell p{font-family:var(--serif);font-size:clamp(24px,2.3vw,42px);font-weight:500;line-height:1.15;letter-spacing:-.015em;color:var(--purple);margin:0}
+.gr-foot{margin-top:clamp(30px,3.5vw,54px);display:flex;gap:28px;flex-wrap:wrap}
+.gr-foot a{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--purple);text-decoration:none;border-bottom:1px solid var(--terracotta);padding-bottom:4px}
+@media(max-width:760px){.gr-row{grid-template-columns:1fr;align-items:start}.gr-cta{justify-content:flex-start}
+.gr-cells{grid-template-columns:1fr}.gr-cell{border-inline-start:0;border-top:1px solid rgba(53,45,74,.2);padding-inline:0}.gr-cell:first-child{border-top:0}}
+</style>"""
+_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
+def _inner(name, main, title_he, title_en, current_href):
+    pg = story
+    i = pg.index('<section class="story" id="top">'); j = pg.index('<footer class="ftr"', i)
+    pg = pg[:i] + main + "\n\n" + pg[j:]
+    pg = pg.replace('<body class="page-story">', '<body class="page-inner">', 1)
+    pg = pg.replace(' aria-current="page"', "")
+    pg = pg.replace('<a href="%s" onclick="closeNav()"' % current_href, '<a href="%s" aria-current="page" onclick="closeNav()"' % current_href, 1)
+    pg = pg.replace("</style>", _INNER_CSS, 1)
+    pg = pg.replace("</body>", """<script>
+(function(){
+  var he=%r, en=%r;
+  function setT(){ var base=(typeof TEXT!=="undefined"&&TEXT[currentLang]&&TEXT[currentLang].title||"").split(" | ")[0]; document.title=(currentLang==="he"?he:en)+" | "+base; }
+  var _tl=window.toggleLang; window.toggleLang=function(){ _tl.apply(this,arguments); setT(); };
+  setT();
+})();
+</script>
+</body>""" % (title_he, title_en), 1)
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(pg)
+    print(name, len(pg))
+
+_DRAFT = _t("span", "טיוטה לאישור", "Draft for approval", "gr-draft")
+_inner("grants-v3.html", """<section class="gr" id="top">
+  <div class="wrap">
+    <p class="gr-eyebrow">""" + _t("span", "תרומות ומענקים", "Giving and grants") + _DRAFT + """</p>
+    """ + _t("h1", "מענקים לארגונים", "Grants for organizations") + """
+    <div class="gr-row">
+      """ + _t("p", "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי ההשפעה שלה: חינוך, הזדמנות ורווחה. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.", "The foundation supports organizations and nonprofits working in its areas of impact: education, opportunity and well-being. Requests are submitted through a call for proposals published by the foundation.") + """
+      <div class="gr-cta"><a class="gr-btn" href="call-v3.html">""" + _t("span", "איך זה עובד", "How it works") + _ARROW + """</a></div>
+    </div>
+  </div>
+</section>""", "תרומות ומענקים", "Giving and grants", "grants-v3.html")
+
+_inner("call-v3.html", """<section class="gr" id="top">
+  <div class="wrap">
+    <p class="gr-eyebrow"><a href="grants-v3.html" data-he="תרומות ומענקים" data-en="Giving and grants">תרומות ומענקים</a>""" + _DRAFT + """</p>
+    """ + _t("h1", "קול קורא", "Call for proposals") + """
+    """ + _t("p", "כרגע אין קול קורא פתוח.", "There is no open call at the moment.", "gr-status") + """
+    <div class="gr-cells">
+      <div class="gr-cell">""" + _t("h2", "מתי נפתח הקול הקורא הבא", "When the next call opens") + _t("p", "[תאריך הפתיחה]", "[opening date]") + """</div>
+      <div class="gr-cell">""" + _t("h2", "מתי אפשר להגיש", "When to submit") + _t("p", "[מועדי ההגשה]", "[submission dates]") + """</div>
+      <div class="gr-cell">""" + _t("h2", "באילו נושאים", "Topics") + _t("p", "חינוך, הזדמנות, רווחה", "Education, opportunity, well-being") + """</div>
+    </div>
+    <div class="gr-foot"><a href="#contact" data-t="footerContact">יצירת קשר</a></div>
+  </div>
+</section>""", "קול קורא", "Call for proposals", "grants-v3.html")
+
 print("story-v3.html", len(story))
 out = home
 
