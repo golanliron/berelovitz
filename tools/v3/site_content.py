@@ -378,6 +378,109 @@ def page_vision():
             "החזון והערכים", "Vision and values", "story-v3.html")
 
 
+# עמוד החזון והערכים לפי ההדמיה של לירון (27.12). עד לאישור שלה הוא יוצא כ-vision-preview.html.
+VISION_MAG_CSS = """<style>
+#vz{direction:rtl;color:var(--purple);background:var(--ivory)}
+body.lang-en #vz{direction:ltr}
+#vz h1,#vz h2,#vz h3,#vz p{margin:0}
+#vz h1,#vz h2,#vz h3{font-family:var(--serif);letter-spacing:-.035em}
+body.lang-en #vz h1,body.lang-en #vz h2,body.lang-en #vz h3,body.lang-en .vz-end a{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+.vz-hero{background:var(--purple);color:var(--ivory);padding:clamp(48px,5.4vw,104px) var(--gutter) clamp(44px,4.8vw,92px)!important;margin:0}
+.vz-title{display:flex;align-items:center;gap:14px;margin-bottom:clamp(30px,3.6vw,66px)!important;font-family:var(--sans);font-size:clamp(15px,1.1vw,19px);font-weight:600;letter-spacing:.04em}
+.vz-title::before{content:"";height:1px;width:44px;background:#B79B67}
+.vz-hero h1{font-size:clamp(30px,5vw,96px);font-weight:300;line-height:1.3;color:var(--ivory)}
+.vz-line{display:block}
+.vz-hero h1 em{font-style:normal;color:#AAB19A;font-weight:400}
+.vz-last{display:flex;align-items:center;gap:clamp(14px,2vw,36px);color:#B79B67;font-size:1.14em}
+.vz-last::after{content:"";flex:1;height:1px;background:#B79B67;transform-origin:right;animation:vzGrow 1.2s ease-out .3s both}
+body.lang-en .vz-last::after{transform-origin:left}
+@keyframes vzGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vz-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(28px,3vw,56px)}
+.vz-sub p{max-width:32em;font-size:clamp(17px,1.6vw,28px);line-height:1.55}
+.vz-scroll{color:#B79B67;height:56px;width:56px;border:1px solid #B79B67;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s ease,color .3s ease}
+.vz-scroll:hover{background:#B79B67;color:var(--purple)}
+.vz-scroll:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.vz-scroll svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;transform:rotate(-90deg)}
+.vz-horizon{display:grid;grid-template-columns:.87fr 1.13fr;min-height:min(64vh,640px);padding:0!important;scroll-margin-top:62px}
+.vz-year{background:#AAB19A;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(34px,3.8vw,72px) var(--gutter) clamp(30px,3.2vw,60px);min-width:0}
+.vz-year h2{font-size:clamp(26px,2.8vw,52px);font-weight:400;line-height:1.2}
+.vz-date{font-family:'Heebo',sans-serif;font-size:clamp(84px,14vw,280px);font-weight:300;letter-spacing:-.08em;direction:ltr;line-height:.98;display:block;text-align:right;white-space:nowrap;font-variant-numeric:lining-nums}
+body.lang-en .vz-date{text-align:left}
+.vz-year p{font-size:clamp(16px,1.2vw,21px);font-weight:600;line-height:1.4;max-width:17em}
+.vz-targets{padding:clamp(34px,3.8vw,72px) var(--gutter) clamp(30px,3.2vw,60px);display:flex;flex-direction:column;gap:clamp(16px,1.8vw,32px);min-width:0;justify-content:center}
+.vz-target{display:grid;grid-template-columns:minmax(130px,1fr) 1fr;align-items:center;gap:clamp(16px,2vw,40px);padding:10px 0 clamp(16px,1.8vw,30px);border-bottom:1px solid var(--purple)}
+.vz-target strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(40px,6vw,120px);line-height:1.1;letter-spacing:-.065em;direction:ltr;white-space:nowrap;text-align:right;font-variant-numeric:lining-nums}
+body.lang-en .vz-target strong{text-align:left}
+.vz-target p{font-size:clamp(16px,1.6vw,28px);line-height:1.4;font-weight:500}
+.vz-targets>p{font-size:clamp(18px,1.6vw,28px);line-height:1.4;max-width:26em}
+.vz-targets>p strong{font-weight:700}
+.vz-principles{padding:clamp(54px,6vw,116px) var(--gutter) clamp(58px,6.4vw,124px)!important;display:grid;grid-template-columns:.79fr 1.21fr;gap:7%;align-items:start;border-top:1px solid #AAB19A;scroll-margin-top:62px}
+.vz-pintro h2{font-size:clamp(34px,4.4vw,86px);font-weight:300;line-height:1.25;max-width:7.5em;margin-bottom:clamp(20px,2vw,36px)!important}
+.vz-pintro::after{content:"";display:block;width:72px;height:4px;background:#C68E74}
+.vz-list{list-style:none;margin:0;padding:0;display:grid}
+.vz-list li{display:grid;grid-template-columns:40px 1fr;gap:16px;border-top:1px solid var(--purple);padding:clamp(18px,1.9vw,34px) 0}
+.vz-list li:last-child{border-bottom:1px solid var(--purple)}
+.vz-list li::before{content:"";width:22px;height:22px;margin-top:.35em;border:1px solid #B79B67;border-radius:50%;transition:background .25s ease}
+.vz-list li:hover::before{background:#B79B67}
+.vz-list h3{font-size:clamp(22px,2.3vw,42px);line-height:1.25;font-weight:400;margin-bottom:6px!important}
+.vz-list p{font-size:clamp(16px,1.25vw,21px);line-height:1.55}
+.vz-end{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(28px,3.2vw,58px) var(--gutter)!important;background:var(--purple);color:var(--ivory);border-bottom:1px solid #B79B67}
+.vz-end a{display:inline-flex;align-items:center;gap:18px;font-family:var(--serif);font-weight:400;font-size:clamp(19px,2vw,36px);line-height:1.35;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.vz-end a:hover{gap:28px}
+.vz-end a svg{width:clamp(20px,1.6vw,28px);height:auto;fill:none;stroke:#B79B67;stroke-width:1.6}
+body.lang-en .vz-end a svg{transform:scaleX(-1)}
+@media(max-width:800px){
+.vz-horizon{grid-template-columns:1fr;min-height:0}
+.vz-year{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px}
+.vz-year h2{grid-column:1}.vz-date{grid-column:2;grid-row:1/3;font-size:clamp(66px,19vw,130px)}.vz-year p{grid-column:1;font-size:15px}
+.vz-target{grid-template-columns:1fr 1fr}
+.vz-principles{grid-template-columns:1fr;gap:26px}
+.vz-pintro h2{max-width:none}
+.vz-list li{grid-template-columns:28px 1fr;gap:10px}
+.vz-list li::before{width:18px;height:18px}
+.vz-scroll{width:48px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){#vz *,#vz *::after{animation:none!important;transition:none!important}}
+</style>
+"""
+
+
+def page_vision_mag(name="vision-v3.html"):
+    guide = [("פתרונות בני קיימא", "Sustainable solutions", "ארוכי טווח, לאתגרים חברתיים עמוקים.", "Long-term answers to deep social challenges."),
+             ("אנשים שמובילים שינוי", "People who lead change", "נשקיע במי שמוביל שינוי.", "We invest in those who lead change."),
+             ("מקומות שנשארים מאחור", "Places left behind", "נגיע לאוכלוסייה ולמקומות שנשארים מאחור.", "We reach populations and places that are left behind."),
+             ("תשתיות שנשארות", "Infrastructure that endures", "שימשיכו להשפיע גם אחרי שנסיים לתמוך.", "That keeps having impact even after our support ends."),
+             ("מורשת ברי ברלוביץ׳", "Barry Berelowitz's legacy", "נשמר את המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.")]
+    lst = "".join("<li><div>%s%s</div></li>" % (T("h3", a, b), T("p", c, d)) for a, b, c, d in guide)
+    return (VISION_MAG_CSS + """<div id="vz">
+<section class="vz-hero" id="top">
+  """ + T("p", "החזון והערכים", "Vision and values", "vz-title") + """
+  <h1 id="statement"><span class="vz-line">""" + T("span", "אנו משקיעים באנשים וברעיונות", "We invest in people and ideas") + " <em>" + T("span", "היום,", "today,") + """</em></span>
+  <span class="vz-line">""" + T("span", "כדי שקהילות יוכלו לפרוח", "so that communities can thrive") + " <em>" + T("span", "מחר,", "tomorrow,") + """</em></span>
+  """ + T("span", "ולדורות הבאים.", "and for generations to come.", "vz-last") + """</h1>
+  <div class="vz-sub">""" + T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
+                               "Together with partners, to strengthen people and organizations for long-lasting social change.")
+            + '<a href="#aims" class="vz-scroll" aria-label="לחזון 2036">' + ARROW + """</a></div>
+</section>
+<section class="vz-horizon" id="aims">
+  <div class="vz-year">""" + T("h2", "לאן אנחנו שואפים", "Where we aim") + '<span class="vz-date">2036</span>'
+            + T("p", "שאיפות לעשר השנים הבאות, ולא תוצאות שכבר הושגו.", "Aspirations for the next ten years, not results already achieved.") + """</div>
+  <div class="vz-targets">
+    <div class="vz-target"><strong>100+</strong>""" + T("p", "ארגונים חזקים ומקצועיים", "strong, professional organizations") + """</div>
+    <div class="vz-target"><strong>100,000+</strong>""" + T("p", "בוגרים, צעירים וצעירות שיחוו הזדמנות בזכות הקרן", "graduates and young people who will experience opportunity thanks to the foundation") + """</div>
+    <p>""" + T("strong", "קידום החינוך בפריפריה,", "Advancing education in the periphery,") + " " + T("span", "בהשפעה ארוכת טווח על מדינת ישראל.", "with long-term impact on the State of Israel.") + """</p>
+  </div>
+</section>
+<section class="vz-principles" id="unique">
+  <div class="vz-pintro fu">""" + T("h2", "מה ינחה אותנו בדרך?", "What will guide us along the way?") + """</div>
+  <ul class="vz-list fu">""" + lst + """</ul>
+</section>
+<section class="vz-end"><a href="way-v3.html">""" + T("span", "לדרך הפעולה שלנו", "To how we work") + ARROW
+            + '</a><a href="story-v3.html">' + T("span", "לסיפור המשפחתי", "To the family story") + ARROW + """</a></section>
+</div>
+""", "החזון והערכים", "Vision and values", "story-v3.html")
+
+
 WAY3_ARROW = '<svg class="w3-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>'
 
 WAY3_PATHS = [
@@ -756,7 +859,8 @@ def page_impact():
 
 
 PAGES = {"vision-v3.html": page_vision, "way-v3.html": page_way, "focus-v3.html": page_focus, "impact-v3.html": page_impact,
-         "focus-preview.html": lambda: page_focus_mag("focus-preview.html")}
+         "focus-preview.html": lambda: page_focus_mag("focus-preview.html"),
+         "vision-preview.html": lambda: page_vision_mag("vision-preview.html")}
 
 CSS = """
 /* ---- content hierarchy (27.12): home sections and inner pages ---- */
