@@ -247,7 +247,7 @@ FOCUS_PHOTOS = ["photos/focus-1.jpg", "photos/focus-2.jpg", "photos/focus-3.jpg"
 FOCUS_DIMS = [(1100, 1375), (1600, 900), (900, 1200)]
 
 
-def home_focus():
+def home_focus_mosaic():
     """תחומי המיקוד: פסיפס מגזיני בגריד אחד. ימין: חינוך ונוער בתמונה גדולה. שמאל: שני תחומים זה מעל זה, באותו גובה כולל."""
     def item(i):
         a = AREAS[i]
@@ -271,6 +271,60 @@ def home_focus():
       </div>
     </div>
   </div>
+</section>
+
+"""
+
+
+FOCUS_GO = [("לתחום החינוך", "To education"), ("לתחום ההזדמנות", "To equal opportunity"), ("לתחום הרווחה", "To well-being")]
+
+
+def home_focus():
+    """תחומי המיקוד בעמוד הבית: תערוכה. שלוש כרזות, הנבחרת במרכז וגדולה; לחיצה על כרזה צדדית מחליפה מקומות."""
+    import json
+    slots = ["center", "right", "left"]
+    posters = ""
+    for i in range(3):
+        a = AREAS[i]
+        posters += """
+      <button type="button" class="fe-poster" data-i="%d" data-slot="%s" aria-pressed="%s" aria-controls="fe-detail">
+        <span class="fe-photo"><img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async"></span>
+        %s
+      </button>""" % (i, slots[i], "true" if i == 0 else "false", FOCUS_PHOTOS[i], FOCUS_DIMS[i][0], FOCUS_DIMS[i][1],
+                      T("span", a[1], a[2], "fe-title"))
+    data = json.dumps([{"he": AREAS[i][3], "en": AREAS[i][4], "goHe": FOCUS_GO[i][0], "goEn": FOCUS_GO[i][1],
+                        "url": "focus-v3.html#" + AREAS[i][0]} for i in range(3)], ensure_ascii=False)
+    return """
+<!-- ===================== 2 · FOCUS AREAS ===================== -->
+<section class="x-sec x-focus3" id="focus" data-active="0">
+  <div class="wrap">
+    <div class="fe-head fu">""" + T("p", "תחומי המיקוד", "Focus areas", "x-eyebrow") + T("h2", "השקעה באנשים ובקהילות.", "Investment in people and communities.", "x-h2") + """</div>
+    <div class="fe-stage fu" role="group" """ + 'data-he-label="בחירת תחום מיקוד" aria-label="בחירת תחום מיקוד"' + """>""" + posters + """
+    </div>
+    <div class="fe-detail fu" id="fe-detail" aria-live="polite">
+      """ + T("p", AREAS[0][3], AREAS[0][4], "fe-copy") + """
+      <a class="fe-more" href="focus-v3.html#edu">""" + T("span", FOCUS_GO[0][0], FOCUS_GO[0][1], "fe-more-t") + """<span class="fe-dot" aria-hidden="true">""" + ARROW + """</span></a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var sec=document.currentScript.parentNode,items=""" + data + """;
+    var posters=[].slice.call(sec.querySelectorAll('.fe-poster')),copy=sec.querySelector('.fe-copy'),more=sec.querySelector('.fe-more'),label=sec.querySelector('.fe-more-t'),active=0;
+    function en(){return document.body.classList.contains('lang-en');}
+    function select(i){
+      if(i===active)return;
+      var old=posters[active],next=posters[i],side=next.getAttribute('data-slot');
+      old.setAttribute('data-slot',side);next.setAttribute('data-slot','center');active=i;
+      for(var n=0;n<posters.length;n++)posters[n].setAttribute('aria-pressed',n===i?'true':'false');
+      sec.setAttribute('data-active',i);
+      var it=items[i];
+      copy.setAttribute('data-he',it.he);copy.setAttribute('data-en',it.en);copy.textContent=en()?it.en:it.he;
+      label.setAttribute('data-he',it.goHe);label.setAttribute('data-en',it.goEn);label.textContent=en()?it.goEn:it.goHe;
+      more.setAttribute('href',it.url);
+    }
+    posters.forEach(function(p,i){p.addEventListener('click',function(){select(i);});});
+  })();
+  </script>
 </section>
 
 """
@@ -1073,4 +1127,62 @@ CSS += """
 body.lang-en .story-more::after{transform:scaleX(-1)}
 body.lang-en .story-more:hover::after{transform:scaleX(-1) translateX(-5px)}
 .gr-btn:hover{background:#C68E74!important;color:var(--purple)!important;transform:none!important}
+"""
+
+
+# ── תחומי המיקוד בעמוד הבית: תערוכה (27.12) ──
+CSS += """
+.x-focus3{--active:#C68E74;overflow:hidden;padding:clamp(40px,5vw,96px) 0 clamp(64px,7vw,130px)}
+.x-focus3[data-active="1"]{--active:#AAB19A}.x-focus3[data-active="2"]{--active:#B79B67}
+.x-focus3 .fe-head{margin-bottom:clamp(22px,2.6vw,44px)}
+.x-focus3 .x-h2{font-size:clamp(34px,3.7vw,72px);max-width:none}
+.fe-stage{height:clamp(340px,min(38vw,58vh),600px);position:relative;isolation:isolate;direction:ltr}
+.fe-stage::before{content:"";position:absolute;left:0;right:0;top:24%;bottom:8%;background:var(--purple);z-index:-1}
+.fe-poster{position:absolute;display:block;border:0;border-radius:0;background:var(--purple);padding:0;margin:0;overflow:visible;-webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;isolation:isolate;box-sizing:border-box;width:30%;height:72%;top:13%;left:0;z-index:1;--tone:#C68E74;
+  transition:width .62s cubic-bezier(.25,.75,.25,1),height .62s cubic-bezier(.25,.75,.25,1),left .62s cubic-bezier(.25,.75,.25,1),top .62s cubic-bezier(.25,.75,.25,1)}
+.fe-poster[data-i="1"]{--tone:#AAB19A}.fe-poster[data-i="2"]{--tone:#B79B67}
+.fe-poster[data-slot="right"]{left:70%}
+.fe-poster[data-slot="left"]{left:0}
+.fe-poster[data-slot="center"]{left:26%;width:48%;height:94%;top:0;z-index:3;cursor:default}
+.fe-poster::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tone);opacity:0;transition:transform .5s,opacity .4s}
+.fe-poster[data-slot="center"]::before{transform:translate(-14px,14px);opacity:1}
+.fe-photo{position:absolute;inset:0;overflow:hidden;display:block;background:var(--purple)}
+.fe-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 71%;transition:transform .65s}
+.fe-poster[data-i="1"] img{object-position:50% 60%}
+.fe-poster[data-i="2"] img{object-position:50% 34%}
+.fe-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(35,29,49,.75) 85%,rgba(35,29,49,.91) 100%)}
+.fe-poster:not([data-slot="center"]) .fe-photo::after{background:linear-gradient(180deg,rgba(53,45,74,.08) 0%,transparent 35%,rgba(32,27,47,.79) 85%,rgba(32,27,47,.87) 100%)}
+.fe-title{position:absolute;display:block;color:var(--ivory);z-index:2;bottom:18px;right:18px;left:18px;font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.5vw,40px);line-height:1.15;letter-spacing:-.03em;text-align:right;transition:font-size .5s;pointer-events:none}
+body.lang-en .fe-title{text-align:left;letter-spacing:-.01em}
+.fe-poster[data-slot="center"] .fe-title{font-size:clamp(32px,4.2vw,72px);bottom:24px;right:26px;left:26px}
+.fe-poster[data-slot="left"] .fe-title{right:20%;left:14px}
+.fe-poster[data-slot="right"] .fe-title{left:20%;right:14px}
+.fe-poster[data-slot="center"] .fe-title::after{content:"";display:block;width:52px;height:4px;margin-top:14px;background:var(--tone)}
+body:not(.lang-en) .fe-poster[data-slot="center"] .fe-title::after{margin-right:0;margin-left:auto}
+.fe-poster:focus-visible{outline:3px solid #B79B67;outline-offset:4px}
+@media(hover:hover){.fe-poster:not([data-slot="center"]):hover img{transform:scale(1.04)}}
+.fe-detail{margin:6px auto 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;min-height:96px;width:95%;padding:20px 0 0;border-top:1px solid rgba(53,45,74,.31)}
+.fe-copy{margin:0;font-family:var(--sans);font-size:clamp(17px,1.5vw,24px);font-weight:500;line-height:1.45;max-width:34em;color:var(--purple)}
+.fe-more{color:var(--purple);display:flex;align-items:center;min-height:44px;gap:14px;font-family:var(--sans);font-size:clamp(16px,1.15vw,19px);font-weight:700;text-decoration:none;white-space:nowrap}
+.fe-dot{width:48px;height:48px;background:var(--active);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .4s,transform .3s}
+.fe-dot svg{width:22px;height:22px;stroke:var(--purple);fill:none;stroke-width:1.8}
+body.lang-en .fe-dot svg{transform:scaleX(-1)}
+.fe-more:hover .fe-dot{transform:translateX(-5px)}
+body.lang-en .fe-more:hover .fe-dot{transform:translateX(5px)}
+.fe-more:focus-visible{outline:2px solid var(--purple);outline-offset:6px}
+@media(max-width:700px){
+.fe-stage{height:clamp(320px,96vw,430px)}
+.fe-stage::before{top:28%;bottom:0}
+.fe-poster[data-slot="center"]{left:4%;width:92%;height:67%;top:0}
+.fe-poster[data-slot="right"]{left:51%;width:48%;height:28%;top:72%}
+.fe-poster[data-slot="left"]{left:1%;width:48%;height:28%;top:72%}
+.fe-poster[data-slot="left"] .fe-title,.fe-poster[data-slot="right"] .fe-title{font-size:19px;left:9px;right:9px;bottom:8px}
+.fe-poster[data-slot="center"] .fe-title{font-size:34px;bottom:16px;right:16px;left:16px}
+.fe-poster[data-slot="center"]::before{transform:translate(-6px,6px)}
+.fe-detail{width:100%;grid-template-columns:1fr;gap:8px;margin-top:22px;padding-top:16px;min-height:0}
+.fe-copy{font-size:17px}
+.fe-more{font-size:15.5px;justify-self:start}
+.fe-dot{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.fe-poster,.fe-poster::before,.fe-photo img,.fe-title,.fe-dot{transition:none!important}}
 """
