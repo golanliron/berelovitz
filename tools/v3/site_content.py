@@ -190,32 +190,65 @@ def card(o):
         T("h3", o[0], o[1]), T("p", o[2], o[3], "x-proj"), T("p", o[4], o[5]), T("span", o[6], o[7])))
 
 
+WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ניצן
+WAY_ACC = ["#C68E74", "#AAB19A", "#B79B67"]
+
+
+def home_way():
+    """דרך הפעולה: צילום משמאל, תוכן מימין, שלושה אפיקים שמחליפים צילום, תיאור וצבע."""
+    items = ""
+    for i, (he, en, key, txt) in enumerate(CHANNELS):
+        items += """
+        <div class="w2-item%s" data-i="%d">
+          <button class="w2-tab" type="button" id="w2-t%d" aria-controls="w2-p%d" aria-expanded="%s"><span class="w2-n">0%d</span>%s<span class="w2-mark" aria-hidden="true"></span></button>
+          <div class="w2-panel" id="w2-p%d" role="region" aria-labelledby="w2-t%d"><div>%s</div></div>
+        </div>""" % (" on" if i == 0 else "", i, i, i, "true" if i == 0 else "false", i + 1, T("span", he, en, "w2-title"), i, i, K("p", key, txt))
+    imgs = "".join('<img class="w2-img%s" src="%s" alt="" width="1000" height="1250" loading="lazy" decoding="async">' % (" on" if i == 0 else "", src)
+                   for i, src in enumerate(WAY_PHOTOS))
+    return """
+<!-- ===================== 1 · HOW WE WORK ===================== -->
+<section class="x-sec x-way2" id="way" data-acc="0">
+  <div class="wrap w2">
+    <div class="w2-copy">
+      <div class="w2-head fu">""" + T("p", "דרך הפעולה", "How we work", "x-eyebrow") + '<h2 class="x-h2">' + T("span", "שותפות לטווח ארוך.", "Long-term partnership.", "w2-l") + " " + T("span", "שינוי משמעותי.", "Meaningful change.", "w2-l") + "</h2>" + """</div>
+      <div class="w2-tabs fu">""" + items + """
+      </div>
+      <div class="x-end w2-end fu">""" + link("way-v3.html#channels", "לדרך הפעולה", "How we work") + """</div>
+    </div>
+    <div class="w2-media fu">
+      <span class="w2-block" aria-hidden="true"></span>
+      <div class="w2-frame">""" + imgs + T("span", "צילום: storytime", "Photo: storytime", "w2-credit") + """</div>
+      <svg class="w2-line" viewBox="0 0 900 160" aria-hidden="true"><path pathLength="1" d="M8,96 C150,70 250,112 400,92 C520,76 590,84 640,60 C676,42 704,46 704,78 C704,112 644,112 646,82 C650,50 730,74 800,78 C840,80 866,76 892,70"/></svg>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var sec=document.currentScript.parentNode,items=sec.querySelectorAll('.w2-item'),imgs=sec.querySelectorAll('.w2-img'),path=sec.querySelector('.w2-line path');
+    function pick(i){
+      if(+sec.getAttribute('data-acc')===i)return;
+      sec.setAttribute('data-acc',i);
+      for(var k=0;k<items.length;k++){var on=k===i;items[k].classList.toggle('on',on);items[k].querySelector('.w2-tab').setAttribute('aria-expanded',on?'true':'false');imgs[k].classList.toggle('on',on);}
+      path.style.animation='none';void path.getBoundingClientRect();path.style.animation='';
+    }
+    for(var k=0;k<items.length;k++)(function(i){
+      var b=items[i].querySelector('.w2-tab');
+      b.addEventListener('click',function(){pick(i)});
+      b.addEventListener('focus',function(){pick(i)});
+      if(window.matchMedia&&matchMedia('(hover:hover)').matches)items[i].addEventListener('mouseenter',function(){pick(i)});
+    })(k);
+  })();
+  </script>
+</section>
+
+"""
+
+
 # ───────────────────────── עמוד הבית ─────────────────────────
 def home_top():
-    ch = [(T("h3", he, en), K("p", key, txt)) for he, en, key, txt in CHANNELS]
     areas = "".join('<a class="x-area fu" href="focus-v3.html#%s">%s%s<span class="x-go">%s</span></a>' % (
         a[0], T("h3", a[1], a[2]), T("p", a[3], a[4]), ARROW) for a in AREAS)
     return """
-<!-- ===================== 1 · VISION ===================== -->
-<section class="x-sec x-vision" id="vision">
-  <div class="wrap">
-    """ + T("p", "החזון", "Our vision", "x-eyebrow fu") + """
-    """ + K("p", "statement", "אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.", "x-big fu") + """
-    <div class="x-end fu">""" + link("vision-v3.html", "החזון והערכים", "Vision and values") + """</div>
-  </div>
-</section>
-
-<!-- ===================== 2 · HOW WE WORK ===================== -->
-<section class="x-sec x-way" id="way">
-  <div class="wrap">
-    <div class="x-head fu">
-      <div>""" + T("p", "דרך הפעולה", "How we work", "x-eyebrow") + T("h2", "שותפות לטווח ארוך. שינוי משמעותי.", "Long-term partnership. Meaningful change.", "x-h2") + """</div>
-      """ + K("p", "approachText", "רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.", "x-lead") + """
-    </div>
-    """ + rows(ch, "way-v3.html#channels") + """
-  </div>
-</section>
-
+""" + home_way() + """
 <!-- ===================== 3 · FOCUS AREAS ===================== -->
 <section class="x-sec x-focus" id="focus">
   <div class="wrap">
@@ -294,6 +327,9 @@ def page_vision():
     return (_top("על הקרן", "About the Foundation", "החזון והערכים", "Vision and values",
                  T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
                    "Together with partners, to strengthen people and organizations for long-lasting social change.", "x-big x-lead-top"))
+            + """<section class="x-sec x-in x-vision" id="statement"><div class="wrap">""" + T("p", "החזון", "Our vision", "x-eyebrow fu")
+            + K("p", "statement", "אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.", "x-big fu") + """</div></section>
+"""
             + _sec("aims", T("p", "חזון 2036", "Vision 2036", "x-eyebrow"),
                    T("h2", "לאן אנחנו שואפים", "Where we aim", "x-h2")
                    + T("p", "אלה שאיפות לעשר השנים הבאות, ולא תוצאות שכבר הושגו.", "These are aspirations for the next ten years, not results already achieved.", "x-note"),
@@ -454,4 +490,56 @@ body.lang-en .x-msg p{font-weight:400}
 .x-list,.x-cards,.x-cards.x-three,.x-prize>div:last-child .x-names{grid-template-columns:1fr}
 .x-list li{border-inline-start:0;padding-inline-start:0}
 }
+
+/* ── דרך הפעולה בעמוד הבית: צילום + שלושה אפיקים ── */
+.x-way2{--acc:#C68E74;overflow:hidden;padding:clamp(72px,8.5vw,160px) 0 clamp(80px,9vw,170px)}
+.x-way2[data-acc="1"]{--acc:#AAB19A}.x-way2[data-acc="2"]{--acc:#B79B67}
+.w2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,7vw,130px);align-items:center}
+.w2-head{margin-bottom:clamp(30px,3.6vw,60px)}
+.x-way2 .x-h2{font-size:clamp(34px,3.7vw,72px);max-width:none;line-height:1.1}
+.w2-l{display:block}
+.w2-tabs{border-top:1px solid rgba(53,45,74,.2)}
+.w2-item{position:relative;border-bottom:1px solid rgba(53,45,74,.2)}
+.w2-item::before{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.2,.7,.2,1),background .6s ease}
+body.lang-en .w2-item::before{transform-origin:left}
+.w2-item.on::before{transform:scaleX(1)}
+.w2-tab{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:clamp(16px,2vw,34px);width:100%;padding:clamp(20px,2vw,32px) 0;cursor:pointer;color:var(--purple)}
+.w2-tab:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+.w2-n{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.06em;opacity:.5;min-width:2.2em;transition:color .6s ease,opacity .4s ease}
+.w2-item.on .w2-n{color:var(--acc);opacity:1}
+.w2-title{flex:1;font-family:var(--serif);font-size:clamp(24px,2.5vw,44px);font-weight:300;line-height:1.15;letter-spacing:-.015em;opacity:.55;transition:opacity .4s ease}
+body.lang-en .w2-title{font-family:'Cormorant Garamond',serif;font-weight:500}
+.w2-item.on .w2-title,.w2-tab:hover .w2-title{opacity:1}
+.w2-mark{position:relative;width:16px;height:16px;align-self:center;flex:none;opacity:.6}
+.w2-mark::before,.w2-mark::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .45s ease}
+.w2-mark::after{transform:rotate(90deg)}
+.w2-item.on .w2-mark::after{transform:rotate(0)}
+.w2-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.w2-panel>div{overflow:hidden;min-height:0}
+.w2-item.on .w2-panel{grid-template-rows:1fr}
+.w2-panel p{font-family:var(--sans);font-size:clamp(18px,1.45vw,24px);line-height:1.55;margin:0;padding:0 0 clamp(22px,2.2vw,34px);padding-inline-start:calc(2.2em + clamp(16px,2vw,34px));max-width:30em;opacity:0;transform:translateY(8px);transition:opacity .5s ease .1s,transform .6s ease .1s}
+.w2-item.on .w2-panel p{opacity:.86;transform:none}
+.w2-media{position:relative;margin-block:clamp(0px,2vw,40px);width:100%;max-width:560px;justify-self:end}
+.w2-block{position:absolute;inset-inline-end:clamp(-56px,-3.4vw,-22px);top:clamp(-56px,-3.4vw,-22px);width:62%;height:54%;background:var(--acc);transition:background .7s ease}
+.w2-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--purple)}
+.w2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.w2-img.on{opacity:1;transform:none}
+.w2-credit{position:absolute;inset-inline-end:12px;bottom:10px;font-family:var(--sans);font-size:12px;color:var(--ivory);opacity:0;transition:opacity .5s ease;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.x-way2[data-acc="2"] .w2-credit{opacity:.85}
+.w2-line{position:absolute;z-index:2;bottom:11%;left:34%;width:calc(66% + clamp(40px,7vw,130px));overflow:visible;pointer-events:none}
+body.lang-en .w2-line{left:auto;right:34%;transform:scaleX(-1)}
+.w2-line path{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .7s ease}
+.w2-media.in .w2-line path{animation:w2draw 1.7s cubic-bezier(.4,0,.2,1) .15s both}
+@keyframes w2draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:900px){
+.w2{grid-template-columns:1fr;gap:0}
+.w2-copy{display:contents}
+.w2-head{order:1;margin-bottom:28px}.w2-media{order:2;max-width:none;width:auto;justify-self:stretch;margin:14px 0 34px;margin-inline-start:18px}.w2-tabs{order:3}.w2-end{order:4}
+.w2-frame{aspect-ratio:5/4}
+.w2-block{top:-14px;inset-inline-end:-14px;width:56%;height:50%}
+.w2-line{left:8%;width:88%;bottom:8%}body.lang-en .w2-line{right:8%}
+.w2-panel p{padding-inline-start:0;font-size:17px}
+.w2-title{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.w2-img,.w2-panel,.w2-panel p,.w2-item::before{transition:none}.w2-media .w2-line path{animation:none!important;stroke-dashoffset:0}}
 """
