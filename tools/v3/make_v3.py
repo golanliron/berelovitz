@@ -297,29 +297,33 @@ print("home-v3.html", len(out))
 # ---------- ניסיון: עמוד הבית עם סרטון הנגרייה בפתיחה (home-v3-video.html) ----------
 # אותו עמוד בית, רק שברקע הפתיחה רץ קטע שקט מהנגרייה במקום התמונה של ברי.
 # הסרטון: video/hero-nagaria.mp4 (16 שנ', בלי קול, נחתך מעל הכתוביות), תמונת פתיחה: video/hero-nagaria.jpg
-vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-nagaria.jpg" aria-hidden="true"><source src="video/hero-nagaria.mp4" type="video/mp4"></video>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <p class="hero-place" data-he="הנגרייה, מרכז ברלוביץ׳" data-en="The Carpentry, Berelowitz Center">הנגרייה, מרכז ברלוביץ׳</p>''', 1)
-assert vid != out
-vid = vid.replace("</style>", """
-/* ---- hero film (trial) ---- */
-.hero-film .hero-media{visibility:hidden}
-.hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.06) brightness(1.05);opacity:.62;z-index:0}
-.hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
-  linear-gradient(to left,rgba(53,45,74,.94) 0%,rgba(53,45,74,.78) 34%,rgba(53,45,74,.30) 70%,rgba(53,45,74,.42) 100%),
-  linear-gradient(to top,rgba(53,45,74,.85) 0%,rgba(53,45,74,0) 34%),
-  linear-gradient(to bottom,rgba(53,45,74,.7) 0%,rgba(53,45,74,0) 22%)}
-body.lang-en .hero-film .hero-veil{background:
-  linear-gradient(to right,rgba(53,45,74,.94) 0%,rgba(53,45,74,.78) 34%,rgba(53,45,74,.30) 70%,rgba(53,45,74,.42) 100%),
-  linear-gradient(to top,rgba(53,45,74,.85) 0%,rgba(53,45,74,0) 34%),
-  linear-gradient(to bottom,rgba(53,45,74,.7) 0%,rgba(53,45,74,0) 22%)}
-.hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
-.hero-film .hero-place{position:absolute;z-index:2;bottom:12px;inset-inline-end:var(--hp);margin:0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:rgba(243,240,232,.82);padding-inline-start:14px;border-inline-start:2px solid var(--mustard)}
-@media(max-width:760px){.hero-film .hero-media{display:none}
-.hero-film .hero-veil{background:linear-gradient(rgba(53,45,74,.72),rgba(53,45,74,.82))}
-.hero-film .hero-place{bottom:8px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/hero-nagaria.jpg) center/cover}}
-</style>""", 1)
-io.open(os.path.join(SITE, "home-v3-video.html"), "w", encoding="utf-8", newline="\n").write(vid)
-print("home-v3-video.html", len(vid))
+def _film(name, clip):
+    vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <p class="hero-place" data-he="הנגרייה, מרכז ברלוביץ׳" data-en="The Carpentry, Berelowitz Center">הנגרייה, מרכז ברלוביץ׳</p>''' % (clip, clip), 1)
+    assert vid != out
+    vid = vid.replace("</style>", """
+    /* ---- hero film (trial) ---- */
+    .hero-film .hero-media{visibility:hidden}
+    .hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.06) brightness(1.05);opacity:.62;z-index:0}
+    .hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
+      linear-gradient(to left,rgba(53,45,74,.94) 0%,rgba(53,45,74,.78) 34%,rgba(53,45,74,.30) 70%,rgba(53,45,74,.42) 100%),
+      linear-gradient(to top,rgba(53,45,74,.85) 0%,rgba(53,45,74,0) 34%),
+      linear-gradient(to bottom,rgba(53,45,74,.7) 0%,rgba(53,45,74,0) 22%)}
+    body.lang-en .hero-film .hero-veil{background:
+      linear-gradient(to right,rgba(53,45,74,.94) 0%,rgba(53,45,74,.78) 34%,rgba(53,45,74,.30) 70%,rgba(53,45,74,.42) 100%),
+      linear-gradient(to top,rgba(53,45,74,.85) 0%,rgba(53,45,74,0) 34%),
+      linear-gradient(to bottom,rgba(53,45,74,.7) 0%,rgba(53,45,74,0) 22%)}
+    .hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
+    .hero-film .hero-place{position:absolute;z-index:2;bottom:12px;inset-inline-end:var(--hp);margin:0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:rgba(243,240,232,.82);padding-inline-start:14px;border-inline-start:2px solid var(--mustard)}
+    @media(max-width:760px){.hero-film .hero-media{display:none}
+    .hero-film .hero-veil{background:linear-gradient(rgba(53,45,74,.72),rgba(53,45,74,.82))}
+    .hero-film .hero-place{bottom:8px;font-size:12px}}
+    @media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
+    </style>""".replace("CLIP", clip), 1)
+    io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(vid)
+    print(name, len(vid))
+
+_film("home-v3-video.html", "hero-nagaria")            # הריקוד
+_film("home-v3-video2.html", "hero-nagaria-calm")      # הגרסה הרגועה: ידיים, גיטרה, הליכה, מבטים, חיבוק
