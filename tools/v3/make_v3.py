@@ -253,6 +253,83 @@ body.page-home .hero-media::after{bottom:0}
 @media(max-width:760px){body.page-home .hero{padding-top:64px}}
 </style>""", 1)
 
+# ---------- תפריט נפתח (בהשראת מבנה התפריט של יד הנדיב) ----------
+# פס עליון מחולק בקווים דקים, ומתחת לכל נושא נפתח פס רחב עם תאים. כל השמות הם טקסטים קיימים מהאדמין (data-t).
+def _ids(html, needle, ids):
+    for _id in ids:
+        assert needle in html, needle
+        html = html.replace(needle, needle[:-1] + ' id="%s">' % _id, 1)
+    return html
+out = out.replace("<h3>כך אנחנו מודדים הצלחה</h3>", '<h3 id="success">כך אנחנו מודדים הצלחה</h3>', 1)
+out = _ids(out, '<h3 class="build-title fu">', ["build"])
+out = _ids(out, '<h3 class="lasting-title">', ["lasting"])
+out = _ids(out, '<article class="story-row">', ["row1", "row2", "row3", "row4"])
+out = _ids(out, '<div class="story-final fu">', ["final"])
+assert 'id="success"' in out
+
+def _cell(href, key, he):
+    return '<a href="%s" onclick="closeNav()" data-t="%s">%s</a>' % (href, key, he)
+_n0 = out.index('<nav class="nav" id="nav"'); _n1 = out.index("</nav>", _n0)
+_n0b = out.index(">", _n0) + 1
+out = out[:_n0b] + """
+      <div class="nav-item has-panel">""" + _cell("#work", "navWork", "הפעילות שלנו") + """
+        <div class="nav-panel">""" + _cell("#work", "approachTitle", "הגישה שלנו") + _cell("#work", "focusTitle", "המיקוד שלנו") + _cell("#work", "partnersCardTitle", "השותפים שלנו") + """</div>
+      </div>
+      <div class="nav-item has-panel">""" + _cell("#impact", "navImpact", "האימפקט שלנו") + """
+        <div class="nav-panel">""" + _cell("#success", "successTitle", "כך אנחנו מודדים הצלחה") + _cell("#build", "buildTitle", "מה אנחנו בונים") + _cell("#lasting", "lastingTitle", "השפעה שנשארת") + """</div>
+      </div>
+      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+        <div class="nav-panel">""" + _cell("story-v3.html#row1", "row1Title", "התחלה שלא ויתרה") + _cell("story-v3.html#row2", "row2Title", "מחווה קטנה, חיים שלמים") + _cell("story-v3.html#row3", "row3Title", "מצוינות עם תעוזה") + _cell("story-v3.html#row4", "row4Title", "נתינה שהולכת לשטח") + _cell("story-v3.html#final", "finalTitle", "זיכרון חי") + """</div>
+      </div>
+      <div class="nav-item">""" + _cell("#partners", "navPartners", "שותפים") + """</div>
+      <div class="nav-item">""" + _cell("#contact", "footerContact", "יצירת קשר") + """</div>
+    """ + out[_n1:]
+
+out = out.replace("</style>", """
+/* ---- mega menu ---- */
+#success,#build,#lasting,#row1,#row2,#row3,#row4,#final{scroll-margin-top:120px}
+.nav-item{display:contents}
+.nav-panel{display:none}
+@media(min-width:761px){
+.hdr{--hl:rgba(53,45,74,.16)}
+body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px solid var(--hl)}
+.hdr-in{position:static;align-items:stretch;gap:0;padding-block:0;min-height:76px}
+.hdr-in .brand{padding-right:clamp(20px,2.4vw,40px);border-right:1px solid var(--hl)}
+.hdr-in .nav{flex:1;margin:0;justify-content:center;align-self:stretch;align-items:stretch;gap:0;border-right:1px solid var(--hl)}
+.hdr-in .lang-toggle{align-self:center;margin-left:clamp(18px,2.2vw,36px)}
+.nav-item{display:flex;align-items:stretch}
+.nav-item>a{display:flex;align-items:center;gap:9px;padding:0 clamp(12px,1.5vw,26px);border-bottom:2px solid transparent;font-size:clamp(14px,1.05vw,16px)}
+.nav-item:hover>a,.nav-item:focus-within>a{border-bottom-color:var(--terracotta)}
+.has-panel>a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .25s ease}
+.has-panel:hover>a::after,.has-panel:focus-within>a::after{transform:translateY(1px) rotate(225deg)}
+.nav-panel{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:absolute;top:100%;left:0;right:0;direction:inherit;
+  padding-inline:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));background:var(--ivory);border-top:1px solid var(--hl);border-bottom:1px solid rgba(53,45,74,.16);
+  box-shadow:0 34px 60px rgba(53,45,74,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .28s ease,visibility .22s}
+.has-panel:hover .nav-panel,.has-panel:focus-within .nav-panel{opacity:1;visibility:visible;transform:none}
+.hdr .nav .nav-panel a{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:132px;padding:26px clamp(16px,1.8vw,32px) 28px;margin:0;
+  font-family:var(--serif);font-size:clamp(19px,1.55vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.01em;color:var(--purple);opacity:1;white-space:normal;
+  border:0;border-inline-start:1px solid rgba(53,45,74,.16);border-radius:0;transition:background .2s ease,color .2s ease}
+.hdr .nav .nav-panel a:first-child{border-inline-start:0}
+.hdr .nav .nav-panel a::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:1.5px solid var(--terracotta);border-bottom:1.5px solid var(--terracotta);transform:rotate(-45deg);margin-bottom:8px;opacity:.0;transition:opacity .2s ease,translate .25s ease}
+[dir="rtl"] .hdr .nav .nav-panel a::after{transform:rotate(45deg)}
+.hdr .nav .nav-panel a:hover{background:rgba(170,177,154,.22)}
+.hdr .nav .nav-panel a:hover::after{opacity:1}
+}
+</style>""", 1)
+
+out = out.replace("</body>", """<script>
+(function(){
+  var hdr=document.getElementById("hdr"); if(!hdr) return;
+  function open(){ hdr.classList.add("stuck"); }
+  function shut(){ if(window.scrollY<=40 && !hdr.querySelector(".has-panel:hover,.has-panel:focus-within")) hdr.classList.remove("stuck"); }
+  hdr.querySelectorAll(".has-panel").forEach(function(it){
+    it.addEventListener("mouseenter",open); it.addEventListener("mouseleave",function(){ setTimeout(shut,0); });
+    it.addEventListener("focusin",open); it.addEventListener("focusout",function(){ setTimeout(shut,0); });
+  });
+})();
+</script>
+</body>""", 1)
+
 def _cut(html, start_marker, end_marker):
     """Remove html from start_marker up to (not including) end_marker."""
     i = html.index(start_marker); j = html.index(end_marker, i)
@@ -280,7 +357,7 @@ story = _cut(story, '<svg class="thread t-plum"', '<section class="story"')     
 story = _cut(story, '<svg class="thread t-mustard"', '<section class="quote"')     # partners
 story = story.replace('<body class="loading">', '<body class="page-story">', 1)
 story = story.replace('<section class="story" id="story">', '<section class="story" id="top">', 1)
-for _h in ("#impact", "#partners", "#work"):
+for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting"):
     story = story.replace('href="%s"' % _h, 'href="home-v3.html%s"' % _h)
 story = story.replace('href="#top"', 'href="home-v3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)

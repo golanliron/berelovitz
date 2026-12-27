@@ -1113,6 +1113,36 @@ body.page-home .hero-media figure,body.page-home.lang-en .hero-media figure{inse
 body.page-home .hero-media::after{bottom:0}
 .hdr-in .nav{margin-inline:auto}}
 @media(max-width:760px){body.page-home .hero{padding-top:64px}}
+
+/* ---- mega menu ---- */
+#success,#build,#lasting,#row1,#row2,#row3,#row4,#final{scroll-margin-top:120px}
+.nav-item{display:contents}
+.nav-panel{display:none}
+@media(min-width:761px){
+.hdr{--hl:rgba(53,45,74,.16)}
+body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px solid var(--hl)}
+.hdr-in{position:static;align-items:stretch;gap:0;padding-block:0;min-height:76px}
+.hdr-in .brand{padding-right:clamp(20px,2.4vw,40px);border-right:1px solid var(--hl)}
+.hdr-in .nav{flex:1;margin:0;justify-content:center;align-self:stretch;align-items:stretch;gap:0;border-right:1px solid var(--hl)}
+.hdr-in .lang-toggle{align-self:center;margin-left:clamp(18px,2.2vw,36px)}
+.nav-item{display:flex;align-items:stretch}
+.nav-item>a{display:flex;align-items:center;gap:9px;padding:0 clamp(12px,1.5vw,26px);border-bottom:2px solid transparent;font-size:clamp(14px,1.05vw,16px)}
+.nav-item:hover>a,.nav-item:focus-within>a{border-bottom-color:var(--terracotta)}
+.has-panel>a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .25s ease}
+.has-panel:hover>a::after,.has-panel:focus-within>a::after{transform:translateY(1px) rotate(225deg)}
+.nav-panel{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:absolute;top:100%;left:0;right:0;direction:inherit;
+  padding-inline:max(var(--gutter),calc((100vw - 1600px)/2 + var(--gutter)));background:var(--ivory);border-top:1px solid var(--hl);border-bottom:1px solid rgba(53,45,74,.16);
+  box-shadow:0 34px 60px rgba(53,45,74,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .28s ease,visibility .22s}
+.has-panel:hover .nav-panel,.has-panel:focus-within .nav-panel{opacity:1;visibility:visible;transform:none}
+.hdr .nav .nav-panel a{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:132px;padding:26px clamp(16px,1.8vw,32px) 28px;margin:0;
+  font-family:var(--serif);font-size:clamp(19px,1.55vw,28px);font-weight:500;line-height:1.15;letter-spacing:-.01em;color:var(--purple);opacity:1;white-space:normal;
+  border:0;border-inline-start:1px solid rgba(53,45,74,.16);border-radius:0;transition:background .2s ease,color .2s ease}
+.hdr .nav .nav-panel a:first-child{border-inline-start:0}
+.hdr .nav .nav-panel a::after{content:"";flex:0 0 auto;width:9px;height:9px;border-inline-end:1.5px solid var(--terracotta);border-bottom:1.5px solid var(--terracotta);transform:rotate(-45deg);margin-bottom:8px;opacity:.0;transition:opacity .2s ease,translate .25s ease}
+[dir="rtl"] .hdr .nav .nav-panel a::after{transform:rotate(45deg)}
+.hdr .nav .nav-panel a:hover{background:rgba(170,177,154,.22)}
+.hdr .nav .nav-panel a:hover::after{opacity:1}
+}
 </style>
 </head>
 <body class="loading page-home">
@@ -1139,10 +1169,17 @@ body.page-home .hero-media::after{bottom:0}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
-      <a href="#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
-      <a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
-      <a href="#partners" onclick="closeNav()" data-t="navPartners">שותפים</a>
-      <a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a>
+      <div class="nav-item has-panel"><a href="#work" onclick="closeNav()" data-t="navWork">הפעילות שלנו</a>
+        <div class="nav-panel"><a href="#work" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="#work" onclick="closeNav()" data-t="focusTitle">המיקוד שלנו</a><a href="#work" onclick="closeNav()" data-t="partnersCardTitle">השותפים שלנו</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="#impact" onclick="closeNav()" data-t="navImpact">האימפקט שלנו</a>
+        <div class="nav-panel"><a href="#success" onclick="closeNav()" data-t="successTitle">כך אנחנו מודדים הצלחה</a><a href="#build" onclick="closeNav()" data-t="buildTitle">מה אנחנו בונים</a><a href="#lasting" onclick="closeNav()" data-t="lastingTitle">השפעה שנשארת</a></div>
+      </div>
+      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של ברי" data-en="Barry's story">הסיפור של ברי</a>
+        <div class="nav-panel"><a href="story-v3.html#row1" onclick="closeNav()" data-t="row1Title">התחלה שלא ויתרה</a><a href="story-v3.html#row2" onclick="closeNav()" data-t="row2Title">מחווה קטנה, חיים שלמים</a><a href="story-v3.html#row3" onclick="closeNav()" data-t="row3Title">מצוינות עם תעוזה</a><a href="story-v3.html#row4" onclick="closeNav()" data-t="row4Title">נתינה שהולכת לשטח</a><a href="story-v3.html#final" onclick="closeNav()" data-t="finalTitle">זיכרון חי</a></div>
+      </div>
+      <div class="nav-item"><a href="#partners" onclick="closeNav()" data-t="navPartners">שותפים</a></div>
+      <div class="nav-item"><a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a></div>
     </nav>
   </div>
   <svg class="hdr-thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1252,7 +1289,7 @@ body.page-home .hero-media::after{bottom:0}
     </div>
 
     <div class="success-flow fu">
-      <h3>כך אנחנו מודדים הצלחה</h3>
+      <h3 id="success">כך אנחנו מודדים הצלחה</h3>
       <div class="success-row sage">
         <div class="success-num">01</div>
         <div class="success-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 3l2 2 2-2"/></svg></div>
@@ -1275,7 +1312,7 @@ body.page-home .hero-media::after{bottom:0}
       </div>
     </div>
 
-    <h3 class="build-title fu">מה אנחנו בונים</h3>
+    <h3 class="build-title fu" id="build">מה אנחנו בונים</h3>
     <div class="build-grid fu">
       <div class="build-card mustard">
         <div class="success-ic"><svg viewBox="0 0 24 24"><path d="M4 20l5-5M14 4l6 6-9 3-3 3-3-3 3-3 3-9z"/></svg></div>
@@ -1295,7 +1332,7 @@ body.page-home .hero-media::after{bottom:0}
     </div>
 
     <div class="lasting-impact fu">
-      <h3 class="lasting-title">השפעה שנשארת</h3>
+      <h3 class="lasting-title" id="lasting">השפעה שנשארת</h3>
       <div class="monogram-mini" aria-hidden="true"></div>
       <div class="lasting-list">
         <span>פתרונות בני קיימא</span>
@@ -1787,6 +1824,17 @@ window.doLogin=function(ev){
   return false;
 };
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin(); });
+</script>
+<script>
+(function(){
+  var hdr=document.getElementById("hdr"); if(!hdr) return;
+  function open(){ hdr.classList.add("stuck"); }
+  function shut(){ if(window.scrollY<=40 && !hdr.querySelector(".has-panel:hover,.has-panel:focus-within")) hdr.classList.remove("stuck"); }
+  hdr.querySelectorAll(".has-panel").forEach(function(it){
+    it.addEventListener("mouseenter",open); it.addEventListener("mouseleave",function(){ setTimeout(shut,0); });
+    it.addEventListener("focusin",open); it.addEventListener("focusout",function(){ setTimeout(shut,0); });
+  });
+})();
 </script>
 </body>
 </html>
