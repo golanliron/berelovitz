@@ -297,40 +297,59 @@ print("home-v3.html", len(out))
 # ---------- ניסיון: עמוד הבית עם סרטון הנגרייה בפתיחה (home-v3-video.html) ----------
 # אותו עמוד בית, רק שברקע הפתיחה רץ קטע שקט מהנגרייה במקום התמונה של ברי.
 # הסרטון: video/hero-nagaria.mp4 (16 שנ', בלי קול, נחתך מעל הכתוביות), תמונת פתיחה: video/hero-nagaria.jpg
-def _film(name, clip):
+_FILM_CSS = {
+# "white": the film fills the whole opening, bright; the text is plain white straight on it (no boxes)
+"white": """
+.hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.04) brightness(1.1);opacity:.92;z-index:0}
+.hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to left,rgba(53,45,74,.62) 0%,rgba(53,45,74,.34) 38%,rgba(53,45,74,0) 68%),
+  linear-gradient(to bottom,rgba(53,45,74,.60) 0%,rgba(53,45,74,0) 22%),
+  linear-gradient(to top,rgba(53,45,74,.72) 0%,rgba(53,45,74,0) 30%),
+  rgba(53,45,74,.14)}
+body.lang-en .hero-film .hero-veil{background:
+  linear-gradient(to right,rgba(53,45,74,.62) 0%,rgba(53,45,74,.34) 38%,rgba(53,45,74,0) 68%),
+  linear-gradient(to bottom,rgba(53,45,74,.60) 0%,rgba(53,45,74,0) 22%),
+  linear-gradient(to top,rgba(53,45,74,.72) 0%,rgba(53,45,74,0) 30%),
+  rgba(53,45,74,.14)}
+body .hero-film h1,body.lang-en .hero-film h1,body .hero-film h1 .accent{color:#fff}
+.hero-film h1{text-shadow:0 2px 26px rgba(53,45,74,.55),0 1px 2px rgba(53,45,74,.35)}
+.hero-film h1 .accent{font-style:italic}
+body .hero-film .lead{color:#fff;font-weight:500;text-shadow:0 1px 16px rgba(53,45,74,.7),0 1px 2px rgba(53,45,74,.4)}
+.hero-film .hero-copy::before{background:#fff}
+@media(max-width:760px){.hero-film .hero-media{display:none}
+.hero-film .hero-veil,body.lang-en .hero-film .hero-veil{background:linear-gradient(to bottom,rgba(53,45,74,.6) 0%,rgba(53,45,74,.3) 35%,rgba(53,45,74,.72) 100%)}
+.hero-film .hero-grid{min-height:76vh;align-items:end}}
+""",
+# "window": clean text on plum; the film in its own bright window with one big round corner
+"window": """
+.hero-film .hero-video,.hero-film .hero-veil{position:absolute;top:104px;bottom:0;left:0;right:auto;width:47%;border-top-right-radius:min(22vw,340px);z-index:0}
+body.lang-en .hero-film .hero-video,body.lang-en .hero-film .hero-veil{left:auto;right:0;border-top-right-radius:0;border-top-left-radius:min(22vw,340px)}
+.hero-film .hero-video{height:calc(100% - 104px);object-fit:cover;object-position:50% 30%;filter:grayscale(1) sepia(.14) contrast(1.03) brightness(1.06)}
+.hero-film .hero-veil{z-index:1;background:linear-gradient(to top,rgba(53,45,74,.72) 0%,rgba(53,45,74,0) 30%),rgba(53,45,74,.10)}
+@media(min-width:761px){body.lang-en .hero-film h1{font-size:clamp(40px,3.3vw,64px)}}
+@media(max-width:760px){.hero-film .hero-media{display:none}
+.hero-film .hero-video,.hero-film .hero-veil,body.lang-en .hero-film .hero-video,body.lang-en .hero-film .hero-veil{top:64px;bottom:auto;left:0;right:0;width:100%;height:44vh;border-radius:0 0 0 110px}
+.hero-film .hero-copy{padding-top:calc(44vh + 26px)}}
+""",
+}
+
+def _film(name, clip, style):
     vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/%s.jpg" aria-hidden="true"><source src="video/%s.mp4" type="video/mp4"></video>
       <div class="hero-veil" aria-hidden="true"></div>
       <p class="hero-place" data-he="הנגרייה, מרכז ברלוביץ׳" data-en="The Carpentry, Berelowitz Center">הנגרייה, מרכז ברלוביץ׳</p>''' % (clip, clip), 1)
     assert vid != out
     vid = vid.replace("</style>", """
-    /* ---- hero film (trial) ---- */
-    .hero-film .hero-media{visibility:hidden}
-    .hero-film .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.04) brightness(1.14);opacity:.9;z-index:0}
-    .hero-film .hero-veil{position:absolute;inset:0;z-index:1;background:
-      linear-gradient(to bottom,rgba(53,45,74,.66) 0%,rgba(53,45,74,0) 24%),
-      linear-gradient(to top,rgba(53,45,74,.80) 0%,rgba(53,45,74,0) 46%),
-      rgba(53,45,74,.16)}
-    /* the text sits low, on solid plum blocks, so the film above it can stay bright */
-    .hero-film .hero-copy{align-self:end;padding:0 0 118px}
-    .hero-film .hero-copy::before{display:none}
-    .hero-film h1{display:inline;background:var(--purple);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.05em .26em .09em;line-height:1.42}
-    .hero-film .lead{display:block;width:fit-content;max-width:34em;margin-top:20px;padding:12px 20px 14px;background:rgba(53,45,74,.90);color:var(--ivory);border-inline-start:3px solid var(--terracotta)}
-    body .hero-film h1,body.lang-en .hero-film h1{line-height:1.44}
-    @media(min-width:761px){body:not(.lang-en) .hero-film h1{font-size:clamp(38px,3.3vw,64px)}
-    body.lang-en .hero-film h1{font-size:clamp(40px,3.5vw,68px)}}
-    .hero-film .hero-cta{margin-top:20px}
-    .hero-film .hero-cta .btn{box-shadow:0 10px 30px rgba(53,45,74,.35)}
-    .hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
-    .hero-film .hero-place{position:absolute;z-index:2;bottom:12px;inset-inline-end:var(--hp);margin:0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:rgba(243,240,232,.82);padding-inline-start:14px;border-inline-start:2px solid var(--mustard)}
-    @media(max-width:760px){.hero-film .hero-media{display:none}
-    .hero-film .hero-veil{background:linear-gradient(to bottom,rgba(53,45,74,.6) 0%,rgba(53,45,74,.12) 30%,rgba(53,45,74,.7) 100%)}
-    .hero-film .hero-grid{min-height:78vh}.hero-film .hero-copy{padding:0 0 64px}.hero-film .lead{padding:10px 14px 12px}
-    .hero-film .hero-place{bottom:8px;font-size:12px}}
-    @media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
-    </style>""".replace("CLIP", clip), 1)
+/* ---- hero film (trial) ---- */
+.hero-film .hero-media{visibility:hidden}
+.hero-film .hero-grid,.hero-film>.brand-line{position:relative;z-index:2}
+.hero-film .hero-place{position:absolute;z-index:2;bottom:12px;inset-inline-end:var(--hp);margin:0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:rgba(243,240,232,.92);padding-inline-start:14px;border-inline-start:2px solid var(--mustard)}
+@media(max-width:760px){.hero-film .hero-place{bottom:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
+""".replace("CLIP", clip) + _FILM_CSS[style] + "</style>", 1)
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(vid)
     print(name, len(vid))
 
-_film("home-v3-video.html", "hero-nagaria")            # הריקוד
-_film("home-v3-video2.html", "hero-nagaria-calm")      # הגרסה הרגועה: ידיים, גיטרה, הליכה, מבטים, חיבוק
+_film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
+_film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הרגועה, טקסט לבן על הסרטון
+_film("home-v3-video3.html", "hero-nagaria-calm", "window")   # הגרסה הרגועה, הסרטון ב"חלון" והטקסט על חציל
