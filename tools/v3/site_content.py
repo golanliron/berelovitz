@@ -566,13 +566,15 @@ CSS = """
 .x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
 .x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
 body.lang-en .x-big{font-weight:400}
-.x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:18px;font-weight:600;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:17px 32px;text-decoration:none;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ivory);background:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:19px 36px;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.x-link svg{transition:transform .3s ease}
+.x-link:hover svg{transform:translateX(-5px)}
+body.lang-en .x-link:hover svg{transform:scaleX(-1) translateX(-5px)}
 .x-link svg,.x-go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
 body.lang-en .x-link svg,body.lang-en .x-go svg{transform:scaleX(-1)}
-.x-link:hover,.x-link.x-fill{background:var(--purple);color:var(--ivory);border-color:var(--purple)}
-.x-link.x-fill:hover{background:#2a2340}
-.x-link.x-light{color:var(--ivory);border-color:var(--ivory)}
-.x-link.x-light:hover{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+.x-link:hover,.x-link.x-fill:hover{background:#C68E74;color:var(--purple);border-color:#C68E74}
+.x-link.x-light{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+.x-link.x-light:hover{background:#B79B67;color:var(--purple);border-color:#B79B67}
 /* numbered rows */
 .x-rows{counter-reset:xr;border-bottom:1px solid var(--ln)}
 .x-row{counter-increment:xr;display:grid;grid-template-columns:clamp(54px,6vw,110px) minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;gap:0 clamp(20px,3vw,56px);padding:clamp(24px,2.8vw,46px) clamp(14px,1.6vw,28px);border-top:1px solid var(--ln);color:var(--purple);text-decoration:none;transition:background .35s ease,color .35s ease}
