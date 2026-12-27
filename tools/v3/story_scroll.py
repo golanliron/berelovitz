@@ -72,8 +72,8 @@ def _stage():
         '<span class="sc-quote sc-quote-a">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</span>',
         '<span class="sc-num">1978</span>' + K("span", "time2", "פרק חדש בלוס אנג׳לס", "sc-cap"),
         '<span class="sc-words">' + words + "</span>",
-        '<span class="sc-litb" dir="ltr">' + litb + "</span>" + K("span", "time3", "רוח של פתרון ונתינה", "sc-cap"),
-        '<img class="sc-photo" src="beri-hero-wide-2026.jpg" alt="" loading="lazy" decoding="async"><span class="sc-veil"></span>' + K("span", "finalTitle", "זיכרון חי", "sc-living"),
+        '<span class="sc-litb" dir="ltr">' + litb + "</span>" + K("span", "time3", "רוח של פתרון ונתינה", "sc-cap") + '<img class="sc-sign" src="bff-mark-ink.png" alt="" loading="lazy" decoding="async">',
+        '<img class="sc-photo" src="beri-hero-wide-2026.jpg" alt="" loading="lazy" decoding="async"><span class="sc-veil"></span>' + '<span class="sc-living"><span data-he="ברי ברלוביץ׳" data-en="Barry Berelowitz">ברי ברלוביץ׳</span><small dir="ltr">1938–2022</small></span>',
     ]
     return "".join('<div class="sc-scene s%d%s">%s</div>' % (i, " on" if i == 0 else "", s) for i, s in enumerate(scenes))
 
@@ -102,6 +102,7 @@ def main_html():
     <span class="sc-prog" aria-hidden="true"><i></i></span>""" + _chapters() + """
   </div>
   <div class="sc-stage" aria-hidden="true">
+    <div class="sc-bg"></div>
     """ + _stage() + """
     <svg class="sc-line" viewBox="0 0 600 230" preserveAspectRatio="xMidYMid meet"><path d=\"""" + LINES[0] + """\"/></svg>
   </div>
@@ -197,11 +198,24 @@ body.lang-en .sc-words{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-scene:not(.on) .sc-litb span{opacity:0;transform:translateX(-36px)}
 .sc-scene.on .sc-litb span:nth-child(2){transition-delay:.14s}.sc-scene.on .sc-litb span:nth-child(3){transition-delay:.28s}.sc-scene.on .sc-litb span:nth-child(4){transition-delay:.42s}
 .sc-scene{padding-bottom:calc((100vh - 62px)*.33)}
+/* תמונת רקע עדינה של ברי מאחורי הסצנות (תצלום אמיתי, שחור לבן), זזה מעט בין סצנה לסצנה */
+.sc-bg{position:absolute;inset:0;background:url(beri-hero-wide.png) 0% 60%/auto 150% no-repeat;mix-blend-mode:multiply;opacity:.34;filter:grayscale(1) contrast(1.08);transition:background-position 2.6s cubic-bezier(.3,.6,.2,1),opacity .9s ease;pointer-events:none}
+.sc-story[data-scene="1"] .sc-bg{background-position:9% 60%;opacity:.5}
+.sc-story[data-scene="2"] .sc-bg{background-position:18% 60%}
+.sc-story[data-scene="3"] .sc-bg{background-position:22% 60%;opacity:.2}
+.sc-story[data-scene="4"] .sc-bg{background-position:28% 60%}
+.sc-story[data-scene="5"] .sc-bg{opacity:0}
+/* סצנת LITB: החתימה האמיתית במקום הקו המצויר */
+.sc-line{transition:opacity .6s ease}
+.sc-story[data-scene="4"] .sc-line{opacity:0}
+.sc-sign{position:absolute;left:0;right:0;bottom:5%;margin:0 auto;height:25%;width:auto;display:block}
 .sc-scene.s5{padding:0;justify-content:flex-end}
 .sc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.06)!important;transition:transform 2.4s cubic-bezier(.2,.7,.2,1)!important}
 .sc-scene.on .sc-photo{transform:none!important}
+.sc-photo,.sc-tok-photo img{filter:grayscale(1) contrast(1.06) brightness(1.03)}
 .sc-veil{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,#352D4A 8%,rgba(53,45,74,0));transform:none!important}
 .sc-scene.s5 .sc-living{position:relative;z-index:2;margin-bottom:clamp(120px,22vh,230px)}
+.sc-living small{display:block;font-family:var(--sans);font-size:.3em;font-weight:500;letter-spacing:.14em;margin-top:.5em}
 .sc-living{font-family:var(--serif);font-weight:200;font-size:clamp(46px,5.4vw,104px);line-height:1.05;letter-spacing:-.03em}
 body.lang-en .sc-living{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-line{position:absolute;inset-inline:6%;bottom:5%;width:88%;height:auto;max-height:26%;pointer-events:none;overflow:visible}
