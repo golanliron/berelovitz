@@ -1,0 +1,457 @@
+# -*- coding: utf-8 -*-
+"""
+היררכיית התוכן של גרסה 3 (אושרה ע"י לירון 27.12.2026).
+
+עמוד הבית: פתיחה וחזון · דרך הפעולה · תחומי המיקוד · ההשפעה שלנו · הסיפור המשפחתי · השותפים · מענקים.
+עמודים פנימיים: vision-v3 · way-v3 · focus-v3 · impact-v3 (לצד story-v3, grants-v3, call-v3).
+
+מקורות התוכן (לא ממציאים דבר):
+  - טקסטים קיימים באתר (data-t = מפתח קיים באדמין).
+  - מצגת החזון 2036 (vision-2036.html): מה מנחה אותנו, השאיפות ל-2036, הייחוד שלנו, מה אנחנו עושים, אפיקי הפעולה.
+  - מאגר 36 העמותות (דיווחי הארגונים לקרן): הדוגמאות וסיפורי העשייה, והנתונים שבהם.
+  - קובץ זוכי הפרס (tools/partners/orgs_data.py): רשימת הזוכים והציונים לשבח.
+  - נתוני 2026 שלירון אישרה: 97 מענקים (65 פעילות, 32 ייעוץ) ו-15 מלגות אישיות.
+
+⚠️ ממתין לאימות לירון: התיאורים הקצרים של שלושת תחומי המיקוד ושיוך העמותות לתחומים (ניסוח וסיווג שלי מתוך המאגר),
+   שנת הפרס (2025), נוסח אפיקי הפעולה מהמצגת, נוסח המענקים. חסר לגמרי: ערכי הקרן, תוכן על מרלין, תיאור הפרס.
+ל-data-he/data-en אין עדיין מפתחות באדמין.
+"""
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
+def T(tag, he, en, cls="", attrs=""):
+    return '<%s%s%s data-he="%s" data-en="%s">%s</%s>' % (
+        tag, (' class="%s"' % cls) if cls else "", (" " + attrs) if attrs else "", esc(he), esc(en), he, tag)
+
+
+def K(tag, key, he, cls=""):
+    """Text that already has a key in the admin."""
+    return '<%s%s data-t="%s">%s</%s>' % (tag, (' class="%s"' % cls) if cls else "", key, he, tag)
+
+
+def link(href, he, en, cls="x-link"):
+    return '<a class="%s" href="%s">%s%s</a>' % (cls, href, T("span", he, en), ARROW)
+
+
+def rows(items, href=None):
+    """items: (title_html, text_html[, id])"""
+    out = ['<div class="x-rows">']
+    for it in items:
+        _id = (' id="%s"' % it[2]) if len(it) > 2 else ""
+        if href:
+            out.append('<a class="x-row fu"%s href="%s">%s%s<span class="x-go">%s</span></a>' % (_id, href, it[0], it[1], ARROW))
+        else:
+            out.append('<div class="x-row fu"%s>%s%s</div>' % (_id, it[0], it[1]))
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def nums(items, cls=""):
+    return '<div class="x-nums%s fu">' % ((" " + cls) if cls else "") + "".join(
+        '<div class="x-num"><strong>%s</strong>%s</div>' % (n, T("span", he, en)) for n, he, en in items) + "</div>"
+
+
+NUMS_2026 = [
+    ("97", "מענקים בסך הכול בשנת 2026", "grants in total in 2026"),
+    ("65", "מענקי פעילות", "activity grants"),
+    ("32", "מענקי ייעוץ", "consulting grants"),
+    ("15", "מלגות אישיות", "personal scholarships"),
+]
+
+CHANNELS = [
+    ("טיפוח יזמות חברתית", "Nurturing social entrepreneurship", "build1Text", "הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים."),
+    ("חיזוק וצמיחת ארגונים", "Strengthening and growing organizations", "build2Text", "מענקי צמיחה, ליווי ומדידה לאורך זמן."),
+    ("קידום מהלכים אסטרטגיים", "Advancing strategic initiatives", "build3Text", "2-3 פרויקטים אסטרטגיים שמובילים לשינוי מערכתי."),
+]
+
+# נוסח מורחב מתוך מצגת החזון 2036 ("השלד לחשיבה: מה נבנה"), בלי שמות התוכניות שבסוגריים
+CHANNELS_FULL = [
+    ("נבנה תשתית לעשייה יזמית ולרעיונות שנרצה לקדם, באמצעות פרס ברלוביץ׳ או מענק אחר, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות או אנשים.",
+     "We build infrastructure for entrepreneurial work and ideas we want to advance, through the Berelowitz Prize or another grant, alongside mentoring grants meant to grow small organizations, initiatives, ideas or people."),
+    ("תשתית לעמותות שזיהינו שהיינו רוצים שיגדלו, בזכות מענקי צמיחה. נמדוד את עצמנו שנה ושלוש שנים מתום המענק: האם הייתה הצלחה למהלכים שביצענו?",
+     "Infrastructure for nonprofits we identified as ones we want to grow, through growth grants. We measure ourselves one and three years after the grant ends: were our moves successful?"),
+    ("2 עד 3 פרויקטים אסטרטגיים שנעמוד מאחורי שינוי מערכתי: חקיקה, תוכנית שהמדינה מאמצת או שמאמצים בעולם. בזכות מענקים מתמשכים ותוכנית בנויה, ונגבה זאת בכנסים ארציים, מידע, מחקרים ותקשורת.",
+     "2 to 3 strategic projects where we stand behind a systemic change: legislation, a program the state adopts, or one adopted worldwide. Through sustained grants and a structured plan, backed by national conferences, information, research and media."),
+]
+
+AREAS = [
+    ("edu", "חינוך ונוער", "Education and youth",
+     "מדריכי נוער, חינוך בלתי פורמלי וחוסן כיתתי, בעיקר ביישובי הצפון וקו העימות.",
+     "Youth leaders, informal education and classroom resilience, mainly in northern and border communities.",
+     [
+         ("בייסקאמפ", "Basecamp", "מדריכי נוער בגליל העליון", "Youth leaders in the Upper Galilee",
+          "גיוס, הכשרה וליווי של מדריכי נוער בקהילות קו העימות בתקופת חירום מתמשכת.",
+          "Recruiting, training and supporting youth leaders in border communities during a prolonged emergency.",
+          "עלייה של כ-30% בהשתתפות בני נוער בפעילויות קהילתיות · 200+ מפגשים · פעילות רציפה ב-10+ קהילות",
+          "About 30% rise in youth participation in community activities · 200+ sessions · continuous activity in 10+ communities"),
+         ("אקדמיית מצמיחים", "Matzmichim Academy", "ממשבר לצמיחה", "From Crisis to Growth",
+          "הכשרת מחנכות ליצירת מרחב כיתתי מצמיח בבתי ספר על יסודיים ביישובי הצפון.",
+          "Training homeroom teachers to create a nurturing classroom space in secondary schools in northern communities.",
+          "מתוך 258 תלמידים שענו על שאלון: 69% מרגישים שייכים ובטוחים יותר בכיתה · 81% הכירו טוב יותר את חבריהם",
+          "Of 258 students surveyed: 69% feel a greater sense of belonging and safety in class · 81% got to know their classmates better"),
+         ("המדרשה למנהיגות, מכינה קדם צבאית גליל עליון", "The Leadership Academy, Upper Galilee pre-army academy", "שאגת הנוער", "Sha'agat HaNoar",
+          "נוער מוביל נוער: חניכי המכינה משמשים מנטורים ומדריכים לבני נוער בקיבוצי הגליל העליון.",
+          "Youth leading youth: academy trainees serve as mentors and leaders for teenagers in Upper Galilee kibbutzim.",
+          "200 בני נוער השתתפו · 20 קבוצות קבועות · 10 יישובים קיבלו מענה קבוע",
+          "200 teenagers took part · 20 regular groups · 10 communities received regular support"),
+         ("קיבוץ דפנה", "Kibbutz Dafna", "גרעין שנת שירות בקיבוץ", "A service-year group in the kibbutz",
+          "חמישה מדריכים צעירים השתלבו במערכת החינוך הבלתי פורמלי של הקיבוץ, שהושבתה בזמן הפינוי.",
+          "Five young leaders joined the kibbutz's informal education system, which had been shut down during the evacuation.",
+          "111 ילדים בכיתות א עד ו · מערכת החינוך פועלת 4 פעמים בשבוע במקום פעמיים",
+          "111 children in grades 1 to 6 · activities four times a week instead of twice"),
+     ]),
+    ("equal", "שוויון הזדמנויות", "Equal opportunity",
+     "הכשרה מקצועית, צמצום פערים לימודיים ושילוב חברתי לנוער ולצעירים מהפריפריה החברתית והגיאוגרפית.",
+     "Vocational training, closing learning gaps and social inclusion for young people from the social and geographic periphery.",
+     [
+         ("בית השם", "Beit Hashem", "מעבדת חשמל", "Electricity lab",
+          "מעבדת חשמל פעילה לתלמידי תיכון בבית שמש, להתנסות מעשית לצד הלימוד התיאורטי.",
+          "A working electricity lab for high-school students in Beit Shemesh, combining hands-on practice with theory.",
+          "78 תלמידים · עלייה של 22% בנוכחות בשיעורי המגמה · 87% השלימו בהצלחה פרויקטים מעשיים",
+          "78 students · 22% rise in attendance in the track's classes · 87% successfully completed practical projects"),
+         ("אור שמחה", "Or Simcha", "צמצום פערים", "Closing gaps",
+          "הוראה מתקנת בקבוצות קטנות לילדים בסיכון המתגוררים בפנימייה: קריאה, כתיבה ואיות.",
+          "Remedial teaching in small groups for at-risk children living in a residential home: reading, writing and spelling.",
+          "שיפור ממוצע של כ-50% במיומנויות הלימודיות, לפי הערכת הצוות המקצועי",
+          "An average improvement of about 50% in learning skills, according to the professional staff's assessment"),
+         ("מגן המשפחה", "Magen HaMishpacha", "המפגש", "HaMifgash",
+          "קבוצה חברתית בבאר שבע לשילוב בני נוער עם ובלי מוגבלויות וילדי עולים.",
+          "A social group in Be'er Sheva bringing together teenagers with and without disabilities and children of immigrants.",
+          "20 בני נוער באופן קבוע · נוכחות ממוצעת של כ-85% · 26 מפגשים בשנת 2025",
+          "20 regular participants · about 85% average attendance · 26 sessions in 2025"),
+         ("פורום נראות", "Visibility Forum", "ליווי תעסוקתי ברגישות מגדרית", "Gender-sensitive employment guidance",
+          "קורס הכשרה למלוות תעסוקתיות של צעירות במצבי סיכון.",
+          "A training course for employment counsellors working with at-risk young women.",
+          "8 מלוות תעסוקתיות מ-7 ארגונים עברו הכשרה של 15 שעות",
+          "8 counsellors from 7 organizations completed 15 hours of training"),
+     ]),
+    ("well", "רווחה וחוסן", "Well-being and resilience",
+     "תמיכה רגשית וטיפולית לילדים, לצעירים ולמשפחות שנפגעו מהמלחמה וממצבי משבר.",
+     "Emotional and therapeutic support for children, young people and families affected by war and crisis.",
+     [
+         ("פלא יועץ", "Pele Yoetz", "תמיכה וטיפול לבני נוער שחזרו לשלומי", "Support for young people returning to Shlomi",
+          "תמיכה טיפולית במשך שלושה חודשים לילדים ולבני נוער שחזרו לשלומי אחרי הפינוי.",
+          "Three months of therapeutic support for children and teenagers who returned to Shlomi after the evacuation.",
+          "100 ילדים ובני נוער · 94% העידו על חזרה לאיזון נפשי · 98% חשים שייכות לקהילה",
+          "100 children and teenagers · 94% reported regaining emotional balance · 98% feel they belong to the community"),
+         ("סה״ר, סיוע והקשבה ברשת", "Sahar, Online Support and Listening", "סיירת סה״ר", "The Sahar patrol",
+          "הכשרת מתנדבים שמאתרים פוסטים של מצוקה נפשית קשה ברשתות ופונים לכותבים באופן יזום.",
+          "Training volunteers who locate posts expressing severe emotional distress online and proactively reach out to the writers.",
+          "17 מתנדבים סיימו הכשרה · 11,829 פוסטים במצוקה אותרו",
+          "17 volunteers completed training · 11,829 distress posts identified"),
+         ("עמותת ורטיגו למחול", "Vertigo Dance", "מרחב נשימה", "Breathing Space",
+          "סדנאות תנועה, אמנות ושיח קבוצתי לנשות מילואימניקים וכוחות הביטחון.",
+          "Movement, art and group discussion workshops for partners of reservists and security personnel.",
+          "כ-136 נשים השתתפו · שיפור במצב הרגשי של כ-90% מהמשתתפות, לפי משוב אישי",
+          "About 136 women took part · about 90% reported improved emotional well-being, according to personal feedback"),
+         ("ווסטה צגה", "Wuste Tsega", "טיפול נפשי מותאם תרבות", "Culturally adapted mental health care",
+          "טיפול נפשי מותאם תרבות לקהילה האתיופית.",
+          "Culturally adapted mental health care for the Ethiopian community.",
+          "כ-100 מטופלים · כ-75% השלימו לפחות 8 מפגשי טיפול · כ-60% דיווחו על ירידה במצוקה הנפשית",
+          "About 100 clients · about 75% completed at least 8 sessions · about 60% reported reduced distress"),
+     ]),
+]
+
+STORIES = [
+    ("כפר הנוער הדסה נעורים", "Hadassah Neurim Youth Village", "כלביה שיקומית", "Rehabilitation kennel",
+     "בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
+     "Teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.",
+     "20 חניכות וחניכים · ירידה של 80% בנשירה · 90% דיווחו על שיפור בביטחון העצמי",
+     "20 participants · 80% drop in dropout · 90% reported improved self-confidence"),
+    ("נירים", "Nirim", "נירים בשכונות נהריה", "Nirim in the neighbourhoods of Nahariya",
+     "מפגשי קבוצה שבועיים, ליווי אישי וטיפול באמצעות שטח לבני ובנות נוער משכונות נהריה.",
+     "Weekly group sessions, personal mentoring and outdoor therapy for teenagers from Nahariya's neighbourhoods.",
+     "30 בני ובנות נוער · עלייה של כ-10% בהתמדה במסגרות חינוכיות · עלייה של כ-15% בציונים",
+     "30 teenagers · about 10% rise in persistence in education · about 15% rise in grades"),
+    ("עמותת 121 מנוע לשינוי חברתי", "121 Engine for Social Change", "הזנה בבתי הספר", "School meals",
+     "הזנה איכותית בבית הספר לנערים ולנערות הסובלים מחוסר ביטחון תזונתי, כדי שיוכלו להתמקד בלימודים.",
+     "Quality meals at school for teenagers facing food insecurity, so they can focus on their studies.",
+     "לפי סקר הערכה: 67% מהמורים דיווחו על שיפור ברמת הריכוז · 16.7% חזרו לבית הספר בעקבות הארוחות",
+     "From an evaluation survey: 67% of teachers reported better concentration · 16.7% returned to school thanks to the meals"),
+]
+
+PRIZE_WINNERS = [("עמותת גוונים", "Gvanim"), ("נט״ל", "NATAL"), ("מרכז משאבים", "Community Stress Prevention Center"),
+                 ("מדברים ביחד, הורים וילדים", "Medabrim Beyachad")]
+PRIZE_COMMEND = [("October 7: Justice Without Borders", "October 7: Justice Without Borders"), ("בית דניאלה", "Beit Daniella"),
+                 ("First Line Med", "First Line Med"), ("עמותת עדן", "Eden Association"), ("בשביל המחר", "Bishvil Hamachar"),
+                 ("הותיר אחריו חבר.ה", "Hotir Acharav Chavera"), ("מפרשים: ים, אדם, חברה", "Mifrasim"), ("Tut-a-Tet", "Tut-a-Tet")]
+
+GRANTS_HE = "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת."
+GRANTS_EN = "The foundation supports organizations and nonprofits working in its focus areas: education and youth, equal opportunity, well-being and resilience. Requests are submitted through a call for proposals published by the foundation."
+
+
+def card(o):
+    return ('<article class="x-card fu">%s%s%s<p class="x-res">%s</p></article>' % (
+        T("h3", o[0], o[1]), T("p", o[2], o[3], "x-proj"), T("p", o[4], o[5]), T("span", o[6], o[7])))
+
+
+# ───────────────────────── עמוד הבית ─────────────────────────
+def home_top():
+    ch = [(T("h3", he, en), K("p", key, txt)) for he, en, key, txt in CHANNELS]
+    areas = "".join('<a class="x-area fu" href="focus-v3.html#%s">%s%s<span class="x-go">%s</span></a>' % (
+        a[0], T("h3", a[1], a[2]), T("p", a[3], a[4]), ARROW) for a in AREAS)
+    return """
+<!-- ===================== 1 · VISION ===================== -->
+<section class="x-sec x-vision" id="vision">
+  <div class="wrap">
+    """ + T("p", "החזון", "Our vision", "x-eyebrow fu") + """
+    """ + K("p", "statement", "אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.", "x-big fu") + """
+    <div class="x-end fu">""" + link("vision-v3.html", "החזון והערכים", "Vision and values") + """</div>
+  </div>
+</section>
+
+<!-- ===================== 2 · HOW WE WORK ===================== -->
+<section class="x-sec x-way" id="way">
+  <div class="wrap">
+    <div class="x-head fu">
+      <div>""" + T("p", "דרך הפעולה", "How we work", "x-eyebrow") + T("h2", "שותפות לטווח ארוך. שינוי משמעותי.", "Long-term partnership. Meaningful change.", "x-h2") + """</div>
+      """ + K("p", "approachText", "רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.", "x-lead") + """
+    </div>
+    """ + rows(ch, "way-v3.html#channels") + """
+  </div>
+</section>
+
+<!-- ===================== 3 · FOCUS AREAS ===================== -->
+<section class="x-sec x-focus" id="focus">
+  <div class="wrap">
+    <div class="x-head fu">
+      <div>""" + T("p", "תחומי המיקוד", "Focus areas", "x-eyebrow") + T("h2", "השקעה באנשים ובקהילות.", "Investment in people and communities.", "x-h2") + """</div>
+    </div>
+    <div class="x-areas">""" + areas + """</div>
+  </div>
+</section>
+
+<!-- ===================== 4 · OUR IMPACT ===================== -->
+<section class="x-sec x-impact" id="impact">
+  <div class="wrap">
+    <div class="x-head fu">
+      <div>""" + T("p", "ההשפעה שלנו", "Our impact", "x-eyebrow") + K("h2", "impactTitle", "מצמיחים השפעה לדורות", "x-h2") + """</div>
+    </div>
+    """ + nums(NUMS_2026) + """
+    <div class="x-msg fu">
+      """ + K("p", "quote", "מחווה קטנה יכולה לשנות מסלול חיים שלם. את זה ברי חווה על בשרו, וזה מה שמנחה אותנו עד היום.") + """
+      """ + link("impact-v3.html", "לתוצאות ולסיפורי העשייה", "Results and stories", "x-link x-light") + """
+    </div>
+  </div>
+</section>
+"""
+
+
+def home_grants():
+    return """
+<!-- ===================== 7 · GRANTS ===================== -->
+<section class="x-sec x-grants" id="grants">
+  <div class="wrap">
+    <div class="x-head fu">
+      <div>""" + T("p", "מענקים", "Grants", "x-eyebrow") + T("h2", "מענקים וקולות קוראים", "Grants and calls for proposals", "x-h2") + """</div>
+      <div>""" + T("p", GRANTS_HE, GRANTS_EN, "x-lead") + """
+        <div class="x-end">""" + link("grants-v3.html", "למענקים ולקולות הקוראים", "Grants and calls", "x-link x-fill") + """</div></div>
+    </div>
+  </div>
+</section>
+
+"""
+
+
+# ───────────────────────── העמודים הפנימיים ─────────────────────────
+def _top(eyebrow_he, eyebrow_en, he, en, lead=""):
+    return """<section class="gr x-top" id="top">
+  <div class="wrap">
+    <p class="gr-eyebrow">""" + T("span", eyebrow_he, eyebrow_en) + """</p>
+    """ + T("h1", he, en) + lead + """
+  </div>
+</section>
+"""
+
+
+def _sec(_id, eyebrow, h2, body, cls=""):
+    return """<section class="x-sec x-in%s" id="%s">
+  <div class="wrap">
+    <div class="x-head fu"><div>%s%s</div></div>
+    %s
+  </div>
+</section>
+""" % ((" " + cls) if cls else "", _id, eyebrow, h2, body)
+
+
+def page_vision():
+    unique = [
+        (T("h3", "פתרונות ברי קיימא", "Sustainable solutions"), T("p", "ארוכי טווח, לאתגרים חברתיים עמוקים.", "Long-term answers to deep social challenges.")),
+        (T("h3", "אנשים שמובילים שינוי", "People who lead change"), T("p", "נשקיע במי שמוביל שינוי.", "We invest in those who lead change.")),
+        (T("h3", "מקומות שנשארים מאחור", "Places left behind"), T("p", "נגיע לאוכלוסייה ולמקומות שנשארים מאחור.", "We reach populations and places that are left behind.")),
+        (T("h3", "תשתיות שנשארות", "Infrastructure that endures"), T("p", "שימשיכו להשפיע גם אחרי שנסיים לתמוך.", "That keeps having impact even after our support ends.")),
+        (T("h3", "מורשת ברי ברלוביץ׳", "Barry Berelowitz's legacy"), T("p", "נשמר את המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.")),
+    ]
+    aims = nums([
+        ("100+", "ארגונים חזקים ומקצועיים", "strong, professional organizations"),
+        ("100K+", "בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן", "graduates and young people who experienced opportunity thanks to the foundation"),
+    ], "x-two") + T("p", "קידום החינוך בפריפריה, בהשפעה ארוכת טווח על מדינת ישראל.", "Advancing education in the periphery, with long-term impact on the State of Israel.", "x-lead x-after fu")
+    return (_top("על הקרן", "About the Foundation", "החזון והערכים", "Vision and values",
+                 T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
+                   "Together with partners, to strengthen people and organizations for long-lasting social change.", "x-big x-lead-top"))
+            + _sec("aims", T("p", "חזון 2036", "Vision 2036", "x-eyebrow"),
+                   T("h2", "לאן אנחנו שואפים", "Where we aim", "x-h2")
+                   + T("p", "אלה שאיפות לעשר השנים הבאות, ולא תוצאות שכבר הושגו.", "These are aspirations for the next ten years, not results already achieved.", "x-note"),
+                   aims, "x-tint")
+            + _sec("unique", T("p", "חזון 2036", "Vision 2036", "x-eyebrow"),
+                   T("h2", "מה יהיה הייחוד שלנו", "What will make us unique", "x-h2"), rows(unique)),
+            "החזון והערכים", "Vision and values", "story-v3.html")
+
+
+def page_way():
+    do = [("מעניקים מענקים אסטרטגיים", "Award strategic grants"), ("מייצרים ידע וכלים לצמיחה", "Create knowledge and tools for growth"),
+          ("בונים תשתיות ארוכות טווח", "Build long-term infrastructure"), ("מאפשרים חדשנות וניסיונות", "Enable innovation and experimentation"),
+          ("מקדמים מדידה ולמידה", "Advance measurement and learning"), ("מחברים בין אנשים", "Connect people")]
+    do_html = '<ul class="x-list fu">' + "".join(T("li", he, en) for he, en in do) + "</ul>"
+    ch = [(T("h3", c[0], c[1]), T("p", f[0], f[1])) for c, f in zip(CHANNELS, CHANNELS_FULL)]
+    return (_top("דרך הפעולה", "How we work", "דרך הפעולה", "How we work",
+                 K("p", "impactLead", "אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.", "x-lead x-lead-top"))
+            + _sec("approach", K("p", "approachTitle", "הגישה שלנו", "x-eyebrow"),
+                   K("h2", "approachText", "רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.", "x-h2"), do_html, "x-tint")
+            + _sec("channels", T("p", "אפיקי התמיכה", "Avenues of support", "x-eyebrow"),
+                   T("h2", "שלושה אפיקי פעולה", "Three avenues of action", "x-h2"), rows(ch))
+            + """<section class="x-sec x-in x-cta"><div class="wrap"><div class="x-end fu">""" + link("home-v3-video3.html#partners", "השותפים שלנו", "Our partners", "x-link x-fill") + """</div></div></section>
+""",
+            "דרך הפעולה", "How we work", "way-v3.html")
+
+
+def page_focus():
+    secs = ""
+    for i, a in enumerate(AREAS):
+        secs += _sec(a[0], T("p", "תחום מיקוד", "Focus area", "x-eyebrow"), T("h2", a[1], a[2], "x-h2"),
+                     '<div class="x-cards">' + "".join(card(o) for o in a[5]) + "</div>", "x-tint" if i % 2 == 0 else "")
+    return (_top("תחומי המיקוד", "Focus areas", "תחומי המיקוד", "Focus areas",
+                 T("p", "דוגמאות מתוך פעילות הארגונים שהקרן תומכת בהם. הנתונים מתוך דיווחי הארגונים לקרן.",
+                   "Examples from the work of organizations the foundation supports. Figures as reported by the organizations to the foundation.", "x-lead x-lead-top"))
+            + secs, "תחומי המיקוד", "Focus areas", "focus-v3.html")
+
+
+def page_impact():
+    measure = [(K("h3", "success%dTitle" % i, t), K("p", "success%dText" % i, x)) for i, (t, x) in enumerate([
+        ("שינוי בחיי אנשים וקהילות", "אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן."),
+        ("חיזוק ארגונים ותשתיות", "אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר."),
+        ("השפעה מערכתית", "אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים."),
+        ("למידה מתמדת ושינוי", "אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.")], 1)]
+
+    def names(lst):
+        return '<ul class="x-names fu">' + "".join(T("li", he, en) for he, en in lst) + "</ul>"
+    prize = ('<div class="x-prize"><div>' + T("h3", "זוכים", "Winners") + names(PRIZE_WINNERS) + "</div><div>"
+             + T("h3", "ציון לשבח", "Commendation") + names(PRIZE_COMMEND) + "</div></div>")
+    return (_top("ההשפעה שלנו", "Our impact", "ההשפעה שלנו", "Our impact")
+            + _sec("numbers", T("p", "תוצאות בפועל", "Actual results", "x-eyebrow"),
+                   T("h2", "העשייה במספרים, 2026", "Our work in numbers, 2026", "x-h2"), nums(NUMS_2026), "x-dark")
+            + _sec("stories", T("p", "תוצאות בפועל", "Actual results", "x-eyebrow"),
+                   T("h2", "סיפורי עשייה", "Stories of impact", "x-h2")
+                   + T("p", "הנתונים מתוך דיווחי הארגונים לקרן.", "Figures as reported by the organizations to the foundation.", "x-note"),
+                   '<div class="x-cards x-three">' + "".join(card(o) for o in STORIES) + "</div>")
+            + _sec("prize", T("p", "2025", "2025", "x-eyebrow"),
+                   T("h2", "פרס ע״ש ברי ברלוביץ׳", "The Barry Berelowitz Prize", "x-h2"), prize, "x-tint")
+            + _sec("measure", T("p", "תפיסת המדידה של הקרן", "How the foundation measures", "x-eyebrow"),
+                   K("h2", "successTitle", "כך אנחנו מודדים הצלחה", "x-h2"), rows(measure)),
+            "ההשפעה שלנו", "Our impact", "impact-v3.html")
+
+
+PAGES = {"vision-v3.html": page_vision, "way-v3.html": page_way, "focus-v3.html": page_focus, "impact-v3.html": page_impact}
+
+CSS = """
+/* ---- content hierarchy (27.12): home sections and inner pages ---- */
+#vision,#way,#focus,#impact,#grants,#aims,#unique,#approach,#channels,#edu,#equal,#well,#numbers,#stories,#prize,#measure{scroll-margin-top:90px}
+.x-sec{position:relative;padding:clamp(64px,8vw,150px) 0;background:var(--ivory);color:var(--purple)}
+.x-sec .wrap{max-width:1600px;margin:0 auto;padding-inline:var(--gutter)}
+.x-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--purple);opacity:.66;margin:0 0 22px}
+.x-h2{font-size:clamp(38px,5.4vw,104px);line-height:1.04;letter-spacing:-.03em;margin:0;max-width:24ch}
+.x-lead{font-family:var(--sans);font-size:clamp(18px,1.5vw,25px);line-height:1.55;color:var(--purple);margin:0;max-width:32em}
+.x-note{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--purple);opacity:.72;margin:18px 0 0}
+.x-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
+.x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
+.x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
+body.lang-en .x-big{font-weight:400}
+.x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:18px;font-weight:600;color:var(--purple);border:1px solid rgba(53,45,74,.4);border-radius:999px;padding:17px 32px;text-decoration:none;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.x-link svg,.x-go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+body.lang-en .x-link svg,body.lang-en .x-go svg{transform:scaleX(-1)}
+.x-link:hover,.x-link.x-fill{background:var(--purple);color:var(--ivory);border-color:var(--purple)}
+.x-link.x-fill:hover{background:#2a2340}
+.x-link.x-light{color:var(--ivory);border-color:rgba(243,240,232,.5)}
+.x-link.x-light:hover{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+/* numbered rows */
+.x-rows{counter-reset:xr;border-bottom:1px solid rgba(53,45,74,.22)}
+.x-row{counter-increment:xr;display:grid;grid-template-columns:clamp(54px,6vw,110px) minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;gap:0 clamp(20px,3vw,56px);padding:clamp(24px,2.8vw,46px) clamp(14px,1.6vw,28px);border-top:1px solid rgba(53,45,74,.22);color:var(--purple);text-decoration:none;transition:background .35s ease,color .35s ease}
+.x-row::before{content:"0" counter(xr);font-family:var(--serif);font-size:clamp(19px,1.6vw,28px);color:var(--terracotta);direction:ltr;transition:color .35s ease}
+.x-row h3{font-size:clamp(27px,3.1vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0;color:inherit}
+.x-row p{font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);line-height:1.5;margin:0;color:inherit;opacity:.82;max-width:34em}
+.x-go{display:grid;place-items:center;width:clamp(46px,4vw,66px);height:clamp(46px,4vw,66px);border:1px solid rgba(53,45,74,.35);border-radius:50%;transition:background .35s ease,color .35s ease,border-color .35s ease}
+@media(hover:hover){
+a.x-row:hover,.x-area:hover{background:var(--purple);color:var(--ivory)}
+a.x-row:hover::before{color:var(--mustard)}
+a.x-row:hover .x-go,.x-area:hover .x-go{background:var(--ivory);color:var(--purple);border-color:var(--ivory)}
+}
+/* focus areas on the home page */
+.x-focus{background:rgba(170,177,154,.2)}
+.x-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(53,45,74,.22);border-bottom:1px solid rgba(53,45,74,.22)}
+.x-area{display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,50px) clamp(18px,2.2vw,40px);color:var(--purple);text-decoration:none;border-inline-start:1px solid rgba(53,45,74,.22);transition:background .35s ease,color .35s ease}
+.x-area:first-child{border-inline-start:0}
+.x-area h3{font-size:clamp(28px,3vw,54px);line-height:1.06;letter-spacing:-.025em;margin:0;color:inherit}
+.x-area p{font-family:var(--sans);font-size:clamp(16.5px,1.2vw,20px);line-height:1.55;margin:0;color:inherit;opacity:.85;flex:1}
+/* numbers */
+.x-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid currentColor}
+.x-nums.x-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x-num{padding:clamp(24px,3vw,48px) clamp(16px,2vw,36px) 0;border-inline-start:1px solid rgba(128,128,128,.35)}
+.x-num:first-child{border-inline-start:0;padding-inline-start:0}
+.x-num strong{display:block;font-family:var(--serif);font-weight:200;font-size:clamp(54px,7.4vw,140px);line-height:1;letter-spacing:-.04em;direction:ltr;text-align:start}
+[dir="rtl"] .x-num strong{text-align:right}
+.x-num span{display:block;font-family:var(--sans);font-size:clamp(16px,1.2vw,20px);line-height:1.45;margin-top:14px;max-width:22ch;opacity:.86}
+/* impact band */
+.x-impact,.x-dark{background:var(--purple);color:var(--ivory)}
+.x-impact .x-eyebrow,.x-impact .x-h2,.x-dark .x-eyebrow,.x-dark .x-h2{color:var(--ivory)}
+.x-impact .x-nums,.x-dark .x-nums{border-top-color:rgba(243,240,232,.34)}
+.x-msg{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(28px,5vw,90px);align-items:end;margin-top:clamp(52px,6.5vw,120px)}
+.x-msg p{font-family:var(--serif);font-weight:200;font-size:clamp(25px,2.9vw,52px);line-height:1.22;letter-spacing:-.02em;color:var(--ivory);margin:0;max-width:26ch}
+body.lang-en .x-msg p{font-weight:400}
+.x-grants{background:rgba(198,142,116,.16)}
+.x-vision{padding:clamp(48px,5.5vw,104px) 0 clamp(40px,4.5vw,84px)}
+.x-vision .x-big{font-size:clamp(32px,4.8vw,92px);line-height:1.1}
+/* inner pages */
+.x-top{padding-bottom:clamp(40px,5vw,80px)}
+.x-lead-top{margin-top:clamp(28px,3.4vw,54px)}
+.x-in{padding:clamp(52px,6.5vw,116px) 0;border-top:1px solid rgba(53,45,74,.16)}
+.x-in .x-h2{font-size:clamp(34px,4.4vw,84px)}
+.x-in .x-head{margin-bottom:clamp(30px,4vw,62px)}
+.x-tint{background:rgba(170,177,154,.2)}
+.x-after{margin-top:clamp(30px,3.6vw,56px)}
+.x-cta{padding-top:0;border-top:0}
+.x-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(53,45,74,.22)}
+.x-list li{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.9vw,32px);line-height:1.25;padding:clamp(20px,2.2vw,34px) clamp(14px,1.6vw,26px);border-bottom:1px solid rgba(53,45,74,.22);border-inline-start:1px solid rgba(53,45,74,.22)}
+.x-list li:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}
+.x-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.x-cards.x-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.x-card{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,42px);background:rgba(255,255,255,.42);border-top:2px solid var(--terracotta)}
+.x-card h3{font-size:clamp(24px,2.2vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0}
+.x-card p{font-family:var(--sans);font-size:clamp(16.5px,1.15vw,19px);line-height:1.55;margin:0;color:var(--purple)}
+.x-card .x-proj{font-weight:600;opacity:.7;font-size:15.5px;letter-spacing:.02em}
+.x-card .x-res{margin-top:auto;padding-top:16px;border-top:1px solid rgba(53,45,74,.18);font-weight:600}
+.x-prize{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,90px)}
+.x-prize h3{font-family:var(--sans);font-size:15px;font-weight:600!important;letter-spacing:.05em;opacity:.66;margin:0 0 14px}
+.x-names{list-style:none;margin:0;padding:0;border-top:1px solid rgba(53,45,74,.22)}
+.x-names li{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.9vw,32px);line-height:1.25;padding:16px 0;border-bottom:1px solid rgba(53,45,74,.22)}
+.x-prize>div:last-child .x-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,50px)}
+.x-prize>div:last-child .x-names li{font-size:clamp(18px,1.5vw,25px)}
+@media(max-width:900px){
+.x-head,.x-msg,.x-prize{grid-template-columns:1fr;align-items:start}
+.x-row{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:start}
+.x-row::before{padding-top:.35em}
+.x-row p{grid-column:2;grid-row:2}
+.x-row .x-go{grid-column:3;grid-row:1;width:42px;height:42px}
+.x-areas{grid-template-columns:1fr}
+.x-area{border-inline-start:0;border-top:1px solid rgba(53,45,74,.22)}
+.x-area:first-child{border-top:0}
+.x-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+.x-num{border-inline-start:0;padding-inline:0 12px;padding-bottom:22px}
+.x-list,.x-cards,.x-cards.x-three,.x-prize>div:last-child .x-names{grid-template-columns:1fr}
+.x-list li{border-inline-start:0;padding-inline-start:0}
+}
+"""

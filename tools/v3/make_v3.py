@@ -1,6 +1,7 @@
 # Builds home-v3.html = the live home.html + the editorial layer (editorial-layer.css).
 # home.html itself is never touched. Run again after home.html changes.
 import io, sys
+import site_content as SC
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -292,19 +293,19 @@ assert 'id="numbers"' in out and 'id="vision"' in out
 out = out[:_n0b] + (
     _item(_lit("story-v3.html", "על הקרן", "About the Foundation"), [
         _lit("story-v3.html#top", "הסיפור המשפחתי", "The family story"),
-        _lit("#vision", "החזון והערכים", "Vision and values")]) +
-    _item(_lit("#work-list", "דרך הפעולה", "How We Work"), [
-        _cell("#work-list", "approachTitle", "הגישה שלנו"),
-        _lit("#build", "אפיקי התמיכה", "Avenues of support"),
+        _lit("vision-v3.html", "החזון והערכים", "Vision and values")]) +
+    _item(_lit("way-v3.html", "דרך הפעולה", "How We Work"), [
+        _cell("way-v3.html#approach", "approachTitle", "הגישה שלנו"),
+        _lit("way-v3.html#channels", "אפיקי התמיכה", "Avenues of support"),
         _cell("#partners", "partnersCardTitle", "השותפים שלנו")]) +
-    _item(_lit("#focus", "תחומי המיקוד", "Focus Areas"), [
-        _lit("#focus", "חינוך ונוער", "Education and youth"),
-        _lit("#focus", "שוויון הזדמנויות", "Equal opportunity"),
-        _lit("#focus", "רווחה וחוסן", "Well-being and resilience")]) +
-    _item(_lit("#impact", "ההשפעה שלנו", "Our Impact"), [
-        _lit("#numbers", "העשייה במספרים", "Our work in numbers"),
-        _lit("#stories", "סיפורי עשייה", "Stories of impact"),
-        _lit("#impact", "פרס ברלוביץ׳", "The Berelowitz Prize")]) +
+    _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
+        _lit("focus-v3.html#edu", "חינוך ונוער", "Education and youth"),
+        _lit("focus-v3.html#equal", "שוויון הזדמנויות", "Equal opportunity"),
+        _lit("focus-v3.html#well", "רווחה וחוסן", "Well-being and resilience")]) +
+    _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), [
+        _lit("impact-v3.html#numbers", "העשייה במספרים", "Our work in numbers"),
+        _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact"),
+        _lit("impact-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize")]) +
     _item(_lit("grants-v3.html", "מענקים", "Grants"), [
         _lit("call-v3.html", "קולות קוראים", "Calls for proposals"),
         _lit("grants-v3.html#top", "הגשת בקשות", "Submitting a request")]) +
@@ -389,7 +390,7 @@ story = _cut(story, '<svg class="thread t-plum"', '<section class="story"')     
 story = _cut(story, '<svg class="thread t-mustard"', '<section class="quote"')     # partners
 story = story.replace('<body class="loading">', '<body class="page-story">', 1)
 story = story.replace('<section class="story" id="story">', '<section class="story" id="top">', 1)
-for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#work-list", "#focus", "#numbers", "#vision"):
+for _h in ("#impact", "#partners", "#work", "#success", "#build", "#lasting", "#work-list", "#focus", "#numbers", "#vision", "#way", "#grants"):
     story = story.replace('href="%s"' % _h, 'href="home-v3-video3.html%s"' % _h)
 story = story.replace('href="#top"', 'href="home-v3-video3.html"').replace('href="#story"', 'href="story-v3.html"')
 story = story.replace('<a href="story-v3.html" onclick="closeNav()" data-he', '<a href="story-v3.html" aria-current="page" onclick="closeNav()" data-he', 1)
@@ -400,7 +401,7 @@ io.open(os.path.join(SITE, "story-v3.html"), "w", encoding="utf-8", newline="\n"
 # ⚠️ הנוסח כאן הוא טיוטה. התאריכים חסרים בכוונה ([...]) עד שלירון תמסור אותם. אין לטקסטים האלה מפתחות באדמין עדיין.
 def _t(tag, he, en, cls=""):
     return '<%s%s data-he="%s" data-en="%s">%s</%s>' % (tag, (' class="%s"' % cls) if cls else "", he, en, he, tag)
-_INNER_CSS = """
+_INNER_CSS = SC.CSS + """
 /* ---- inner pages: giving and grants, call for proposals ---- */
 .gr{padding:clamp(56px,7vw,120px) 0 clamp(70px,8vw,130px)}
 .gr .wrap{max-width:1600px;margin:0 auto;padding-inline:var(--gutter)}
@@ -448,13 +449,18 @@ def _inner(name, main, title_he, title_en, current_href):
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(pg)
     print(name, len(pg))
 
+def _inner_new():
+    for _name, _fn in SC.PAGES.items():
+        _main, _he, _en, _cur = _fn()
+        _inner(_name, _main, _he, _en, _cur)
+
 _DRAFT = _t("span", "טיוטה לאישור", "Draft for approval", "gr-draft")
 _inner("grants-v3.html", """<section class="gr" id="top">
   <div class="wrap">
     <p class="gr-eyebrow">""" + _t("span", "מענקים", "Grants") + _DRAFT + """</p>
     """ + _t("h1", "מענקים לארגונים", "Grants for organizations") + """
     <div class="gr-row">
-      """ + _t("p", "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי ההשפעה שלה: חינוך, הזדמנות ורווחה. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.", "The foundation supports organizations and nonprofits working in its areas of impact: education, opportunity and well-being. Requests are submitted through a call for proposals published by the foundation.") + """
+      """ + _t("p", SC.GRANTS_HE, SC.GRANTS_EN) + """
       <div class="gr-cta"><a class="gr-btn" href="call-v3.html">""" + _t("span", "איך זה עובד", "How it works") + _ARROW + """</a></div>
     </div>
   </div>
@@ -475,6 +481,8 @@ _inner("call-v3.html", """<section class="gr" id="top">
 </section>""", "קול קורא", "Call for proposals", "grants-v3.html")
 
 print("story-v3.html", len(story))
+_inner_new()
+
 out = home
 
 if 'name="robots"' not in out:
@@ -596,21 +604,13 @@ body.lang-en .focus-ed .focus-grid .focus-item:hover .tlink{transform:translateX
 """
 
 def _after_film(doc):
-    # the numbers leave the impact section
-    a = doc.index('<div class="work-metrics fu" id="numbers">')
-    b = doc.index('<div class="success-flow', a)
-    metrics = doc[a:b].rstrip()
-    doc = doc[:a] + doc[b:]
-    cut = ''
-    # the big sentence leaves the cream section
-    h = doc.index('<div class="focus-head fu">'); g = doc.index('<div class="focus-grid" id="work-list">', h)
-    head = doc[h:g].rstrip()
-    doc = doc[:h] + doc[g:]
-    sec = '<section class="focus" id="work">'
-    assert sec in doc
-    doc = doc.replace(sec, '<section class="after-film" id="work">\n  <div class="wrap">\n    ' + head + '\n    ' + metrics
-                      + '\n  </div>\n</section>\n<section class="focus focus-ed">', 1)
-    return doc.replace("</style>", _AFTER_CSS + "</style>", 1)
+    """The home page after the film: vision · how we work · focus areas · impact · (story) · (partners) · grants."""
+    a = doc.index('<!-- ===================== FOCUS AREAS'); b = doc.index('<!-- ===================== STORY')
+    doc = doc[:a] + SC.home_top() + "\n" + doc[b:]
+    a = doc.index('<!-- ===================== QUOTE'); b = doc.index('<!-- ===================== FOOTER')
+    doc = doc[:a] + SC.home_grants() + doc[b:]
+    # the story teaser speaks of the family story, and leads to the full page
+    return doc.replace("</style>", SC.CSS + "</style>", 1)
 
 def _film(name, clip, style):
     vid = out.replace('<header class="hero" id="top">', '''<header class="hero hero-film" id="top">
