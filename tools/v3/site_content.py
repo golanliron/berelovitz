@@ -1186,3 +1186,14 @@ body.lang-en .fe-more:hover .fe-dot{transform:translateX(5px)}
 }
 @media(prefers-reduced-motion:reduce){.fe-poster,.fe-poster::before,.fe-photo img,.fe-title,.fe-dot{transition:none!important}}
 """
+
+# ── עמוד הבית, "לזכר ברי": האיור על חצי מהעמוד, נמס לתוך הרקע בלי מסגרת (27.12) ──
+CSS += """
+body.page-home .story-photo{background:none;border-radius:0;overflow:visible;aspect-ratio:1}
+body.page-home .story-photo img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 53% 53% at 50% 50%,#000 76%,transparent 100%)}
+@media(min-width:981px){
+body.page-home .story-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,48px)}
+body.page-home .story-hero{align-items:center}
+body.page-home .story-photo{max-width:none;width:min(49vw,84vh,880px);justify-self:end;margin:clamp(-60px,-3vw,-20px) 0}
+}
+"""
