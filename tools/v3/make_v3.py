@@ -273,7 +273,10 @@ _n0 = out.index('<nav class="nav" id="nav"'); _n1 = out.index("</nav>", _n0)
 _n0b = out.index(">", _n0) + 1
 out = out[:_n0b] + """
       <div class="nav-item has-panel">""" + _cell("#work", "navWork", "הפעילות שלנו") + """
-        <div class="nav-panel">""" + _cell("#work", "approachTitle", "הגישה שלנו") + _cell("#work", "focusTitle", "המיקוד שלנו") + _cell("#work", "partnersCardTitle", "השותפים שלנו") + """</div>
+        <div class="nav-panel">""" + _cell("#work", "approachTitle", "הגישה שלנו") + _cell("#work", "focusTitle", "המיקוד שלנו") + _cell("#partners", "partnersCardTitle", "השותפים שלנו") + """</div>
+      </div>
+      <div class="nav-item has-panel"><a href="#work" onclick="closeNav()" data-he="תחומי השפעה" data-en="Areas of Impact">תחומי השפעה</a>
+        <div class="nav-panel"><a href="#work" onclick="closeNav()" data-he="חינוך" data-en="Education">חינוך</a><a href="#work" onclick="closeNav()" data-he="הזדמנות" data-en="Opportunity">הזדמנות</a><a href="#work" onclick="closeNav()" data-he="רווחה" data-en="Well-being">רווחה</a></div>
       </div>
       <div class="nav-item has-panel">""" + _cell("#impact", "navImpact", "האימפקט שלנו") + """
         <div class="nav-panel">""" + _cell("#success", "successTitle", "כך אנחנו מודדים הצלחה") + _cell("#build", "buildTitle", "מה אנחנו בונים") + _cell("#lasting", "lastingTitle", "השפעה שנשארת") + """</div>
@@ -281,7 +284,6 @@ out = out[:_n0b] + """
       <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="הסיפור של משפחת ברלוביץ׳" data-en="The Berelowitz family story">הסיפור של משפחת ברלוביץ׳</a>
         <div class="nav-panel">""" + _cell("story-v3.html#row1", "row1Title", "התחלה שלא ויתרה") + _cell("story-v3.html#row2", "row2Title", "מחווה קטנה, חיים שלמים") + _cell("story-v3.html#row3", "row3Title", "מצוינות עם תעוזה") + _cell("story-v3.html#row4", "row4Title", "נתינה שהולכת לשטח") + _cell("story-v3.html#final", "finalTitle", "זיכרון חי") + """</div>
       </div>
-      <div class="nav-item">""" + _cell("#partners", "navPartners", "שותפים") + """</div>
       <div class="nav-item">""" + _cell("#contact", "footerContact", "יצירת קשר") + """</div>
     """ + out[_n1:]
 
