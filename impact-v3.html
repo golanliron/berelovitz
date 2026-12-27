@@ -1486,30 +1486,179 @@ blockquote{white-space:pre-line}</style>
 </header>
 
 <!-- ===================== HERO ===================== -->
-<section class="gr x-top" id="top">
-  <div class="wrap">
-    <p class="gr-eyebrow"><span data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</span></p>
-    <h1 data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</h1>
+<style>
+#im{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.24);--pad:var(--gutter)}
+body.lang-en #im{direction:ltr}
+#im h1,#im h2,#im h3,#im p,#im figure,#im ul{margin:0}
+#im h1,#im h2,#im h3{font-family:var(--serif);font-weight:300;line-height:1.12;letter-spacing:-.04em}
+body.lang-en #im h1,body.lang-en #im h2,body.lang-en #im h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.015em}
+#im section{scroll-margin-top:70px}
+.im-hero{background:var(--purple);color:var(--ivory);position:relative;padding:clamp(55px,7vw,124px) var(--pad) 0!important;overflow:hidden}
+.im-top{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(24px,8vw,150px);align-items:center;padding-bottom:clamp(36px,5.5vw,84px)}
+.im-year{font-family:'Heebo',sans-serif;font-weight:500;font-size:18px;letter-spacing:.02em;color:#B79B67;display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.im-year::before{content:"";width:35px;height:1px;background:#B79B67}
+#im .im-title h1{font-size:clamp(60px,7.7vw,136px);line-height:1.03;color:var(--ivory);max-width:6.2em}
+.im-title p{font-family:var(--sans);font-size:clamp(19px,1.8vw,28px);margin-top:30px!important;max-width:16em;line-height:1.5;color:var(--ivory)}
+.im-art{min-width:0}
+.im-grant{display:flex;flex-wrap:wrap;gap:19px;align-items:baseline;margin:0 0 13px}
+.im-grant strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(104px,13vw,220px);line-height:.8;letter-spacing:-.085em;color:var(--ivory);font-variant-numeric:tabular-nums;direction:ltr}
+.im-grant span{font-family:var(--sans);font-size:clamp(20px,2.25vw,32px);line-height:1.2;max-width:7em}
+.im-dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(4px,.6vw,12px);padding:16px 0 20px;direction:rtl}
+.im-dots i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:#AAB19A;opacity:0;transform:scale(.3);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*14ms)}
+.im-dots i.c{background:#C68E74}
+.im-dots.in i{opacity:1;transform:none}
+.im-legend{display:flex;gap:18px;justify-content:space-between;border-top:1px solid rgba(243,240,232,.3);padding-top:14px;flex-wrap:wrap;font-family:var(--sans);font-size:17px}
+.im-legend span{display:flex;align-items:center;gap:8px}
+.im-legend b{font-family:'Heebo',sans-serif;font-weight:400;font-size:29px;line-height:1;direction:ltr}
+.im-key{width:10px;height:10px;border-radius:50%;background:#AAB19A;display:inline-block}.im-key.c{background:#C68E74}
+.im-schol{display:flex;align-items:center;gap:20px;border-top:1px solid rgba(243,240,232,.3);margin-top:27px;padding-top:22px}
+.im-schol strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:53px;line-height:.95;color:#B79B67;direction:ltr;letter-spacing:-.05em}
+.im-schol p{font-family:var(--sans);font-size:19px;line-height:1.3;color:var(--ivory)}
+.im-schol small{display:block;opacity:.8;font-size:14px;margin-top:4px}
+.im-links{display:flex;align-items:center;border-top:1px solid rgba(243,240,232,.27)}
+.im-links a{flex:1;display:flex;align-items:center;justify-content:space-between;padding:17px 0;gap:16px;font-family:var(--sans);font-size:18px;color:var(--ivory);text-decoration:none}
+.im-links a+a{padding-inline-start:30px;border-inline-start:1px solid rgba(243,240,232,.27)}
+.im-links a:first-child{padding-inline-end:30px}
+.im-links a i{font-style:normal;font-size:24px;color:#B79B67;transition:transform .2s}
+.im-links a:hover i{transform:translateY(4px)}
+.im-links a:focus-visible,.im-tab:focus-visible,#im summary:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+
+.im-stories{background:var(--ivory);padding:clamp(55px,8vw,127px) var(--pad) clamp(65px,8vw,130px)!important}
+.im-shead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,6vw,100px);align-items:end;margin-bottom:clamp(26px,4vw,60px)}
+#im .im-shead h2{font-size:clamp(45px,5.8vw,91px);max-width:7.5em;color:var(--purple)}
+.im-shead p{font-family:var(--sans);font-size:clamp(17px,1.55vw,23px);max-width:22em;margin-top:15px!important;line-height:1.48}
+.im-strip .im-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;overflow:hidden}
+.im-strip img{width:100%;height:clamp(95px,12vw,178px);object-fit:cover;object-position:center 70%;display:block}
+.im-strip img:nth-child(2){object-position:center 62%}.im-strip img:nth-child(3){object-position:center 38%}
+.im-strip figcaption{font-family:var(--sans);font-size:13px;margin-top:7px;text-align:end;color:var(--purple)}
+.im-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.im-tab{border:0;border-radius:0;background:transparent;padding:18px 17px 20px;min-width:0;text-align:start;position:relative;border-inline-end:1px solid var(--line);transition:background .25s;display:flex;gap:13px;align-items:center;justify-content:space-between;font-family:var(--sans);color:var(--purple);cursor:pointer}
+.im-tab:last-child{border-inline-end:0}
+.im-tab:hover{background:rgba(170,177,154,.15)}
+.im-tab[aria-selected=true]{background:rgba(255,255,255,.28)}
+.im-tab[aria-selected=true]::after{content:"";position:absolute;bottom:-1px;right:0;left:0;height:4px;background:var(--tone)}
+.im-tab span{font-weight:600;font-size:clamp(15px,1.55vw,21px);line-height:1.25}
+.im-tab svg{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.6;transform:rotate(-45deg);transition:transform .3s}
+body.lang-en .im-tab svg{transform:scaleX(-1) rotate(-45deg)}
+.im-tab[aria-selected=true] svg{transform:none}
+body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
+.im-panel{background:var(--tone);display:grid;grid-template-columns:1fr 1fr;min-height:370px;isolation:isolate;position:relative;margin-top:17px;overflow:hidden}
+.im-panel[hidden]{display:none}
+.im-panel:not([hidden]){animation:imIn .45s ease-out both}
+@keyframes imIn{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:none}}
+.im-info{padding:clamp(27px,4.8vw,68px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;z-index:1}
+.im-org{font-family:var(--sans);font-size:17px;font-weight:700;line-height:1.25}
+#im .im-info h3{font-size:clamp(32px,4.5vw,61px);line-height:1.14;color:var(--purple)}
+.im-info>p{font-family:var(--sans);font-size:clamp(18px,1.65vw,24px);line-height:1.55;max-width:21em}
+.im-more{border-top:1px solid var(--line);padding-top:6px;width:100%;margin-top:6px}
+.im-more summary{display:flex;gap:20px;align-items:center;justify-content:space-between;list-style:none;font-family:var(--sans);font-weight:700;font-size:17px;padding:10px 0;cursor:pointer}
+.im-more summary::-webkit-details-marker,.im-commend summary::-webkit-details-marker{display:none}
+.im-more summary i{font-style:normal;font-family:'Heebo',sans-serif;font-weight:400;font-size:24px;line-height:1;transition:transform .3s}
+.im-more[open] summary i{transform:rotate(45deg)}
+#im .im-more ul{margin:3px 0 10px;padding-inline-start:20px;font-family:var(--sans);font-size:17px;line-height:1.6}
+.im-metric{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(27px,4.2vw,60px);position:relative;overflow:hidden;border-inline-start:1px solid rgba(53,45,74,.15)}
+.im-metric::before,.im-metric::after{content:"";position:absolute;pointer-events:none;aspect-ratio:1;border:1px solid rgba(53,45,74,.17);border-radius:50%;z-index:-1}
+.im-metric::before{width:96%;left:-26%;top:-29%}
+.im-metric::after{width:100%;right:-26%;bottom:-39%}
+.im-metric strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(94px,13.7vw,220px);line-height:.9;letter-spacing:-.08em;direction:ltr;white-space:nowrap}
+.im-cap{font-family:var(--sans);font-size:clamp(20px,2.3vw,34px);max-width:10em;line-height:1.28;margin-top:18px;font-weight:500}
+.im-src{font-family:var(--sans);font-size:14px;line-height:1.4;margin-top:13px}
+
+.im-prize{display:grid;grid-template-columns:1fr 1.1fr;min-height:450px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0!important;background:var(--ivory)}
+.im-pintro{background:var(--purple);color:var(--ivory);padding:clamp(45px,7vw,100px) var(--pad) clamp(40px,6vw,90px);position:relative;overflow:hidden}
+#im .im-pintro h2{font-size:clamp(42px,5.8vw,89px);line-height:1.18;position:relative;z-index:1;color:var(--ivory)}
+.im-pintro h2 span{display:block}
+.im-pintro h2 span:first-child{color:#B79B67}
+.im-pintro p{font-family:var(--sans);font-size:clamp(19px,1.9vw,28px);line-height:1.5;margin-top:22px!important;max-width:15em;position:relative;z-index:1;color:var(--ivory)}
+.im-ring{position:absolute;width:400px;aspect-ratio:1;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset-inline-end:-180px;bottom:-170px}
+.im-ring::after{content:"";position:absolute;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset:18px}
+.im-hon{padding:clamp(40px,6.5vw,88px) var(--pad) clamp(40px,6vw,80px) }
+#im .im-hon h3{font-size:clamp(29px,3vw,44px);margin-bottom:24px;color:var(--purple)}
+.im-group{border-top:1px solid var(--line);padding:15px 0 18px}
+.im-group p{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:12px!important}
+#im .im-group ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;font-family:var(--sans);font-size:clamp(22px,2vw,30px);line-height:1.44;font-weight:500;gap:4px 20px}
+.im-group li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#B79B67;vertical-align:middle;margin-inline-end:18px}
+.im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
+.im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
+.im-commend summary::after{content:"+";font-size:26px;font-weight:400}
+.im-commend[open] summary::after{content:"\2212"}
+#im .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
+.im-commend li{overflow-wrap:anywhere}
+@media(max-width:1020px){.im-top{gap:35px}.im-dots{grid-template-columns:repeat(17,minmax(0,1fr))}.im-panel{min-height:340px}}
+@media(max-width:760px){
+.im-top{grid-template-columns:1fr;gap:45px}
+#im .im-title h1{font-size:clamp(58px,13vw,92px)}
+.im-title p{margin-top:18px!important}
+.im-grant strong{font-size:clamp(114px,25vw,175px)}.im-grant span{font-size:23px}
+.im-dots{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.im-legend{font-size:16px}
+.im-links a{font-size:16px}.im-links a+a{padding-inline-start:18px}.im-links a:first-child{padding-inline-end:18px}
+.im-shead{grid-template-columns:1fr;gap:22px}
+#im .im-shead h2{font-size:clamp(44px,10vw,65px)}
+.im-strip img{height:clamp(105px,22vw,157px)}
+.im-tab{padding:13px 10px;gap:6px}.im-tab span{font-size:14px}.im-tab svg{width:16px;height:16px}
+.im-panel{grid-template-columns:1fr;min-height:0;margin-top:12px}
+.im-info{padding:27px 25px;gap:15px}
+.im-metric{border-inline-start:0;border-top:1px solid var(--line);padding:32px 25px}
+.im-metric strong{font-size:clamp(95px,23vw,155px)}.im-cap{font-size:24px;margin-top:10px}
+.im-prize{grid-template-columns:1fr}
+.im-pintro,.im-hon{padding:40px var(--pad)}
+#im .im-pintro h2{font-size:clamp(46px,10vw,65px)}
+#im .im-group ul{font-size:22px}
+}
+@media(max-width:380px){.im-tab svg{display:none}#im .im-commend ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.im-panel:not([hidden]){animation:none}.im-dots i{opacity:1;transform:none;transition:none}}
+</style>
+<div id="im">
+<section class="im-hero" id="numbers">
+  <div class="im-top">
+    <div class="im-title"><div class="im-year">2026</div><h1 data-he="ההשפעה שלנו." data-en="Our impact.">ההשפעה שלנו.</h1><p data-he="מבט על היקף התמיכה של הקרן ועל השינוי שמתרחש בשטח." data-en="A look at the scope of the foundation's support and at the change happening on the ground.">מבט על היקף התמיכה של הקרן ועל השינוי שמתרחש בשטח.</p></div>
+    <div class="im-art">
+      <div class="im-grant"><strong>97</strong><span data-he="מענקים בסך הכול" data-en="grants in total">מענקים בסך הכול</span></div>
+      <div class="im-dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i class="c" style="--i:65"></i><i class="c" style="--i:66"></i><i class="c" style="--i:67"></i><i class="c" style="--i:68"></i><i class="c" style="--i:69"></i><i class="c" style="--i:70"></i><i class="c" style="--i:71"></i><i class="c" style="--i:72"></i><i class="c" style="--i:73"></i><i class="c" style="--i:74"></i><i class="c" style="--i:75"></i><i class="c" style="--i:76"></i><i class="c" style="--i:77"></i><i class="c" style="--i:78"></i><i class="c" style="--i:79"></i><i class="c" style="--i:80"></i><i class="c" style="--i:81"></i><i class="c" style="--i:82"></i><i class="c" style="--i:83"></i><i class="c" style="--i:84"></i><i class="c" style="--i:85"></i><i class="c" style="--i:86"></i><i class="c" style="--i:87"></i><i class="c" style="--i:88"></i><i class="c" style="--i:89"></i><i class="c" style="--i:90"></i><i class="c" style="--i:91"></i><i class="c" style="--i:92"></i><i class="c" style="--i:93"></i><i class="c" style="--i:94"></i><i class="c" style="--i:95"></i><i class="c" style="--i:96"></i></div>
+      <div class="im-legend"><span><i class="im-key" aria-hidden="true"></i><b>65</b> <em style="font-style:normal" data-he="מענקי פעילות" data-en="activity grants">מענקי פעילות</em></span><span><i class="im-key c" aria-hidden="true"></i><b>32</b> <em style="font-style:normal" data-he="מענקי ייעוץ" data-en="consulting grants">מענקי ייעוץ</em></span></div>
+      <div class="im-schol"><strong>15</strong><p><span data-he="מלגות אישיות" data-en="personal scholarships">מלגות אישיות</span><small data-he="בנוסף למענקים" data-en="in addition to the grants">בנוסף למענקים</small></p></div>
+    </div>
+  </div>
+  <nav class="im-links"><a href="home.html#stories"><span data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</span><i aria-hidden="true">↓</i></a><a href="#prize"><span data-he="פרס ברי ברלוביץ׳" data-en="The Barry Berelowitz Prize">פרס ברי ברלוביץ׳</span><i aria-hidden="true">↓</i></a></nav>
+</section>
+<section class="im-stories" id="stories">
+  <div class="im-shead">
+    <div><h2 data-he="השפעה שפוגשת אנשים." data-en="Impact that reaches people.">השפעה שפוגשת אנשים.</h2><p data-he="סיפורים מתוך פעילות הארגונים הנתמכים. הנתונים מבוססים על דיווחי הארגונים לקרן." data-en="Stories from the work of the supported organizations. Figures are based on the organizations' reports to the foundation.">סיפורים מתוך פעילות הארגונים הנתמכים. הנתונים מבוססים על דיווחי הארגונים לקרן.</p></div>
+    <figure class="im-strip">
+      <div class="im-photos"><img src="photos/focus-1.jpg" alt="" loading="lazy" decoding="async"><img src="photos/focus-2.jpg" alt="" loading="lazy" decoding="async"><img src="photos/focus-3.jpg" alt="" loading="lazy" decoding="async"></div>
+      <figcaption data-he="תצלומים מפעילות ארגונים שהקרן תומכת בהם" data-en="Photographs from the work of organizations the foundation supports">תצלומים מפעילות ארגונים שהקרן תומכת בהם</figcaption>
+    </figure>
+  </div>
+  <div class="im-tabs" role="tablist"><button id="im-tab-neurim" class="im-tab" type="button" role="tab" aria-selected="true" aria-controls="im-neurim" style="--tone:#AAB19A"><span data-he="כלבייה שיקומית" data-en="Rehabilitation kennel">כלבייה שיקומית</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button id="im-tab-nirim" class="im-tab" type="button" role="tab" aria-selected="false" aria-controls="im-nirim" style="--tone:#C68E74"><span data-he="נירים בשכונות נהריה" data-en="Nirim in the neighbourhoods of Nahariya">נירים בשכונות נהריה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button id="im-tab-meals" class="im-tab" type="button" role="tab" aria-selected="false" aria-controls="im-meals" style="--tone:#B79B67"><span data-he="הזנה בבתי הספר" data-en="School meals">הזנה בבתי הספר</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button></div>
+  <article class="im-panel" id="im-neurim" role="tabpanel" aria-labelledby="im-tab-neurim" style="--tone:#AAB19A">
+    <div class="im-info"><p class="im-org" data-he="כפר הנוער הדסה נעורים" data-en="Hadassah Neurim Youth Village">כפר הנוער הדסה נעורים</p><h3 data-he="כלבייה שיקומית" data-en="Rehabilitation kennel">כלבייה שיקומית</h3><p data-he="בני ובנות נוער מטפלים בכלבים נטושים ומשקמים אותם." data-en="Teenagers care for abandoned dogs and rehabilitate them.">בני ובנות נוער מטפלים בכלבים נטושים ומשקמים אותם.</p>
+      <details class="im-more"><summary><span data-he="עוד על הפעילות והתוצאות" data-en="More on the activity and results">עוד על הפעילות והתוצאות</span><i aria-hidden="true">+</i></summary><ul><li data-he="20 חניכות וחניכים" data-en="20 participants">20 חניכות וחניכים</li><li data-he="ירידה של 80% בנשירה, לפי דיווח הארגון." data-en="An 80% drop in dropout, as reported by the organization.">ירידה של 80% בנשירה, לפי דיווח הארגון.</li></ul></details>
+    </div>
+    <div class="im-metric"><strong>90%</strong><span class="im-cap" data-he="דיווחו על שיפור בביטחון העצמי" data-en="reported improved self-confidence">דיווחו על שיפור בביטחון העצמי</span><span class="im-src" data-he="לפי דיווח הארגון" data-en="As reported by the organization">לפי דיווח הארגון</span></div>
+  </article>
+  <article class="im-panel" id="im-nirim" role="tabpanel" aria-labelledby="im-tab-nirim" style="--tone:#C68E74" hidden>
+    <div class="im-info"><p class="im-org" data-he="נירים" data-en="Nirim">נירים</p><h3 data-he="נירים בשכונות נהריה" data-en="Nirim in the neighbourhoods of Nahariya">נירים בשכונות נהריה</h3><p data-he="מפגשים שבועיים, ליווי אישי וטיפול בשטח לבני ובנות נוער בשכונות העיר." data-en="Weekly sessions, personal mentoring and outdoor therapy for teenagers in the city's neighbourhoods.">מפגשים שבועיים, ליווי אישי וטיפול בשטח לבני ובנות נוער בשכונות העיר.</p>
+      <details class="im-more"><summary><span data-he="עוד על הפעילות והתוצאות" data-en="More on the activity and results">עוד על הפעילות והתוצאות</span><i aria-hidden="true">+</i></summary><ul><li data-he="30 בני ובנות נוער" data-en="30 teenagers">30 בני ובנות נוער</li><li data-he="עלייה של כ-10% בהתמדה במסגרות חינוכיות." data-en="About a 10% rise in persistence in education.">עלייה של כ-10% בהתמדה במסגרות חינוכיות.</li></ul></details>
+    </div>
+    <div class="im-metric"><strong>15%</strong><span class="im-cap" data-he="עלייה בציונים, בקירוב" data-en="rise in grades, approximately">עלייה בציונים, בקירוב</span><span class="im-src" data-he="לפי דיווח הארגון" data-en="As reported by the organization">לפי דיווח הארגון</span></div>
+  </article>
+  <article class="im-panel" id="im-meals" role="tabpanel" aria-labelledby="im-tab-meals" style="--tone:#B79B67" hidden>
+    <div class="im-info"><p class="im-org" data-he="עמותת 121 מנוע לשינוי חברתי" data-en="121 Engine for Social Change">עמותת 121 מנוע לשינוי חברתי</p><h3 data-he="הזנה בבתי הספר" data-en="School meals">הזנה בבתי הספר</h3><p data-he="הזנה איכותית בבית הספר לבני ובנות נוער המתמודדים עם חוסר ביטחון תזונתי." data-en="Quality meals at school for teenagers facing food insecurity.">הזנה איכותית בבית הספר לבני ובנות נוער המתמודדים עם חוסר ביטחון תזונתי.</p>
+      <details class="im-more"><summary><span data-he="עוד על הפעילות והתוצאות" data-en="More on the activity and results">עוד על הפעילות והתוצאות</span><i aria-hidden="true">+</i></summary><ul><li data-he="16.7% חזרו לבית הספר בעקבות הארוחות, לפי סקר ההערכה." data-en="16.7% returned to school thanks to the meals, according to the evaluation survey.">16.7% חזרו לבית הספר בעקבות הארוחות, לפי סקר ההערכה.</li></ul></details>
+    </div>
+    <div class="im-metric"><strong>67%</strong><span class="im-cap" data-he="מהמורים דיווחו על שיפור בריכוז" data-en="of teachers reported better concentration">מהמורים דיווחו על שיפור בריכוז</span><span class="im-src" data-he="לפי סקר הערכה" data-en="From an evaluation survey">לפי סקר הערכה</span></div>
+  </article>
+</section>
+<section class="im-prize" id="prize">
+  <div class="im-pintro"><h2><span data-he="פרס" data-en="Prize">פרס</span><span data-he="ברי ברלוביץ׳ ז״ל" data-en="in memory of Barry Berelowitz">ברי ברלוביץ׳ ז״ל</span></h2><p data-he="לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים." data-en="For strengthening impact in the social sector. The prize is awarded to nonprofits and social entrepreneurs.">לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים.</p><div class="im-ring" aria-hidden="true"></div></div>
+  <div class="im-hon"><h3 data-he="בין הזוכים" data-en="Among the winners">בין הזוכים</h3>
+    <div class="im-group"><p data-he="מסלול העמותות" data-en="Nonprofit track">מסלול העמותות</p><ul><li data-he="עמותת גוונים" data-en="Gvanim">עמותת גוונים</li><li data-he="נט״ל" data-en="NATAL">נט״ל</li><li data-he="מרכז משאבים" data-en="Community Stress Prevention Center">מרכז משאבים</li></ul></div>
+    <div class="im-group"><p data-he="מסלול המיזמים" data-en="Initiatives track">מסלול המיזמים</p><ul><li data-he="מדברים ביחד, הורים וילדים" data-en="Medabrim Beyachad">מדברים ביחד, הורים וילדים</li></ul></div>
+    <details class="im-commend"><summary><span data-he="בין מקבלי ציון לשבח" data-en="Among those commended">בין מקבלי ציון לשבח</span></summary><ul><li data-he="October 7: Justice Without Borders" data-en="October 7: Justice Without Borders">October 7: Justice Without Borders</li><li data-he="בית דניאלה" data-en="Beit Daniella">בית דניאלה</li><li data-he="First Line Med" data-en="First Line Med">First Line Med</li><li data-he="עמותת עדן" data-en="Eden Association">עמותת עדן</li><li data-he="בשביל המחר" data-en="Bishvil Hamachar">בשביל המחר</li><li data-he="הותיר אחריו חבר.ה" data-en="Hotir Acharav Chavera">הותיר אחריו חבר.ה</li><li data-he="מפרשים: ים, אדם, חברה" data-en="Mifrasim">מפרשים: ים, אדם, חברה</li><li data-he="Tut-a-Tet" data-en="Tut-a-Tet">Tut-a-Tet</li></ul></details>
   </div>
 </section>
-<section class="x-sec x-in x-dark" id="numbers">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-he="תוצאות בפועל" data-en="Actual results">תוצאות בפועל</p><h2 class="x-h2" data-he="העשייה במספרים, 2026" data-en="Our work in numbers, 2026">העשייה במספרים, 2026</h2></div></div>
-    <div class="x-nums fu"><div class="x-num"><strong>97</strong><span data-he="מענקים בסך הכול בשנת 2026" data-en="grants in total in 2026">מענקים בסך הכול בשנת 2026</span></div><div class="x-num"><strong>65</strong><span data-he="מענקי פעילות" data-en="activity grants">מענקי פעילות</span></div><div class="x-num"><strong>32</strong><span data-he="מענקי ייעוץ" data-en="consulting grants">מענקי ייעוץ</span></div><div class="x-num"><strong>15</strong><span data-he="מלגות אישיות" data-en="personal scholarships">מלגות אישיות</span></div></div>
-  </div>
-</section>
-<section class="x-sec x-in" id="stories">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-he="תוצאות בפועל" data-en="Actual results">תוצאות בפועל</p><h2 class="x-h2" data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</h2><p class="x-note" data-he="הנתונים מתוך דיווחי הארגונים לקרן." data-en="Figures as reported by the organizations to the foundation.">הנתונים מתוך דיווחי הארגונים לקרן.</p></div></div>
-    <div class="x-cards x-three"><article class="x-card fu"><h3 data-he="כפר הנוער הדסה נעורים" data-en="Hadassah Neurim Youth Village">כפר הנוער הדסה נעורים</h3><p class="x-proj" data-he="כלביה שיקומית" data-en="Rehabilitation kennel">כלביה שיקומית</p><p data-he="בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים." data-en="Teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.">בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.</p><p class="x-res"><span data-he="20 חניכות וחניכים · ירידה של 80% בנשירה · 90% דיווחו על שיפור בביטחון העצמי" data-en="20 participants · 80% drop in dropout · 90% reported improved self-confidence">20 חניכות וחניכים · ירידה של 80% בנשירה · 90% דיווחו על שיפור בביטחון העצמי</span></p></article><article class="x-card fu"><h3 data-he="נירים" data-en="Nirim">נירים</h3><p class="x-proj" data-he="נירים בשכונות נהריה" data-en="Nirim in the neighbourhoods of Nahariya">נירים בשכונות נהריה</p><p data-he="מפגשי קבוצה שבועיים, ליווי אישי וטיפול באמצעות שטח לבני ובנות נוער משכונות נהריה." data-en="Weekly group sessions, personal mentoring and outdoor therapy for teenagers from Nahariya's neighbourhoods.">מפגשי קבוצה שבועיים, ליווי אישי וטיפול באמצעות שטח לבני ובנות נוער משכונות נהריה.</p><p class="x-res"><span data-he="30 בני ובנות נוער · עלייה של כ-10% בהתמדה במסגרות חינוכיות · עלייה של כ-15% בציונים" data-en="30 teenagers · about 10% rise in persistence in education · about 15% rise in grades">30 בני ובנות נוער · עלייה של כ-10% בהתמדה במסגרות חינוכיות · עלייה של כ-15% בציונים</span></p></article><article class="x-card fu"><h3 data-he="עמותת 121 מנוע לשינוי חברתי" data-en="121 Engine for Social Change">עמותת 121 מנוע לשינוי חברתי</h3><p class="x-proj" data-he="הזנה בבתי הספר" data-en="School meals">הזנה בבתי הספר</p><p data-he="הזנה איכותית בבית הספר לנערים ולנערות הסובלים מחוסר ביטחון תזונתי, כדי שיוכלו להתמקד בלימודים." data-en="Quality meals at school for teenagers facing food insecurity, so they can focus on their studies.">הזנה איכותית בבית הספר לנערים ולנערות הסובלים מחוסר ביטחון תזונתי, כדי שיוכלו להתמקד בלימודים.</p><p class="x-res"><span data-he="לפי סקר הערכה: 67% מהמורים דיווחו על שיפור ברמת הריכוז · 16.7% חזרו לבית הספר בעקבות הארוחות" data-en="From an evaluation survey: 67% of teachers reported better concentration · 16.7% returned to school thanks to the meals">לפי סקר הערכה: 67% מהמורים דיווחו על שיפור ברמת הריכוז · 16.7% חזרו לבית הספר בעקבות הארוחות</span></p></article></div>
-  </div>
-</section>
-<section class="x-sec x-in x-tint" id="prize">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-he="2025" data-en="2025">2025</p><h2 class="x-h2" data-he="פרס ע״ש ברי ברלוביץ׳" data-en="The Barry Berelowitz Prize">פרס ע״ש ברי ברלוביץ׳</h2></div></div>
-    <div class="x-prize"><div><h3 data-he="זוכים" data-en="Winners">זוכים</h3><ul class="x-names fu"><li data-he="עמותת גוונים" data-en="Gvanim">עמותת גוונים</li><li data-he="נט״ל" data-en="NATAL">נט״ל</li><li data-he="מרכז משאבים" data-en="Community Stress Prevention Center">מרכז משאבים</li><li data-he="מדברים ביחד, הורים וילדים" data-en="Medabrim Beyachad">מדברים ביחד, הורים וילדים</li></ul></div><div><h3 data-he="ציון לשבח" data-en="Commendation">ציון לשבח</h3><ul class="x-names fu"><li data-he="October 7: Justice Without Borders" data-en="October 7: Justice Without Borders">October 7: Justice Without Borders</li><li data-he="בית דניאלה" data-en="Beit Daniella">בית דניאלה</li><li data-he="First Line Med" data-en="First Line Med">First Line Med</li><li data-he="עמותת עדן" data-en="Eden Association">עמותת עדן</li><li data-he="בשביל המחר" data-en="Bishvil Hamachar">בשביל המחר</li><li data-he="הותיר אחריו חבר.ה" data-en="Hotir Acharav Chavera">הותיר אחריו חבר.ה</li><li data-he="מפרשים: ים, אדם, חברה" data-en="Mifrasim">מפרשים: ים, אדם, חברה</li><li data-he="Tut-a-Tet" data-en="Tut-a-Tet">Tut-a-Tet</li></ul></div></div>
-  </div>
-</section>
+</div>
 <section class="x-sec x-in" id="measure">
   <div class="wrap">
     <div class="x-head fu"><div><p class="x-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 class="x-h2" data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div></div>
@@ -1521,6 +1670,35 @@ blockquote{white-space:pre-line}</style>
 </div>
   </div>
 </section>
+<script>(function(){
+  var root=document.getElementById('im');if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll('.im-tab')),panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+  function select(n,focus){
+    tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===n?'true':'false');t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n;});
+    if(focus)tabs[n].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(i);});
+    t.addEventListener('keydown',function(e){
+      var rtl=!document.body.classList.contains('lang-en'),n;
+      if(e.key==='ArrowLeft')n=rtl?(i+1)%tabs.length:(i+tabs.length-1)%tabs.length;
+      else if(e.key==='ArrowRight')n=rtl?(i+tabs.length-1)%tabs.length:(i+1)%tabs.length;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
+      e.preventDefault();select(n,true);
+    });
+  });
+  select(0);
+  var dots=root.querySelector('.im-dots'),num=root.querySelector('.im-grant strong');
+  function show(){
+    dots.classList.add('in');
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var end=parseInt(num.textContent,10),t0=null;if(isNaN(end))return;
+    num.setAttribute('aria-label',end);
+    (function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);num.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(performance.now());
+  }
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){show();io.disconnect();}},{threshold:.3});io.observe(dots);}
+  else dots.classList.add('in');
+})();</script>
 
 
 <footer class="ftr" id="contact">

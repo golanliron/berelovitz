@@ -921,8 +921,257 @@ def page_impact():
             "ההשפעה שלנו", "Our impact", "impact-v3.html")
 
 
+# ───────────────────────── ההשפעה שלנו: תערוכה (27.12, לפי ההדמיה של לירון) ─────────────────────────
+IMPACT_STORIES = [
+    {"id": "neurim", "tone": "#AAB19A",
+     "org": ("כפר הנוער הדסה נעורים", "Hadassah Neurim Youth Village"),
+     "title": ("כלבייה שיקומית", "Rehabilitation kennel"),
+     "text": ("בני ובנות נוער מטפלים בכלבים נטושים ומשקמים אותם.", "Teenagers care for abandoned dogs and rehabilitate them."),
+     "more": [("20 חניכות וחניכים", "20 participants"), ("ירידה של 80% בנשירה, לפי דיווח הארגון.", "An 80% drop in dropout, as reported by the organization.")],
+     "num": "90%", "cap": ("דיווחו על שיפור בביטחון העצמי", "reported improved self-confidence"),
+     "src": ("לפי דיווח הארגון", "As reported by the organization")},
+    {"id": "nirim", "tone": "#C68E74",
+     "org": ("נירים", "Nirim"),
+     "title": ("נירים בשכונות נהריה", "Nirim in the neighbourhoods of Nahariya"),
+     "text": ("מפגשים שבועיים, ליווי אישי וטיפול בשטח לבני ובנות נוער בשכונות העיר.", "Weekly sessions, personal mentoring and outdoor therapy for teenagers in the city's neighbourhoods."),
+     "more": [("30 בני ובנות נוער", "30 teenagers"), ("עלייה של כ-10% בהתמדה במסגרות חינוכיות.", "About a 10% rise in persistence in education.")],
+     "num": "15%", "cap": ("עלייה בציונים, בקירוב", "rise in grades, approximately"),
+     "src": ("לפי דיווח הארגון", "As reported by the organization")},
+    {"id": "meals", "tone": "#B79B67",
+     "org": ("עמותת 121 מנוע לשינוי חברתי", "121 Engine for Social Change"),
+     "title": ("הזנה בבתי הספר", "School meals"),
+     "text": ("הזנה איכותית בבית הספר לבני ובנות נוער המתמודדים עם חוסר ביטחון תזונתי.", "Quality meals at school for teenagers facing food insecurity."),
+     "more": [("16.7% חזרו לבית הספר בעקבות הארוחות, לפי סקר ההערכה.", "16.7% returned to school thanks to the meals, according to the evaluation survey.")],
+     "num": "67%", "cap": ("מהמורים דיווחו על שיפור בריכוז", "of teachers reported better concentration"),
+     "src": ("לפי סקר הערכה", "From an evaluation survey")},
+]
+
+IMPACT_CSS = """<style>
+#im{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.24);--pad:var(--gutter)}
+body.lang-en #im{direction:ltr}
+#im h1,#im h2,#im h3,#im p,#im figure,#im ul{margin:0}
+#im h1,#im h2,#im h3{font-family:var(--serif);font-weight:300;line-height:1.12;letter-spacing:-.04em}
+body.lang-en #im h1,body.lang-en #im h2,body.lang-en #im h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.015em}
+#im section{scroll-margin-top:70px}
+.im-hero{background:var(--purple);color:var(--ivory);position:relative;padding:clamp(55px,7vw,124px) var(--pad) 0!important;overflow:hidden}
+.im-top{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(24px,8vw,150px);align-items:center;padding-bottom:clamp(36px,5.5vw,84px)}
+.im-year{font-family:'Heebo',sans-serif;font-weight:500;font-size:18px;letter-spacing:.02em;color:#B79B67;display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.im-year::before{content:"";width:35px;height:1px;background:#B79B67}
+#im .im-title h1{font-size:clamp(60px,7.7vw,136px);line-height:1.03;color:var(--ivory);max-width:6.2em}
+.im-title p{font-family:var(--sans);font-size:clamp(19px,1.8vw,28px);margin-top:30px!important;max-width:16em;line-height:1.5;color:var(--ivory)}
+.im-art{min-width:0}
+.im-grant{display:flex;flex-wrap:wrap;gap:19px;align-items:baseline;margin:0 0 13px}
+.im-grant strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(104px,13vw,220px);line-height:.8;letter-spacing:-.085em;color:var(--ivory);font-variant-numeric:tabular-nums;direction:ltr}
+.im-grant span{font-family:var(--sans);font-size:clamp(20px,2.25vw,32px);line-height:1.2;max-width:7em}
+.im-dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(4px,.6vw,12px);padding:16px 0 20px;direction:rtl}
+.im-dots i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:#AAB19A;opacity:0;transform:scale(.3);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*14ms)}
+.im-dots i.c{background:#C68E74}
+.im-dots.in i{opacity:1;transform:none}
+.im-legend{display:flex;gap:18px;justify-content:space-between;border-top:1px solid rgba(243,240,232,.3);padding-top:14px;flex-wrap:wrap;font-family:var(--sans);font-size:17px}
+.im-legend span{display:flex;align-items:center;gap:8px}
+.im-legend b{font-family:'Heebo',sans-serif;font-weight:400;font-size:29px;line-height:1;direction:ltr}
+.im-key{width:10px;height:10px;border-radius:50%;background:#AAB19A;display:inline-block}.im-key.c{background:#C68E74}
+.im-schol{display:flex;align-items:center;gap:20px;border-top:1px solid rgba(243,240,232,.3);margin-top:27px;padding-top:22px}
+.im-schol strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:53px;line-height:.95;color:#B79B67;direction:ltr;letter-spacing:-.05em}
+.im-schol p{font-family:var(--sans);font-size:19px;line-height:1.3;color:var(--ivory)}
+.im-schol small{display:block;opacity:.8;font-size:14px;margin-top:4px}
+.im-links{display:flex;align-items:center;border-top:1px solid rgba(243,240,232,.27)}
+.im-links a{flex:1;display:flex;align-items:center;justify-content:space-between;padding:17px 0;gap:16px;font-family:var(--sans);font-size:18px;color:var(--ivory);text-decoration:none}
+.im-links a+a{padding-inline-start:30px;border-inline-start:1px solid rgba(243,240,232,.27)}
+.im-links a:first-child{padding-inline-end:30px}
+.im-links a i{font-style:normal;font-size:24px;color:#B79B67;transition:transform .2s}
+.im-links a:hover i{transform:translateY(4px)}
+.im-links a:focus-visible,.im-tab:focus-visible,#im summary:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+
+.im-stories{background:var(--ivory);padding:clamp(55px,8vw,127px) var(--pad) clamp(65px,8vw,130px)!important}
+.im-shead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,6vw,100px);align-items:end;margin-bottom:clamp(26px,4vw,60px)}
+#im .im-shead h2{font-size:clamp(45px,5.8vw,91px);max-width:7.5em;color:var(--purple)}
+.im-shead p{font-family:var(--sans);font-size:clamp(17px,1.55vw,23px);max-width:22em;margin-top:15px!important;line-height:1.48}
+.im-strip .im-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;overflow:hidden}
+.im-strip img{width:100%;height:clamp(95px,12vw,178px);object-fit:cover;object-position:center 70%;display:block}
+.im-strip img:nth-child(2){object-position:center 62%}.im-strip img:nth-child(3){object-position:center 38%}
+.im-strip figcaption{font-family:var(--sans);font-size:13px;margin-top:7px;text-align:end;color:var(--purple)}
+.im-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.im-tab{border:0;border-radius:0;background:transparent;padding:18px 17px 20px;min-width:0;text-align:start;position:relative;border-inline-end:1px solid var(--line);transition:background .25s;display:flex;gap:13px;align-items:center;justify-content:space-between;font-family:var(--sans);color:var(--purple);cursor:pointer}
+.im-tab:last-child{border-inline-end:0}
+.im-tab:hover{background:rgba(170,177,154,.15)}
+.im-tab[aria-selected=true]{background:rgba(255,255,255,.28)}
+.im-tab[aria-selected=true]::after{content:"";position:absolute;bottom:-1px;right:0;left:0;height:4px;background:var(--tone)}
+.im-tab span{font-weight:600;font-size:clamp(15px,1.55vw,21px);line-height:1.25}
+.im-tab svg{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.6;transform:rotate(-45deg);transition:transform .3s}
+body.lang-en .im-tab svg{transform:scaleX(-1) rotate(-45deg)}
+.im-tab[aria-selected=true] svg{transform:none}
+body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
+.im-panel{background:var(--tone);display:grid;grid-template-columns:1fr 1fr;min-height:370px;isolation:isolate;position:relative;margin-top:17px;overflow:hidden}
+.im-panel[hidden]{display:none}
+.im-panel:not([hidden]){animation:imIn .45s ease-out both}
+@keyframes imIn{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:none}}
+.im-info{padding:clamp(27px,4.8vw,68px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;z-index:1}
+.im-org{font-family:var(--sans);font-size:17px;font-weight:700;line-height:1.25}
+#im .im-info h3{font-size:clamp(32px,4.5vw,61px);line-height:1.14;color:var(--purple)}
+.im-info>p{font-family:var(--sans);font-size:clamp(18px,1.65vw,24px);line-height:1.55;max-width:21em}
+.im-more{border-top:1px solid var(--line);padding-top:6px;width:100%;margin-top:6px}
+.im-more summary{display:flex;gap:20px;align-items:center;justify-content:space-between;list-style:none;font-family:var(--sans);font-weight:700;font-size:17px;padding:10px 0;cursor:pointer}
+.im-more summary::-webkit-details-marker,.im-commend summary::-webkit-details-marker{display:none}
+.im-more summary i{font-style:normal;font-family:'Heebo',sans-serif;font-weight:400;font-size:24px;line-height:1;transition:transform .3s}
+.im-more[open] summary i{transform:rotate(45deg)}
+#im .im-more ul{margin:3px 0 10px;padding-inline-start:20px;font-family:var(--sans);font-size:17px;line-height:1.6}
+.im-metric{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(27px,4.2vw,60px);position:relative;overflow:hidden;border-inline-start:1px solid rgba(53,45,74,.15)}
+.im-metric::before,.im-metric::after{content:"";position:absolute;pointer-events:none;aspect-ratio:1;border:1px solid rgba(53,45,74,.17);border-radius:50%;z-index:-1}
+.im-metric::before{width:96%;left:-26%;top:-29%}
+.im-metric::after{width:100%;right:-26%;bottom:-39%}
+.im-metric strong{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(94px,13.7vw,220px);line-height:.9;letter-spacing:-.08em;direction:ltr;white-space:nowrap}
+.im-cap{font-family:var(--sans);font-size:clamp(20px,2.3vw,34px);max-width:10em;line-height:1.28;margin-top:18px;font-weight:500}
+.im-src{font-family:var(--sans);font-size:14px;line-height:1.4;margin-top:13px}
+
+.im-prize{display:grid;grid-template-columns:1fr 1.1fr;min-height:450px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0!important;background:var(--ivory)}
+.im-pintro{background:var(--purple);color:var(--ivory);padding:clamp(45px,7vw,100px) var(--pad) clamp(40px,6vw,90px);position:relative;overflow:hidden}
+#im .im-pintro h2{font-size:clamp(42px,5.8vw,89px);line-height:1.18;position:relative;z-index:1;color:var(--ivory)}
+.im-pintro h2 span{display:block}
+.im-pintro h2 span:first-child{color:#B79B67}
+.im-pintro p{font-family:var(--sans);font-size:clamp(19px,1.9vw,28px);line-height:1.5;margin-top:22px!important;max-width:15em;position:relative;z-index:1;color:var(--ivory)}
+.im-ring{position:absolute;width:400px;aspect-ratio:1;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset-inline-end:-180px;bottom:-170px}
+.im-ring::after{content:"";position:absolute;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset:18px}
+.im-hon{padding:clamp(40px,6.5vw,88px) var(--pad) clamp(40px,6vw,80px) }
+#im .im-hon h3{font-size:clamp(29px,3vw,44px);margin-bottom:24px;color:var(--purple)}
+.im-group{border-top:1px solid var(--line);padding:15px 0 18px}
+.im-group p{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:12px!important}
+#im .im-group ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;font-family:var(--sans);font-size:clamp(22px,2vw,30px);line-height:1.44;font-weight:500;gap:4px 20px}
+.im-group li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#B79B67;vertical-align:middle;margin-inline-end:18px}
+.im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
+.im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
+.im-commend summary::after{content:"+";font-size:26px;font-weight:400}
+.im-commend[open] summary::after{content:"\\2212"}
+#im .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
+.im-commend li{overflow-wrap:anywhere}
+@media(max-width:1020px){.im-top{gap:35px}.im-dots{grid-template-columns:repeat(17,minmax(0,1fr))}.im-panel{min-height:340px}}
+@media(max-width:760px){
+.im-top{grid-template-columns:1fr;gap:45px}
+#im .im-title h1{font-size:clamp(58px,13vw,92px)}
+.im-title p{margin-top:18px!important}
+.im-grant strong{font-size:clamp(114px,25vw,175px)}.im-grant span{font-size:23px}
+.im-dots{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.im-legend{font-size:16px}
+.im-links a{font-size:16px}.im-links a+a{padding-inline-start:18px}.im-links a:first-child{padding-inline-end:18px}
+.im-shead{grid-template-columns:1fr;gap:22px}
+#im .im-shead h2{font-size:clamp(44px,10vw,65px)}
+.im-strip img{height:clamp(105px,22vw,157px)}
+.im-tab{padding:13px 10px;gap:6px}.im-tab span{font-size:14px}.im-tab svg{width:16px;height:16px}
+.im-panel{grid-template-columns:1fr;min-height:0;margin-top:12px}
+.im-info{padding:27px 25px;gap:15px}
+.im-metric{border-inline-start:0;border-top:1px solid var(--line);padding:32px 25px}
+.im-metric strong{font-size:clamp(95px,23vw,155px)}.im-cap{font-size:24px;margin-top:10px}
+.im-prize{grid-template-columns:1fr}
+.im-pintro,.im-hon{padding:40px var(--pad)}
+#im .im-pintro h2{font-size:clamp(46px,10vw,65px)}
+#im .im-group ul{font-size:22px}
+}
+@media(max-width:380px){.im-tab svg{display:none}#im .im-commend ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.im-panel:not([hidden]){animation:none}.im-dots i{opacity:1;transform:none;transition:none}}
+</style>
+"""
+
+IMPACT_JS = """<script>(function(){
+  var root=document.getElementById('im');if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll('.im-tab')),panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+  function select(n,focus){
+    tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===n?'true':'false');t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n;});
+    if(focus)tabs[n].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(i);});
+    t.addEventListener('keydown',function(e){
+      var rtl=!document.body.classList.contains('lang-en'),n;
+      if(e.key==='ArrowLeft')n=rtl?(i+1)%tabs.length:(i+tabs.length-1)%tabs.length;
+      else if(e.key==='ArrowRight')n=rtl?(i+tabs.length-1)%tabs.length:(i+1)%tabs.length;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
+      e.preventDefault();select(n,true);
+    });
+  });
+  select(0);
+  var dots=root.querySelector('.im-dots'),num=root.querySelector('.im-grant strong');
+  function show(){
+    dots.classList.add('in');
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var end=parseInt(num.textContent,10),t0=null;if(isNaN(end))return;
+    num.setAttribute('aria-label',end);
+    (function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);num.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step);})(performance.now());
+  }
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){show();io.disconnect();}},{threshold:.3});io.observe(dots);}
+  else dots.classList.add('in');
+})();</script>
+"""
+
+
+def page_impact_show(name="impact-v3.html"):
+    dots = "".join('<i%s style="--i:%d"></i>' % (' class="c"' if i >= 65 else "", i) for i in range(97))
+    tabs = panels = ""
+    for i, st in enumerate(IMPACT_STORIES):
+        tabs += ('<button id="im-tab-%s" class="im-tab" type="button" role="tab" aria-selected="%s" aria-controls="im-%s" style="--tone:%s">%s%s</button>'
+                 % (st["id"], "true" if i == 0 else "false", st["id"], st["tone"], T("span", *st["title"]), ARROW))
+        more = "".join(T("li", he, en) for he, en in st["more"])
+        panels += """
+  <article class="im-panel" id="im-%s" role="tabpanel" aria-labelledby="im-tab-%s" style="--tone:%s"%s>
+    <div class="im-info">%s%s%s
+      <details class="im-more"><summary>%s<i aria-hidden="true">+</i></summary><ul>%s</ul></details>
+    </div>
+    <div class="im-metric"><strong>%s</strong>%s%s</div>
+  </article>""" % (st["id"], st["id"], st["tone"], "" if i == 0 else " hidden",
+                   T("p", st["org"][0], st["org"][1], "im-org"), T("h3", *st["title"]), T("p", *st["text"]),
+                   T("span", "עוד על הפעילות והתוצאות", "More on the activity and results"), more,
+                   st["num"], T("span", st["cap"][0], st["cap"][1], "im-cap"), T("span", st["src"][0], st["src"][1], "im-src"))
+    lst = lambda items: "".join(T("li", he, en) for he, en in items)
+    measure = [(K("h3", "success%dTitle" % i, t), K("p", "success%dText" % i, x)) for i, (t, x) in enumerate([
+        ("שינוי בחיי אנשים וקהילות", "אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן."),
+        ("חיזוק ארגונים ותשתיות", "אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר."),
+        ("השפעה מערכתית", "אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים."),
+        ("למידה מתמדת ושינוי", "אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.")], 1)]
+    return (IMPACT_CSS + """<div id="im">
+<section class="im-hero" id="numbers">
+  <div class="im-top">
+    <div class="im-title"><div class="im-year">2026</div>""" + T("h1", "ההשפעה שלנו.", "Our impact.")
+            + T("p", "מבט על היקף התמיכה של הקרן ועל השינוי שמתרחש בשטח.", "A look at the scope of the foundation's support and at the change happening on the ground.") + """</div>
+    <div class="im-art">
+      <div class="im-grant"><strong>97</strong>""" + T("span", "מענקים בסך הכול", "grants in total") + """</div>
+      <div class="im-dots" aria-hidden="true">""" + dots + """</div>
+      <div class="im-legend"><span><i class="im-key" aria-hidden="true"></i><b>65</b> """ + T("em", "מענקי פעילות", "activity grants", "", 'style="font-style:normal"')
+            + """</span><span><i class="im-key c" aria-hidden="true"></i><b>32</b> """ + T("em", "מענקי ייעוץ", "consulting grants", "", 'style="font-style:normal"') + """</span></div>
+      <div class="im-schol"><strong>15</strong><p>""" + T("span", "מלגות אישיות", "personal scholarships") + T("small", "בנוסף למענקים", "in addition to the grants") + """</p></div>
+    </div>
+  </div>
+  <nav class="im-links"><a href="#stories">""" + T("span", "סיפורי עשייה", "Stories of impact") + """<i aria-hidden="true">↓</i></a><a href="#prize">"""
+            + T("span", "פרס ברי ברלוביץ׳", "The Barry Berelowitz Prize") + """<i aria-hidden="true">↓</i></a></nav>
+</section>
+<section class="im-stories" id="stories">
+  <div class="im-shead">
+    <div>""" + T("h2", "השפעה שפוגשת אנשים.", "Impact that reaches people.")
+            + T("p", "סיפורים מתוך פעילות הארגונים הנתמכים. הנתונים מבוססים על דיווחי הארגונים לקרן.",
+                "Stories from the work of the supported organizations. Figures are based on the organizations' reports to the foundation.") + """</div>
+    <figure class="im-strip">
+      <div class="im-photos">""" + "".join('<img src="%s" alt="" loading="lazy" decoding="async">' % ph for ph in FOCUS_PHOTOS) + """</div>
+      """ + T("figcaption", "תצלומים מפעילות ארגונים שהקרן תומכת בהם", "Photographs from the work of organizations the foundation supports") + """
+    </figure>
+  </div>
+  <div class="im-tabs" role="tablist">""" + tabs + """</div>""" + panels + """
+</section>
+<section class="im-prize" id="prize">
+  <div class="im-pintro"><h2>""" + T("span", "פרס", "Prize") + T("span", "ברי ברלוביץ׳ ז״ל", "in memory of Barry Berelowitz") + "</h2>"
+            + T("p", "לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים.",
+                "For strengthening impact in the social sector. The prize is awarded to nonprofits and social entrepreneurs.") + """<div class="im-ring" aria-hidden="true"></div></div>
+  <div class="im-hon">""" + T("h3", "בין הזוכים", "Among the winners") + """
+    <div class="im-group">""" + T("p", "מסלול העמותות", "Nonprofit track") + "<ul>" + lst(PRIZE_WINNERS[:3]) + """</ul></div>
+    <div class="im-group">""" + T("p", "מסלול המיזמים", "Initiatives track") + "<ul>" + lst(PRIZE_WINNERS[3:]) + """</ul></div>
+    <details class="im-commend"><summary>""" + T("span", "בין מקבלי ציון לשבח", "Among those commended") + "</summary><ul>" + lst(PRIZE_COMMEND) + """</ul></details>
+  </div>
+</section>
+</div>
+""" + _sec("measure", T("p", "תפיסת המדידה של הקרן", "How the foundation measures", "x-eyebrow"),
+           K("h2", "successTitle", "כך אנחנו מודדים הצלחה", "x-h2"), rows(measure)) + IMPACT_JS,
+            "ההשפעה שלנו", "Our impact", name)
+
+
 # 27.12 ערב: העיצובים החדשים של החזון ושל תחומי המיקוד עלו לאתר החי (page_vision / page_focus הישנים נשארים בקובץ לגיבוי)
-PAGES = {"vision-v3.html": page_vision_mag, "way-v3.html": page_way, "focus-v3.html": page_focus_mag, "impact-v3.html": page_impact,
+PAGES = {"vision-v3.html": page_vision_mag, "way-v3.html": page_way, "focus-v3.html": page_focus_mag, "impact-v3.html": page_impact_show,
          "focus-preview.html": lambda: page_focus_mag("focus-preview.html"),
          "vision-preview.html": lambda: page_vision_mag("vision-preview.html")}
 
