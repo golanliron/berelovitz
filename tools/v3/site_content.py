@@ -1060,3 +1060,16 @@ body.lang-en .f2-go svg{transform:scaleX(-1)}
 }
 @media(prefers-reduced-motion:reduce){.f2-ph img,.f2-go,.f2-t::after{transition:none}.f2-line path{animation:none!important;stroke-dashoffset:0}}
 """
+
+
+# כל הכפתורים באותה צורה (27.12, לירון: "כל הכפתורים צריכים להיות אותה צורה"): מעוגל, מלא, עם חץ.
+CSS += """
+.btn,.gr-btn{border-radius:999px!important}
+.story-more{display:inline-flex!important;align-items:center;gap:14px;font-family:var(--sans);font-size:19px!important;font-weight:600;padding:19px 36px!important;min-height:0!important;letter-spacing:0;background:var(--purple)!important;color:var(--ivory)!important;border:1px solid var(--purple)!important;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.story-more::after{content:"";width:18px;height:18px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s ease}
+.story-more:hover{background:#C68E74!important;color:var(--purple)!important;border-color:#C68E74!important;transform:none!important}
+.story-more:hover::after{transform:translateX(-5px)}
+body.lang-en .story-more::after{transform:scaleX(-1)}
+body.lang-en .story-more:hover::after{transform:scaleX(-1) translateX(-5px)}
+.gr-btn:hover{background:#C68E74!important;color:var(--purple)!important;transform:none!important}
+"""
