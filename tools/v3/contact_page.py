@@ -68,11 +68,6 @@ def install(g):
         need = "['name','org','phone','email','subject']"
         assert script.count(need) == 1
         script = script.replace(need, "['name','org','phone','email','subject','message']")
-        # עד שהמערכת תתעדכן (עמודת message, ענף contact-message ב-berelovitz-system) היא דוחה בקשה ארוכה מ-6000 תווים.
-        # לכן, רק בעותק שנשלח למערכת, תוכן ארוך מדי יורד כדי שהפנייה עצמה תירשם שם. לשיטס ולמייל הכול נשלח תמיד.
-        sysb = "keepalive:true,body:new URLSearchParams(d)}"
-        assert script.count(sysb) == 1
-        script = script.replace(sysb, "keepalive:true,body:(function(){var q=new URLSearchParams(d);if(q.toString().length>5800)q.delete('message');return q})()}")
         pen = PEN % "cx-pen"
         form = (field("name", "שם מלא", "Full name", auto="name") + field("org", "שם הארגון", "Organization", auto="organization")
                 + field("phone", "טלפון", "Phone", typ="tel", auto="tel") + field("email", "מייל", "Email", typ="email", auto="email")
