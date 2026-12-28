@@ -2530,3 +2530,8 @@ way_page.install(globals())
 # 28.12 (לפי ההנחיה של לירון): סיפורי העשייה כמגזין. קומפוזיציה א־סימטרית וחלונית לסיפור המלא, בלי הבאנר המתחלף. הכול בקובץ impact_magazine.py; הסיפורים עצמם נשארים ב-impact_library.py.
 import impact_magazine
 impact_magazine.install(globals())
+
+
+# 28.12 (לירון: "תעצב את העמוד יצירת קשר אחרת"): עמוד יצירת קשר בקומפוזיציה חדשה (רצועה סגולה עם צילום, הטופס ככרטיס על התפר). הכול בקובץ contact_page.py; page_contact הקודמת נשארת לגיבוי.
+import contact_page
+contact_page.install(globals())
