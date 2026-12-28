@@ -505,31 +505,29 @@ def page_vision_mag(name="vision-v3.html"):
              ("מקומות שנשארים מאחור", "Places left behind", "מגיעים לאוכלוסיות ולמקומות שנשארים מאחור.", "We reach populations and places that are left behind."),
              ("תשתיות שנשארות", "Infrastructure that endures", "שממשיכות להשפיע גם אחרי שסיימנו לתמוך.", "That keeps having impact even after our support ends."),
              ("מורשת ברי ברלוביץ׳", "Barry Berelowitz's legacy", "שומרים על המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.")]
-    tones = ["#AAB19A", "#C68E74", "#B79B67", "#AAB19A", "#C68E74"]
+    tones = ["#AAB19A", "#C68E74", "#B79B67", "#AAB19A", "#352D4A;--ink:#F3F0E8"]
     lst = "".join('<li style="--tone:%s"><span class="vz-n" aria-hidden="true">0%d</span>%s%s</li>' % (tones[i], i + 1, T("h3", a, b), T("p", c, d))
                   for i, (a, b, c, d) in enumerate(guide))
+    # 28.12 (לפי לירון): העמוד היה כולו סגול. החלק הזה עובר לרקע בהיר עם חמישה כרטיסים צבעוניים, כדי להפריד בין החלקים.
     return (VISION_MAG_CSS + """<style>
-#vz .vz-principles{display:block;background:#352D4A;color:var(--ivory);border-top:0}
+#vz .vz-principles{display:block;background:var(--ivory);color:var(--purple);border-top:0}
 #vz .vz-pintro{display:flex;align-items:center;gap:clamp(18px,2.4vw,44px);margin-bottom:clamp(30px,3.6vw,64px)}
 #vz .vz-pintro::after{display:none}
-#vz .vz-pintro h2{max-width:none;margin:0!important;color:var(--ivory);white-space:nowrap;font-size:clamp(34px,4.6vw,88px)}
+#vz .vz-pintro h2{max-width:none;margin:0!important;color:var(--purple);white-space:nowrap;font-size:clamp(34px,4.6vw,88px)}
 .vz-pen2{flex:1;min-width:0;height:clamp(40px,4.6vw,84px);overflow:visible;transform:scaleX(-1)}
 body.lang-en .vz-pen2{transform:none}
-.vz-pen2 path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-#vz .vz-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid rgba(243,240,232,.28);border-bottom:1px solid rgba(243,240,232,.28)}
-#vz .vz-list li{display:flex;flex-direction:column;gap:12px;border:0;border-inline-end:1px solid rgba(243,240,232,.28);padding:clamp(22px,2.2vw,40px) clamp(16px,1.6vw,30px) clamp(26px,2.6vw,46px);min-height:clamp(240px,21vw,360px);position:relative;transition:background .35s ease,color .35s ease}
-#vz .vz-list li:last-child{border-inline-end:0;border-bottom:0}
-#vz .vz-list li::before{content:"";position:absolute;top:-1px;inset-inline:0;width:auto;height:4px;margin:0;border:0;border-radius:0;background:var(--tone);transform:scaleX(.28);transform-origin:right;transition:transform .45s ease}
-body.lang-en #vz .vz-list li::before{transform-origin:left}
-#vz .vz-list li:hover{background:var(--tone);color:#352D4A}
-#vz .vz-list li:hover::before{transform:scaleX(1);background:var(--tone)}
-.vz-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(34px,3.4vw,64px);line-height:1;letter-spacing:-.05em;color:var(--tone);direction:ltr;text-align:start;transition:color .35s ease;margin-bottom:auto}
+.vz-pen2 path{fill:none;stroke:#B79B67;stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#vz .vz-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.1vw,20px);border:0}
+#vz .vz-list li{display:flex;flex-direction:column;gap:12px;border:0;background:var(--tone);color:var(--ink,#352D4A);padding:clamp(22px,2.2vw,40px) clamp(16px,1.6vw,30px) clamp(26px,2.6vw,46px);min-height:clamp(260px,23vw,400px);position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+#vz .vz-list li:nth-child(even){margin-top:clamp(0px,2.4vw,44px)}
+#vz .vz-list li::before{display:none}
+#vz .vz-list li:hover{transform:translateY(-8px);box-shadow:0 26px 44px rgba(53,45,74,.18)}
+.vz-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(34px,3.4vw,64px);line-height:1;letter-spacing:-.05em;color:inherit;opacity:.7;direction:ltr;text-align:start;margin-bottom:auto}
 body.lang-en .vz-n{text-align:left}
-#vz .vz-list li:hover .vz-n{color:#352D4A}
 #vz .vz-list h3{font-size:clamp(22px,2vw,38px);line-height:1.2;font-weight:400;margin:0!important;color:inherit}
-#vz .vz-list p{font-size:clamp(15px,1.1vw,19px);line-height:1.55;color:inherit;opacity:.92}
-@media(max-width:1100px){#vz .vz-list{grid-template-columns:repeat(2,minmax(0,1fr))}#vz .vz-list li{min-height:200px;border-bottom:1px solid rgba(243,240,232,.28)}#vz .vz-list li:nth-child(2n){border-inline-end:0}}
-@media(max-width:620px){#vz .vz-list{grid-template-columns:1fr}#vz .vz-list li{min-height:0;border-inline-end:0;gap:8px}.vz-n{margin-bottom:6px}#vz .vz-pintro h2{white-space:normal}.vz-pen2{display:none}}
+#vz .vz-list p{font-size:clamp(15px,1.1vw,19px);line-height:1.55;color:inherit}
+@media(max-width:1100px){#vz .vz-list{grid-template-columns:repeat(2,minmax(0,1fr))}#vz .vz-list li{min-height:200px}#vz .vz-list li:nth-child(even){margin-top:0}}
+@media(max-width:620px){#vz .vz-list{grid-template-columns:1fr}#vz .vz-list li{min-height:0;gap:8px}.vz-n{margin-bottom:6px}#vz .vz-pintro h2{white-space:normal}.vz-pen2{display:none}}
 </style>
 <div id="vz">
 <section class="vz-hero" id="top">
@@ -545,8 +543,6 @@ body.lang-en .vz-n{text-align:left}
   <div class="vz-pintro fu">""" + T("h2", "מה מנחה אותנו בדרך?", "What guides us along the way?") + '<svg class="vz-pen2" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>' + """</div>
   <ul class="vz-list fu">""" + lst + """</ul>
 </section>
-<section class="vz-end"><a href="way-v3.html">""" + T("span", "לדרך הפעולה שלנו", "To how we work") + ARROW
-            + '</a><a href="story-v3.html">' + T("span", "לסיפור המשפחתי", "To the family story") + ARROW + """</a></section>
 </div>
 """, "החזון והערכים", "Vision and values", "story-v3.html")
 
@@ -2046,14 +2042,11 @@ def page_way_simple(name="way-v3.html"):
         for i, (c, w) in enumerate(zip(CHANNELS, WAY_SIMPLE)))
     return (WAY_SIMPLE_CSS + """<div id="wy">
 <section class="wy-hero" id="top">
-  <div>""" + T("p", "דרך הפעולה", "How we work", "wy-crumb") + """
-    <h1>""" + T("span", "מענקים הם רק", "Grants are only") + T("span", "ההתחלה.", "the beginning.", "wy-em") + """</h1></div>
+  <div><h1>""" + T("span", "דרכי הפעולה", "How we work") + """</h1></div>
   """ + T("p", "אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן.",
           "We strengthen people and organizations to create social change that lasts.", "wy-lead") + """
 </section>
 <section class="wy-three" id="channels">""" + ways + """</section>
-<section class="wy-foot">""" + T("b", "מהדרך אל העשייה.", "From the way to the work.")
-            + '<a href="impact-v3.html">' + T("span", "ההשפעה שלנו", "Our impact") + ARROW + """</a></section>
 </div>
 """, "דרך הפעולה", "How we work", name)
 
