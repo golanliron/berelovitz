@@ -1501,29 +1501,42 @@ body.lang-en #vv h1,body.lang-en #vv h2,body.lang-en #vv h3,body.lang-en .vv-ser
 #vv .vv-hero h1 .vv-gold{color:#B79B67;font-weight:400}
 .vv-sub{font-family:var(--sans);font-size:clamp(17px,1.6vw,28px);line-height:1.55;max-width:32em;margin-top:clamp(28px,3vw,56px)!important}
 
-/* ---- העקרונות: מניפסט טיפוגרפי על שמנת ---- */
-.vv-man{margin:0;padding:clamp(60px,7vw,132px) var(--gutter) clamp(56px,6.4vw,120px)!important;scroll-margin-top:70px}
-.vv-man .vv-label{margin-bottom:clamp(40px,5vw,96px)!important}
-.vv-man .vv-label::before{background:#B79B67;height:2px}
-.vv-list{display:grid;row-gap:clamp(40px,4.6vw,88px)}
-.vv-list li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end}
-#vv .vv-list h2{grid-column:1 / span 8;padding-inline-start:calc(var(--i) * 3.2vw);font-size:clamp(40px,6vw,108px);line-height:1.02;color:var(--purple)}
-.vv-list p{grid-column:9 / span 4;font-family:var(--sans);font-size:clamp(16px,1.25vw,20px);line-height:1.6;padding-bottom:.5em;max-width:22em}
-.vv-list p::before{content:"";display:block;width:36px;height:2px;background:#B79B67;margin-bottom:clamp(10px,1vw,16px)}
-
-/* ---- מורשת משפחתית: כותרת גדולה בצד אחד, הטקסט מוסט לצד השני ---- */
-.vv-fam{margin:0;padding:clamp(60px,7vw,132px) var(--gutter) clamp(56px,6.4vw,120px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,4.4vw,84px);align-items:start;scroll-margin-top:70px}
-#vv .vv-fam h2{grid-column:1 / -1;font-size:clamp(38px,6vw,108px);line-height:1.12;color:var(--purple)}
+/* ---- מורשת משפחתית: התמונה בצד אחד, הכותרת והטקסט לצידה מעמודה 6 ---- */
+.vv-fam{margin:0;padding:clamp(52px,5.6vw,104px) var(--gutter) clamp(48px,5.2vw,96px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px);row-gap:clamp(24px,2.5vw,48px);align-items:start;scroll-margin-top:70px}
+#vv .vv-fam h2{grid-column:6 / -1;grid-row:1;font-size:clamp(32px,4.5vw,82px);line-height:1.12;color:var(--purple);margin-top:-.14em}
+#vv .vv-fam h2{max-width:none}
+body.lang-en #vv .vv-fam h2{font-size:clamp(26px,3.6vw,66px)}
+body.lang-en .vv-fam h2>span+span{padding-inline-start:.9em}
 .vv-fam h2>span{display:block}
-.vv-fam h2>span+span{padding-inline-start:12.8vw}
-.vv-fam-text{grid-column:7 / span 6;font-family:var(--sans)}
-.vv-fam-text p{font-size:clamp(17px,1.3vw,21px);line-height:1.7;max-width:34em}
-#vv .vv-fam-text p+p{margin-top:1.1em}
-#vv .vv-fam-text .vv-lead{font-size:clamp(20px,1.85vw,32px);line-height:1.5;max-width:26em}
-.vv-fam-photo{grid-column:1 / span 5;margin:0}
-.vv-fam-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;filter:grayscale(1)}
-.vv-man{position:relative}
+.vv-fam h2>span+span{padding-inline-start:1.5em}
+.vv-fam-text{grid-column:6 / -1;grid-row:2;font-family:var(--sans)}
+.vv-fam-text p{font-size:clamp(17px,1.3vw,22px);line-height:1.65;max-width:36em;text-wrap:pretty}
+#vv .vv-fam-text p+p{margin-top:.9em}
+#vv .vv-fam-text .vv-lead{font-size:clamp(19px,1.65vw,29px);line-height:1.5;max-width:29em;text-wrap:balance}
+.vv-fam-photo{grid-column:1 / span 4;grid-row:1 / span 2;margin:0}
+.vv-fam-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1)}
+
+/* ---- ערכי הקרן: ציר זהב אחד, הכותרת נשענת עליו מצד אחד והתיאור יוצא ממנו מצד שני.
+   הציר יושב על אותה עמודה (6) שממנה מתחיל הטקסט של המורשת והסיום ---- */
+.vv-man{position:relative;margin:0;padding:clamp(48px,5.2vw,96px) var(--gutter) clamp(52px,5.6vw,104px)!important;scroll-margin-top:70px}
 .vv-man::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
+.vv-man .vv-label{margin-bottom:clamp(30px,3.4vw,62px)!important}
+.vv-man .vv-label::before{background:#B79B67;height:2px}
+.vv-list li{--gap:clamp(16px,2vw,32px);position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;padding-block:clamp(17px,1.75vw,32px)}
+#vv .vv-list h2{grid-column:1 / span 5;text-align:end;padding-inline-end:clamp(6px,.8vw,16px);font-size:clamp(30px,3.5vw,64px);line-height:1.12;color:var(--purple)}
+#vv .vv-list p{text-wrap:balance;position:relative;grid-column:6 / -1;padding-inline-start:clamp(34px,3.6vw,66px);font-family:var(--sans);font-size:clamp(18px,1.5vw,26px);line-height:1.5;max-width:34em}
+.vv-list p::before{content:"";position:absolute;inset-inline-start:calc(var(--gap) / -2);top:.78em;width:clamp(26px,3vw,54px);height:2px;background:#B79B67}
+.vv-list{position:relative}
+.vv-list::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:calc((100% + clamp(16px,2vw,32px)) * 5 / 12 - clamp(16px,2vw,32px) / 2);width:1px;background:#B79B67}
+
+/* ---- סיום: מהערכים לעשייה ---- */
+.vv-next{position:relative;margin:0;padding:clamp(44px,4.8vw,88px) var(--gutter) clamp(52px,5.6vw,104px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
+.vv-next::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
+#vv .vv-next h2{grid-column:1 / span 5;font-size:clamp(32px,3.9vw,72px);line-height:1.12;color:var(--purple)}
+.vv-next>div{grid-column:6 / -1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,56px)}
+.vv-next p{font-family:var(--sans);font-size:clamp(18px,1.5vw,26px);line-height:1.5;max-width:20em}
+.vv-next .x-link{flex-shrink:0}
+.vv-next .x-link:focus-visible{outline:3px solid #C68E74;outline-offset:5px}
 .vv-go{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(22px,2.4vw,40px);padding-bottom:8px;border-bottom:2px solid #B79B67;font-family:var(--sans);font-weight:600;font-size:clamp(17px,1.25vw,21px);color:var(--purple);text-decoration:none;transition:gap .25s ease}
 .vv-go:hover{gap:22px}
 .vv-go:focus-visible{outline:3px solid #C68E74;outline-offset:6px}
@@ -1531,13 +1544,19 @@ body.lang-en #vv h1,body.lang-en #vv h2,body.lang-en #vv h3,body.lang-en .vv-ser
 body.lang-en .vv-go svg{transform:scaleX(-1)}
 
 @media(max-width:860px){
-.vv-list li{display:block}
-#vv .vv-list h2{padding-inline-start:0;font-size:clamp(36px,10.5vw,60px);margin-bottom:14px!important}
-.vv-list p{padding-bottom:0;max-width:none}
 .vv-fam{display:block}
-.vv-fam h2>span+span{padding-inline-start:0}
-.vv-fam-text{margin-top:30px}
-.vv-fam-photo{margin:30px 0 0}
+#vv .vv-fam h2{margin-top:0}
+.vv-fam h2>span+span,body.lang-en .vv-fam h2>span+span{padding-inline-start:0}
+.vv-fam-photo{margin:26px 0 0;max-width:300px}
+.vv-fam-text{margin-top:26px}
+.vv-list::before{inset-inline-start:0}
+.vv-list li{display:block;padding-inline-start:26px}
+#vv .vv-list h2{text-align:start;padding:0;font-size:clamp(28px,8.2vw,44px);margin-bottom:6px!important}
+#vv .vv-list p{position:static;padding:0;max-width:30em}
+.vv-list p::before{inset-inline-start:0;top:calc(clamp(17px,1.75vw,32px) + clamp(28px,8.2vw,44px) * .58);width:15px}
+.vv-next{display:block}
+.vv-next>div{display:block;margin-top:14px}
+.vv-next .x-link{margin-top:26px}
 }
 @media(prefers-reduced-motion:reduce){#vv *{animation:none!important;transition:none!important}}
 </style>
@@ -1560,6 +1579,13 @@ body.lang-en .vv-go svg{transform:scaleX(-1)}
 <section class="vv-man" id="unique">
   <p class="vv-label" data-he="מה מנחה אותנו בדרך" data-en="What guides us along the way">מה מנחה אותנו בדרך</p>
   <ol class="vv-list"><li class="fu" style="--i:0"><h2 data-he="חשיבה לטווח ארוך" data-en="Long-term thinking">חשיבה לטווח ארוך</h2><p data-he="קידום פתרונות מתמשכים לאתגרים חברתיים עמוקים." data-en="Advancing lasting solutions to deep social challenges.">קידום פתרונות מתמשכים לאתגרים חברתיים עמוקים.</p></li><li class="fu" style="--i:1"><h2 data-he="אמונה באנשים" data-en="Belief in people">אמונה באנשים</h2><p data-he="השקעה באנשים ובארגונים שמובילים שינוי." data-en="Investing in the people and organizations that lead change.">השקעה באנשים ובארגונים שמובילים שינוי.</p></li><li class="fu" style="--i:2"><h2 data-he="הרחבת הזדמנויות" data-en="Expanding opportunity">הרחבת הזדמנויות</h2><p data-he="הגעה לאוכלוסיות ולקהילות בפריפריה החברתית והגיאוגרפית." data-en="Reaching populations and communities on the social and geographic periphery.">הגעה לאוכלוסיות ולקהילות בפריפריה החברתית והגיאוגרפית.</p></li><li class="fu" style="--i:3"><h2 data-he="בניית תשתיות" data-en="Building infrastructure">בניית תשתיות</h2><p data-he="יצירת יכולות שממשיכות להשפיע גם לאחר סיום התמיכה." data-en="Creating capabilities that keep making an impact after the support ends.">יצירת יכולות שממשיכות להשפיע גם לאחר סיום התמיכה.</p></li></ol>
+</section>
+<section class="vv-next" id="next">
+  <h2 class="fu" data-he="מהערכים לעשייה" data-en="From values to action">מהערכים לעשייה</h2>
+  <div class="fu">
+    <p data-he="כך אנחנו מתרגמים את החזון שלנו לפעולה." data-en="This is how we turn our vision into action.">כך אנחנו מתרגמים את החזון שלנו לפעולה.</p>
+    <a class="x-link" href="way-v3.html"><span data-he="לדרך הפעולה שלנו" data-en="How we work">לדרך הפעולה שלנו</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+  </div>
 </section>
 </div>
 
