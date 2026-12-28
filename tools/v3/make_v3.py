@@ -819,7 +819,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   <div class="ft2-bottom">
     <div class="ft2-contact">
       <a class="ft2-mail" href="mailto:info@berelovitz.org">info@berelovitz.org</a><i aria-hidden="true"></i>
-      """ + _fl("#", "כניסה למורשים", "Authorized access", ' onclick="openLogin();return false;"') + """
+      """ + _fl("https://berelovitz-system.vercel.app/login", "כניסה למורשים", "Authorized access", ' target="_blank" rel="noopener"') + """
     </div>
     <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
     <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
