@@ -1897,6 +1897,9 @@ function applyLang(lang){
   document.querySelectorAll("[data-t]").forEach(function(e){ var v=t[e.getAttribute("data-t")]; if(v) e.textContent=v; });
   document.querySelectorAll("[data-he]").forEach(function(e){ e.textContent=e.getAttribute(currentLang==="he"?"data-he":"data-en"); });
   if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];
+  ["alt","title","aria-label"].forEach(function(a){ document.querySelectorAll("[data-en-"+a+"]").forEach(function(e){
+    if(!e.hasAttribute("data-he-"+a)) e.setAttribute("data-he-"+a,e.getAttribute(a)||"");
+    e.setAttribute(a,e.getAttribute((currentLang==="he"?"data-he-":"data-en-")+a)); }); });
 }
 function toggleLang(){ applyLang(currentLang==="he"?"en":"he"); try{localStorage.setItem("bffLang",currentLang)}catch(e){} closeNav(); }
 
