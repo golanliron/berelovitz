@@ -1481,6 +1481,19 @@ h1,h2,h3,h4,.wx-lead,.fd-lead,.mg-t,.mg-cp,.f4-t,.w2-l,.w2-title,.sc-living,.sc-
 @media(min-width:1101px){body:not(.lang-en) #strategic h2{white-space:nowrap}}
 @media(min-width:761px){.im-stories .mg-head h2{white-space:nowrap!important;max-width:none!important}}
 </style>
+<!--type-scale--><style>
+:root{--t-h1:clamp(38px,5.556vw,112px);--t-h2:clamp(30px,3.75vw,76px);--t-h3:clamp(23px,2.22vw,44px);--t-lead:clamp(19px,1.6vw,32px);--t-body:clamp(17px,1.32vw,26px)}
+#vv .vv-hero h1,#wx .wx-hero h1,.fa-mast h1,#im .im-title h1,.im-hero h1,.im-prize h1,.im-prize h2,#cl .co-item .co-name,.cl-hero h1,.cx-top h1,.sc-open .sc-title{font-size:var(--t-h1)!important}
+#vv .vv-fam h2,#vv .vv-man h2,#vv .vv-next h2,#wx h2,.fd h2,.im-stories .mg-head h2,.mg-lead .mg-t,.mp h2,.cl-topics h2,.sc-story .sc-h,.sc-open h3{font-size:var(--t-h2)!important}
+.fd .fd-lead,.im-prize h3,.cl-topics h3,.mg-card .mg-t{font-size:var(--t-h3)!important}
+#vv .vv-hero .vv-sub,#vv .vv-fam-text .vv-lead,#wx .wx-sub,#wx .wx-lead,.fa-mast .fa-sub,.im-hero p,.im-stories .mg-head p,.im-prize h1+p,.im-prize h2+p,.cx-top .cx-note,.sc-open .sc-lead{font-size:var(--t-lead)!important}
+#vv .vv-fam-text p:not(.vv-lead),#vv .vv-list p,#vv .vv-next p,#wx .wx-text,.fd .fd-text,.mg-card .mg-x,.mp li p,.sc-mem p,.sc-story .sc-p{font-size:var(--t-body)!important}
+.mg-lead .mg-card .mg-t{font-size:var(--t-h2)!important}
+.fd .fd-lead{line-height:1.25!important;max-width:24em!important}
+@media(min-width:901px){#fa .fd.fd-war{padding-top:calc(clamp(120px,19vw,360px)*.8 + clamp(10px,1.4vw,26px) + 14px)!important}body.lang-en .fd-edu .fd-no{inset-inline-start:auto;inset-inline-end:var(--gutter)}}
+@media(min-width:761px){.sc-open .sc-title{white-space:normal!important;line-height:1.08}}
+body:not(.lang-en) .cx-top h1{font-family:var(--serif)!important}
+</style>
 </head>
 <body class="page-inner">
 <!-- ===================== HEADER ===================== -->
@@ -2063,6 +2076,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["יצירת קשר | קרן משפחת ברלוביץ׳", "יצירת קשר עם קרן משפחת ברלוביץ׳."], "en": ["Contact | Berelowitz Family Foundation", "Contact the Berelowitz Family Foundation."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="f0787f7af1e5";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="c66e30296942";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

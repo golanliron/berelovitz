@@ -858,7 +858,7 @@ _admin_texts = AT.load_overrides()
 import admin_photos as AP
 import admin_stories as AS, impact_library as IL, impact_magazine as IM
 _admin_photos = AP.load_overrides(_admin["moved"])
-import qa_fixes as QF
+import qa_fixes as QF, type_scale as TS   # סולם הגדלים האחיד של העמודים הפנימיים
 import admin_calls as AC, page_meta as PM   # קול קורא פתוח מהמערכת · כותרות ותיאורים לגוגל
 _calls = AC.load()
 def _mail(html):
@@ -875,7 +875,7 @@ for _n in _LIVE_PAGES:
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
     _t = AC.apply(_n, AP.apply(_mail(AT.apply(AL.apply(_t, _admin), _admin_texts)), _admin_photos), _calls)
     _t = AE.apply(_t, IL.STORIES)
-    _bodies[_n] = QF.apply(PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls)))
+    _bodies[_n] = TS.apply(_n, QF.apply(PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls))))
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
          'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
