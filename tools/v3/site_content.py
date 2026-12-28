@@ -1044,7 +1044,7 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
 .im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
 .im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
 .im-commend summary::after{content:"+";font-size:26px;font-weight:400}
-.im-commend[open] summary::after{content:"\\2212"}
+.im-commend[open] summary::after{content:"−"}
 #im .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
 .im-commend li{overflow-wrap:anywhere}
 @media(max-width:1020px){.im-top{gap:35px}.im-dots{grid-template-columns:repeat(17,minmax(0,1fr))}.im-panel{min-height:340px}}
@@ -1797,7 +1797,7 @@ body.lang-en #pz h2,body.lang-en #pz h3{font-family:'Cormorant Garamond',serif;f
 .im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
 .im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
 .im-commend summary::after{content:"+";font-size:26px;font-weight:400}
-.im-commend[open] summary::after{content:"\\\\2212"}
+.im-commend[open] summary::after{content:"−"}
 #pz .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
 .im-commend li{overflow-wrap:anywhere}
 @media(max-width:900px){
