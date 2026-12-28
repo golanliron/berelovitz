@@ -1558,11 +1558,17 @@ body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500
   .cp-status .gp-pulse{margin-top:.55em}
 }
 @media(prefers-reduced-motion:reduce){.gp-pulse{animation:none}.gp-slip,.gp-item a::before,.cp-card{transition:none}}
+/* 28.12: ההודעה על מועד הקול הקורא גדולה ובולטת */
+#gp .cp-hero h1{font-size:clamp(40px,5.4vw,96px)}
+.cp-status{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,28px);max-width:15em;background:none;border:0;border-radius:0;padding:0;font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.2vw,118px);line-height:1.1;letter-spacing:-.035em;color:var(--ivory)}
+body.lang-en .cp-status{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.cp-status .gp-pulse{margin-top:.42em;flex-shrink:0}
+.gp-slip-t{font-size:clamp(30px,3vw,52px)}
 </style>"""
 
 GRANT_TONES = ["#C68E74", "#AAB19A", "#B79B67"]
-CALL_CLOSED = ("הקול הקורא הבא יעלה במרץ 2027.", "The next call for proposals will open in March 2027.")   # 28.12, לפי לירון
-CALL_NEXT = ("מרץ 2027", "March 2027")
+CALL_CLOSED = ("הקול הקורא ייפתח במהלך חודש מרץ 2027.", "The call for proposals will open during March 2027.")   # 28.12, לפי לירון
+CALL_NEXT = ("במהלך חודש מרץ 2027", "During March 2027")
 CALL_TBA = ("יפורסם כאן", "To be published here")
 
 
