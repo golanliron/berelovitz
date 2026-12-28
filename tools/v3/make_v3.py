@@ -720,8 +720,22 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
         vid = _hero_final(_after_film(vid))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
     if name == "home-v3-video3.html":
-        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(_live(_quote(vid)))
+        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(_live(_quote(_partners_bottom(vid))))
     print(name, len(vid))
+
+# 28.12 (לפי לירון): רצועת הלוגואים של הארגונים יורדת לתחתית עמוד הבית, מעל הפוטר, בלי הכותרת הגדולה והפסקה.
+def _partners_bottom(html):
+    a = html.index('<section class="partners" id="partners">'); b = html.index("</section>", a) + len("</section>")
+    sec = html[a:b]; html = html[:a] + html[b:]
+    f = html.index("<!-- ===================== FOOTER")
+    html = html[:f] + sec + "\n\n" + html[f:]
+    return html.replace("</style>", """
+/* רצועת הארגונים בתחתית: רק שורת כותרת קטנה והלוגואים */
+.partners{padding-block:clamp(26px,3vw,44px)!important;background:var(--ivory)!important}
+.partners .partners-head{margin:0 auto clamp(14px,1.6vw,24px)!important;text-align:center!important}
+.partners .partners-head .eyebrow,.partners .partners-head .lead{display:none!important}
+.partners .partners-head h2{font-family:var(--sans)!important;font-size:clamp(14px,1.05vw,17px)!important;font-weight:600!important;letter-spacing:.05em!important;line-height:1.4!important;margin:0!important;color:var(--purple-75)}
+</style>""", 1)
 
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
 _film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הרגועה, טקסט לבן על הסרטון

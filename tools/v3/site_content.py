@@ -360,15 +360,20 @@ def home_top():
 
 
 def home_grants():
+    # 28.12 (לפי לירון): פס צר, משפט אחד וכפתור
     return """
 <!-- ===================== 7 · GRANTS ===================== -->
-<section class="x-sec x-grants" id="grants">
-  <div class="wrap">
-    <div class="x-head fu">
-      <div>""" + T("p", "מענקים", "Grants", "x-eyebrow") + T("h2", "מענקים וקולות קוראים", "Grants and calls for proposals", "x-h2") + """</div>
-      <div>""" + T("p", "קול קורא יפורסם במהלך חודש מרץ 2027.", "A call for proposals will be published during March 2027.", "x-callnote") + T("p", GRANTS_HE, GRANTS_EN, "x-lead") + """
-        <div class="x-end">""" + link("grants-v3.html", "למענקים ולקולות הקוראים", "Grants and calls", "x-link x-fill") + """</div></div>
-    </div>
+<style>
+.x-callbar{background:#AAB19A;padding:clamp(22px,2.4vw,38px) 0!important}
+.x-callbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,48px);flex-wrap:wrap}
+.x-callbar-t{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,44px);line-height:1.2;letter-spacing:-.03em;color:var(--purple);margin:0}
+body.lang-en .x-callbar-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.x-callbar .x-end{margin:0}
+</style>
+<section class="x-callbar" id="grants">
+  <div class="wrap fu">
+    """ + T("p", "קול קורא יעלה במהלך חודש מרץ 2027", "A call for proposals will open during March 2027", "x-callbar-t") + """
+    <div class="x-end">""" + link("call-v3.html", "לקול הקורא", "To the call", "x-link x-fill") + """</div>
   </div>
 </section>
 
@@ -1564,7 +1569,7 @@ FOCUS2 = [
      "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
      "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
               "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
-    {"id": "war", "tone": "#C68E74", "photo": "", "pos": "",
+    {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war.jpg", "pos": "62% 50%",
      "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
      "goal": None},
 ]
@@ -1835,7 +1840,9 @@ FOCUS2_CSS = """<style>
 .f4-tile{--tone:#AAB19A;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(340px,34vw,560px);padding:clamp(22px,2.6vw,46px);overflow:hidden;background:var(--purple);color:var(--ivory);text-decoration:none;isolation:isolate}
 .f4-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .f4-tile:hover img{transform:scale(1.04)}
-.f4-tile.has-ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(53,45,74,.94) 0%,rgba(53,45,74,.55) 38%,rgba(53,45,74,0) 70%)}
+.f4-tile.has-ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(53,45,74,.95) 0%,rgba(53,45,74,.72) 30%,rgba(53,45,74,0) 58%,rgba(53,45,74,0) 78%,rgba(53,45,74,.7) 100%)}
+.f4-tile{justify-content:flex-start}
+.f4-tile .f4-go{margin-top:auto}
 .f4-pen{position:absolute;inset-inline:8%;top:16%;width:84%;height:38%;z-index:-1;overflow:visible;transform:scaleX(-1)}
 body.lang-en .f4-pen{transform:none}
 .f4-pen path{fill:none;stroke:var(--tone);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
