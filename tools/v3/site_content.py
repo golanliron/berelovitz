@@ -523,16 +523,7 @@ def page_vision_mag(name="vision-v3.html"):
   """ + T("span", "ולדורות הבאים.", "and for generations to come.", "vz-last") + """</h1>
   <div class="vz-sub">""" + T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
                                "Together with partners, to strengthen people and organizations for long-lasting social change.")
-            + '<a href="#aims" class="vz-scroll" aria-label="לחזון 2036">' + ARROW + """</a></div>
-</section>
-<section class="vz-horizon" id="aims">
-  <div class="vz-year">""" + T("h2", "לאן אנחנו שואפים", "Where we aim") + '<span class="vz-date">2036</span>'
-            + T("p", "שאיפות לעשר השנים הבאות, ולא תוצאות שכבר הושגו.", "Aspirations for the next ten years, not results already achieved.") + """</div>
-  <div class="vz-targets">
-    <div class="vz-target"><strong>100+</strong>""" + T("p", "ארגונים חזקים ומקצועיים", "strong, professional organizations") + """</div>
-    <div class="vz-target"><strong>100,000+</strong>""" + T("p", "בוגרים, צעירים וצעירות שיחוו הזדמנות בזכות הקרן", "graduates and young people who will experience opportunity thanks to the foundation") + """</div>
-    <p>""" + T("strong", "קידום החינוך בפריפריה,", "Advancing education in the periphery,") + " " + T("span", "בהשפעה ארוכת טווח על מדינת ישראל.", "with long-term impact on the State of Israel.") + """</p>
-  </div>
+            + '<a href="#unique" class="vz-scroll" aria-label="מה ינחה אותנו בדרך">' + ARROW + """</a></div>
 </section>
 <section class="vz-principles" id="unique">
   <div class="vz-pintro fu">""" + T("h2", "מה ינחה אותנו בדרך?", "What will guide us along the way?") + """</div>
