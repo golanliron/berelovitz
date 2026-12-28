@@ -2269,8 +2269,8 @@ def page_impact_banner(name="impact-v3.html"):
     html, he, en, cur = _impact_order_0(name)
     a = html.index('<div class="im-shead">'); b = html.index('<div class="im-tabs"', a)
     # כל תמונה מוצגת בשלמותה (בלי לחתוך פנים), ומאחוריה אותה תמונה מטושטשת שממלאת את הרוחב
-    slides = "".join('<div class="sb-s%s" style="background-image:url(%s)"><img src="%s" alt="" %s></div>'
-                     % (" on" if k == 0 else "", src, src, 'decoding="async"' if k == 0 else 'loading="lazy" decoding="async"')
+    slides = "".join('<div class="sb-s%s" style="--pos:%s"><img src="%s" alt="" %s></div>'
+                     % (" on" if k == 0 else "", pos, src, 'decoding="async"' if k == 0 else 'loading="lazy" decoding="async"')
                      for k, (src, pos) in enumerate(STORY_BANNER))
     dots = "".join('<button type="button"%s aria-label="%d"></button>' % (' class="on"' if k == 0 else "", k + 1) for k in range(len(STORY_BANNER)))
     banner = (STORY_BANNER_CSS + '<div class="sb" id="sb"><div class="sb-slides">' + slides + '</div><div class="sb-dots">' + dots + '</div>'
@@ -2295,4 +2295,17 @@ STORY_BANNER_CSS = STORY_BANNER_CSS.replace("</style>", """.sb{height:clamp(380p
 # 28.12 (לפי לירון, "עדיין לא מיושר"): בעברית כל ארבע הכותרות בשורה אחת, ולכן הכותרות והטקסטים מתחילים באותו קו.
 MEASURE_MAP_CSS = MEASURE_MAP_CSS.replace("</style>", """@media(min-width:901px){body:not(.lang-en) .mp-stops h3{display:block;min-height:0;white-space:nowrap;font-size:clamp(17px,1.6vw,31px)}
 body:not(.lang-en) .mp-stops li{padding-inline:clamp(6px,.8vw,16px)}}
+</style>""")
+
+
+# 28.12 (לפי לירון): בבאנר רק תמונות לרוחב, שממלאות את כל הרוחב. המיקום בכל תמונה נבחר כך שהפנים לא נחתכות.
+STORY_BANNER = [("photos/story-1.jpg", "50% 12%"), ("photos/story-2.jpg", "50% 40%"), ("photos/story-4.jpg", "50% 62%"),
+                ("photos/focus-2.jpg", "50% 55%"), ("photos/story-6.jpg", "50% 35%"), ("photos/story-5.jpg", "50% 48%"),
+                ("photos/story-7.jpg", "50% 30%"), ("photos/focus-war.jpg", "50% 50%")]
+STORY_BANNER_CSS = STORY_BANNER_CSS.replace("</style>", """.sb-s::before{display:none}
+.sb-slides .sb-s img{object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.06);transition:transform 7s linear}
+.sb-slides .sb-s.on img{transform:scale(1)}
+.sb{height:clamp(360px,36vw,720px)}
+@media(max-width:760px){.sb{height:clamp(300px,74vw,460px)}}
+@media(prefers-reduced-motion:reduce){.sb-slides .sb-s img{transition:none;transform:none}}
 </style>""")
