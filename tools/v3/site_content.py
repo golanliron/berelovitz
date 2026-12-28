@@ -2411,7 +2411,7 @@ impact_library.install(globals())
 # (סקריפט של גוגל שיטס: שורה בקובץ הפניות + מייל). כתובות מייל לא נשמרות כאן, הריפו ציבורי.
 # כל עוד CONTACT_ENDPOINT ריק, העמוד לא נבנה והתפריט נשאר כמו שהיה.
 import os as _os
-CONTACT_ENDPOINT = ""
+CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbwtrd8g6-KXIeG1rUK2hdg2zLqn7Nkd5eGF2tpIDRkPh9xIfdZDG-KNwPaw3NIhpk7veQ/exec"
 if _os.environ.get("BFF_CONTACT_PREVIEW"):
     CONTACT_ENDPOINT = CONTACT_ENDPOINT or "about:blank"
 
@@ -2519,3 +2519,8 @@ WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-three{grid-template-r
 _home_grants_callbar = home_grants
 def home_grants():
     return "\n"
+
+
+# 28.12 (לפי ההנחיה של לירון): עמוד "דרכי הפעולה" כעמוד תוכן עצמאי בסגנון מגזין, שישה מקטעים. הכול בקובץ way_page.py.
+import way_page
+way_page.install(globals())
