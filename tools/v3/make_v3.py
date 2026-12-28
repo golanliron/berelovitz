@@ -331,7 +331,7 @@ out = out[:_n0b] + (
         _lit("story-v3.html#top", "הסיפור המשפחתי", "The family story"),
         _lit("vision-v3.html", "החזון והערכים", "Vision and values")]) +
     _item(_lit("way-v3.html", "דרך הפעולה", "How We Work"), [
-        _cell("way-v3.html#approach", "approachTitle", "הגישה שלנו"),
+        _cell("way-v3.html#top", "approachTitle", "הגישה שלנו"),
         _lit("way-v3.html#channels", "אפיקי התמיכה", "Avenues of support")]) +
     _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
         _lit("focus-v3.html#edu", "הזדמנויות בחינוך", "Opportunities in education"),

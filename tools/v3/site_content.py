@@ -499,13 +499,39 @@ body.lang-en .vz-end a svg{transform:scaleX(-1)}
 
 
 def page_vision_mag(name="vision-v3.html"):
+    # 28.12 (לפי לירון): "מה מנחה אותנו", בלשון הווה, ועיצוב חדש לחלק הזה
     guide = [("פתרונות בני קיימא", "Sustainable solutions", "ארוכי טווח, לאתגרים חברתיים עמוקים.", "Long-term answers to deep social challenges."),
-             ("אנשים שמובילים שינוי", "People who lead change", "נשקיע במי שמוביל שינוי.", "We invest in those who lead change."),
-             ("מקומות שנשארים מאחור", "Places left behind", "נגיע לאוכלוסייה ולמקומות שנשארים מאחור.", "We reach populations and places that are left behind."),
-             ("תשתיות שנשארות", "Infrastructure that endures", "שימשיכו להשפיע גם אחרי שנסיים לתמוך.", "That keeps having impact even after our support ends."),
-             ("מורשת ברי ברלוביץ׳", "Barry Berelowitz's legacy", "נשמר את המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.")]
-    lst = "".join("<li><div>%s%s</div></li>" % (T("h3", a, b), T("p", c, d)) for a, b, c, d in guide)
-    return (VISION_MAG_CSS + """<div id="vz">
+             ("אנשים שמובילים שינוי", "People who lead change", "משקיעים במי שמוביל שינוי.", "We invest in those who lead change."),
+             ("מקומות שנשארים מאחור", "Places left behind", "מגיעים לאוכלוסיות ולמקומות שנשארים מאחור.", "We reach populations and places that are left behind."),
+             ("תשתיות שנשארות", "Infrastructure that endures", "שממשיכות להשפיע גם אחרי שסיימנו לתמוך.", "That keeps having impact even after our support ends."),
+             ("מורשת ברי ברלוביץ׳", "Barry Berelowitz's legacy", "שומרים על המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.")]
+    tones = ["#AAB19A", "#C68E74", "#B79B67", "#AAB19A", "#C68E74"]
+    lst = "".join('<li style="--tone:%s"><span class="vz-n" aria-hidden="true">0%d</span>%s%s</li>' % (tones[i], i + 1, T("h3", a, b), T("p", c, d))
+                  for i, (a, b, c, d) in enumerate(guide))
+    return (VISION_MAG_CSS + """<style>
+#vz .vz-principles{display:block;background:#352D4A;color:var(--ivory);border-top:0}
+#vz .vz-pintro{display:flex;align-items:center;gap:clamp(18px,2.4vw,44px);margin-bottom:clamp(30px,3.6vw,64px)}
+#vz .vz-pintro::after{display:none}
+#vz .vz-pintro h2{max-width:none;margin:0!important;color:var(--ivory);white-space:nowrap;font-size:clamp(34px,4.6vw,88px)}
+.vz-pen2{flex:1;min-width:0;height:clamp(40px,4.6vw,84px);overflow:visible;transform:scaleX(-1)}
+body.lang-en .vz-pen2{transform:none}
+.vz-pen2 path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#vz .vz-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid rgba(243,240,232,.28);border-bottom:1px solid rgba(243,240,232,.28)}
+#vz .vz-list li{display:flex;flex-direction:column;gap:12px;border:0;border-inline-end:1px solid rgba(243,240,232,.28);padding:clamp(22px,2.2vw,40px) clamp(16px,1.6vw,30px) clamp(26px,2.6vw,46px);min-height:clamp(240px,21vw,360px);position:relative;transition:background .35s ease,color .35s ease}
+#vz .vz-list li:last-child{border-inline-end:0;border-bottom:0}
+#vz .vz-list li::before{content:"";position:absolute;top:-1px;inset-inline:0;width:auto;height:4px;margin:0;border:0;border-radius:0;background:var(--tone);transform:scaleX(.28);transform-origin:right;transition:transform .45s ease}
+body.lang-en #vz .vz-list li::before{transform-origin:left}
+#vz .vz-list li:hover{background:var(--tone);color:#352D4A}
+#vz .vz-list li:hover::before{transform:scaleX(1);background:var(--tone)}
+.vz-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(34px,3.4vw,64px);line-height:1;letter-spacing:-.05em;color:var(--tone);direction:ltr;text-align:start;transition:color .35s ease;margin-bottom:auto}
+body.lang-en .vz-n{text-align:left}
+#vz .vz-list li:hover .vz-n{color:#352D4A}
+#vz .vz-list h3{font-size:clamp(22px,2vw,38px);line-height:1.2;font-weight:400;margin:0!important;color:inherit}
+#vz .vz-list p{font-size:clamp(15px,1.1vw,19px);line-height:1.55;color:inherit;opacity:.92}
+@media(max-width:1100px){#vz .vz-list{grid-template-columns:repeat(2,minmax(0,1fr))}#vz .vz-list li{min-height:200px;border-bottom:1px solid rgba(243,240,232,.28)}#vz .vz-list li:nth-child(2n){border-inline-end:0}}
+@media(max-width:620px){#vz .vz-list{grid-template-columns:1fr}#vz .vz-list li{min-height:0;border-inline-end:0;gap:8px}.vz-n{margin-bottom:6px}#vz .vz-pintro h2{white-space:normal}.vz-pen2{display:none}}
+</style>
+<div id="vz">
 <section class="vz-hero" id="top">
   """ + T("p", "החזון והערכים", "Vision and values", "vz-title") + """
   <h1 id="statement"><span class="vz-line">""" + T("span", "אנו משקיעים באנשים וברעיונות", "We invest in people and ideas") + " <em>" + T("span", "היום,", "today,") + """</em></span>
@@ -516,7 +542,7 @@ def page_vision_mag(name="vision-v3.html"):
             + '<a href="#unique" class="vz-scroll" aria-label="מה ינחה אותנו בדרך">' + ARROW + """</a></div>
 </section>
 <section class="vz-principles" id="unique">
-  <div class="vz-pintro fu">""" + T("h2", "מה ינחה אותנו בדרך?", "What will guide us along the way?") + """</div>
+  <div class="vz-pintro fu">""" + T("h2", "מה מנחה אותנו בדרך?", "What guides us along the way?") + '<svg class="vz-pen2" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>' + """</div>
   <ul class="vz-list fu">""" + lst + """</ul>
 </section>
 <section class="vz-end"><a href="way-v3.html">""" + T("span", "לדרך הפעולה שלנו", "To how we work") + ARROW
@@ -1830,7 +1856,61 @@ def page_impact_general(name="impact-v3.html"):
 .im-general .im-title p{max-width:26em;font-size:clamp(20px,2vw,32px)}
 </style>
 """
+    # 28.12 (לפי לירון): "כך אנחנו מודדים הצלחה" כמסלול מתקדם עם ארבע תחנות
+    a = html.rindex("<section", 0, html.index('id="measure"')); b = html.index("</section>", a) + len("</section>")
+    stops = "".join('<li style="--i:%d"><span class="mp-pin" aria-hidden="true">0%d</span>%s%s</li>'
+                    % (i, i, K("h3", "success%dTitle" % i, t), K("p", "success%dText" % i, x)) for i, (t, x) in enumerate([
+        ("שינוי בחיי אנשים וקהילות", "אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן."),
+        ("חיזוק ארגונים ותשתיות", "אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר."),
+        ("השפעה מערכתית", "אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים."),
+        ("למידה מתמדת ושינוי", "אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.")], 1))
+    html = html[:a] + MEASURE_MAP_CSS + """<section class="mp" id="measure">
+  <div class="mp-head">""" + T("p", "תפיסת המדידה של הקרן", "How the foundation measures", "mp-eyebrow") + K("h2", "successTitle", "כך אנחנו מודדים הצלחה") + """</div>
+  <div class="mp-map">
+    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
+    <ol class="mp-stops">""" + stops + """</ol>
+  </div>
+  <script>(function(){var m=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){m.classList.add('go');return}
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(m.querySelector('.mp-map'))})();</script>
+</section>""" + html[b:]
     return css + html, he, en, cur
+
+
+MEASURE_MAP_CSS = """<style>
+.mp{direction:rtl;background:var(--ivory);color:var(--purple);padding:clamp(54px,6vw,116px) var(--gutter) clamp(60px,6.6vw,128px)!important;scroll-margin-top:70px;overflow:hidden}
+body.lang-en .mp{direction:ltr}
+.mp h2,.mp h3,.mp p,.mp ol{margin:0;padding:0}
+.mp-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin-bottom:12px!important}
+.mp-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.8vw,92px);line-height:1.1;letter-spacing:-.035em}
+body.lang-en .mp-head h2,body.lang-en .mp-stops h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.mp-map{position:relative;margin-top:clamp(30px,3.6vw,64px);--road:clamp(120px,12vw,190px)}
+.mp-road{position:absolute;top:0;inset-inline:0;width:100%;height:var(--road);overflow:visible;clip-path:inset(-30% 0 -30% 100%);transition:clip-path 2.4s cubic-bezier(.45,0,.2,1)}
+body.lang-en .mp-road{clip-path:inset(-30% 100% -30% 0)}
+.mp.go .mp-road{clip-path:inset(-30% 0 -30% 0)}
+.mp-road path{fill:none;stroke:#352D4A;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke}
+.mp-stops{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.mp-stops li{--tone:#AAB19A;--y:.3636;padding:calc(var(--road) + clamp(16px,1.8vw,30px)) clamp(10px,1.4vw,26px) 0;text-align:center;position:relative;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i) * .5s - .2s)}
+.mp.go .mp-stops li{opacity:1;transform:none}
+.mp-stops li:nth-child(2){--tone:#C68E74}.mp-stops li:nth-child(3){--tone:#B79B67}.mp-stops li:nth-child(4){--tone:#352D4A}
+.mp-stops li:nth-child(even){--y:.6364}
+body.lang-en .mp-stops li:nth-child(odd){--y:.6364}
+body.lang-en .mp-stops li:nth-child(even){--y:.3636}
+.mp-pin{position:absolute;top:calc(var(--road) * var(--y));left:50%;transform:translate(-50%,-50%);width:clamp(52px,4.6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--tone);color:#352D4A;display:grid;place-items:center;font-family:'Heebo',sans-serif;font-weight:400;font-size:clamp(18px,1.6vw,27px);box-shadow:0 0 0 8px var(--ivory)}
+.mp-stops li:nth-child(4) .mp-pin{color:var(--ivory)}
+.mp-stops h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.1vw,40px);line-height:1.2;letter-spacing:-.03em;margin-bottom:10px!important}
+.mp-stops p{font-size:clamp(15px,1.15vw,20px);line-height:1.6;max-width:17em;margin-inline:auto!important}
+@media(max-width:900px){
+.mp-road{display:none}
+.mp-stops{grid-template-columns:1fr;gap:0}
+.mp-stops li{padding:0 0 30px;padding-inline-start:74px;text-align:start;min-height:84px}
+.mp-stops li::before{content:"";position:absolute;inset-inline-start:26px;top:0;bottom:0;border-inline-start:2px dashed rgba(53,45,74,.45)}
+.mp-stops li:last-child::before{display:none}
+.mp-pin{top:0;left:auto;inset-inline-start:0;transform:none;width:54px;font-size:18px;box-shadow:0 0 0 6px var(--ivory)}
+.mp-stops p{margin-inline:0!important;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.mp-road,.mp-stops li{transition:none!important}}
+</style>
+"""
 PAGES["impact-v3.html"] = page_impact_general
 
 
@@ -1915,3 +1995,67 @@ def page_focus_two(name="focus-v3.html"):
 
 PAGES["focus-v3.html"] = page_focus_two
 PAGES["focus-preview.html"] = lambda: page_focus_two("focus-preview.html")
+
+
+# 28.12 (לפי לירון): עמוד "דרך הפעולה" קצר. פתיחה ושלוש הדרכים בלבד, בלי כלי התמיכה ובלי דוגמאות.
+WAY_SIMPLE = [
+    ("טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם.",
+     "Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth."),
+    ("תמיכה בעמותות בעלות פוטנציאל לצמיחה.", "Support for nonprofits with potential for growth."),
+    ("חתירה לקידום מהלכים אסטרטגיים לשינוי מערכתי.", "Working to advance strategic initiatives for systemic change."),
+]
+WAY_SIMPLE_CSS = """<style>
+#wy{direction:rtl;color:var(--purple)}
+body.lang-en #wy{direction:ltr}
+#wy h1,#wy h2,#wy p{margin:0}
+#wy h1,#wy h2{font-family:var(--serif);font-weight:300;letter-spacing:-.035em}
+body.lang-en #wy h1,body.lang-en #wy h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.wy-hero{background:var(--purple);color:var(--ivory);padding:clamp(48px,5.6vw,104px) var(--gutter) clamp(40px,4.6vw,84px)!important;margin:0;display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:end}
+.wy-crumb{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin-bottom:clamp(12px,1.2vw,20px)!important}
+.wy-hero h1{font-size:clamp(44px,6.2vw,120px);line-height:1.1;color:var(--ivory)}
+.wy-hero h1 span{display:block}
+.wy-hero h1 .wy-em{color:#C68E74}
+.wy-lead{font-size:clamp(17px,1.45vw,25px);line-height:1.7;max-width:26em;padding-bottom:8px}
+.wy-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0!important;margin:0;scroll-margin-top:70px}
+.wy-way{--tone:#C68E74;background:var(--tone);min-height:clamp(380px,58vh,640px);padding:clamp(26px,3vw,56px) clamp(22px,2.6vw,48px) clamp(30px,3.4vw,60px);display:flex;flex-direction:column;position:relative;overflow:hidden;min-width:0}
+.wy-way:nth-child(2){--tone:#AAB19A}
+.wy-way:nth-child(3){--tone:#B79B67}
+.wy-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(56px,7vw,132px);line-height:.95;letter-spacing:-.06em;color:var(--purple);direction:ltr;text-align:start}
+body.lang-en .wy-n{text-align:left}
+.wy-pen{position:absolute;inset-inline:-6%;top:34%;width:112%;height:clamp(60px,7vw,120px);overflow:visible;transform:scaleX(-1);opacity:.55}
+body.lang-en .wy-pen{transform:none}
+.wy-pen path{fill:none;stroke:#F3F0E8;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wy-way h2{font-size:clamp(30px,3.3vw,62px);line-height:1.12;font-weight:400;margin-top:auto!important;max-width:7.5em;position:relative}
+.wy-way p{font-size:clamp(16px,1.3vw,22px);line-height:1.6;margin-top:clamp(12px,1.2vw,20px)!important;max-width:22em;position:relative;padding-top:clamp(12px,1.2vw,20px);border-top:1px solid var(--purple)}
+.wy-foot{padding:clamp(28px,3.2vw,58px) var(--gutter);background:var(--purple);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.wy-foot b{font-family:var(--serif);font-weight:300;font-size:clamp(23px,2.6vw,48px);letter-spacing:-.02em}
+body.lang-en .wy-foot b{font-family:'Cormorant Garamond',Georgia,serif}
+.wy-foot a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #B79B67;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.wy-foot a:hover{gap:22px}
+.wy-foot a svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .wy-foot a svg{transform:scaleX(-1)}
+@media(max-width:900px){.wy-hero{grid-template-columns:1fr;gap:14px}.wy-three{grid-template-columns:1fr}.wy-way{min-height:0;gap:10px}.wy-way h2{margin-top:clamp(40px,12vw,70px)!important;max-width:none}.wy-pen{top:18%}}
+</style>
+"""
+
+
+def page_way_simple(name="way-v3.html"):
+    ways = "".join(
+        '<article class="wy-way fu" id="wy-%d"><span class="wy-n" aria-hidden="true">0%d</span>%s%s%s</article>'
+        % (i + 1, i + 1, _PEN_SVG % "wy-pen", T("h2", c[0], c[1]), T("p", w[0], w[1]))
+        for i, (c, w) in enumerate(zip(CHANNELS, WAY_SIMPLE)))
+    return (WAY_SIMPLE_CSS + """<div id="wy">
+<section class="wy-hero" id="top">
+  <div>""" + T("p", "דרך הפעולה", "How we work", "wy-crumb") + """
+    <h1>""" + T("span", "מענקים הם רק", "Grants are only") + T("span", "ההתחלה.", "the beginning.", "wy-em") + """</h1></div>
+  """ + T("p", "אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן.",
+          "We strengthen people and organizations to create social change that lasts.", "wy-lead") + """
+</section>
+<section class="wy-three" id="channels">""" + ways + """</section>
+<section class="wy-foot">""" + T("b", "מהדרך אל העשייה.", "From the way to the work.")
+            + '<a href="impact-v3.html">' + T("span", "ההשפעה שלנו", "Our impact") + ARROW + """</a></section>
+</div>
+""", "דרך הפעולה", "How we work", name)
+
+
+PAGES["way-v3.html"] = page_way_simple

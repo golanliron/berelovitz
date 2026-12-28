@@ -1470,7 +1470,7 @@ blockquote{white-space:pre-line}</style>
         <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
       </div>
       <div class="nav-item has-panel"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a>
-        <div class="nav-panel"><a href="way-v3.html#approach" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="way-v3.html#channels" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a></div>
+        <div class="nav-panel"><a href="way-v3.html#top" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="way-v3.html#channels" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a></div>
       </div>
       <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
         <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="הזדמנויות בחינוך" data-en="Opportunities in education">הזדמנויות בחינוך</a><a href="focus-v3.html#war" onclick="closeNav()" data-he="סיוע לנפגעי המלחמה" data-en="Support for those affected by the war">סיוע לנפגעי המלחמה</a></div>
@@ -1654,16 +1654,48 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
   </article>
 </section>
 </div>
-<section class="x-sec x-in" id="measure">
-  <div class="wrap">
-    <div class="x-head fu"><div><p class="x-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 class="x-h2" data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div></div>
-    <div class="x-rows">
-<div class="x-row fu"><h3 data-t="success1Title">שינוי בחיי אנשים וקהילות</h3><p data-t="success1Text">אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></div>
-<div class="x-row fu"><h3 data-t="success2Title">חיזוק ארגונים ותשתיות</h3><p data-t="success2Text">אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></div>
-<div class="x-row fu"><h3 data-t="success3Title">השפעה מערכתית</h3><p data-t="success3Text">אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></div>
-<div class="x-row fu"><h3 data-t="success4Title">למידה מתמדת ושינוי</h3><p data-t="success4Text">אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></div>
-</div>
+<style>
+.mp{direction:rtl;background:var(--ivory);color:var(--purple);padding:clamp(54px,6vw,116px) var(--gutter) clamp(60px,6.6vw,128px)!important;scroll-margin-top:70px;overflow:hidden}
+body.lang-en .mp{direction:ltr}
+.mp h2,.mp h3,.mp p,.mp ol{margin:0;padding:0}
+.mp-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin-bottom:12px!important}
+.mp-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.8vw,92px);line-height:1.1;letter-spacing:-.035em}
+body.lang-en .mp-head h2,body.lang-en .mp-stops h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.mp-map{position:relative;margin-top:clamp(30px,3.6vw,64px);--road:clamp(120px,12vw,190px)}
+.mp-road{position:absolute;top:0;inset-inline:0;width:100%;height:var(--road);overflow:visible;clip-path:inset(-30% 0 -30% 100%);transition:clip-path 2.4s cubic-bezier(.45,0,.2,1)}
+body.lang-en .mp-road{clip-path:inset(-30% 100% -30% 0)}
+.mp.go .mp-road{clip-path:inset(-30% 0 -30% 0)}
+.mp-road path{fill:none;stroke:#352D4A;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke}
+.mp-stops{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.mp-stops li{--tone:#AAB19A;--y:.3636;padding:calc(var(--road) + clamp(16px,1.8vw,30px)) clamp(10px,1.4vw,26px) 0;text-align:center;position:relative;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i) * .5s - .2s)}
+.mp.go .mp-stops li{opacity:1;transform:none}
+.mp-stops li:nth-child(2){--tone:#C68E74}.mp-stops li:nth-child(3){--tone:#B79B67}.mp-stops li:nth-child(4){--tone:#352D4A}
+.mp-stops li:nth-child(even){--y:.6364}
+body.lang-en .mp-stops li:nth-child(odd){--y:.6364}
+body.lang-en .mp-stops li:nth-child(even){--y:.3636}
+.mp-pin{position:absolute;top:calc(var(--road) * var(--y));left:50%;transform:translate(-50%,-50%);width:clamp(52px,4.6vw,78px);aspect-ratio:1;border-radius:50%;background:var(--tone);color:#352D4A;display:grid;place-items:center;font-family:'Heebo',sans-serif;font-weight:400;font-size:clamp(18px,1.6vw,27px);box-shadow:0 0 0 8px var(--ivory)}
+.mp-stops li:nth-child(4) .mp-pin{color:var(--ivory)}
+.mp-stops h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.1vw,40px);line-height:1.2;letter-spacing:-.03em;margin-bottom:10px!important}
+.mp-stops p{font-size:clamp(15px,1.15vw,20px);line-height:1.6;max-width:17em;margin-inline:auto!important}
+@media(max-width:900px){
+.mp-road{display:none}
+.mp-stops{grid-template-columns:1fr;gap:0}
+.mp-stops li{padding:0 0 30px;padding-inline-start:74px;text-align:start;min-height:84px}
+.mp-stops li::before{content:"";position:absolute;inset-inline-start:26px;top:0;bottom:0;border-inline-start:2px dashed rgba(53,45,74,.45)}
+.mp-stops li:last-child::before{display:none}
+.mp-pin{top:0;left:auto;inset-inline-start:0;transform:none;width:54px;font-size:18px;box-shadow:0 0 0 6px var(--ivory)}
+.mp-stops p{margin-inline:0!important;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.mp-road,.mp-stops li{transition:none!important}}
+</style>
+<section class="mp" id="measure">
+  <div class="mp-head"><p class="mp-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div>
+  <div class="mp-map">
+    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
+    <ol class="mp-stops"><li style="--i:1"><span class="mp-pin" aria-hidden="true">01</span><h3 data-t="success1Title">שינוי בחיי אנשים וקהילות</h3><p data-t="success1Text">אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></li><li style="--i:2"><span class="mp-pin" aria-hidden="true">02</span><h3 data-t="success2Title">חיזוק ארגונים ותשתיות</h3><p data-t="success2Text">אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></li><li style="--i:3"><span class="mp-pin" aria-hidden="true">03</span><h3 data-t="success3Title">השפעה מערכתית</h3><p data-t="success3Text">אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></li><li style="--i:4"><span class="mp-pin" aria-hidden="true">04</span><h3 data-t="success4Title">למידה מתמדת ושינוי</h3><p data-t="success4Text">אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></li></ol>
   </div>
+  <script>(function(){var m=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){m.classList.add('go');return}
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(m.querySelector('.mp-map'))})();</script>
 </section>
 <script>(function(){
   var root=document.getElementById('im');if(!root)return;
@@ -2103,6 +2135,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="9df74d848ca0";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="9e90e22bad2c";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>
