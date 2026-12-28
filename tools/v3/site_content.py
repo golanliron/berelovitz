@@ -2180,10 +2180,10 @@ PAGES["grants-v3.html"] = page_prize_only
 
 
 # 28.12 (לפי לירון): בעמוד הקול הקורא, תמונות התחומים בשחור לבן ברקע של שני הנושאים.
-CALL2_CSS = CALL2_CSS.replace("</style>", """.cl-topic{position:relative;overflow:hidden;isolation:isolate;background:#1d1a26;color:var(--ivory);min-height:clamp(280px,26vw,440px);border-top:5px solid var(--tone)}
-.cl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.78;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
-.cl-topic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,26,38,.5) 0%,rgba(29,26,38,.3) 35%,rgba(29,26,38,.88) 100%)}
-.cl-topic:hover .cl-bg{transform:scale(1.05);opacity:.9}
+CALL2_CSS = CALL2_CSS.replace("</style>", """.cl-topic{position:relative;overflow:hidden;isolation:isolate;background:#352D4A;color:var(--ivory);min-height:clamp(280px,26vw,440px);border-top:5px solid var(--tone)}
+.cl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.05);opacity:.24;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.cl-topic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(53,45,74,.25) 0%,rgba(53,45,74,.15) 35%,rgba(53,45,74,.8) 100%)}
+.cl-topic:hover .cl-bg{transform:scale(1.05);opacity:.36}
 .cl-topic .cl-n{color:var(--tone)}
 .cl-topic h3{color:var(--ivory);text-shadow:0 1px 18px rgba(0,0,0,.45)}
 .cl-topic .cl-go{border-bottom-color:var(--tone);color:var(--ivory)}
