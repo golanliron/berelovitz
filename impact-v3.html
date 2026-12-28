@@ -1582,7 +1582,7 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
 .im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
 .im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
 .im-commend summary::after{content:"+";font-size:26px;font-weight:400}
-.im-commend[open] summary::after{content:"\2212"}
+.im-commend[open] summary::after{content:"−"}
 #im .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
 .im-commend li{overflow-wrap:anywhere}
 @media(max-width:1020px){.im-top{gap:35px}.im-dots{grid-template-columns:repeat(17,minmax(0,1fr))}.im-panel{min-height:340px}}
@@ -2335,6 +2335,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["ההשפעה שלנו | קרן משפחת ברלוביץ׳", "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות. סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם."], "en": ["Our impact | Berelowitz Family Foundation", "A look at the change happening on the ground, in people's lives and in communities. Stories from the work of the organizations the foundation supports."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="bf4b0d101353";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="34afd7f0528f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
