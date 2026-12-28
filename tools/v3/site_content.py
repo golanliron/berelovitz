@@ -1977,15 +1977,13 @@ def page_focus_two(name="focus-v3.html"):
 <div id="fa">
 <section class="fa-mast" id="top">
   <div class="fa-intro">
-    <div>""" + T("p", "תחומי המיקוד", "Focus areas", "fa-kicker") + """
-      <h1>""" + T("span", "שינוי שמתחיל", "Change that begins") + T("span", "באנשים.", "with people.", "fa-em") + """</h1></div>
-    """ + T("p", "השקעה באנשים ובקהילות.", "Investment in people and communities.") + """
+    <div><h1>""" + T("span", "תחומי המיקוד", "Focus areas") + """</h1>
+    """ + T("p", "השקעה באנשים ובקהילות.", "Investment in people and communities.", "fa-sub") + """</div>
   </div>
   <nav class="fa-tabs" aria-label="תחומי המיקוד">""" + tabs + """</nav>
 </section>
-""" + secs + """<section class="fa-foot">""" + T("b", "מצמיחים השפעה לדורות.", "Growing impact for generations.")
-            + '<a href="impact-v3.html#stories">' + T("span", "לסיפורי העשייה", "Stories of impact") + ARROW + """</a></section>
-</div>
+""" + secs + """</div>
+<style>#fa .fa-intro{display:block}#fa .fa-sub{margin-top:clamp(14px,1.6vw,28px)!important;max-width:none;font-size:clamp(18px,1.7vw,30px);line-height:1.5;padding:0}</style>
 """, "תחומי המיקוד", "Focus areas", name)
 
 
