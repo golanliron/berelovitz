@@ -41,7 +41,7 @@ def _bind(s):
     if "\u00a0" in s or "&nbsp;" in s or "<" in s or "&lt;" in s:
         return s
     w = s.rstrip().rsplit(" ", 2)
-    if len(w) < 3 or not w[0].strip() or not w[1] or len(w[1]) + len(w[2]) > 24:
+    if len(w) < 3 or not w[0].strip() or not w[1] or len(w[1]) + len(w[2]) > 24 or len(w[1]) > 12:
         return s
     return w[0] + " " + w[1] + "\u00a0" + w[2] + s[len(s.rstrip()):]
 
