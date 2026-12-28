@@ -228,9 +228,11 @@ body.lang-en .sc-words{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-scene.on .sc-photo{transform:none!important}
 .sc-photo,.sc-tok-photo img{filter:grayscale(1) contrast(1.06) brightness(1.03)}
 .sc-veil{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,#352D4A 8%,rgba(53,45,74,0));transform:none!important}
-.sc-scene.s5 .sc-living{position:relative;z-index:2;margin-bottom:clamp(120px,22vh,230px)}
+.sc-scene.s5 .sc-living{position:absolute;z-index:2;inset-inline:0;bottom:clamp(22px,4.5vh,54px);margin:0;text-align:center}
+.sc-story[data-scene="5"] .sc-line{opacity:0}
+.sc-scene.s5 .sc-veil{background:linear-gradient(to top,#352D4A 0%,rgba(53,45,74,.92) 16%,rgba(53,45,74,0) 42%)!important}
 .sc-living small{display:block;font-family:var(--sans);font-size:.3em;font-weight:500;letter-spacing:.14em;margin-top:.5em}
-.sc-living{font-family:var(--serif);font-weight:200;font-size:clamp(46px,5.4vw,104px);line-height:1.05;letter-spacing:-.03em}
+.sc-living{font-family:var(--serif);font-weight:200;font-size:clamp(30px,3vw,58px);line-height:1.05;letter-spacing:-.03em}
 body.lang-en .sc-living{font-family:'Cormorant Garamond',serif;font-weight:500}
 .sc-line{position:absolute;inset-inline:6%;bottom:5%;width:88%;height:auto;max-height:26%;pointer-events:none;overflow:visible}
 body.lang-en .sc-line{transform:scaleX(-1)}
