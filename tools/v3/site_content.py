@@ -2524,3 +2524,8 @@ def home_grants():
 # 28.12 (לפי ההנחיה של לירון): עמוד "דרכי הפעולה" כעמוד תוכן עצמאי בסגנון מגזין, שישה מקטעים. הכול בקובץ way_page.py.
 import way_page
 way_page.install(globals())
+
+
+# 28.12 (לפי ההנחיה של לירון): סיפורי העשייה כמגזין. קומפוזיציה א־סימטרית וחלונית לסיפור המלא, בלי הבאנר המתחלף. הכול בקובץ impact_magazine.py; הסיפורים עצמם נשארים ב-impact_library.py.
+import impact_magazine
+impact_magazine.install(globals())
