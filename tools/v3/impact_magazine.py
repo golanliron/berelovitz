@@ -170,6 +170,8 @@ dlg.addEventListener('close',function(){if(last)last.focus({preventScroll:true})
 function step(n){cur=(cur+n+D.length)%D.length;last=cards[cur]||last;paint(true);dlg.scrollTop=0}
 dlg.querySelector('.mg-prev').addEventListener('click',function(){step(-1)});
 dlg.querySelector('.mg-next').addEventListener('click',function(){step(1)});
+var hm=(location.hash||'').match(/^#story-([\\w-]+)$/);
+if(hm)D.forEach(function(s,i){if(s.id===hm[1]){var b=root.querySelector('.mg-card[data-i="'+i+'"]');if(b)b.scrollIntoView({block:'center'});open(i,b)}});
 new MutationObserver(function(){if(dlg.open)paint(false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(calm||!('IntersectionObserver' in window))return;
 root.classList.add('mg-anim');
@@ -241,7 +243,7 @@ def build(g):
                    ('<span class="mg-st"><span class="mg-n">%s</span>%s</span>' % (s["num"], _cap(T, s))) if s["num"] else "",
                    T("span", "לסיפור המלא", "Read the full story"), ARROW))
 
-    data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items() if k in ("org", "title", "text", "num", "cap", "photo", "ar", "more", "credit", "src", "scope")}
+    data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items() if k in ("id", "org", "title", "text", "num", "cap", "photo", "ar", "more", "credit", "src", "scope")}
             for s, _, _ in placed]
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     dialog = ('<dialog class="mg-dlg" id="mg-dlg" aria-labelledby="mg-d-title"><div class="mg-d">'
