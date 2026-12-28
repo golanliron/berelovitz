@@ -2059,3 +2059,109 @@ def page_way_simple(name="way-v3.html"):
 
 
 PAGES["way-v3.html"] = page_way_simple
+
+
+# 28.12 (לפי לירון): עמוד הקול הקורא בעיצוב חדש, בלי לחזור פעמיים על "קול קורא" ועל המועד.
+CALL2_CSS = """<style>
+#cl{direction:rtl;color:var(--purple)}
+body.lang-en #cl{direction:ltr}
+#cl h1,#cl h2,#cl h3,#cl p{margin:0}
+#cl h1,#cl h2,#cl h3{font-family:var(--serif);font-weight:300;letter-spacing:-.035em}
+body.lang-en #cl h1,body.lang-en #cl h2,body.lang-en #cl h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.cl-hero{background:var(--purple);color:var(--ivory);padding:clamp(44px,5vw,92px) var(--gutter) clamp(40px,4.6vw,84px)!important;margin:0;position:relative;overflow:hidden}
+.cl-kicker{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:clamp(15px,1.15vw,19px);font-weight:600;letter-spacing:.05em;color:#B79B67;margin-bottom:clamp(16px,1.8vw,30px)!important}
+.cl-kicker::before{content:"";width:44px;height:1px;background:#B79B67}
+.cl-kicker a{color:inherit;text-decoration:none}
+.cl-hero h1{font-size:clamp(46px,8.2vw,160px);line-height:1.04;color:var(--ivory)}
+.cl-hero h1 span{display:block}
+.cl-hero h1 .cl-em{color:#C68E74}
+.cl-row{display:flex;align-items:center;gap:clamp(16px,2.4vw,44px);margin-top:clamp(18px,2vw,34px)}
+.cl-note{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:clamp(16px,1.3vw,22px);line-height:1.5;white-space:nowrap}
+.cl-note i{width:10px;height:10px;border-radius:50%;background:#C68E74;flex-shrink:0;animation:clPulse 2.4s ease-in-out infinite}
+@keyframes clPulse{0%,100%{box-shadow:0 0 0 0 rgba(198,142,116,.6)}50%{box-shadow:0 0 0 10px rgba(198,142,116,0)}}
+.cl-pen{flex:1;min-width:0;height:clamp(40px,4.4vw,80px);overflow:visible;transform:scaleX(-1)}
+body.lang-en .cl-pen{transform:none}
+.cl-pen path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cl-topics{padding:clamp(40px,4.6vw,88px) var(--gutter) clamp(44px,5vw,96px)!important;background:var(--ivory)}
+.cl-topics>h2{font-size:clamp(30px,3.6vw,68px);line-height:1.15;margin-bottom:clamp(20px,2.4vw,42px)!important}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,28px)}
+.cl-topic{--tone:#AAB19A;background:var(--tone);color:var(--purple);text-decoration:none;display:flex;flex-direction:column;min-height:clamp(220px,20vw,340px);padding:clamp(22px,2.4vw,44px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cl-topic:hover{transform:translateY(-6px)}
+.cl-topic:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+.cl-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(40px,4.4vw,84px);line-height:1;letter-spacing:-.05em;direction:ltr;text-align:start}
+body.lang-en .cl-n{text-align:left}
+.cl-topic h3{font-size:clamp(26px,2.9vw,54px);line-height:1.14;font-weight:400;margin-top:auto!important;max-width:13em}
+.cl-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(12px,1.4vw,22px);font-family:var(--sans);font-size:clamp(15px,1.1vw,18px);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--purple);align-self:flex-start;transition:gap .35s ease}
+.cl-topic:hover .cl-go{gap:20px}
+.cl-go svg,.cl-foot a svg{width:18px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
+.cl-foot{padding:clamp(26px,3vw,54px) var(--gutter);background:var(--purple);color:var(--ivory);display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,3vw,54px);flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.cl-foot a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #B79B67;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.cl-foot a:hover{gap:22px}
+@media(max-width:760px){.cl-grid{grid-template-columns:1fr}.cl-topic{min-height:190px}.cl-row{flex-direction:column;align-items:flex-start}.cl-pen{width:100%;flex:none;height:44px}.cl-note{white-space:normal}.cl-foot{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#cl *{animation:none!important;transition:none!important}}
+</style>
+"""
+
+
+def page_call_two(name="call-v3.html"):
+    topics = "".join(
+        '<a class="cl-topic fu" href="focus-v3.html#%s" style="--tone:%s"><span class="cl-n" aria-hidden="true">0%d</span>%s<span class="cl-go">%s%s</span></a>'
+        % (f["id"], f["tone"], i + 1, T("h3", f["he"], f["en"]), T("span", "לעמוד התחום", "Go to this area"), ARROW)
+        for i, f in enumerate(FOCUS2))
+    return (CALL2_CSS + """<div id="cl">
+<section class="cl-hero" id="top">
+  <p class="cl-kicker"><a href="grants-v3.html" data-he="מענקים" data-en="Grants">מענקים</a></p>
+  <h1>""" + T("span", "קול קורא ייפתח", "A call for proposals opens") + T("span", "במהלך חודש מרץ 2027.", "during March 2027.", "cl-em") + """</h1>
+  <div class="cl-row"><p class="cl-note"><i aria-hidden="true"></i>""" + T("span", "מועד ההגשה יפורסם כאן.", "The submission date will be published here.") + "</p>" + _PEN_SVG % "cl-pen" + """</div>
+</section>
+<section class="cl-topics" id="details">
+  """ + T("h2", "באילו נושאים", "Topics", "fu") + """
+  <div class="cl-grid">""" + topics + """</div>
+</section>
+<section class="cl-foot">
+  <a href="grants-v3.html">""" + T("span", "מענקים לארגונים", "Grants for organizations") + ARROW + """</a>
+  <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
+</section>
+</div>""", "קול קורא", "Call for proposals", "grants-v3.html")
+
+
+PAGES["call-v3.html"] = page_call_two
+
+
+# 28.12 (לפי לירון): פלח "מצמיחים השפעה לדורות" יורד מעמוד הבית (נשאר בעמוד ההשפעה שלנו).
+def home_top():
+    return "\n" + home_way() + "\n" + home_focus() + "\n"
+
+
+# 28.12 (לפי לירון): פלח הקול הקורא בעמוד הבית בעיצוב מעניין יותר: סגול, קו העט, והמועד מודגש.
+def home_grants():
+    return """
+<!-- ===================== 7 · GRANTS ===================== -->
+<style>
+.x-callbar{background:var(--purple);color:var(--ivory);padding:clamp(30px,3.4vw,60px) 0!important;position:relative;overflow:hidden}
+.x-callbar-pen{position:absolute;inset-inline:0;top:50%;width:100%;height:clamp(90px,11vw,190px);transform:translateY(-50%) scaleX(-1);overflow:visible;pointer-events:none;opacity:.5}
+body.lang-en .x-callbar-pen{transform:translateY(-50%)}
+.x-callbar-pen path{fill:none;stroke:#B79B67;stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.x-callbar .wrap{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,3vw,56px)}
+@media(max-width:760px){.x-callbar .wrap{flex-direction:column;align-items:flex-start}}
+.x-callbar-k{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:clamp(14px,1.05vw,18px);font-weight:600;letter-spacing:.05em;color:#B79B67;margin:0 0 clamp(8px,.9vw,14px)!important}
+.x-callbar-k i{width:9px;height:9px;border-radius:50%;background:#C68E74;animation:xcbPulse 2.4s ease-in-out infinite}
+@keyframes xcbPulse{0%,100%{box-shadow:0 0 0 0 rgba(198,142,116,.6)}50%{box-shadow:0 0 0 10px rgba(198,142,116,0)}}
+.x-callbar-t{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.5vw,62px);line-height:1.1;letter-spacing:-.035em;color:var(--ivory);margin:0}
+.x-callbar-t em{font-style:normal;color:#C68E74;white-space:nowrap}
+body.lang-en .x-callbar-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.x-callbar .x-end{margin:0}
+@media(prefers-reduced-motion:reduce){.x-callbar-k i{animation:none}}
+</style>
+<section class="x-callbar" id="grants">
+  <div class="wrap fu">
+    <div>
+      <p class="x-callbar-k"><i aria-hidden="true"></i>""" + T("span", "מענקים", "Grants") + """</p>
+      <p class="x-callbar-t">""" + T("span", "קול קורא יעלה במהלך חודש", "A call for proposals will open during") + " " + T("em", "מרץ 2027", "March 2027") + """</p>
+    </div>
+    <div class="x-end">""" + link("call-v3.html", "לקול הקורא", "To the call", "x-link x-light") + """</div>
+  </div>
+</section>
+
+"""

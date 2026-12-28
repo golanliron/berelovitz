@@ -735,6 +735,10 @@ def _partners_bottom(html):
 .partners .partners-head{margin:0 auto clamp(14px,1.6vw,24px)!important;text-align:center!important}
 .partners .partners-head .eyebrow,.partners .partners-head .lead{display:none!important}
 .partners .partners-head h2{font-family:var(--sans)!important;font-size:clamp(14px,1.05vw,17px)!important;font-weight:600!important;letter-spacing:.05em!important;line-height:1.4!important;margin:0!important;color:var(--purple-75)}
+/* 28.12 (לפי לירון): לוגואים קטנים יותר */
+.partners .partners-track{padding-block:10px 8px!important}
+.partners .logo-cell{--ls:.66!important;flex-basis:132px!important;height:68px!important;padding:8px 14px!important}
+@media(max-width:760px){.partners .logo-cell{--ls:.5!important;flex-basis:100px!important;height:54px!important;padding:6px 10px!important}}
 </style>""", 1)
 
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
