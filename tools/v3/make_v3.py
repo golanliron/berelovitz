@@ -812,7 +812,6 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
       <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span> <span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
       <p class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</p>
     </div>
-    <img class="ft2-logo" src="bff-logo-light.png" alt="Berelowitz Family Foundation" width="775" height="852" loading="lazy">
   </div>
   <nav class="ft2-nav" aria-label="ניווט">
     """ + _fl("vision-v3.html", "החזון והערכים", "Vision and values") + _fl("story-v3.html", "הסיפור המשפחתי", "The family story") + _fl("way-v3.html", "דרך הפעולה", "How we work") + _fl("focus-v3.html", "תחומי המיקוד", "Focus areas") + _fl("impact-v3.html", "ההשפעה שלנו", "Our impact") + _fl("call-v3.html", "מענקים וקולות קוראים", "Grants and calls for proposals") + """
