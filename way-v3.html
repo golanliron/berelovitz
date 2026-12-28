@@ -1520,6 +1520,11 @@ body.lang-en .wy-foot a svg{transform:scaleX(-1)}
 .wy-way:hover .wy-bg{opacity:.44;transform:scale(1.04)}
 .wy-hero{display:block}
 .wy-hero .wy-lead{margin-top:clamp(14px,1.6vw,28px)!important;padding-bottom:0;max-width:none;font-size:clamp(18px,1.7vw,30px);line-height:1.5}
+.wy-three{grid-template-rows:1fr auto auto;min-height:clamp(380px,58vh,640px)}
+.wy-way{grid-row:span 3;display:grid;grid-template-rows:subgrid;min-height:0}
+.wy-way h2{margin-top:clamp(24px,3vw,56px)!important;align-self:start}
+.wy-way p{align-self:start}
+@media(max-width:900px){.wy-three{grid-template-rows:none;min-height:0}.wy-way{grid-row:auto;display:flex}.wy-way h2{margin-top:clamp(40px,12vw,70px)!important}}
 </style>
 <div id="wy">
 <section class="wy-hero" id="top">
@@ -1995,6 +2000,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="2c9be306d70e";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="c4930b34f860";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

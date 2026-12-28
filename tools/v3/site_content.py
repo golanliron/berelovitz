@@ -2500,3 +2500,13 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
 
 if CONTACT_ENDPOINT:
     PAGES["contact-v3.html"] = page_contact
+
+
+# 28.12 (לירון: "זה לא ישר, הטקסטים מתחילים כל פעם ממקום אחר"): בשלוש הדרכים הכותרת, הקו והטקסט
+# יושבים על שורות משותפות לשלושת הכרטיסים, כך שכולם מתחילים באותו גובה גם כשכותרת אחת קצרה יותר.
+WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-three{grid-template-rows:1fr auto auto;min-height:clamp(380px,58vh,640px)}
+.wy-way{grid-row:span 3;display:grid;grid-template-rows:subgrid;min-height:0}
+.wy-way h2{margin-top:clamp(24px,3vw,56px)!important;align-self:start}
+.wy-way p{align-self:start}
+@media(max-width:900px){.wy-three{grid-template-rows:none;min-height:0}.wy-way{grid-row:auto;display:flex}.wy-way h2{margin-top:clamp(40px,12vw,70px)!important}}
+</style>""")
