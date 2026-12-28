@@ -741,6 +741,73 @@ _film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הר�
 _film("home-v3-video3.html", "hero-nagaria-calm", "cinema")   # הגרסה הרגועה, הסרטון על כל המסך הראשון וכותרת ענק בתחתית
 
 
+# ---- הפוטר החדש (28.12, לפי ההנחיה של לירון): מיתוג · ניווט · יצירת קשר · שורה תחתונה. אחיד בכל העמודים החיים, עברית ואנגלית. ----
+# הצהרת נגישות ומדיניות פרטיות לא מופיעות: אין עדיין מסמכים מאושרים. להוסיף לשורה התחתונה כשיהיו.
+def _fl(href, he, en, extra=""):
+    return '<a href="%s"%s data-he="%s" data-en="%s">%s</a>' % (href, extra, he, en, he)
+_FOOTER2 = """<!-- ===================== FOOTER ===================== -->
+<style>
+.ft2{background:var(--purple);color:var(--ivory);position:relative;overflow:hidden;direction:rtl;font-family:var(--sans);border-top:1px solid rgba(183,155,103,.55)}
+body.lang-en .ft2{direction:ltr}
+.ft2 a{color:inherit;text-decoration:none}
+.ft2-pen{position:absolute;inset-inline:0;top:clamp(18px,2vw,34px);width:100%;height:clamp(40px,4.4vw,78px);overflow:visible;opacity:.5;pointer-events:none;transform:scaleX(-1)}
+body.lang-en .ft2-pen{transform:none}
+.ft2-pen path{fill:none;stroke:#B79B67;stroke-width:1.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ft2-in{position:relative;max-width:1600px;margin:0 auto;padding:clamp(70px,7.4vw,132px) var(--gutter) clamp(34px,3.6vw,60px);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(30px,5vw,96px);align-items:start}
+.ft2-brand{display:flex;gap:clamp(18px,2vw,34px);align-items:flex-start}
+.ft2-logo{width:clamp(74px,6.4vw,112px);height:auto;flex-shrink:0;display:block}
+.ft2-name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0}
+body.lang-en .ft2-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:0}
+.ft2-line{font-size:clamp(16px,1.25vw,21px);line-height:1.55;margin:clamp(10px,1vw,16px) 0 0;color:rgba(243,240,232,.9);max-width:19em}
+.ft2-mem{display:inline-block;margin-top:clamp(12px,1.2vw,20px);padding-top:clamp(10px,1vw,16px);border-top:1px solid #B79B67;font-size:clamp(14px,1vw,17px);color:#B79B67;letter-spacing:.02em}
+.ft2-col h4{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.12em;color:#B79B67;margin:0 0 clamp(14px,1.4vw,22px)}
+.ft2-col a{display:block;width:fit-content;font-size:clamp(16px,1.15vw,19px);line-height:1.4;margin-bottom:clamp(10px,.95vw,15px);color:rgba(243,240,232,.9);background:linear-gradient(#B79B67,#B79B67) no-repeat 100% 100%/0 1px;transition:background-size .35s ease,color .25s ease;padding-bottom:3px}
+body.lang-en .ft2-col a{background-position:0 100%}
+.ft2-col a:hover,.ft2-col a:focus-visible{background-size:100% 1px;color:var(--ivory)}
+.ft2 a:focus-visible,.ft2 button:focus-visible{outline:2px solid #B79B67;outline-offset:4px}
+.ft2-mail{direction:ltr;unicode-bidi:embed}
+.ft2-bottom{position:relative;max-width:1600px;margin:0 auto;padding:clamp(18px,1.8vw,28px) var(--gutter) clamp(22px,2.2vw,34px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid rgba(243,240,232,.18);font-size:14px;color:rgba(243,240,232,.72)}
+.ft2-up{appearance:none;background:none;border:1px solid #B79B67;border-radius:999px;color:var(--ivory);font-family:inherit;font-size:14px;font-weight:600;padding:10px 20px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:background .3s ease,color .3s ease}
+.ft2-up:hover{background:#B79B67;color:var(--purple)}
+.ft2-up i{font-style:normal;font-size:16px;line-height:1;transition:transform .3s ease}
+.ft2-up:hover i{transform:translateY(-3px)}
+@media(max-width:900px){.ft2-in{grid-template-columns:1fr 1fr;gap:34px 24px}.ft2-brand{grid-column:1/-1}}
+@media(max-width:520px){.ft2-in{grid-template-columns:1fr}.ft2-bottom{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
+@media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
+</style>
+<footer class="ft2" id="contact">
+  <svg class="ft2-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>
+  <div class="ft2-in">
+    <div class="ft2-brand">
+      <img class="ft2-logo" src="bff-logo-light.png" alt="Berelowitz Family Foundation" width="775" height="852" loading="lazy">
+      <div>
+        <p class="ft2-name" data-t="footerName">קרן משפחת ברלוביץ׳</p>
+        <p class="ft2-line" data-he="משקיעים באנשים. מצמיחים השפעה לדורות." data-en="Investing in people. Growing impact for generations.">משקיעים באנשים. מצמיחים השפעה לדורות.</p>
+        <span class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</span>
+      </div>
+    </div>
+    <nav class="ft2-col" aria-label="ניווט">
+      <h4 data-he="ניווט" data-en="Navigation">ניווט</h4>
+      """ + _fl("vision-v3.html", "החזון והערכים", "Vision and values") + _fl("story-v3.html", "הסיפור המשפחתי", "The family story") + _fl("way-v3.html", "דרך הפעולה", "How we work") + _fl("focus-v3.html", "תחומי המיקוד", "Focus areas") + _fl("impact-v3.html", "ההשפעה שלנו", "Our impact") + _fl("call-v3.html", "מענקים וקולות קוראים", "Grants and calls for proposals") + """
+    </nav>
+    <div class="ft2-col">
+      <h4 data-he="יצירת קשר" data-en="Contact">יצירת קשר</h4>
+      <a class="ft2-mail" href="mailto:info@berelovitz.org">info@berelovitz.org</a>
+      """ + _fl("#", "כניסה למורשים", "Authorized access", ' onclick="openLogin();return false;"') + """
+    </div>
+  </div>
+  <div class="ft2-bottom">
+    <span data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
+    <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
+  </div>
+</footer>"""
+def _footer2(html):
+    a = html.find("<!-- ===================== FOOTER"); f = html.index('<footer class="ftr"')
+    if a < 0 or f - a > 400: a = f
+    b = html.index("</footer>", f) + len("</footer>")
+    return html[:a] + _FOOTER2 + html[b:]
+
+
 # ---- רענון אוטומטי (28.12) ----
 # הדפדפן שומר כל עמוד עד עשר דקות, ולכן לירון ראתה גרסה ישנה אחרי שינוי.
 # כל עמוד חי נושא את מזהה הגרסה של האתר, בודק מול site-version.txt בכל כניסה, ואם יש גרסה חדשה נטען מחדש פעם אחת.
@@ -752,6 +819,7 @@ for _n in _LIVE_PAGES:
     _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
     if _MARK in _t:
         _t = _t[:_t.index(_MARK)] + _t[_t.index("</body>", _t.index(_MARK)):]
+    _t = _footer2(_t)
     _bodies[_n] = _t
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
