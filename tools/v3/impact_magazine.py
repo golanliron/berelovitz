@@ -36,10 +36,10 @@ CSS = """<style>
 .mg{--g:clamp(18px,2.2vw,40px);color:var(--purple)}
 .mg button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;padding:0;margin:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .mg [hidden]{display:none!important}
-#im .mg-head{margin-bottom:clamp(28px,3.4vw,60px)}
-#im .mg-head h2{font-size:clamp(42px,7.4vw,150px);line-height:1;color:var(--purple);max-width:7em}
-#im .mg-head p{font-family:var(--sans);font-size:clamp(18px,1.7vw,30px);line-height:1.5;margin-top:clamp(14px,1.6vw,28px)!important;max-width:30em}
-.mg-pen{display:block;width:min(100%,760px);height:clamp(34px,3.8vw,66px);margin-top:clamp(12px,1.4vw,24px);overflow:visible;transform:scaleX(-1)}
+#im .mg-head{margin-bottom:clamp(16px,1.8vw,32px)}
+#im .mg-head h2{font-size:clamp(36px,5.2vw,104px);line-height:1;color:var(--purple);max-width:7em}
+#im .mg-head p{font-family:var(--sans);font-size:clamp(18px,1.7vw,30px);line-height:1.5;margin-top:clamp(10px,1.1vw,20px)!important;max-width:30em}
+.mg-pen{display:block;width:min(100%,620px);height:clamp(28px,3vw,52px);margin-top:clamp(8px,.9vw,16px);overflow:visible;transform:scaleX(-1)}
 body.lang-en .mg-pen{transform:none}
 .mg-pen path{fill:none;stroke:#B79B67;stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #im .mg-grid{display:flex;flex-wrap:wrap;column-gap:var(--g);row-gap:clamp(40px,4.6vw,84px);align-items:flex-start;list-style:none;margin:0;padding:0}
@@ -65,6 +65,12 @@ body.lang-en .mg-go svg{transform:scaleX(-1)}
 .mg-n{position:relative;z-index:0;font-family:'Heebo',sans-serif;font-weight:200;font-size:clamp(38px,3.3vw,60px);line-height:.86;letter-spacing:-.05em;direction:ltr;white-space:nowrap;padding:0 .04em .06em}
 .mg-n::after{content:"";position:absolute;z-index:-1;inset-inline:0;bottom:.08em;height:.13em;background:#C68E74}
 .mg-cp{font-family:var(--sans);font-size:clamp(14px,1.05vw,17px);font-weight:500;line-height:1.3;max-width:12em;padding-bottom:.25em}
+.mg-cw{display:block;min-width:0}
+.mg-cw .mg-cp{display:block}
+.mg-sc,.mg-d-scope{display:block;font-family:var(--sans);font-size:clamp(12px,.85vw,14px);font-weight:700;letter-spacing:.04em;line-height:1.3;margin-bottom:3px}
+.mg-d-capw{display:block;min-width:0}
+.mg-d-capw .mg-d-cap{display:block}
+#im .mg-note{font-family:var(--sans);font-size:clamp(13px,.95vw,15px);line-height:1.5;margin-top:clamp(28px,3vw,52px)!important;padding-top:clamp(12px,1.2vw,18px);border-top:1px solid #B79B67}
 /* הסיפור המוביל: שורה משלו עם הסיפור הצדדי, גדול בבירור מכל השאר */
 .mg-side{align-self:flex-end}
 .mg-lead.mg-p .mg-card{display:grid!important;grid-template-columns:minmax(0,5.5fr) minmax(0,4.5fr);column-gap:var(--g);align-items:end}
@@ -78,12 +84,12 @@ body.lang-en .mg-go svg{transform:scaleX(-1)}
 .mg-it:not(.mg-lead) .mg-t{font-size:clamp(23px,2.05vw,37px)}
 .mg-it:not(.mg-lead) .mg-x{font-size:clamp(15px,1.05vw,17px);line-height:1.55}
 /* הופעה בגלילה */
-.mg.mg-anim .mg-it{opacity:0;transform:translateY(38px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-.mg.mg-anim .mg-it .mg-ph img{transform:scale(1.07)}
+.mg.mg-anim .mg-it{opacity:0;transform:translateY(14px);transition:opacity .4s ease-out,transform .4s cubic-bezier(.2,.7,.2,1)}
+.mg.mg-anim .mg-it .mg-ph img{transform:scale(1.025);transition-duration:.5s}
 .mg.mg-anim .mg-it.on{opacity:1;transform:none}
 .mg.mg-anim .mg-it.on .mg-ph img{transform:none}
 .mg.mg-anim .mg-it.on .mg-card:hover .mg-ph img{transform:scale(1.035)}
-.mg.mg-anim .mg-pen{clip-path:inset(-40% 100% -40% 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1) .2s}
+.mg.mg-anim .mg-pen{clip-path:inset(-40% 100% -40% 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
 .mg.mg-anim .mg-head.on .mg-pen{clip-path:inset(-40% 0 -40% 0)}
 /* החלונית */
 html:has(.mg-dlg[open]){overflow:hidden}
@@ -150,7 +156,7 @@ function paint(swap){var l=L(),s=D[cur];
   if(img.getAttribute('src')!==s.photo)img.setAttribute('src',s.photo);
   img.style.aspectRatio=s.ar;img.alt=(l?'Photograph from the work of ':'תצלום מפעילות ')+s.org[l];
   put('.mg-d-credit',s.credit?s.credit[l]:'');put('.mg-d-org',s.org[l]);put('.mg-d-title',s.title[l]);put('.mg-d-text',s.text[l]);
-  put('.mg-d-num',s.num);put('.mg-d-cap',s.num?s.cap[l]:'');dlg.querySelector('.mg-d-stat').hidden=!s.num;
+  put('.mg-d-num',s.num);put('.mg-d-scope',s.num&&s.scope?s.scope[l]:'');put('.mg-d-cap',s.num?s.cap[l]:'');dlg.querySelector('.mg-d-stat').hidden=!s.num;
   put('.mg-d-more',s.more?s.more[l]:'');put('.mg-d-src',s.src?s.src[l]:'');
   dlg.querySelector('.mg-close').setAttribute('aria-label',l?'Close':'סגירה');
   if(swap&&!calm){void box.offsetWidth;box.classList.add('mg-swap')}
@@ -167,7 +173,7 @@ dlg.querySelector('.mg-next').addEventListener('click',function(){step(1)});
 new MutationObserver(function(){if(dlg.open)paint(false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(calm||!('IntersectionObserver' in window))return;
 root.classList.add('mg-anim');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 25% 0px'});
 [].forEach.call(root.querySelectorAll('.mg-it,.mg-head'),function(el){io.observe(el)});
 })();</script>
 """
@@ -181,6 +187,14 @@ def _teaser(s):
         first = t.split(". ")[0]
         out.append(first if first.endswith(".") else first + ".")
     return tuple(out)
+
+
+def _cap(T, s):
+    """הכיתוב שליד המספר. כשהמספר מתאר את היקף הפעילות של הארגון כולו (ולא את הפרויקט שהקרן תמכה בו), מופיעה מעליו תווית."""
+    cap = T("span", s["cap"][0], s["cap"][1], "mg-cp")
+    if not s.get("scope"):
+        return cap
+    return '<span class="mg-cw">' + T("span", s["scope"][0], s["scope"][1], "mg-sc") + cap + "</span>"
 
 
 def _arrange(stories):
@@ -224,17 +238,17 @@ def build(g):
                 % (cls, "mg-p" if s["ar"] < 1 else "mg-l", s["ar"], f, i, s["photo"], esc("תצלום מפעילות " + s["org"][0]), w, round(w / s["ar"]),
                    "" if i == 0 else ' loading="lazy"',
                    T("span", s["org"][0], s["org"][1], "mg-org"), T("span", s["title"][0], s["title"][1]), T("span", tz[0], tz[1], "mg-x"),
-                   ('<span class="mg-st"><span class="mg-n">%s</span>%s</span>' % (s["num"], T("span", s["cap"][0], s["cap"][1], "mg-cp"))) if s["num"] else "",
+                   ('<span class="mg-st"><span class="mg-n">%s</span>%s</span>' % (s["num"], _cap(T, s))) if s["num"] else "",
                    T("span", "לסיפור המלא", "Read the full story"), ARROW))
 
-    data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items() if k in ("org", "title", "text", "num", "cap", "photo", "ar", "more", "credit", "src")}
+    data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items() if k in ("org", "title", "text", "num", "cap", "photo", "ar", "more", "credit", "src", "scope")}
             for s, _, _ in placed]
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     dialog = ('<dialog class="mg-dlg" id="mg-dlg" aria-labelledby="mg-d-title"><div class="mg-d">'
               '<button type="button" class="mg-close" aria-label="סגירה">×</button>'
               '<figure class="mg-d-ph"><img src="" alt="" decoding="async"><figcaption class="mg-d-credit" hidden></figcaption></figure>'
               '<div class="mg-d-body"><p class="mg-d-org"></p><h3 class="mg-d-title" id="mg-d-title"></h3><p class="mg-d-text"></p>'
-              '<div class="mg-d-stat"><strong class="mg-d-num"></strong><span class="mg-d-cap"></span></div>'
+              '<div class="mg-d-stat"><strong class="mg-d-num"></strong><span class="mg-d-capw"><span class="mg-d-scope" hidden></span><span class="mg-d-cap"></span></span></div>'
               '<p class="mg-d-more" hidden></p><p class="mg-d-src" hidden></p>'
               '<div class="mg-d-nav"><button type="button" class="mg-prev">' + ARROW + T("span", "הסיפור הקודם", "Previous story") + '</button>'
               '<button type="button" class="mg-next">' + T("span", "הסיפור הבא", "Next story") + ARROW + '</button></div>'
@@ -244,6 +258,7 @@ def build(g):
             + T("p", "סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם.", "Stories from the work of the organizations the foundation supports.")
             + PEN % "mg-pen" + '</div>\n'
             + '  <ul class="mg-grid">\n' + lis + '  </ul>\n'
+            + '  ' + T("p", "הנתונים מבוססים על דיווחי הארגונים לקרן.", "Figures are based on the organizations' reports to the foundation.", "mg-note") + '\n'
             + '  ' + dialog + '\n</div>\n' + js)
 
 

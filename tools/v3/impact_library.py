@@ -29,10 +29,13 @@ import json
 PAGE_SIZE = 6
 SRC = ("לפי דיווח הארגון בשאלון סיכום 2026", "As reported by the organization in the 2026 year-end survey")
 
+# תווית למספר שמתאר את היקף הפעילות של הארגון כולו, ולא את תוצאות המענק של הקרן (בלי התווית: המספר הוא של הפרויקט שהקרן תמכה בו)
+ORG_SCOPE = ("היקף פעילות הארגון", "The organization's overall activity")
 
-def S(_id, focus, org, title, text, num, cap, photo, ar, more=None, credit=None, src=SRC):
+
+def S(_id, focus, org, title, text, num, cap, photo, ar, more=None, credit=None, src=SRC, scope=None):
     return {"id": _id, "focus": focus, "org": org, "title": title, "text": text, "num": num, "cap": cap,
-            "photo": photo, "ar": ar, "more": more, "credit": credit, "src": src}
+            "photo": photo, "ar": ar, "more": more, "credit": credit, "src": src, "scope": scope}
 
 
 STORIES = [
@@ -51,7 +54,8 @@ STORIES = [
        "A national initiative addressing food insecurity in the education system: nutritious breakfasts every day for students from disadvantaged populations. The foundation's support enabled Nevet to work strategically and systematically to advance food security in schools."),
       "20,000", ("תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב", "students receive breakfast every day, approximately"),
       "photos/lib-nevet.jpg", 1600 / 1200,
-      ("בכ-500 מסגרות חינוכיות · ב-180 רשויות מקומיות", "In about 500 educational settings · in 180 local authorities")),
+      ("בכ-500 מסגרות חינוכיות · ב-180 רשויות מקומיות", "In about 500 educational settings · in 180 local authorities"),
+      scope=ORG_SCOPE),
     S("shinua", ["war"], ("שינוע חברתי", "Shinua Hevrati"), ("שיקום קהילות בצפון", "Rebuilding communities in the north"),
       ("שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום. הפרויקט פעל ביישובים ברחבי הצפון.",
        "Shinua Hevrati connects surplus production from Israeli businesses with communities and people who need it, in routine times and in emergencies. The project operated in communities across the north."),
