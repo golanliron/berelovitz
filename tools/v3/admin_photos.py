@@ -17,7 +17,7 @@ SLOTS = {
     "p_homeWay2": "photos/home-way-2.jpg",
     "p_homeWay3": "photos/way-3-family.jpg",
     "p_homeEdu": "photos/home-edu.jpg",
-    "p_homeWar": "photos/home-war-ai.jpg",
+    "p_homeWar": "photos/home-war-zaka.jpg",
     "p_wayIdeas": "photos/way-ideas.jpg",
     "p_wayGrow": "photos/way-grow.jpg",
     "p_wayChange": "photos/way-change.jpg",
@@ -32,11 +32,15 @@ SLOTS = {
 }
 
 
+# 28.12: לירון ביקשה תמונה אמיתית במקום הכלניות (AI). במערכת המקום עדיין רשום עם הקובץ הישן, ולכן הוא לא נחשב בחירה מהאדמין.
+RETIRED = {"p_homeWar": "photos/home-war-ai.jpg"}
+
+
 def load_overrides():
     if not os.path.exists(OVERRIDES):
         return {}
     data = json.load(io.open(OVERRIDES, encoding="utf-8"))
-    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k]}
+    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k] and RETIRED.get(k) != v}
 
 
 def apply(html, overrides):
