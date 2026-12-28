@@ -2400,3 +2400,8 @@ def page_focus_deep(name="focus-v3.html"):
 
 PAGES["focus-v3.html"] = page_focus_deep
 PAGES["focus-preview.html"] = lambda: page_focus_deep("focus-preview.html")
+
+
+# 28.12 (לפי לירון): סיפורי העשייה בעמוד ההשפעה הם ספריית סיפורים (סיפור נבחר, אינדקס, סינון לפי תחומי המיקוד). הכול בקובץ impact_library.py, ושם מוסיפים סיפורים.
+import impact_library
+impact_library.install(globals())
