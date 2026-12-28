@@ -2309,3 +2309,94 @@ STORY_BANNER_CSS = STORY_BANNER_CSS.replace("</style>", """.sb-s::before{display
 @media(max-width:760px){.sb{height:clamp(300px,74vw,460px)}}
 @media(prefers-reduced-motion:reduce){.sb-slides .sb-s img{transition:none;transform:none}}
 </style>""")
+
+
+# 28.12 (לפי ההנחיה של לירון): עמוד תחומי המיקוד מעמיק. לכל תחום מקטע עצמאי: תמונה, משפט מוביל ופסקה (הנוסח שלה, התרגום שלי).
+FOCUS_DEEP = {
+    "edu": ("נקודת הפתיחה בחיים אינה צריכה לקבוע את עתידו של אדם.",
+            "Where a person starts in life should not determine their future.",
+            "הקרן מבקשת להרחיב הזדמנויות חינוכיות עבור ילדים, בני נוער וצעירים המתמודדים עם חסמים חברתיים, כלכליים וגיאוגרפיים. באמצעות תמיכה בארגונים וביוזמות חינוכיות, אנו שואפים לצמצם פערים, לאפשר מימוש פוטנציאל וליצור בסיס לצמיחה אישית וחברתית לאורך זמן.",
+            "The foundation seeks to expand educational opportunities for children, teenagers and young adults facing social, economic and geographic barriers. By supporting educational organizations and initiatives, we aim to narrow gaps, enable people to fulfil their potential and build a basis for personal and social growth over time."),
+    "war": ("עומדים לצד מי שנושאים את השלכות המלחמה.",
+            "Standing beside those who carry the consequences of the war.",
+            "הקרן מבקשת לעמוד לצד נפגעי המלחמה, בדגש על לוחמים, ולתמוך ביוזמות המסייעות בהתמודדות עם השלכות המלחמה, בחיזוק החוסן ובתהליכי התאוששות.",
+            "The foundation seeks to stand beside those affected by the war, with an emphasis on combat soldiers, and to support initiatives that help in coping with the consequences of the war, in strengthening resilience and in recovery."),
+}
+FOCUS_DEEP_CSS = """<style>
+#fa .fd{position:relative;padding:clamp(56px,6.4vw,124px) var(--gutter)!important;overflow:hidden;scroll-margin-top:70px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,36px);align-items:center}
+#fa .fd h2,#fa .fd p{margin:0}
+.fd-no{position:absolute;top:clamp(10px,1.4vw,26px);inset-inline-start:var(--gutter);font-family:'Heebo',sans-serif;font-weight:200;font-size:clamp(120px,19vw,360px);line-height:.8;letter-spacing:-.07em;color:var(--tone);opacity:.34;direction:ltr;pointer-events:none;user-select:none}
+.fd-fig{margin:0;position:relative;grid-row:1}
+.fd-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.fd-fig::before{content:"";position:absolute;background:var(--tone);z-index:0}
+.fd-fig img{position:relative;z-index:1}
+.fd-copy{position:relative;z-index:2;grid-row:1}
+.fd-k{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:clamp(14px,1.05vw,18px);font-weight:600;letter-spacing:.05em;margin-bottom:clamp(14px,1.4vw,24px)!important}
+.fd-k::before{content:"";width:44px;height:2px;background:var(--tone)}
+#fa .fd h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,42px);line-height:1.2;letter-spacing:-.025em;max-width:16em}
+#fa .fd .fd-lead{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,88px);line-height:1.08;letter-spacing:-.04em;margin:clamp(16px,1.8vw,32px) 0 clamp(18px,2vw,36px)!important;max-width:11em}
+#fa .fd .fd-text{font-family:var(--sans);font-size:clamp(17px,1.35vw,23px);line-height:1.7;max-width:31em}
+body.lang-en #fa .fd h2,body.lang-en #fa .fd .fd-lead{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+body.lang-en #fa .fd .fd-lead{font-weight:500}
+.fd-pen{position:absolute;inset-inline:0;bottom:clamp(8px,1vw,18px);width:100%;height:clamp(34px,3.8vw,68px);overflow:visible;opacity:.6;pointer-events:none;transform:scaleX(-1)}
+body.lang-en .fd-pen{transform:none}
+.fd-pen path{fill:none;stroke:#B79B67;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* 01: בהיר. התמונה לאורך בצד, גוש צבע מוסט מאחוריה, הטקסט רחב */
+.fd-edu{background:var(--ivory);color:var(--purple)}
+.fd-edu .fd-copy{grid-column:1 / span 7}
+.fd-edu .fd-fig{grid-column:9 / span 4;aspect-ratio:4/5}
+.fd-edu .fd-fig::before{inset:clamp(-34px,-2.4vw,-14px) clamp(14px,2.4vw,44px) clamp(14px,2.4vw,44px) clamp(-34px,-2.4vw,-14px)}
+/* 02: סגול. התמונה לרוחב גולשת עד קצה המסך, הטקסט עולה עליה */
+.fd-war{background:var(--purple);color:var(--ivory)}
+.fd-war .fd-fig{grid-column:1 / span 7;aspect-ratio:16/10;margin-inline-start:calc(var(--gutter) * -1)}
+.fd-war .fd-fig::before{inset:auto 0 clamp(-26px,-1.8vw,-10px) clamp(40px,6vw,120px);height:38%}
+.fd-war .fd-copy{grid-column:7 / span 6;background:var(--purple);padding:clamp(22px,2.6vw,48px);padding-inline-end:0;margin-block:clamp(20px,3vw,60px)}
+.fd-war .fd-no{inset-inline-start:auto;inset-inline-end:var(--gutter);opacity:.5}
+.fd-war .fd-lead{color:var(--ivory)}
+.fd-go{background:var(--ivory);padding:clamp(30px,3.4vw,62px) var(--gutter)!important;display:flex;justify-content:flex-end}
+.fd-go a{display:inline-flex;align-items:center;gap:16px;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,44px);letter-spacing:-.02em;color:var(--purple);text-decoration:none;padding-bottom:8px;border-bottom:2px solid #C68E74;transition:gap .35s ease}
+body.lang-en .fd-go a{font-family:'Cormorant Garamond',Georgia,serif}
+.fd-go a:hover{gap:28px}
+.fd-go a:focus-visible{outline:3px solid #C68E74;outline-offset:6px}
+.fd-go svg{width:clamp(20px,1.7vw,30px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .fd-go svg{transform:scaleX(-1)}
+@media(max-width:900px){
+#fa .fd{display:block}
+#fa .fd-edu .fd-fig{aspect-ratio:4/4;margin:54px 0 0!important;margin-inline-start:14px!important}
+.fd-war .fd-fig{margin-inline:calc(var(--gutter) * -1);aspect-ratio:16/11}
+.fd-war .fd-copy{padding:26px 0 0;margin:0}
+.fd-war .fd-fig::before{display:none}
+.fd-no{font-size:clamp(110px,34vw,190px)}
+.fd-go{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.fd-go a{transition:none}}
+</style>
+"""
+
+
+def page_focus_deep(name="focus-v3.html"):
+    tabs = "".join('<a class="fa-tab" href="#%s">%s%s</a>' % (f["id"], T("span", f["he"], f["en"]), ARROW) for f in FOCUS2)
+    secs = ""
+    for i, f in enumerate(FOCUS2):
+        lead_he, lead_en, txt_he, txt_en = FOCUS_DEEP[f["id"]]
+        fig = '<figure class="fd-fig fu"><img src="%s" alt="" %s style="object-position:%s"></figure>' % (f["photo"], "" if i == 0 else 'loading="lazy"', f["pos"])
+        copy = ('<div class="fd-copy fu">' + T("p", "תחום מיקוד", "Focus area", "fd-k") + T("h2", f["he"], f["en"])
+                + T("p", lead_he, lead_en, "fd-lead") + T("p", txt_he, txt_en, "fd-text") + "</div>")
+        secs += ('<section class="fd fd-%s" id="%s" style="--tone:%s"><span class="fd-no" aria-hidden="true">0%d</span>' % (f["id"], f["id"], f["tone"], i + 1)
+                 + (copy + fig if i == 0 else fig + copy) + (_PEN_SVG % "fd-pen" if i == 1 else "") + "</section>\n")
+    return (FOCUS_AREAS_CSS + FOCUS2_CSS + FOCUS_DEEP_CSS + """<div id="fa">
+<section class="fa-mast" id="top">
+  <div class="fa-intro">
+    <div><h1>""" + T("span", "תחומי המיקוד", "Focus areas") + """</h1>
+    """ + T("p", "השקעה באנשים ובקהילות.", "Investment in people and communities.", "fa-sub") + """</div>
+  </div>
+  <nav class="fa-tabs" aria-label="תחומי המיקוד">""" + tabs + """</nav>
+</section>
+""" + secs + """<section class="fd-go"><a href="impact-v3.html#stories">""" + T("span", "לסיפורי העשייה", "To the stories of impact") + ARROW + """</a></section>
+</div>
+<style>#fa .fa-intro{display:block}#fa .fa-sub{margin-top:clamp(14px,1.6vw,28px)!important;max-width:none;font-size:clamp(18px,1.7vw,30px);line-height:1.5;padding:0}</style>
+""", "תחומי המיקוד", "Focus areas", name)
+
+
+PAGES["focus-v3.html"] = page_focus_deep
+PAGES["focus-preview.html"] = lambda: page_focus_deep("focus-preview.html")
