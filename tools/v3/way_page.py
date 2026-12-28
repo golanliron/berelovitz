@@ -212,7 +212,7 @@ def install(g):
                "Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth.", "wx-lead wx-serif")) + """
     """ + rv(T("p", "הקרן בונה תשתית לעשייה יזמית ולרעיונות שהיא מבקשת לקדם, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות ואנשים. אנחנו משקיעים במי שמוביל שינוי.",
                "The foundation builds infrastructure for entrepreneurial work and for ideas it wants to advance, alongside mentoring grants meant to grow small organizations, initiatives, ideas and people. We invest in those who lead change.", "wx-text"), .1) + """
-    <ul class="wx-tools" data-rv style="--d:.2s">""" + T("li", "פרס ברלוביץ׳", "The Berelowitz Prize") + T("li", "מענקים", "Grants") + T("li", "מענקי ליווי", "Mentoring grants") + """</ul>
+
   </div>
   """ + fig("photos/way-1.jpg", 1000, 1250, 46) + """
 </section>
