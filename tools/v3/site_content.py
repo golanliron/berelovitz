@@ -2111,7 +2111,7 @@ def page_call_two(name="call-v3.html"):
         for i, f in enumerate(FOCUS2))
     return (CALL2_CSS + """<div id="cl">
 <section class="cl-hero" id="top">
-  <p class="cl-kicker"><a href="grants-v3.html" data-he="מענקים" data-en="Grants">מענקים</a></p>
+  <p class="cl-kicker"><span data-he="מענקים" data-en="Grants">מענקים</span></p>
   <h1>""" + T("span", "קול קורא ייפתח", "A call for proposals opens") + T("span", "במהלך חודש מרץ 2027.", "during March 2027.", "cl-em") + """</h1>
   <div class="cl-row"><p class="cl-note"><i aria-hidden="true"></i>""" + T("span", "מועד ההגשה יפורסם כאן.", "The submission date will be published here.") + "</p>" + _PEN_SVG % "cl-pen" + """</div>
 </section>
@@ -2120,10 +2120,10 @@ def page_call_two(name="call-v3.html"):
   <div class="cl-grid">""" + topics + """</div>
 </section>
 <section class="cl-foot">
-  <a href="grants-v3.html">""" + T("span", "מענקים לארגונים", "Grants for organizations") + ARROW + """</a>
+  <a href="grants-v3.html#prize">""" + T("span", "פרס ברלוביץ׳", "The Berelowitz Prize") + ARROW + """</a>
   <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
 </section>
-</div>""", "קול קורא", "Call for proposals", "grants-v3.html")
+</div>""", "קול קורא", "Call for proposals", "call-v3.html")
 
 
 PAGES["call-v3.html"] = page_call_two
@@ -2165,3 +2165,22 @@ body.lang-en .x-callbar-t{font-family:'Cormorant Garamond',serif;font-weight:500
 </section>
 
 """
+
+
+# 28.12 (לפי לירון): סדר בעמודי המענקים. כל עמוד מדבר על דבר אחד:
+# grants-v3.html = פרס ברלוביץ׳ בלבד · call-v3.html = הקול הקורא ונושאיו. (העמוד הישן "מענקים לארגונים" נשאר בקוד כגיבוי.)
+def page_prize_only(name="grants-v3.html"):
+    css = """<style>
+#pz .im-prize{min-height:min(74vh,720px);border-top:0}
+#pz .im-pintro{display:flex;flex-direction:column;justify-content:center}
+#pz .im-hon{display:flex;flex-direction:column;justify-content:center}
+</style>
+"""
+    foot = """<section class="cl-foot">
+  <a href="call-v3.html">""" + T("span", "קולות קוראים", "Calls for proposals") + ARROW + """</a>
+  <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
+</section>"""
+    return CALL2_CSS + prize_block() + css + foot, "פרס ברלוביץ׳", "The Berelowitz Prize", "call-v3.html"
+
+
+PAGES["grants-v3.html"] = page_prize_only

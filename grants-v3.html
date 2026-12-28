@@ -1475,10 +1475,8 @@ blockquote{white-space:pre-line}</style>
       <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
         <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="הזדמנויות בחינוך" data-en="Opportunities in education">הזדמנויות בחינוך</a><a href="focus-v3.html#war" onclick="closeNav()" data-he="סיוע לנפגעי המלחמה" data-en="Support for those affected by the war">סיוע לנפגעי המלחמה</a></div>
       </div>
-      <div class="nav-item has-panel"><a href="impact-v3.html" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a>
-        <div class="nav-panel"><a href="impact-v3.html#measure" onclick="closeNav()" data-t="successTitle">כך אנחנו מודדים הצלחה</a><a href="impact-v3.html#stories" onclick="closeNav()" data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</a></div>
-      </div>
-      <div class="nav-item has-panel"><a href="grants-v3.html" aria-current="page" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a>
+      <div class="nav-item"><a href="impact-v3.html" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a></div>
+      <div class="nav-item has-panel"><a href="call-v3.html" aria-current="page" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a>
         <div class="nav-panel"><a href="grants-v3.html#prize" onclick="closeNav()" data-he="פרס ברלוביץ׳" data-en="The Berelowitz Prize">פרס ברלוביץ׳</a><a href="call-v3.html" onclick="closeNav()" data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</a></div>
       </div>
       <div class="nav-item"><a href="#contact" onclick="closeNav()" data-t="footerContact">יצירת קשר</a></div>
@@ -1491,153 +1489,45 @@ blockquote{white-space:pre-line}</style>
 
 <!-- ===================== HERO ===================== -->
 <style>
-#gp{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.22);--pad:var(--gutter)}
-body.lang-en #gp{direction:ltr}
-#gp h1,#gp h2,#gp h3,#gp p,#gp ul{margin:0}
-#gp h1,#gp h2,#gp h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.04em}
-body.lang-en #gp h1,body.lang-en #gp h2,body.lang-en #gp h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.015em}
-#gp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
-body.lang-en #gp svg{transform:scaleX(-1)}
-.gp-crumb{font-family:var(--sans);font-size:17px;font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:26px!important}
-.gp-crumb::before{content:"";width:35px;height:1px;background:currentColor}
-.gp-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
-
-/* פתיחה */
-.gp-hero{background:#AAB19A;padding:clamp(56px,7vw,120px) var(--pad) clamp(60px,7vw,116px)!important;position:relative;overflow:hidden}
-.gp-hero::after{content:"";position:absolute;inset-inline-end:-9vw;bottom:-18vw;width:46vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(53,45,74,.28);pointer-events:none}
-.gp-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(30px,7vw,130px);align-items:end;position:relative;z-index:1}
-#gp .gp-hero h1{font-size:clamp(56px,7.6vw,138px);max-width:7em}
-.gp-lead{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;max-width:27em;margin-top:clamp(24px,2.6vw,40px)!important}
-.gp-slip{display:block;background:var(--ivory);color:var(--purple);text-decoration:none;padding:clamp(26px,2.6vw,42px);border-radius:4px;transform:rotate(-2.2deg);box-shadow:0 26px 50px -28px rgba(53,45,74,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;position:relative}
-body.lang-en .gp-slip{transform:rotate(2.2deg)}
-.gp-slip.fu.in{transform:rotate(-2.2deg)}body.lang-en .gp-slip.fu.in{transform:rotate(2.2deg)}
-.gp-slip.fu.in:hover,.gp-slip.fu.in:focus-visible{transform:rotate(0) translateY(-6px)}
-.gp-slip:hover,.gp-slip:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 34px 60px -28px rgba(53,45,74,.6)}
-.gp-slip::before{content:"";position:absolute;top:0;inset-inline:clamp(26px,2.6vw,42px);height:5px;background:#C68E74}
-.gp-slip-k{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.04em;opacity:.7}
-.gp-slip-t{display:flex;align-items:flex-start;gap:14px;font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.7vw,46px);line-height:1.15;letter-spacing:-.03em;margin:16px 0 clamp(26px,3vw,46px)}
-body.lang-en .gp-slip-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
-.gp-pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#C68E74;margin-top:.5em;box-shadow:0 0 0 0 rgba(198,142,116,.55);animation:gpPulse 2.4s ease-out infinite}
-@keyframes gpPulse{0%{box-shadow:0 0 0 0 rgba(198,142,116,.55)}70%,100%{box-shadow:0 0 0 16px rgba(198,142,116,0)}}
-.gp-slip-go{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--sans);font-size:18px;font-weight:600}
-.gp-slip-go svg{transition:transform .3s ease}
-.gp-slip:hover .gp-slip-go svg{transform:translateX(-6px)}
-body.lang-en .gp-slip:hover .gp-slip-go svg{transform:scaleX(-1) translateX(-6px)}
-
-/* תחומי התמיכה */
-.gp-areas{padding:clamp(60px,7vw,120px) var(--pad) clamp(50px,6vw,100px)!important}
-.gp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,110px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
-#gp .gp-head h2{font-size:clamp(40px,4.8vw,84px)}
-.gp-head p{font-family:var(--sans);font-size:clamp(18px,1.4vw,23px);line-height:1.55;max-width:28em}
-.gp-list{list-style:none;padding:0;border-top:1px solid var(--line)}
-.gp-item{border-bottom:1px solid var(--line)}
-.gp-item a{display:grid;grid-template-columns:clamp(54px,6vw,110px) minmax(0,.9fr) minmax(0,1.25fr) clamp(120px,14vw,230px) 54px;gap:clamp(16px,2.4vw,44px);align-items:center;padding:clamp(22px,2.4vw,38px) clamp(0px,1vw,18px);color:inherit;text-decoration:none;position:relative;transition:padding .4s ease}
-.gp-item a::before{content:"";position:absolute;inset:0;background:var(--tone);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:0}
-.gp-item a:hover::before,.gp-item a:focus-visible::before{transform:scaleY(1)}
-.gp-item a>*{position:relative;z-index:1}
-.gp-item a:hover,.gp-item a:focus-visible{padding-inline:clamp(14px,2vw,34px)}
-.gp-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(34px,3.6vw,64px);line-height:1;letter-spacing:-.05em;color:var(--tone);transition:color .3s ease;direction:ltr;text-align:start}
-.gp-item a:hover .gp-n,.gp-item a:focus-visible .gp-n{color:var(--purple)}
-#gp .gp-item h3{font-size:clamp(30px,3.3vw,58px)}
-.gp-item p{font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);line-height:1.55}
-.gp-ph{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:var(--tone)}
-.gp-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);mix-blend-mode:multiply;transition:filter .5s ease,transform .7s ease}
-.gp-item a:hover .gp-ph img,.gp-item a:focus-visible .gp-ph img{filter:none;mix-blend-mode:normal;transform:scale(1.05)}
-.gp-arrow{width:54px;height:54px;border-radius:50%;border:1px solid var(--purple);display:grid;place-items:center;transition:background .3s ease,color .3s ease}
-.gp-item a:hover .gp-arrow,.gp-item a:focus-visible .gp-arrow{background:var(--purple);color:var(--ivory)}
-
-/* מספרי השנה */
-.gp-year{background:var(--purple);color:var(--ivory);padding:clamp(54px,6vw,104px) var(--pad)!important}
-.gp-year-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(30px,6vw,110px);align-items:start}
-#gp .gp-year h2{font-size:clamp(36px,4vw,70px);color:var(--ivory)}
-.gp-year-k{font-family:var(--sans);font-size:17px;font-weight:600;color:#B79B67;margin-bottom:18px!important}
-.gp-nums{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-top:1px solid rgba(243,240,232,.3)}
-.gp-num{padding:clamp(20px,2vw,34px) clamp(14px,1.6vw,28px) 0;border-inline-start:1px solid rgba(243,240,232,.3)}
-.gp-num:first-child{border-inline-start:0;padding-inline-start:0}
-.gp-num strong{display:block;font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(52px,5.4vw,100px);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
-body.lang-en .gp-num strong{text-align:start}
-.gp-num:first-child strong{font-size:clamp(76px,8.6vw,160px);color:#AAB19A}
-.gp-num span{display:block;font-family:var(--sans);font-size:clamp(16px,1.25vw,21px);margin-top:14px;line-height:1.3}
-.gp-year-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(30px,3.4vw,54px);font-family:var(--sans);font-size:18px;font-weight:600;color:var(--ivory);text-decoration:none;border:1px solid rgba(243,240,232,.55);border-radius:999px;padding:15px 28px;transition:background .3s ease,color .3s ease}
-.gp-year-go:hover,.gp-year-go:focus-visible{background:var(--ivory);color:var(--purple)}
-
-/* סיום */
-.gp-end{padding:clamp(56px,6.5vw,110px) var(--pad)!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,6vw,110px);align-items:center}
-#gp .gp-end h2{font-size:clamp(40px,5vw,90px)}
-.gp-end-links{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.gp-end-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:clamp(19px,1.5vw,24px);font-weight:600;color:var(--purple);text-decoration:none;transition:padding .3s ease,color .3s ease}
-.gp-end-links a:hover,.gp-end-links a:focus-visible{padding-inline:14px;color:#9a6248}
-
-/* עמוד הקול הקורא */
-.cp-hero{background:var(--purple);color:var(--ivory);padding:clamp(56px,7vw,120px) var(--pad) clamp(54px,6vw,100px)!important;position:relative;overflow:hidden}
-.cp-hero::after{content:"";position:absolute;inset-inline-end:-12vw;top:-20vw;width:52vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(243,240,232,.2);pointer-events:none}
-.cp-hero .gp-crumb{color:#B79B67}
-#gp .cp-hero h1{font-size:clamp(64px,10vw,180px);color:var(--ivory);position:relative;z-index:1}
-.cp-status{display:inline-flex;align-items:center;gap:16px;margin-top:clamp(28px,3.4vw,54px)!important;font-family:var(--sans);font-size:clamp(20px,1.9vw,31px);font-weight:500;background:rgba(243,240,232,.09);border:1px solid rgba(243,240,232,.3);border-radius:999px;padding:14px 28px;position:relative;z-index:1}
-.cp-status .gp-pulse{margin-top:0}
-.cp-cards{padding:0 var(--pad) clamp(40px,5vw,80px)!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,28px);margin-top:calc(-1*clamp(26px,3vw,48px));position:relative;z-index:2}
-.cp-card{background:var(--tone);padding:clamp(24px,2.5vw,42px);min-height:clamp(220px,19vw,330px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;border-radius:4px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.cp-card:hover{transform:translateY(-8px)}
-.cp-card.fu{transition:opacity .9s ease,transform .9s ease}
-.cp-card.fu.in:nth-child(2){transition-delay:.12s}.cp-card.fu.in:nth-child(3){transition-delay:.24s}
-.cp-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-#gp .cp-card h2,body.lang-en #gp .cp-card h2{font-family:var(--sans);font-size:clamp(17px,1.3vw,21px);font-weight:600;letter-spacing:0;line-height:1.3}
-.cp-card-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(30px,3vw,52px);line-height:1;letter-spacing:-.05em;opacity:.55;direction:ltr}
-.cp-val{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,54px);line-height:1.1;letter-spacing:-.035em}
-body.lang-en .cp-val{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
-.cp-topics{list-style:none;padding:0;display:flex;flex-direction:column;border-top:1px solid rgba(53,45,74,.3)}
-.cp-topics a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(53,45,74,.3);font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,34px);letter-spacing:-.03em;color:var(--purple);text-decoration:none;transition:padding .3s ease}
-body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
-.cp-topics a:hover,.cp-topics a:focus-visible{padding-inline:10px}
-.cp-end{padding:clamp(20px,3vw,50px) var(--pad) clamp(60px,7vw,116px)!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,6vw,110px);align-items:end}
-.cp-end p{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;max-width:27em}
-
-@media(max-width:900px){
-  .gp-hero-grid,.gp-head,.gp-year-grid,.gp-end,.cp-end{grid-template-columns:1fr}
-  .gp-slip{max-width:440px}
-  .gp-item a{grid-template-columns:44px minmax(0,1fr) 46px;row-gap:12px}
-  .gp-item p{grid-column:2/4}
-  .gp-ph{grid-column:2/4;grid-row:4}
-  .gp-ph img{filter:none;mix-blend-mode:normal}
-  .gp-arrow{grid-column:3;grid-row:1;width:46px;height:46px}
-  .gp-nums{grid-template-columns:1fr 1fr}
-  .gp-num{padding-bottom:22px}
-  .gp-num:nth-child(3){border-inline-start:0;padding-inline-start:0}
-  .gp-num:nth-child(n+3){border-top:1px solid rgba(243,240,232,.3)}
-  .cp-cards{grid-template-columns:1fr}
-  .cp-card{min-height:0}
-  .cp-status{border-radius:18px;align-items:flex-start}
-  .cp-status .gp-pulse{margin-top:.55em}
-}
-@media(prefers-reduced-motion:reduce){.gp-pulse{animation:none}.gp-slip,.gp-item a::before,.cp-card{transition:none}}
-.cp-topics li>span{display:block;padding:14px 0;border-bottom:1px solid rgba(53,45,74,.3);font-family:var(--serif);font-weight:300;font-size:clamp(21px,1.8vw,30px);line-height:1.3;letter-spacing:-.03em;color:var(--purple)}
-body.lang-en .cp-topics li>span{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
-/* 28.12: ההודעה על מועד הקול הקורא גדולה ובולטת */
-#gp .cp-hero h1{font-size:clamp(40px,5.4vw,96px)}
-.cp-status{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,28px);max-width:15em;background:none;border:0;border-radius:0;padding:0;font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.2vw,118px);line-height:1.1;letter-spacing:-.035em;color:var(--ivory)}
-body.lang-en .cp-status{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
-.cp-status .gp-pulse{margin-top:.42em;flex-shrink:0}
-.gp-slip-t{font-size:clamp(30px,3vw,52px)}
-</style><div id="gp">
-<section class="gp-hero" id="top">
-  <div class="gp-hero-grid">
-    <div>
-      <p class="gp-crumb" data-he="מענקים" data-en="Grants">מענקים</p>
-      <h1 data-he="מענקים לארגונים" data-en="Grants for organizations">מענקים לארגונים</h1>
-      <p class="gp-lead" data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות, וסיוע לנפגעי מלחמת חרבות ברזל בדגש על לוחמים. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת." data-en="The foundation supports organizations and nonprofits working in its focus areas: educational opportunities for disadvantaged populations, and support for those affected by the Swords of Iron war, with an emphasis on combat soldiers. Requests are submitted through a call for proposals published by the foundation.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות, וסיוע לנפגעי מלחמת חרבות ברזל בדגש על לוחמים. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.</p>
-    </div>
-    <a class="gp-slip fu" href="call-v3.html">
-      <span class="gp-slip-k" data-he="קול קורא" data-en="Call for proposals">קול קורא</span>
-      <span class="gp-slip-t"><i class="gp-pulse" aria-hidden="true"></i><span data-he="הקול הקורא ייפתח במהלך חודש מרץ 2027." data-en="The call for proposals will open during March 2027.">הקול הקורא ייפתח במהלך חודש מרץ 2027.</span></span>
-      <span class="gp-slip-go"><span data-he="לעמוד הקול הקורא" data-en="To the call page">לעמוד הקול הקורא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span>
-    </a>
-  </div>
-</section>
-<section class="gp-areas" id="areas">
-  <div class="gp-head fu"><h2 data-he="שני תחומי מיקוד." data-en="Two focus areas.">שני תחומי מיקוד.</h2><p data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה." data-en="The foundation supports organizations and nonprofits working in its focus areas.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה.</p></div>
-  <ul class="gp-list"><li class="gp-item fu" style="--tone:#AAB19A"><a href="focus-v3.html#edu"><span class="gp-n" aria-hidden="true">01</span><h3 data-he="מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות" data-en="Educational opportunities for disadvantaged populations">מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות</h3><p data-he="השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם." data-en="Investing in education and in children and young people, so they can fulfil their potential and shape their future.">השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.</p><span class="gp-ph"><img src="photos/focus-1.jpg" alt="" loading="lazy"></span><span class="gp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a></li><li class="gp-item fu" style="--tone:#C68E74"><a href="focus-v3.html#war"><span class="gp-n" aria-hidden="true">02</span><h3 data-he="סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים" data-en="Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers">סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים</h3><p></p><span class="gp-ph"><img src="photos/focus-war.jpg" alt="" loading="lazy"></span><span class="gp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a></li></ul>
-</section>
-</div><style>
+#cl{direction:rtl;color:var(--purple)}
+body.lang-en #cl{direction:ltr}
+#cl h1,#cl h2,#cl h3,#cl p{margin:0}
+#cl h1,#cl h2,#cl h3{font-family:var(--serif);font-weight:300;letter-spacing:-.035em}
+body.lang-en #cl h1,body.lang-en #cl h2,body.lang-en #cl h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.cl-hero{background:var(--purple);color:var(--ivory);padding:clamp(44px,5vw,92px) var(--gutter) clamp(40px,4.6vw,84px)!important;margin:0;position:relative;overflow:hidden}
+.cl-kicker{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:clamp(15px,1.15vw,19px);font-weight:600;letter-spacing:.05em;color:#B79B67;margin-bottom:clamp(16px,1.8vw,30px)!important}
+.cl-kicker::before{content:"";width:44px;height:1px;background:#B79B67}
+.cl-kicker a{color:inherit;text-decoration:none}
+.cl-hero h1{font-size:clamp(46px,8.2vw,160px);line-height:1.04;color:var(--ivory)}
+.cl-hero h1 span{display:block}
+.cl-hero h1 .cl-em{color:#C68E74}
+.cl-row{display:flex;align-items:center;gap:clamp(16px,2.4vw,44px);margin-top:clamp(18px,2vw,34px)}
+.cl-note{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:clamp(16px,1.3vw,22px);line-height:1.5;white-space:nowrap}
+.cl-note i{width:10px;height:10px;border-radius:50%;background:#C68E74;flex-shrink:0;animation:clPulse 2.4s ease-in-out infinite}
+@keyframes clPulse{0%,100%{box-shadow:0 0 0 0 rgba(198,142,116,.6)}50%{box-shadow:0 0 0 10px rgba(198,142,116,0)}}
+.cl-pen{flex:1;min-width:0;height:clamp(40px,4.4vw,80px);overflow:visible;transform:scaleX(-1)}
+body.lang-en .cl-pen{transform:none}
+.cl-pen path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cl-topics{padding:clamp(40px,4.6vw,88px) var(--gutter) clamp(44px,5vw,96px)!important;background:var(--ivory)}
+.cl-topics>h2{font-size:clamp(30px,3.6vw,68px);line-height:1.15;margin-bottom:clamp(20px,2.4vw,42px)!important}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,28px)}
+.cl-topic{--tone:#AAB19A;background:var(--tone);color:var(--purple);text-decoration:none;display:flex;flex-direction:column;min-height:clamp(220px,20vw,340px);padding:clamp(22px,2.4vw,44px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cl-topic:hover{transform:translateY(-6px)}
+.cl-topic:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+.cl-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(40px,4.4vw,84px);line-height:1;letter-spacing:-.05em;direction:ltr;text-align:start}
+body.lang-en .cl-n{text-align:left}
+.cl-topic h3{font-size:clamp(26px,2.9vw,54px);line-height:1.14;font-weight:400;margin-top:auto!important;max-width:13em}
+.cl-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(12px,1.4vw,22px);font-family:var(--sans);font-size:clamp(15px,1.1vw,18px);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--purple);align-self:flex-start;transition:gap .35s ease}
+.cl-topic:hover .cl-go{gap:20px}
+.cl-go svg,.cl-foot a svg{width:18px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
+.cl-foot{padding:clamp(26px,3vw,54px) var(--gutter);background:var(--purple);color:var(--ivory);display:flex;align-items:center;justify-content:flex-end;gap:clamp(20px,3vw,54px);flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.cl-foot a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #B79B67;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.cl-foot a:hover{gap:22px}
+@media(max-width:760px){.cl-grid{grid-template-columns:1fr}.cl-topic{min-height:190px}.cl-row{flex-direction:column;align-items:flex-start}.cl-pen{width:100%;flex:none;height:44px}.cl-note{white-space:normal}.cl-foot{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#cl *{animation:none!important;transition:none!important}}
+</style>
+<style>
 #pz{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.24);--pad:var(--gutter);scroll-margin-top:70px}
 body.lang-en #pz{direction:ltr}
 #pz h2,#pz h3,#pz p,#pz ul{margin:0}
@@ -1681,22 +1571,15 @@ body.lang-en #pz h2,body.lang-en #pz h3{font-family:'Cormorant Garamond',serif;f
     <details class="im-commend"><summary><span data-he="בין מקבלי ציון לשבח" data-en="Among those commended">בין מקבלי ציון לשבח</span></summary><ul><li data-he="October 7: Justice Without Borders" data-en="October 7: Justice Without Borders">October 7: Justice Without Borders</li><li data-he="בית דניאלה" data-en="Beit Daniella">בית דניאלה</li><li data-he="First Line Med" data-en="First Line Med">First Line Med</li><li data-he="עמותת עדן" data-en="Eden Association">עמותת עדן</li><li data-he="בשביל המחר" data-en="Bishvil Hamachar">בשביל המחר</li><li data-he="הותיר אחריו חבר.ה" data-en="Hotir Acharav Chavera">הותיר אחריו חבר.ה</li><li data-he="מפרשים: ים, אדם, חברה" data-en="Mifrasim">מפרשים: ים, אדם, חברה</li><li data-he="Tut-a-Tet" data-en="Tut-a-Tet">Tut-a-Tet</li></ul></details>
   </div>
 </section></div>
-<div id="gp"><section class="gp-year" id="numbers">
-  <div class="gp-year-grid">
-    <div class="fu"><p class="gp-year-k" data-he="2026" data-en="2026">2026</p><h2 data-he="שנה של מענקים." data-en="A year of grants.">שנה של מענקים.</h2></div>
-    <div class="fu"><div class="gp-nums"><div class="gp-num"><strong>97</strong><span data-he="מענקים" data-en="grants">מענקים</span></div><div class="gp-num"><strong>65</strong><span data-he="מענקי פעילות" data-en="activity grants">מענקי פעילות</span></div><div class="gp-num"><strong>32</strong><span data-he="מענקי ייעוץ" data-en="consulting grants">מענקי ייעוץ</span></div><div class="gp-num"><strong>15</strong><span data-he="מלגות אישיות" data-en="personal scholarships">מלגות אישיות</span></div></div>
-      <a class="gp-year-go" href="impact-v3.html"><span data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div>
-  </div>
+<style>
+#pz .im-prize{min-height:min(74vh,720px);border-top:0}
+#pz .im-pintro{display:flex;flex-direction:column;justify-content:center}
+#pz .im-hon{display:flex;flex-direction:column;justify-content:center}
+</style>
+<section class="cl-foot">
+  <a href="call-v3.html"><span data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+  <a href="#contact"><span data-t="footerContact">יצירת קשר</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
 </section>
-<section class="gp-end">
-  <h2 class="fu"><span data-he="מענקים הם רק " data-en="Grants are only ">מענקים הם רק </span><span data-he="ההתחלה." data-en="the beginning.">ההתחלה.</span></h2>
-  <div class="gp-end-links fu">
-    <a href="way-v3.html"><span data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-    <a href="call-v3.html"><span data-he="קול קורא" data-en="Call for proposals">קול קורא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-    <a href="#contact"><span data-t="footerContact">יצירת קשר</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-  </div>
-</section>
-</div>
 
 <footer class="ftr" id="contact">
   <div class="monogram" aria-hidden="true"></div>
@@ -2099,12 +1982,12 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 </script>
 <script>
 (function(){
-  var he='מענקים', en='Grants';
+  var he='פרס ברלוביץ׳', en='The Berelowitz Prize';
   function setT(){ var base=(typeof TEXT!=="undefined"&&TEXT[currentLang]&&TEXT[currentLang].title||"").split(" | ")[0]; document.title=(currentLang==="he"?he:en)+" | "+base; }
   var _tl=window.toggleLang; window.toggleLang=function(){ _tl.apply(this,arguments); setT(); };
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="356d430bcf6b";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="bad4f91c175f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

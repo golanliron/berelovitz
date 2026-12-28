@@ -336,10 +336,8 @@ out = out[:_n0b] + (
     _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
         _lit("focus-v3.html#edu", "הזדמנויות בחינוך", "Opportunities in education"),
         _lit("focus-v3.html#war", "סיוע לנפגעי המלחמה", "Support for those affected by the war")]) +
-    _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), [
-        _cell("impact-v3.html#measure", "successTitle", "כך אנחנו מודדים הצלחה"),
-        _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact")]) +
-    _item(_lit("grants-v3.html", "מענקים", "Grants"), [
+    _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), []) +  # 28.12 (לפי לירון): בלי תפריט נפתח, רק העמוד
+    _item(_lit("call-v3.html", "מענקים", "Grants"), [
         _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
         _lit("call-v3.html", "קולות קוראים", "Calls for proposals")]) +
     _item(_cell("#contact", "footerContact", "יצירת קשר"), []) + """
@@ -734,6 +732,7 @@ def _partners_bottom(html):
 .partners{padding-block:clamp(26px,3vw,44px)!important;background:var(--ivory)!important}
 .partners .partners-head{margin:0 auto clamp(14px,1.6vw,24px)!important;text-align:center!important}
 .partners .partners-head .eyebrow,.partners .partners-head .lead{display:none!important}
+.partners .partners-head{display:none!important}  /* 28.12 (לפי לירון): בלי המשפט מעל הלוגואים */
 .partners .partners-head h2{font-family:var(--sans)!important;font-size:clamp(14px,1.05vw,17px)!important;font-weight:600!important;letter-spacing:.05em!important;line-height:1.4!important;margin:0!important;color:var(--purple-75)}
 /* 28.12 (לפי לירון): לוגואים קטנים יותר */
 .partners .partners-track{padding-block:10px 8px!important}
