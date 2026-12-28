@@ -1561,6 +1561,22 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-up{justify-self:end;appearance:none;background:none;border:0;color:#B79B67;font-family:inherit;font-size:clamp(15px,1.25vw,21px);padding:0;display:inline-flex;align-items:center;gap:clamp(12px,1.2vw,20px);cursor:pointer}
 .ft2-up i{font-style:normal;width:clamp(46px,4.2vw,68px);height:clamp(46px,4.2vw,68px);border:1.5px solid #B79B67;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,1.9vw,32px);line-height:1;transition:background .3s ease,color .3s ease,transform .3s ease}
 .ft2-up:hover i{background:#B79B67;color:var(--purple);transform:translateY(-4px)}
+/* 28.12 (לירון: "מאוד גדול ורחב, נראה כמו חלק מהאתר"): פוטר קומפקטי */
+.ft2-w{max-width:1320px}
+.ft2-pen{height:26px;margin:16px 0 4px;opacity:.5}
+.ft2-top{padding-bottom:20px;align-items:center}
+.ft2-name{font-size:14px;letter-spacing:.04em;margin:0 0 6px;color:rgba(243,240,232,.8)}
+.ft2-slogan{font-size:clamp(21px,1.7vw,28px);line-height:1.3;letter-spacing:-.015em}
+.ft2-slogan span{display:inline}
+.ft2-mem{margin:8px 0 0;font-size:14px}
+.ft2-logo{width:clamp(64px,5vw,84px)}
+.ft2-nav{padding-block:16px;border-block-color:rgba(183,155,103,.32)}
+.ft2-nav a,.ft2-contact a{font-size:15px}
+.ft2-bottom{padding-block:14px 16px}
+.ft2-copy{font-size:13px;color:rgba(243,240,232,.66)}
+.ft2-contact{gap:12px}.ft2-contact i{width:4px;height:4px}
+.ft2-up{font-size:13px;gap:10px}
+.ft2-up i{width:34px;height:34px;font-size:15px;border-width:1px}
 @media(max-width:900px){
 .ft2-nav{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;gap:18px 20px}
 .ft2-bottom{grid-template-columns:1fr auto;row-gap:22px}
@@ -1569,7 +1585,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 }
 @media(max-width:560px){
 .ft2-top{flex-direction:column-reverse;align-items:flex-start;gap:22px}
-.ft2-logo{width:96px}
+.ft2-logo{width:60px}.ft2-slogan span{display:block}
 .ft2-up span{display:none}
 }
 @media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
@@ -1579,8 +1595,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   <svg class="ft2-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>
   <div class="ft2-top">
     <div>
-      <p class="ft2-name" data-t="footerName">קרן משפחת ברלוביץ׳</p>
-      <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span><span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
+      <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span> <span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
       <p class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</p>
     </div>
     <img class="ft2-logo" src="bff-logo-light.png" alt="Berelowitz Family Foundation" width="775" height="852" loading="lazy">
@@ -1980,6 +1995,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="389c38277e37";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="2c9be306d70e";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
