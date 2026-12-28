@@ -727,3 +727,28 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
 _film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הרגועה, טקסט לבן על הסרטון
 _film("home-v3-video3.html", "hero-nagaria-calm", "cinema")   # הגרסה הרגועה, הסרטון על כל המסך הראשון וכותרת ענק בתחתית
+
+
+# ---- רענון אוטומטי (28.12) ----
+# הדפדפן שומר כל עמוד עד עשר דקות, ולכן לירון ראתה גרסה ישנה אחרי שינוי.
+# כל עמוד חי נושא את מזהה הגרסה של האתר, בודק מול site-version.txt בכל כניסה, ואם יש גרסה חדשה נטען מחדש פעם אחת.
+import hashlib
+_LIVE_PAGES = ["home.html", "story-v3.html"] + [n for n in SC.PAGES if "preview" not in n]
+_MARK = "<!--site-version-->"
+_bodies = {}
+for _n in _LIVE_PAGES:
+    _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
+    if _MARK in _t:
+        _t = _t[:_t.index(_MARK)] + _t[_t.index("</body>", _t.index(_MARK)):]
+    _bodies[_n] = _t
+_ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
+_snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
+         'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
+         't=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}'
+         'var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>\n' % _ver)
+for _n, _t in _bodies.items():
+    assert "</body>" in _t, _n
+    _i = _t.rindex("</body>")
+    io.open(os.path.join(SITE, _n), "w", encoding="utf-8", newline="\n").write(_t[:_i] + _snip + _t[_i:])
+io.open(os.path.join(SITE, "site-version.txt"), "w", encoding="utf-8", newline="\n").write(_ver + "\n")
+print("site-version", _ver, len(_bodies), "pages")
