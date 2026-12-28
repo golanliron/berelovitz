@@ -1673,7 +1673,6 @@ body.lang-en .fa-photo.fa-nophoto svg{transform:none}
     <div class="x-head fu">
       <div><p class="x-eyebrow" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</p><h2 class="x-h2" data-t="impactTitle">מצמיחים השפעה לדורות</h2></div>
     </div>
-    <div class="x-nums fu"><div class="x-num"><strong>97</strong><span data-he="מענקים בסך הכול בשנת 2026" data-en="grants in total in 2026">מענקים בסך הכול בשנת 2026</span></div><div class="x-num"><strong>65</strong><span data-he="מענקי פעילות" data-en="activity grants">מענקי פעילות</span></div><div class="x-num"><strong>32</strong><span data-he="מענקי ייעוץ" data-en="consulting grants">מענקי ייעוץ</span></div><div class="x-num"><strong>15</strong><span data-he="מלגות אישיות" data-en="personal scholarships">מלגות אישיות</span></div></div>
     <div class="x-msg fu">
       <p data-t="quote">מחווה אחת יכולה לשנות מסלול חיים שלם.
 ברי ברלוביץ׳ ידע זאת מניסיון חייו.
@@ -1681,23 +1680,6 @@ body.lang-en .fa-photo.fa-nophoto svg{transform:none}
       <a class="x-link x-light" href="impact-v3.html"><span data-he="לתוצאות ולסיפורי העשייה" data-en="Results and stories">לתוצאות ולסיפורי העשייה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
     </div>
   </div>
-  <script>
-  (function(){
-    var sec=document.currentScript.parentNode,els=sec.querySelectorAll('.x-num strong'),done=false;
-    if(!els.length||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-    var ends=[];for(var i=0;i<els.length;i++){ends.push(parseInt(els[i].textContent,10));if(isNaN(ends[i]))return;}
-    for(i=0;i<els.length;i++){els[i].setAttribute('aria-label',ends[i]);els[i].textContent='0';}
-    function run(){
-      if(done)return;done=true;var t0=null,D=1500;
-      function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
-        for(var i=0;i<els.length;i++)els[i].textContent=Math.round(ends[i]*e);
-        if(k<1)requestAnimationFrame(step);}
-      requestAnimationFrame(step);
-    }
-    var io=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){run();io.disconnect();}},{threshold:.35});
-    io.observe(sec.querySelector('.x-nums'));
-  })();
-  </script>
 </section>
 
 <!-- ===================== STORY ===================== -->
@@ -2237,6 +2219,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   });
 })();
 </script>
-<!--site-version--><script>(function(){var v="2b34fb74b830";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="c72eab4d3066";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

@@ -350,29 +350,11 @@ def home_top():
     <div class="x-head fu">
       <div>""" + T("p", "ההשפעה שלנו", "Our impact", "x-eyebrow") + K("h2", "impactTitle", "מצמיחים השפעה לדורות", "x-h2") + """</div>
     </div>
-    """ + nums(NUMS_2026) + """
     <div class="x-msg fu">
       """ + K("p", "quote", "מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.") + """
       """ + link("impact-v3.html", "לתוצאות ולסיפורי העשייה", "Results and stories", "x-link x-light") + """
     </div>
   </div>
-  <script>
-  (function(){
-    var sec=document.currentScript.parentNode,els=sec.querySelectorAll('.x-num strong'),done=false;
-    if(!els.length||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-    var ends=[];for(var i=0;i<els.length;i++){ends.push(parseInt(els[i].textContent,10));if(isNaN(ends[i]))return;}
-    for(i=0;i<els.length;i++){els[i].setAttribute('aria-label',ends[i]);els[i].textContent='0';}
-    function run(){
-      if(done)return;done=true;var t0=null,D=1500;
-      function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
-        for(var i=0;i<els.length;i++)els[i].textContent=Math.round(ends[i]*e);
-        if(k<1)requestAnimationFrame(step);}
-      requestAnimationFrame(step);
-    }
-    var io=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){run();io.disconnect();}},{threshold:.35});
-    io.observe(sec.querySelector('.x-nums'));
-  })();
-  </script>
 </section>
 """
 
