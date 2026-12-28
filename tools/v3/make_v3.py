@@ -620,12 +620,12 @@ _HERO_TEXT = {
     'heroTitle:"בונים הזדמנות.<br><span class=\\"accent\\">מצמיחים שינוי</span> שנשאר."':
         'heroTitle:"<span class=\\"hl\\">משקיעים באנשים.</span><span class=\\"hl\\">מצמיחים <span class=\\"accent\\">השפעה לדורות.</span></span>"',
     'heroLead:"משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר."':
-        'heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי."',
+        'heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים הפועלים למתן הזדמנויות בחינוך לאוכלוסיות מוחלשות ולסיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים."',
     'heroBtn:"האימפקט שלנו"': 'heroBtn:"הכירו את העשייה שלנו"',
     'heroTitle:"Building opportunity<br><span class=\\"accent\\">Growing lasting</span> change."':
         'heroTitle:"<span class=\\"hl\\">Investing in people.</span><span class=\\"hl\\">Growing <span class=\\"accent\\">impact for generations.</span></span>"',
     'heroLead:"Investing in people, initiatives and organizations working toward a more equal, stronger and more inclusive society."':
-        'heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations advancing education, equal opportunity and social resilience."',
+        'heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations that create educational opportunities for disadvantaged populations and assist those affected by the Swords of Iron war, with an emphasis on combat soldiers."',
     'heroBtn:"Our Impact"': 'heroBtn:"Explore our work"',
 }
 _HERO_CSS = """
@@ -672,7 +672,7 @@ def _hero_final(doc):
     doc = doc.replace('<h1>בונים הזדמנות.<br><span class="accent">מצמיחים שינוי</span> שנשאר.</h1>',
                       '<h1><span class="hl">משקיעים באנשים.</span><span class="hl">מצמיחים <span class="accent">השפעה לדורות.</span></span></h1>', 1)
     doc = doc.replace('<p class="lead">משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר.</p>',
-                      '<p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים המקדמים חינוך, שוויון הזדמנויות וחוסן חברתי.</p>', 1)
+                      '<p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים הפועלים למתן הזדמנויות בחינוך לאוכלוסיות מוחלשות ולסיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים.</p>', 1)
     assert 'class="hl"' in doc.split("<script")[0] or True
     # no wave under the film: a straight, clean edge
     c = doc.index('<svg class="hero-cut"'); d = doc.index('</svg>', c) + 6
