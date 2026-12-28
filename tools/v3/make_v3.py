@@ -3,6 +3,7 @@
 import io, sys
 import site_content as SC
 import story_scroll as SS
+import story_pencil as SP
 
 # לירון, 27.12: נוסח חדש למסר ("מחווה אחת..."), שלוש שורות, בכל העמודים שבהם הוא מופיע
 _QUOTE_TEXT = {
@@ -719,7 +720,7 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
         vid = _hero_final(_after_film(vid))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
     if name == "home-v3-video3.html":
-        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(IF.add(_live(_quote(_partners_bottom(vid)))))
+        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(SP.add(IF.add(_live(_quote(_partners_bottom(vid))))))
     print(name, len(vid))
 
 # 28.12 (לפי לירון): רצועת הלוגואים של הארגונים יורדת לתחתית עמוד הבית, מעל הפוטר, בלי הכותרת הגדולה והפסקה.
