@@ -34,6 +34,7 @@ body.lang-en .cx-pen{transform:none}
 .ct-f:focus-within{background:var(--ivory);border-color:#352D4A;box-shadow:0 0 0 4px rgba(198,142,116,.45)}
 .ct-f label{font-family:var(--sans);font-size:clamp(14px,1vw,17px);font-weight:600;color:var(--purple);cursor:text}
 .ct-f input{appearance:none;border:0;border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(19px,1.5vw,25px);line-height:1.4;color:var(--purple);padding:4px 0 2px;outline:none;width:100%}
+.ct-f textarea{appearance:none;display:block;border:0;border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(17px,1.3vw,21px);line-height:1.55;color:var(--purple);padding:6px 0 2px;outline:none;width:100%;min-height:5.2em;resize:vertical}
 .ct-f input[type=tel],.ct-f input[type=email]{direction:ltr;text-align:right}
 body.lang-en .ct-f input[type=tel],body.lang-en .ct-f input[type=email]{text-align:left}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -63,10 +64,16 @@ def install(g):
     def page_contact_card(name="contact-v3.html"):
         src = old(name)[0]
         script = src[src.index("<script>"):]          # השליחה, הבדיקות והמלכודת: בדיוק כמו בעמוד הקודם
+        # 28.12 (לירון, ליטוש סופי): שדה "תוכן הפנייה". נשלח בשם message לשיטס, למייל ולמערכת, והוא שדה חובה כמו השאר.
+        need = "['name','org','phone','email','subject']"
+        assert script.count(need) == 1
+        script = script.replace(need, "['name','org','phone','email','subject','message']")
         pen = PEN % "cx-pen"
         form = (field("name", "שם מלא", "Full name", auto="name") + field("org", "שם הארגון", "Organization", auto="organization")
                 + field("phone", "טלפון", "Phone", typ="tel", auto="tel") + field("email", "מייל", "Email", typ="email", auto="email")
                 + field("subject", "נושא", "Subject", wide=True)
+                + '<div class="ct-f ct-wide"><label for="ct-message" data-he="תוכן הפנייה" data-en="Your message">תוכן הפנייה</label>'
+                  '<textarea id="ct-message" name="message" rows="4" required maxlength="1500"></textarea></div>'
                 + '<div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>')
         return (CSS + """<div id="cx">
 <section class="cx-top" id="top">

@@ -20,7 +20,7 @@ SLOTS = {
     "p_homeWar": "photos/home-war-ai.jpg",
     "p_wayIdeas": "photos/way-ideas.jpg",
     "p_wayGrow": "photos/way-grow.jpg",
-    "p_wayChange": "photos/way-bg-3.jpg",
+    "p_wayChange": "photos/way-change.jpg",
     "p_focusEdu": "photos/focus-1.jpg",
     "p_focusWar": "photos/focus-war-ai.jpg",
     "p_storyJesta": "photos/lib-jesta.jpg",

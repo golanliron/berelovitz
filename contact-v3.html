@@ -1511,6 +1511,7 @@ body.lang-en .cx-pen{transform:none}
 .ct-f:focus-within{background:var(--ivory);border-color:#352D4A;box-shadow:0 0 0 4px rgba(198,142,116,.45)}
 .ct-f label{font-family:var(--sans);font-size:clamp(14px,1vw,17px);font-weight:600;color:var(--purple);cursor:text}
 .ct-f input{appearance:none;border:0;border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(19px,1.5vw,25px);line-height:1.4;color:var(--purple);padding:4px 0 2px;outline:none;width:100%}
+.ct-f textarea{appearance:none;display:block;border:0;border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(17px,1.3vw,21px);line-height:1.55;color:var(--purple);padding:6px 0 2px;outline:none;width:100%;min-height:5.2em;resize:vertical}
 .ct-f input[type=tel],.ct-f input[type=email]{direction:ltr;text-align:right}
 body.lang-en .ct-f input[type=tel],body.lang-en .ct-f input[type=email]{text-align:left}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -1542,7 +1543,7 @@ body.lang-en .ct-done{font-family:'Cormorant Garamond',Georgia,serif;font-weight
 </section>
 <section class="cx-wrap" id="form">
   <div class="cx-card">
-    <form class="cx-form" id="ct-form" novalidate><div class="ct-f"><label for="ct-name" data-he="שם מלא" data-en="Full name">שם מלא</label><input id="ct-name" name="name" type="text" required maxlength="120" autocomplete="name"></div><div class="ct-f"><label for="ct-org" data-he="שם הארגון" data-en="Organization">שם הארגון</label><input id="ct-org" name="org" type="text" required maxlength="120" autocomplete="organization"></div><div class="ct-f"><label for="ct-phone" data-he="טלפון" data-en="Phone">טלפון</label><input id="ct-phone" name="phone" type="tel" required maxlength="120" autocomplete="tel"></div><div class="ct-f"><label for="ct-email" data-he="מייל" data-en="Email">מייל</label><input id="ct-email" name="email" type="email" required maxlength="120" autocomplete="email"></div><div class="ct-f ct-wide"><label for="ct-subject" data-he="נושא" data-en="Subject">נושא</label><input id="ct-subject" name="subject" type="text" required maxlength="120"></div><div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <form class="cx-form" id="ct-form" novalidate><div class="ct-f"><label for="ct-name" data-he="שם מלא" data-en="Full name">שם מלא</label><input id="ct-name" name="name" type="text" required maxlength="120" autocomplete="name"></div><div class="ct-f"><label for="ct-org" data-he="שם הארגון" data-en="Organization">שם הארגון</label><input id="ct-org" name="org" type="text" required maxlength="120" autocomplete="organization"></div><div class="ct-f"><label for="ct-phone" data-he="טלפון" data-en="Phone">טלפון</label><input id="ct-phone" name="phone" type="tel" required maxlength="120" autocomplete="tel"></div><div class="ct-f"><label for="ct-email" data-he="מייל" data-en="Email">מייל</label><input id="ct-email" name="email" type="email" required maxlength="120" autocomplete="email"></div><div class="ct-f ct-wide"><label for="ct-subject" data-he="נושא" data-en="Subject">נושא</label><input id="ct-subject" name="subject" type="text" required maxlength="120"></div><div class="ct-f ct-wide"><label for="ct-message" data-he="תוכן הפנייה" data-en="Your message">תוכן הפנייה</label><textarea id="ct-message" name="message" rows="4" required maxlength="1500"></textarea></div><div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="cx-act"><button class="cx-btn" type="submit"><span data-he="שליחה" data-en="Send">שליחה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
       <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p></div>
     </form>
@@ -1555,7 +1556,7 @@ var m=document.getElementById('ct-msg'),b=f.querySelector('button');
 function en(){return document.body.classList.contains('lang-en')}
 function say(he,e,err){m.textContent=en()?e:he;m.className='ct-msg'+(err?' err':'')}
 f.addEventListener('submit',function(ev){ev.preventDefault();
- var d=new FormData(f),miss=null;['name','org','phone','email','subject'].forEach(function(k){if(!miss&&!String(d.get(k)||'').trim())miss=k});
+ var d=new FormData(f),miss=null;['name','org','phone','email','subject','message'].forEach(function(k){if(!miss&&!String(d.get(k)||'').trim())miss=k});
  if(miss){say('נא למלא את כל השדות.','Please fill in all the fields.',1);f.elements[miss].focus();return}
  if(String(d.get('phone')).replace(/[^0-9]/g,'').length<7){say('נא להזין מספר טלפון תקין.','Please enter a valid phone number.',1);f.elements.phone.focus();return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(d.get('email')).trim())){say('נא להזין כתובת מייל תקינה.','Please enter a valid email address.',1);f.elements.email.focus();return}
@@ -1758,7 +1759,7 @@ var TEXT = {
     finalTitle:"זיכרון חי",
     finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
     partnersEyebrow:"שותפויות",
-    partnersTitle:"חלק מהארגונים שבהם תומכת הקרן",
+    partnersTitle:"הארגונים שאנחנו גאים לתמוך בהם",
     partnersLead:"אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
     quote:"מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.",
     quoteCite:"מתוך רוח הקרן",
@@ -1860,7 +1861,7 @@ var TEXT = {
     finalTitle:"A living memory",
     finalText:"Barry was a loving father, a generous mentor, and a person of wide horizons. The foundation carries that spirit forward: giving people an opportunity, and growing from it change that lasts.",
     partnersEyebrow:"Partnerships",
-    partnersTitle:"Some of the organizations the foundation supports",
+    partnersTitle:"The organizations we are proud to support",
     partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
     quote:"A single gesture can change the course of an entire life.\nBarry Berelowitz knew this from his own life experience.\nThat belief guides our way to this day.",
     quoteCite:"From the spirit of the foundation",
@@ -2032,6 +2033,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="3b871b9c224b";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="6c503b6df343";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

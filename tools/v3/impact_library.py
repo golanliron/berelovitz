@@ -31,6 +31,8 @@ SRC = ("לפי דיווח הארגון בשאלון סיכום 2026", "As report
 
 # תווית למספר שמתאר את היקף הפעילות של הארגון כולו, ולא את תוצאות המענק של הקרן (בלי התווית: המספר הוא של הפרויקט שהקרן תמכה בו)
 ORG_SCOPE = ("היקף פעילות הארגון", "The organization's overall activity")
+# 28.12 (לירון, ליטוש סופי): הבחנה ברורה בכל סיפור. מספר בלי scope מקבל את התווית הזו: הוא של הפעילות שהקרן תמכה בה (המוטבים בפרויקט, לפי דיווח הארגון).
+PROJECT_SCOPE = ("הפעילות הנתמכת על ידי הקרן", "Activity supported by the foundation")
 
 
 def S(_id, focus, org, title, text, num, cap, photo, ar, more=None, credit=None, src=SRC, scope=None):
@@ -72,6 +74,10 @@ STORIES = [
       "1,524", ("מוטבים בפרויקט השנה", "beneficiaries of the project this year"),
       "photos/lib-jesta.jpg", 1200 / 1600),
 ]
+
+for _s in STORIES:
+    if _s["num"] and not _s["scope"]:
+        _s["scope"] = PROJECT_SCOPE
 
 CSS = """<style>
 .sl{--tone:#AAB19A;position:relative;margin-top:clamp(30px,3.6vw,64px)}

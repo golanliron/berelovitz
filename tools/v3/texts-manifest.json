@@ -427,6 +427,15 @@
    "section": "story"
   },
   {
+   "id": "3ae09b0d9f",
+   "he": "״",
+   "en": "“",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
    "id": "5368547fa9",
    "he": "אנו משקיעים באנשים וברעיונות היום,",
    "en": "We invest in people and ideas today,",
@@ -841,6 +850,45 @@
    "section": "focus"
   },
   {
+   "id": "ae67c01d46",
+   "he": "סיפורי עשייה בתחום",
+   "en": "Stories of impact in this area",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "2493c89739",
+   "he": "כפר הנוער הדסה נעורים",
+   "en": "Hadassah Neurim Youth Village",
+   "pages": [
+    "focus",
+    "impact"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "3f7ae425bb",
+   "he": "אגודת ניצן",
+   "en": "Nitzan Association",
+   "pages": [
+    "focus",
+    "impact"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "654e724d48",
+   "he": "נבט",
+   "en": "Nevet",
+   "pages": [
+    "focus",
+    "impact"
+   ],
+   "section": "focus"
+  },
+  {
    "id": "e564dcf3b3",
    "he": "עומדים לצד מי שנושאים את השלכות המלחמה.",
    "en": "Standing beside those who carry the consequences of the war.",
@@ -855,6 +903,16 @@
    "en": "The foundation seeks to stand beside those affected by the war, with an emphasis on combat soldiers, and to support initiatives that help in coping with the consequences of the war, in strengthening resilience and in recovery.",
    "pages": [
     "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "96976d4edd",
+   "he": "שינוע חברתי",
+   "en": "Shinua Hevrati",
+   "pages": [
+    "focus",
+    "impact"
    ],
    "section": "focus"
   },
@@ -913,15 +971,6 @@
    "section": "impact"
   },
   {
-   "id": "2493c89739",
-   "he": "כפר הנוער הדסה נעורים",
-   "en": "Hadassah Neurim Youth Village",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
    "id": "cc2ebc15af",
    "he": "הכלבייה השיקומית",
    "en": "The rehabilitation kennel",
@@ -934,6 +983,15 @@
    "id": "85df3cf0fb",
    "he": "בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
    "en": "In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "f4e36c3e9f",
+   "he": "הפעילות הנתמכת על ידי הקרן",
+   "en": "Activity supported by the foundation",
    "pages": [
     "impact"
    ],
@@ -985,15 +1043,6 @@
    "section": "impact"
   },
   {
-   "id": "3f7ae425bb",
-   "he": "אגודת ניצן",
-   "en": "Nitzan Association",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
    "id": "518b737a03",
    "he": "שוויון הזדמנויות בחינוך העל יסודי",
    "en": "Equal opportunity in secondary education",
@@ -1015,15 +1064,6 @@
    "id": "6fc86afe73",
    "he": "תלמידים בפרויקט השנה",
    "en": "students in the project this year",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "654e724d48",
-   "he": "נבט",
-   "en": "Nevet",
    "pages": [
     "impact"
    ],
@@ -1060,15 +1100,6 @@
    "id": "c66b7822cd",
    "he": "תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב",
    "en": "students receive breakfast every day, approximately",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "96976d4edd",
-   "he": "שינוע חברתי",
-   "en": "Shinua Hevrati",
    "pages": [
     "impact"
    ],
@@ -1429,6 +1460,15 @@
    "id": "fac83f6ce7",
    "he": "נושא",
    "en": "Subject",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "167916a430",
+   "he": "תוכן הפנייה",
+   "en": "Your message",
    "pages": [
     "contact"
    ],

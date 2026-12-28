@@ -20,12 +20,15 @@ def _quote(doc):
     # 27.12: לירון: ראשי התיבות בלי נקודות ובלי נקודתיים בעברית (הסימנים קפצו בגלל כיוון הכתיבה)
     doc = doc.replace("L.I.T.B.: תשאירו", "LITB, תשאירו").replace("L.I.T.B.", "LITB")
     # 27.12: לירון: הכותרת מעל הלוגואים = "חלק מהארגונים שבהם תומכת הקרן"
-    doc = doc.replace("הארגונים שאיתם אנו פועלים", "חלק מהארגונים שבהם תומכת הקרן").replace('partnersTitle:"Organizations we work with"', 'partnersTitle:"Some of the organizations the foundation supports"')
+    # 28.12 (לירון, ליטוש סופי): הכותרת מעל הלוגואים = "הארגונים שאנחנו גאים לתמוך בהם"
+    doc = doc.replace("הארגונים שאיתם אנו פועלים", "הארגונים שאנחנו גאים לתמוך בהם").replace('partnersTitle:"Organizations we work with"', 'partnersTitle:"The organizations we are proud to support"')
     # 27.12: לירון: "שהמלל בסרטון יופיע מהר יותר שנכנסים לאתר". בלי המתנה של 4.2 שניות ובלי לחכות לטעינת כל התמונות.
     doc = doc.replace(',(document.getElementById("introLoader")&&location.hash.length<2)?4200:0);\n});', ',0);\n})();')
     doc = doc.replace('window.addEventListener("load",function(){\n  window.setTimeout(function(){\n    document.body.classList.remove("loading");', '(function(){\n  window.setTimeout(function(){\n    document.body.classList.remove("loading");')
     # 27.12: לירון: "התחלה שלא ויתרה" משפט מוזר, הנוסח שלה: "בסיס של אחריות והתמדה"
     doc = doc.replace("התחלה שלא ויתרה", "בסיס של אחריות והתמדה").replace("A beginning that did not give up", "A foundation of responsibility and perseverance")
+    # 28.12 (בדיקת התקינות של הגרסה האנגלית): סימן המירכאות הגדול נשאר עברי (״) גם באנגלית. עכשיו הוא מתחלף ל-“.
+    doc = doc.replace('<span class="quote-mark" aria-hidden="true">״</span>', '<span class="quote-mark" aria-hidden="true" data-he="״" data-en="“">״</span>')
     doc = doc.replace("2-3 פרויקטים אסטרטגיים שמובילים", "פרויקטים אסטרטגיים שמובילים")
     doc = doc.replace("Two to three strategic projects that can drive", "Strategic projects that can drive")
     return doc.replace("</style>", "blockquote{white-space:pre-line}</style>", 1)
@@ -663,6 +666,10 @@ def _hero_final(doc):
     for a, b in _HERO_TEXT.items():
         assert a in doc, a[:40]
         doc = doc.replace(a, b, 1)
+    # 28.12 (לירון, ליטוש סופי): הכפתור "הכירו את העשייה שלנו" הוביל לעוגן #impact שכבר לא קיים בעמוד הבית. עכשיו הוא מוביל לסיפורי העשייה.
+    old = '<a class="btn btn-primary" href="#impact">'
+    assert old in doc
+    doc = doc.replace(old, '<a class="btn btn-primary" href="impact-v3.html#stories">', 1)
     old = '[".hero .lead","heroLead"]'
     assert old in doc
     doc = doc.replace(old, '[".hero .lead","heroLead","html"]', 1)
@@ -726,7 +733,7 @@ def _partners_bottom(html):
 .partners{padding-block:clamp(26px,3vw,44px)!important;background:var(--ivory)!important}
 .partners .partners-head{margin:0 auto clamp(14px,1.6vw,24px)!important;text-align:center!important}
 .partners .partners-head .eyebrow,.partners .partners-head .lead{display:none!important}
-.partners .partners-head{display:none!important}  /* 28.12 (לפי לירון): בלי המשפט מעל הלוגואים */
+/* 28.12 (לירון, ליטוש סופי): כותרת עדינה מעל הלוגואים חזרה (שורה קטנה אחת, בלי התווית ובלי המשפט) */
 .partners .partners-head h2{font-family:var(--sans)!important;font-size:clamp(14px,1.05vw,17px)!important;font-weight:600!important;letter-spacing:.05em!important;line-height:1.4!important;margin:0!important;color:var(--purple-75)}
 /* 28.12 (לפי לירון): לוגואים קטנים יותר */
 .partners .partners-track{padding-block:10px 8px!important}

@@ -2378,6 +2378,28 @@ body.lang-en .fd-go svg{transform:scaleX(-1)}
 """
 
 
+# 28.12 (לירון, ליטוש סופי): מכל תחום קישורים לסיפורי העשייה שלו. השיוך לפי מה שהארגון עצמו סימן בשאלון 2026
+# (השדה focus ב-impact_library.STORIES); כל קישור פותח את החלונית של הסיפור בעמוד ההשפעה. סיפור חדש עם שיוך לתחום מצטרף לבד.
+FOCUS_DEEP_CSS = FOCUS_DEEP_CSS.replace("</style>", """#fa .fd .fd-st{margin-top:clamp(24px,2.6vw,46px)!important;padding-top:clamp(14px,1.4vw,22px);border-top:1px solid var(--tone);max-width:38em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(18px,2vw,34px);font-family:var(--sans)}
+.fd-st-k{flex-basis:100%;font-size:clamp(14px,1.05vw,17px);font-weight:600;letter-spacing:.05em}
+.fd-st a{display:inline-flex;align-items:center;gap:10px;font-size:clamp(16px,1.2vw,20px);font-weight:600;color:inherit;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid #C68E74;transition:gap .3s ease}
+.fd-st a:hover{gap:16px}
+.fd-st a:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+.fd-st svg{width:16px;height:auto;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+body.lang-en .fd-st svg{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.fd-st a{transition:none}}
+</style>""")
+
+
+def _focus_story_links(focus_id):
+    import impact_library
+    links = "".join('<a href="impact-v3.html#story-%s">%s%s</a>' % (st["id"], T("span", st["org"][0], st["org"][1]), ARROW)
+                    for st in impact_library.STORIES if focus_id in st["focus"])
+    if not links:
+        return ""
+    return '<p class="fd-st">' + T("span", "סיפורי עשייה בתחום", "Stories of impact in this area", "fd-st-k") + links + "</p>"
+
+
 def page_focus_deep(name="focus-v3.html"):
     tabs = "".join('<a class="fa-tab" href="#%s">%s%s</a>' % (f["id"], T("span", f["he"], f["en"]), ARROW) for f in FOCUS2)
     secs = ""
@@ -2385,7 +2407,7 @@ def page_focus_deep(name="focus-v3.html"):
         lead_he, lead_en, txt_he, txt_en = FOCUS_DEEP[f["id"]]
         fig = '<figure class="fd-fig fu"><img src="%s" alt="" %s style="object-position:%s"></figure>' % (f["photo"], "" if i == 0 else 'loading="lazy"', f["pos"])
         copy = ('<div class="fd-copy fu">' + T("p", "תחום מיקוד", "Focus area", "fd-k") + T("h2", f["he"], f["en"])
-                + T("p", lead_he, lead_en, "fd-lead") + T("p", txt_he, txt_en, "fd-text") + "</div>")
+                + T("p", lead_he, lead_en, "fd-lead") + T("p", txt_he, txt_en, "fd-text") + _focus_story_links(f["id"]) + "</div>")
         secs += ('<section class="fd fd-%s" id="%s" style="--tone:%s"><span class="fd-no" aria-hidden="true">0%d</span>' % (f["id"], f["id"], f["tone"], i + 1)
                  + (copy + fig if i == 0 else fig + copy) + (_PEN_SVG % "fd-pen" if i == 1 else "") + "</section>\n")
     return (FOCUS_AREAS_CSS + FOCUS2_CSS + FOCUS_DEEP_CSS + """<div id="fa">
