@@ -2190,3 +2190,8 @@ CALL2_CSS = CALL2_CSS.replace("</style>", """.cl-topic{position:relative;overflo
 .cl-topic:focus-visible{outline-color:var(--tone)}
 @media(max-width:760px){.cl-topic{min-height:240px}}
 </style>""")
+
+
+# 28.12 (לפי לירון): במסלול "כך אנחנו מודדים הצלחה" הכותרות והטקסטים מתיישרים על אותו קו, גם כשכותרת אחת יורדת לשתי שורות.
+MEASURE_MAP_CSS = MEASURE_MAP_CSS.replace("</style>", """@media(min-width:901px){.mp-stops h3{display:flex;align-items:flex-end;justify-content:center;min-height:2.4em}}
+</style>""")
