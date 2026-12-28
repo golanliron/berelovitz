@@ -778,7 +778,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-up:hover i{background:#B79B67;color:var(--purple);transform:translateY(-4px)}
 /* 28.12 (לירון: "מאוד גדול ורחב, נראה כמו חלק מהאתר"): פוטר קומפקטי */
 .ft2-w{max-width:1320px}
-.ft2-pen{height:26px;margin:16px 0 4px;opacity:.5}
+.ft2-top{padding-top:clamp(26px,2.6vw,40px)}
 .ft2-top{padding-bottom:20px;align-items:center}
 .ft2-name{font-size:14px;letter-spacing:.04em;margin:0 0 6px;color:rgba(243,240,232,.8)}
 .ft2-slogan{font-size:clamp(21px,1.7vw,28px);line-height:1.3;letter-spacing:-.015em}
@@ -807,7 +807,6 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 </style>
 <footer class="ft2" id="contact">
  <div class="ft2-w">
-  <svg class="ft2-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>
   <div class="ft2-top">
     <div>
       <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span> <span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
