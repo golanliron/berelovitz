@@ -22,7 +22,7 @@ SLOTS = {
     "p_wayGrow": "photos/way-grow.jpg",
     "p_wayChange": "photos/way-change.jpg",
     "p_focusEdu": "photos/focus-1.jpg",
-    "p_focusWar": "photos/focus-war-ai.jpg",
+    "p_focusWar": "photos/focus-war.jpg",
     "p_storyJesta": "photos/lib-jesta.jpg",
     "p_storyMigrash": "photos/lib-migrash.jpg",
     "p_storyNeurim": "photos/lib-neurim.jpg",
@@ -35,11 +35,20 @@ SLOTS = {
 }
 
 
+# תמונות שלירון ביקשה להוריד מהאתר (28.12: "עדיף תמונה אמיתית"). במערכת המקום עדיין רשום עם הקובץ הישן
+# (SiteSlot + SITE_SLOTS ב-src/lib/site.ts), ולכן הפרסום משם היה מחזיר אותן. כאן הן לא נחשבות בחירה מהאדמין.
+# כשמעדכנים במערכת את שני המקומות לקבצים החדשים, אפשר לרוקן את הרשימה.
+RETIRED = {
+    "p_wayChange": "photos/way-bg-3.jpg",      # תמונת AI של כביש ⟵ way-change.jpg (שינוע חברתי)
+    "p_focusWar": "photos/focus-war-ai.jpg",   # תמונת AI של נעליים ותיק ⟵ focus-war.jpg (שינוע חברתי)
+}
+
+
 def load_overrides():
     if not os.path.exists(OVERRIDES):
         return {}
     data = json.load(io.open(OVERRIDES, encoding="utf-8"))
-    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k]}
+    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k] and RETIRED.get(k) != v}
 
 
 def apply(html, overrides):

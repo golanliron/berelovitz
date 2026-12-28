@@ -1595,7 +1595,7 @@ FOCUS2 = [
      "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
      "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
               "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
-    {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war-ai.jpg", "pos": "50% 50%",
+    {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war.jpg", "pos": "38% 50%",   # 28.12 (לירון: "עדיף תמונה אמיתית"): הצילום של שינוע חברתי במקום תמונת ה-AI
      "home": "photos/home-war-ai.jpg", "hpos": "50% 60%", "call": "photos/call-war-ai.jpg", "cpos": "50% 50%",
      "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
      "goal": None},
