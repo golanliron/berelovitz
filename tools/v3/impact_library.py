@@ -10,7 +10,7 @@
 
 הכללים של לירון לסיפור בספרייה (28.12):
   1. רק פעילות שהארגון שלח עליה תמונה ואישר שימוש בה (שאלון סיכום 2026, העמודה "אישור שימוש בתמונות").
-  2. רק פעילות שמשתייכת בבירור לאחד משני תחומי המיקוד. מה שלא ברור לאן לשייך לא נכנס.
+  2. אין חלוקה לפי תחומים בתצוגה. סיפור בלי שיוך ברור לתחום נכנס רק באישור שלה.
   מוצג רק חלק מהסיפורים של הקרן, וזה בסדר.
 
 איך מוסיפים סיפור: שורת S(...) אחת ב-STORIES, והתמונה בתיקייה photos/. אין צורך לגעת בעיצוב או בקוד.
@@ -20,7 +20,7 @@
 מקור התוכן: תשובות הארגונים בשאלון סיכום 2026 (הגיליון "תשובות שאלון סיכום 2026"). המספר = "מוטבים השנה בפרויקט" כפי שהארגון דיווח.
 התמונות: C:/dev/berelovitz-map-calm/assets/photos/all (רק מי שאישר), הועתקו ל-photos/lib-*.jpg.
 השיוך לתחומים לפי מה שהארגון עצמו סימן בשאלון (נושא: חינוך / השפעות המלחמה, אוכלוסייה: נפגעי מלחמה).
-לא נכנסו: מגרש ביתי וג׳סטה (יש תמונות, אין שיוך ברור לשני התחומים) · בית השם (התמונות הגיעו ריקות) · עתיד פלוס (אין אישורי פרסום לכולם).
+מגרש ביתי וג׳סטה נכנסו באישור לירון (28.12) בלי שיוך לתחום (תחומים = []). לא נכנסו: בית השם (התמונות הגיעו ריקות) · עתיד פלוס (אין אישורי פרסום לכולם).
 """
 import json
 
@@ -55,6 +55,16 @@ STORIES = [
        "Shinua Hevrati connects surplus production from Israeli businesses with communities and people who need it, in routine times and in emergencies. The project operated in communities across the north."),
       "25,000", ("מוטבים בפרויקט השנה", "beneficiaries of the project this year"),
       "photos/lib-shinua.jpg", 1600 / 721),
+    S("migrash", [], ("מגרש ביתי", "Migrash Beiti"), ("מגרש של תקווה", "A Field of Hope"),
+      ("שילוב חברתי, שיקום והעצמה של אוכלוסיות במצבי סיכון והדרה באמצעות ספורט, תרבות וקהילה. בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.",
+       "Social inclusion, rehabilitation and empowerment of at-risk and excluded populations through sport, culture and community. In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative football teams, and a team for young women has recently opened."),
+      "28", ("צעירים וצעירות בפרויקט השנה", "young people in the project this year"),
+      "photos/lib-migrash.jpg", 1600 / 778),
+    S("jesta", [], ("ג׳סטה", "Jesta"), ("דורות", "Dorot"),
+      ("ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי: הפגת בדידות, תיקונים ושיפוצים, שינוע עבור תרופות ובדיקות, וסיוע טכנולוגי ודיגיטלי.",
+       "Jesta helps improve the quality and standard of life of disadvantaged older people: easing loneliness, repairs and renovations, transport for medication and tests, and technological and digital help."),
+      "1,524", ("מוטבים בפרויקט השנה", "beneficiaries of the project this year"),
+      "photos/lib-jesta.jpg", 1200 / 1600),
 ]
 
 CSS = """<style>
@@ -166,8 +176,8 @@ function put(sel,txt){var e=feat.querySelector(sel);e.textContent=txt||'';e.hidd
 function paint(anim,grow){
   var l=L(),v=vis();if(v.indexOf(cur)<0){cur=v[0]}
   var k=v.indexOf(cur);if(k>=limit)limit=Math.ceil((k+1)/PAGE)*PAGE;
-  var s=D[cur],f=F[flt!=='all'?flt:s.focus[0]];
-  wrap.style.setProperty('--tone',f.tone);
+  var s=D[cur];
+  wrap.style.setProperty('--tone',s.tone);
   if(img.getAttribute('src')!==s.photo)img.setAttribute('src',s.photo);
   img.parentNode.style.setProperty('--ar',s.ar);img.alt=(l?'Photograph from the work of ':'תצלום מפעילות ')+s.org[l];
   put('.sl-credit',s.credit?s.credit[l]:'');
@@ -202,7 +212,8 @@ def build(g):
     focus = {f["id"]: {"tone": f["tone"], "name": [f["he"], f["en"]]} for f in FOCUS2}
     site = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
     for s in STORIES:
-        assert s["focus"] and all(f in focus for f in s["focus"]), "סיפור בלי תחום מיקוד ברור לא נכנס לספרייה: " + s["id"]
+        assert all(f in focus for f in s["focus"]), s["id"]
+        s["tone"] = focus[s["focus"][0]]["tone"] if s["focus"] else "#B79B67"
         assert s["photo"] and os.path.exists(os.path.join(site, s["photo"])), "סיפור בלי תמונה לא נכנס לספרייה: " + s["id"]
     assert len({s["id"] for s in STORIES}) == len(STORIES), "מזהה סיפור כפול"
 
@@ -215,11 +226,10 @@ def build(g):
     lis = ""
     for i, s in enumerate(STORIES):
         lis += ('<li%s><button type="button" class="sl-item" style="--it:%s"%s><img class="sl-th" src="%s" alt="" loading="lazy" decoding="async" width="%d" height="%d">%s%s%s</button></li>'
-                % (" hidden" if i >= PAGE_SIZE else "", focus[s["focus"][0]]["tone"], ' aria-current="true"' if i == 0 else "", s["photo"], 200, round(200 / s["ar"]),
+                % (" hidden" if i >= PAGE_SIZE else "", s["tone"], ' aria-current="true"' if i == 0 else "", s["photo"], 200, round(200 / s["ar"]),
                    T("span", s["org"][0], s["org"][1], "sl-io"), T("span", s["title"][0], s["title"][1], "sl-it"), ARROW))
 
     s0 = STORIES[0]
-    f0 = focus[s0["focus"][0]]
     opt = lambda tag, cls, txt: '<%s class="%s"%s>%s</%s>' % (tag, cls, "" if txt else " hidden", txt or "", tag)
     feat = ('<figure class="sl-ph" style="--ar:%.4f"><img src="%s" alt="%s" decoding="async">%s</figure>'
             % (s0["ar"], s0["photo"], esc("תצלום מפעילות " + s0["org"][0]), opt("figcaption", "sl-credit", s0["credit"][0] if s0["credit"] else ""))
@@ -231,7 +241,7 @@ def build(g):
     data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items()} for s in STORIES]
     js = (JS.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
             .replace("__FOCUS__", json.dumps(focus, ensure_ascii=False)).replace("__PAGE__", str(PAGE_SIZE)))
-    return (CSS + '<div class="sl" id="sl" style="--tone:%s">\n' % f0["tone"]
+    return (CSS + '<div class="sl" id="sl" style="--tone:%s">\n' % s0["tone"]
             + '  <div class="sl-stage">\n'
             + '    <div class="sl-wrap"><article class="sl-feat" aria-live="polite">' + feat + '</article></div>\n'
             + '    <div class="sl-index">\n      ' + T("p", "סיפורי עשייה", "Stories of impact", "sl-ih") + '\n'
