@@ -2436,8 +2436,8 @@ body.lang-en .ct-pen{transform:none}
 .ct-f input,.ct-f textarea{appearance:none;border:0;border-bottom:1.5px solid rgba(53,45,74,.35);border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(19px,1.5vw,26px);line-height:1.4;color:var(--purple);padding:8px 0 12px;outline:none;width:100%;transition:border-color .25s ease}
 .ct-f textarea{resize:vertical;min-height:3.2em}
 .ct-f input:focus,.ct-f textarea:focus{border-bottom-color:#C68E74;box-shadow:0 2px 0 #C68E74}
-.ct-f input[type=tel]{direction:ltr;text-align:right}
-body.lang-en .ct-f input[type=tel]{text-align:left}
+.ct-f input[type=tel],.ct-f input[type=email]{direction:ltr;text-align:right}
+body.lang-en .ct-f input[type=tel],body.lang-en .ct-f input[type=email]{text-align:left}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ct-act{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex-wrap:wrap}
 .ct-btn{appearance:none;border:0;background:var(--purple);color:var(--ivory);font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);font-weight:600;padding:clamp(15px,1.3vw,21px) clamp(34px,3.2vw,56px);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:14px;transition:background .3s ease,transform .3s ease}
@@ -2466,7 +2466,8 @@ def _ct_field(name, he, en, typ="text", wide=False, auto="", area=False):
 
 def page_contact(name="contact-v3.html"):
     form = (_ct_field("name", "שם מלא", "Full name", auto="name") + _ct_field("org", "שם הארגון", "Organization", auto="organization")
-            + _ct_field("phone", "טלפון", "Phone", typ="tel", auto="tel") + _ct_field("subject", "נושא", "Subject")
+            + _ct_field("phone", "טלפון", "Phone", typ="tel", auto="tel") + _ct_field("email", "מייל", "Email", typ="email", auto="email")
+            + _ct_field("subject", "נושא", "Subject", wide=True)
             + '<div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>')
     return (CONTACT_CSS + """<div id="ct">
 <section class="ct-side" id="top">
@@ -2487,9 +2488,10 @@ var m=document.getElementById('ct-msg'),b=f.querySelector('button');
 function en(){return document.body.classList.contains('lang-en')}
 function say(he,e,err){m.textContent=en()?e:he;m.className='ct-msg'+(err?' err':'')}
 f.addEventListener('submit',function(ev){ev.preventDefault();
- var d=new FormData(f),miss=null;['name','org','phone','subject'].forEach(function(k){if(!miss&&!String(d.get(k)||'').trim())miss=k});
+ var d=new FormData(f),miss=null;['name','org','phone','email','subject'].forEach(function(k){if(!miss&&!String(d.get(k)||'').trim())miss=k});
  if(miss){say('נא למלא את כל השדות.','Please fill in all the fields.',1);f.elements[miss].focus();return}
  if(String(d.get('phone')).replace(/[^0-9]/g,'').length<7){say('נא להזין מספר טלפון תקין.','Please enter a valid phone number.',1);f.elements.phone.focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(d.get('email')).trim())){say('נא להזין כתובת מייל תקינה.','Please enter a valid email address.',1);f.elements.email.focus();return}
  if(d.get('website')){f.parentNode.classList.add('sent');return}
  d.append('lang',en()?'en':'he');d.append('page',location.pathname.split('/').pop());
  b.disabled=true;say('שולחים...','Sending...');
