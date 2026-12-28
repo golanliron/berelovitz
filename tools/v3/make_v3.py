@@ -341,8 +341,8 @@ out = out[:_n0b] + (
         _lit("impact-v3.html#numbers", "העשייה במספרים", "Our work in numbers"),
         _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact")]) +
     _item(_lit("grants-v3.html", "מענקים", "Grants"), [
-        _lit("grants-v3.html#top", "מענקים לארגונים", "Grants for organizations"),
-        _lit("call-v3.html", "קול קורא והגשת בקשה", "Call for proposals and applying")]) +
+        _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
+        _lit("call-v3.html", "קולות קוראים", "Calls for proposals")]) +
     _item(_cell("#contact", "footerContact", "יצירת קשר"), []) + """
     """) + out[_n1:]
 

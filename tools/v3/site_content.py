@@ -1737,3 +1737,67 @@ def page_focus_areas(name="focus-v3.html"):
 
 PAGES["focus-v3.html"] = page_focus_areas
 PAGES["focus-preview.html"] = lambda: page_focus_areas("focus-preview.html")
+
+
+# 28.12 (לפי לירון): פרס ברלוביץ׳ עבר מעמוד "ההשפעה שלנו" לעמוד המענקים (grants-v3.html#prize).
+PRIZE_CSS = """<style>
+#pz{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.24);--pad:var(--gutter);scroll-margin-top:70px}
+body.lang-en #pz{direction:ltr}
+#pz h2,#pz h3,#pz p,#pz ul{margin:0}
+#pz h2,#pz h3{font-family:var(--serif);font-weight:300;line-height:1.12;letter-spacing:-.04em}
+body.lang-en #pz h2,body.lang-en #pz h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.015em}
+.im-commend summary::-webkit-details-marker{display:none}
+#pz .im-prize{scroll-margin-top:76px}
+.im-prize{display:grid;grid-template-columns:1fr 1.1fr;min-height:450px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0!important;background:var(--ivory)}
+.im-pintro{background:var(--purple);color:var(--ivory);padding:clamp(45px,7vw,100px) var(--pad) clamp(40px,6vw,90px);position:relative;overflow:hidden}
+#pz .im-pintro h2{font-size:clamp(42px,5.8vw,89px);line-height:1.18;position:relative;z-index:1;color:var(--ivory)}
+.im-pintro h2 span{display:block}
+.im-pintro h2 span:first-child{color:#B79B67}
+.im-pintro p{font-family:var(--sans);font-size:clamp(19px,1.9vw,28px);line-height:1.5;margin-top:22px!important;max-width:15em;position:relative;z-index:1;color:var(--ivory)}
+.im-ring{position:absolute;width:400px;aspect-ratio:1;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset-inline-end:-180px;bottom:-170px}
+.im-ring::after{content:"";position:absolute;border:1px solid rgba(183,155,103,.33);border-radius:50%;inset:18px}
+.im-hon{padding:clamp(40px,6.5vw,88px) var(--pad) clamp(40px,6vw,80px) }
+#pz .im-hon h3{font-size:clamp(29px,3vw,44px);margin-bottom:24px;color:var(--purple)}
+.im-group{border-top:1px solid var(--line);padding:15px 0 18px}
+.im-group p{font-family:var(--sans);font-size:15px;font-weight:700;margin-bottom:12px!important}
+#pz .im-group ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;font-family:var(--sans);font-size:clamp(22px,2vw,30px);line-height:1.44;font-weight:500;gap:4px 20px}
+.im-group li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#B79B67;vertical-align:middle;margin-inline-end:18px}
+.im-commend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:7px}
+.im-commend summary{display:flex;justify-content:space-between;align-items:center;gap:15px;list-style:none;font-family:var(--sans);font-size:18px;font-weight:700;min-height:55px;cursor:pointer}
+.im-commend summary::after{content:"+";font-size:26px;font-weight:400}
+.im-commend[open] summary::after{content:"\\\\2212"}
+#pz .im-commend ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;font-family:var(--sans);font-size:16.5px}
+.im-commend li{overflow-wrap:anywhere}
+@media(max-width:900px){
+.im-prize{grid-template-columns:1fr}
+.im-pintro,.im-hon{padding:40px var(--pad)}
+#pz .im-pintro h2{font-size:clamp(46px,10vw,65px)}
+#pz .im-group ul{font-size:22px}
+}
+@media(max-width:380px){#pz .im-commend ul{grid-template-columns:1fr}}
+</style>
+"""
+
+
+def prize_block():
+    lst = lambda items: "".join(T("li", he, en) for he, en in items)
+    return (PRIZE_CSS + """<div id="pz"><section class="im-prize" id="prize">
+  <div class="im-pintro"><h2>""" + T("span", "פרס", "Prize") + T("span", "ברי ברלוביץ׳ ז״ל", "in memory of Barry Berelowitz") + "</h2>"
+            + T("p", "לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים.",
+                "For strengthening impact in the social sector. The prize is awarded to nonprofits and social entrepreneurs.") + """<div class="im-ring" aria-hidden="true"></div></div>
+  <div class="im-hon">""" + T("h3", "בין הזוכים", "Among the winners") + """
+    <div class="im-group">""" + T("p", "מסלול העמותות", "Nonprofit track") + "<ul>" + lst(PRIZE_WINNERS[:3]) + """</ul></div>
+    <div class="im-group">""" + T("p", "מסלול המיזמים", "Initiatives track") + "<ul>" + lst(PRIZE_WINNERS[3:]) + """</ul></div>
+    <details class="im-commend"><summary>""" + T("span", "בין מקבלי ציון לשבח", "Among those commended") + "</summary><ul>" + lst(PRIZE_COMMEND) + """</ul></details>
+  </div>
+</section></div>
+""")
+
+
+_grants_no_prize = page_grants_show
+def page_grants_prize(name="grants-v3.html"):
+    html, he, en, cur = _grants_no_prize(name)
+    mark = '<section class="gp-year" id="numbers">'
+    assert mark in html
+    return html.replace(mark, "</div>" + prize_block() + '<div id="gp">' + mark, 1), he, en, cur
+PAGES["grants-v3.html"] = page_grants_prize
