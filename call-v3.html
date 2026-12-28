@@ -1658,6 +1658,25 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-logo{width:60px}.ft2-slogan span{display:block}
 .ft2-up span{display:none}
 }
+/* 28.12 (לירון: "בולט וכחול, החתימה גסה ולא ברקע, בטלפון עבה"): הדר תחתון בהיר ושקט.
+   שמנת עם נגיעת שזיף, טקסט בשזיף, החתימה כקו עט דק בזהב (bff-mark-line.png, נבנה ב-make_mark_line.py).
+   בטלפון בלי שורת הניווט (היא בתפריט העליון). */
+.ft2{background:linear-gradient(rgba(53,45,74,.03),rgba(53,45,74,.03)),#F3F0E8;color:#352D4A;border-top:1px solid rgba(183,155,103,.6)}
+.ft2-slogan .ft2-acc{color:inherit}
+.ft2-mem{color:rgba(53,45,74,.68)}
+.ft2-nav{border-block-color:rgba(53,45,74,.14)}
+.ft2-copy{color:rgba(53,45,74,.6)}
+.ft2-up{color:rgba(53,45,74,.78)}
+.ft2-up i{border-color:rgba(53,45,74,.38)}
+.ft2-up:hover i{background:#352D4A;color:#F3F0E8}
+.ft2 a:focus-visible,.ft2 button:focus-visible{outline-color:#352D4A}
+.ft2::before{top:50%;height:122%;inset-inline-end:clamp(16px,5vw,110px);opacity:.5;-webkit-mask-image:url(bff-mark-line.png);mask-image:url(bff-mark-line.png)}
+@media(max-width:860px){.ft2::before{width:auto;height:84%;top:54%;inset-inline-end:-7%;opacity:.3}}
+@media(max-width:700px){
+.ft2-nav{display:none}
+.ft2-top{padding-bottom:22px}
+.ft2-bottom{border-top:1px solid rgba(53,45,74,.14);padding-top:20px}
+}
 @media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
 </style>
 <footer class="ft2" id="contact">
@@ -2124,6 +2143,6 @@ fetch(O+"/api/public/calls",{cache:"no-store"}).then(function(r){return r.ok?r.j
     if(e.data.type==="bff-call-scroll"&&isFinite(e.data.top))window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.scrollY+Number(e.data.top)-innerHeight/3)})});
 }).catch(function(){})})();</script>
 <!--/live-call-->
-<!--site-version--><script>(function(){var v="0fbd8eba8a85";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="e78e60ad7353";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
