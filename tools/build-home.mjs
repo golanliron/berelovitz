@@ -112,6 +112,18 @@ const ovBody = ovEntries.length
 const ovOriginal = fs.existsSync(OV_FILE) ? fs.readFileSync(OV_FILE, "utf8").replace(/\r\n/g, "\n") : "";
 const ovChanged = ovBody !== ovOriginal;
 
+// תמונות של עמודי גרסה 3 (מפתח p_...) לא מסומנות ב-home-base.html:
+// הבחירה נשמרת ב-tools/v3/admin-photos.json, ו-tools/v3/make_v3.py מחליף את הקובץ בעמודים.
+const pagePhotos = (snap.slots ?? []).filter((sl) => sl.key.startsWith("p_"));
+snap.slots = (snap.slots ?? []).filter((sl) => !sl.key.startsWith("p_"));
+const PH_FILE = path.join(ROOT, "tools", "v3", "admin-photos.json");
+const phEntries = pagePhotos.map((sl) => [sl.key, sl.src]).sort(([a], [b]) => (a < b ? -1 : 1));
+const phBody = phEntries.length
+  ? "{\n" + phEntries.map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n"
+  : "{}\n";
+const phOriginal = fs.existsSync(PH_FILE) ? fs.readFileSync(PH_FILE, "utf8").replace(/\r\n/g, "\n") : "";
+const phChanged = phBody !== phOriginal;
+
 const original = fs.readFileSync(FILE, "utf8");
 const nl = original.includes("\r\n") ? "\r\n" : "\n";
 let html = original;
@@ -139,8 +151,8 @@ for (const sl of snap.slots ?? []) {
 
 const changed = html !== original;
 if (check) {
-  console.log(changed || ovChanged ? "CHANGED" : "UNCHANGED");
-  process.exitCode = changed || ovChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
+  console.log(changed || ovChanged || phChanged ? "CHANGED" : "UNCHANGED");
+  process.exitCode = changed || ovChanged || phChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
 } else {
   for (const [rel, buf] of toWrite) {
     fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
@@ -148,5 +160,6 @@ if (check) {
   }
   if (changed) fs.writeFileSync(FILE, html);
   if (ovChanged) fs.writeFileSync(OV_FILE, ovBody);
-  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
+  if (phChanged) fs.writeFileSync(PH_FILE, phBody);
+  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, pagePhotosChanged: phChanged, pagePhotos: pagePhotos.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
 }
