@@ -750,6 +750,8 @@ _FOOTER2 = """<!-- ===================== FOOTER ===================== -->
 /* 28.12 (לפי ההדמיה של לירון): סיסמה גדולה מול הלוגו, שורת ניווט אחת, שורה תחתונה */
 .ft2{background:var(--purple);color:var(--ivory);position:relative;overflow:hidden;direction:rtl;font-family:var(--sans)}
 body.lang-en .ft2{direction:ltr}
+/* 28.12 (לירון): בעמודים שנגמרים בסגול הפוטר התמזג עם העמוד. פס זהב לכל הרוחב מפריד אותו תמיד. */
+.ft2{border-top:5px solid #B79B67}
 .ft2 a{color:inherit;text-decoration:none}
 .ft2-w{max-width:1600px;margin:0 auto;padding:0 var(--gutter)}
 .ft2-pen{display:block;width:100%;height:clamp(34px,3.6vw,62px);overflow:visible;opacity:.6;pointer-events:none;transform:scaleX(-1);margin:clamp(26px,2.8vw,46px) 0 clamp(6px,1vw,16px)}
