@@ -760,8 +760,9 @@ for _n in _LIVE_PAGES:
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
          'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
-         't=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}'
-         'var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>\n' % _ver)
+         # גם שרתי גיטהאב שומרים עמוד עד עשר דקות, ולכן לא מרעננים אלא עוברים לאותה כתובת עם מזהה הגרסה (עוקף כל שמירה).
+         't=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;'
+         'u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>\n' % _ver)
 for _n, _t in _bodies.items():
     assert "</body>" in _t, _n
     _i = _t.rindex("</body>")
