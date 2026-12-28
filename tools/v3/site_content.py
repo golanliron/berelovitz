@@ -2106,8 +2106,8 @@ body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
 
 def page_call_two(name="call-v3.html"):
     topics = "".join(
-        '<a class="cl-topic fu" href="focus-v3.html#%s" style="--tone:%s"><span class="cl-n" aria-hidden="true">0%d</span>%s<span class="cl-go">%s%s</span></a>'
-        % (f["id"], f["tone"], i + 1, T("h3", f["he"], f["en"]), T("span", "לעמוד התחום", "Go to this area"), ARROW)
+        '<a class="cl-topic fu" href="focus-v3.html#%s" style="--tone:%s"><img class="cl-bg" src="%s" alt="" loading="lazy" style="object-position:%s"><span class="cl-n" aria-hidden="true">0%d</span>%s<span class="cl-go">%s%s</span></a>'
+        % (f["id"], f["tone"], f["photo"], f.get("pos", "50% 50%"), i + 1, T("h3", f["he"], f["en"]), T("span", "לעמוד התחום", "Go to this area"), ARROW)
         for i, f in enumerate(FOCUS2))
     return (CALL2_CSS + """<div id="cl">
 <section class="cl-hero" id="top">
@@ -2118,10 +2118,6 @@ def page_call_two(name="call-v3.html"):
 <section class="cl-topics" id="details">
   """ + T("h2", "באילו נושאים", "Topics", "fu") + """
   <div class="cl-grid">""" + topics + """</div>
-</section>
-<section class="cl-foot">
-  <a href="grants-v3.html#prize">""" + T("span", "פרס ברלוביץ׳", "The Berelowitz Prize") + ARROW + """</a>
-  <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
 </section>
 </div>""", "קול קורא", "Call for proposals", "call-v3.html")
 
@@ -2176,11 +2172,21 @@ def page_prize_only(name="grants-v3.html"):
 #pz .im-hon{display:flex;flex-direction:column;justify-content:center}
 </style>
 """
-    foot = """<section class="cl-foot">
-  <a href="call-v3.html">""" + T("span", "קולות קוראים", "Calls for proposals") + ARROW + """</a>
-  <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
-</section>"""
+    foot = ""  # 28.12 (לפי לירון): בלי כפתורים בתחתית
     return CALL2_CSS + prize_block() + css + foot, "פרס ברלוביץ׳", "The Berelowitz Prize", "call-v3.html"
 
 
 PAGES["grants-v3.html"] = page_prize_only
+
+
+# 28.12 (לפי לירון): בעמוד הקול הקורא, תמונות התחומים בשחור לבן ברקע של שני הנושאים.
+CALL2_CSS = CALL2_CSS.replace("</style>", """.cl-topic{position:relative;overflow:hidden;isolation:isolate;background:#1d1a26;color:var(--ivory);min-height:clamp(280px,26vw,440px);border-top:5px solid var(--tone)}
+.cl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.78;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.cl-topic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,26,38,.5) 0%,rgba(29,26,38,.3) 35%,rgba(29,26,38,.88) 100%)}
+.cl-topic:hover .cl-bg{transform:scale(1.05);opacity:.9}
+.cl-topic .cl-n{color:var(--tone)}
+.cl-topic h3{color:var(--ivory);text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.cl-topic .cl-go{border-bottom-color:var(--tone);color:var(--ivory)}
+.cl-topic:focus-visible{outline-color:var(--tone)}
+@media(max-width:760px){.cl-topic{min-height:240px}}
+</style>""")

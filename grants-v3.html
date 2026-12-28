@@ -1526,6 +1526,15 @@ body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
 .cl-foot a:hover{gap:22px}
 @media(max-width:760px){.cl-grid{grid-template-columns:1fr}.cl-topic{min-height:190px}.cl-row{flex-direction:column;align-items:flex-start}.cl-pen{width:100%;flex:none;height:44px}.cl-note{white-space:normal}.cl-foot{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#cl *{animation:none!important;transition:none!important}}
+.cl-topic{position:relative;overflow:hidden;isolation:isolate;background:#1d1a26;color:var(--ivory);min-height:clamp(280px,26vw,440px);border-top:5px solid var(--tone)}
+.cl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.78;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.cl-topic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,26,38,.5) 0%,rgba(29,26,38,.3) 35%,rgba(29,26,38,.88) 100%)}
+.cl-topic:hover .cl-bg{transform:scale(1.05);opacity:.9}
+.cl-topic .cl-n{color:var(--tone)}
+.cl-topic h3{color:var(--ivory);text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.cl-topic .cl-go{border-bottom-color:var(--tone);color:var(--ivory)}
+.cl-topic:focus-visible{outline-color:var(--tone)}
+@media(max-width:760px){.cl-topic{min-height:240px}}
 </style>
 <style>
 #pz{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.24);--pad:var(--gutter);scroll-margin-top:70px}
@@ -1576,10 +1585,7 @@ body.lang-en #pz h2,body.lang-en #pz h3{font-family:'Cormorant Garamond',serif;f
 #pz .im-pintro{display:flex;flex-direction:column;justify-content:center}
 #pz .im-hon{display:flex;flex-direction:column;justify-content:center}
 </style>
-<section class="cl-foot">
-  <a href="call-v3.html"><span data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-  <a href="#contact"><span data-t="footerContact">יצירת קשר</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-</section>
+
 
 <footer class="ftr" id="contact">
   <div class="monogram" aria-hidden="true"></div>
@@ -1988,6 +1994,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="bad4f91c175f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="42cd145d434f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

@@ -1526,6 +1526,15 @@ body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
 .cl-foot a:hover{gap:22px}
 @media(max-width:760px){.cl-grid{grid-template-columns:1fr}.cl-topic{min-height:190px}.cl-row{flex-direction:column;align-items:flex-start}.cl-pen{width:100%;flex:none;height:44px}.cl-note{white-space:normal}.cl-foot{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#cl *{animation:none!important;transition:none!important}}
+.cl-topic{position:relative;overflow:hidden;isolation:isolate;background:#1d1a26;color:var(--ivory);min-height:clamp(280px,26vw,440px);border-top:5px solid var(--tone)}
+.cl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);opacity:.78;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.cl-topic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,26,38,.5) 0%,rgba(29,26,38,.3) 35%,rgba(29,26,38,.88) 100%)}
+.cl-topic:hover .cl-bg{transform:scale(1.05);opacity:.9}
+.cl-topic .cl-n{color:var(--tone)}
+.cl-topic h3{color:var(--ivory);text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.cl-topic .cl-go{border-bottom-color:var(--tone);color:var(--ivory)}
+.cl-topic:focus-visible{outline-color:var(--tone)}
+@media(max-width:760px){.cl-topic{min-height:240px}}
 </style>
 <div id="cl">
 <section class="cl-hero" id="top">
@@ -1535,11 +1544,7 @@ body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
 </section>
 <section class="cl-topics" id="details">
   <h2 class="fu" data-he="באילו נושאים" data-en="Topics">באילו נושאים</h2>
-  <div class="cl-grid"><a class="cl-topic fu" href="focus-v3.html#edu" style="--tone:#AAB19A"><span class="cl-n" aria-hidden="true">01</span><h3 data-he="מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות" data-en="Educational opportunities for disadvantaged populations">מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות</h3><span class="cl-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a><a class="cl-topic fu" href="focus-v3.html#war" style="--tone:#C68E74"><span class="cl-n" aria-hidden="true">02</span><h3 data-he="סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים" data-en="Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers">סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים</h3><span class="cl-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a></div>
-</section>
-<section class="cl-foot">
-  <a href="grants-v3.html#prize"><span data-he="פרס ברלוביץ׳" data-en="The Berelowitz Prize">פרס ברלוביץ׳</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-  <a href="#contact"><span data-t="footerContact">יצירת קשר</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+  <div class="cl-grid"><a class="cl-topic fu" href="focus-v3.html#edu" style="--tone:#AAB19A"><img class="cl-bg" src="photos/focus-1.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="cl-n" aria-hidden="true">01</span><h3 data-he="מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות" data-en="Educational opportunities for disadvantaged populations">מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות</h3><span class="cl-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a><a class="cl-topic fu" href="focus-v3.html#war" style="--tone:#C68E74"><img class="cl-bg" src="photos/focus-war.jpg" alt="" loading="lazy" style="object-position:62% 50%"><span class="cl-n" aria-hidden="true">02</span><h3 data-he="סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים" data-en="Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers">סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים</h3><span class="cl-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a></div>
 </section>
 </div>
 
@@ -1950,6 +1955,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="bad4f91c175f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="42cd145d434f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>
