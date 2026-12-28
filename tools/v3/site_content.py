@@ -2405,3 +2405,98 @@ PAGES["focus-preview.html"] = lambda: page_focus_deep("focus-preview.html")
 # 28.12 (לפי לירון): סיפורי העשייה בעמוד ההשפעה הם ספריית סיפורים (סיפור נבחר, אינדקס, סינון לפי תחומי המיקוד). הכול בקובץ impact_library.py, ושם מוסיפים סיפורים.
 import impact_library
 impact_library.install(globals())
+
+
+# 28.12 (לפי לירון): עמוד יצירת קשר עם טופס פנייה. הפניות נשלחות לכתובת CONTACT_ENDPOINT
+# (סקריפט של גוגל שיטס: שורה בקובץ הפניות + מייל). כתובות מייל לא נשמרות כאן, הריפו ציבורי.
+# כל עוד CONTACT_ENDPOINT ריק, העמוד לא נבנה והתפריט נשאר כמו שהיה.
+import os as _os
+CONTACT_ENDPOINT = ""
+if _os.environ.get("BFF_CONTACT_PREVIEW"):
+    CONTACT_ENDPOINT = CONTACT_ENDPOINT or "about:blank"
+
+CONTACT_CSS = """<style>
+#ct{direction:rtl;color:var(--purple);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 80px)}
+body.lang-en #ct{direction:ltr}
+#ct h1,#ct p{margin:0}
+.ct-side{background:var(--purple);color:var(--ivory);padding:clamp(44px,5.4vw,104px) var(--gutter) clamp(40px,5vw,90px)!important;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ct-side h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6.2vw,120px);line-height:1.04;letter-spacing:-.04em;color:var(--ivory)}
+body.lang-en .ct-side h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.ct-sub{font-family:var(--sans);font-size:clamp(18px,1.55vw,27px);line-height:1.5;margin-top:clamp(14px,1.6vw,28px)!important;color:rgba(243,240,232,.9);max-width:17em}
+.ct-pen{display:block;width:100%;height:clamp(40px,4.4vw,78px);overflow:visible;opacity:.7;margin:clamp(22px,2.6vw,46px) 0;transform:scaleX(-1)}
+body.lang-en .ct-pen{transform:none}
+.ct-pen path{fill:none;stroke:#B79B67;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ct-note{margin-top:auto!important;border-inline-start:3px solid #C68E74;padding-inline-start:clamp(14px,1.4vw,24px);font-family:var(--sans);font-size:clamp(16px,1.25vw,21px);line-height:1.6;max-width:24em}
+.ct-note a{color:#C68E74;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+.ct-main{background:var(--ivory);padding:clamp(44px,5.4vw,104px) var(--gutter) clamp(44px,5vw,90px)!important;display:flex;align-items:center}
+.ct-form{width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,2.8vw,48px) clamp(22px,2.6vw,44px)}
+.ct-f{display:flex;flex-direction:column;gap:8px}
+.ct-f.ct-wide{grid-column:1/-1}
+.ct-f label{font-family:var(--sans);font-size:clamp(14px,1vw,17px);font-weight:600;letter-spacing:.04em;color:#6b6480}
+.ct-f input,.ct-f textarea{appearance:none;border:0;border-bottom:1.5px solid rgba(53,45,74,.35);border-radius:0;background:transparent;font-family:var(--sans);font-size:clamp(19px,1.5vw,26px);line-height:1.4;color:var(--purple);padding:8px 0 12px;outline:none;width:100%;transition:border-color .25s ease}
+.ct-f textarea{resize:vertical;min-height:3.2em}
+.ct-f input:focus,.ct-f textarea:focus{border-bottom-color:#C68E74;box-shadow:0 2px 0 #C68E74}
+.ct-f input[type=tel]{direction:ltr;text-align:right}
+body.lang-en .ct-f input[type=tel]{text-align:left}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-act{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex-wrap:wrap}
+.ct-btn{appearance:none;border:0;background:var(--purple);color:var(--ivory);font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);font-weight:600;padding:clamp(15px,1.3vw,21px) clamp(34px,3.2vw,56px);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:14px;transition:background .3s ease,transform .3s ease}
+.ct-btn:hover{background:#C68E74;transform:translateY(-2px)}
+.ct-btn:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+.ct-btn[disabled]{opacity:.55;cursor:default;transform:none}
+.ct-btn svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .ct-btn svg{transform:scaleX(-1)}
+.ct-msg{font-family:var(--sans);font-size:clamp(16px,1.2vw,20px);line-height:1.5}
+.ct-msg.err{color:#a4472f}
+.ct-done{display:none;font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,62px);line-height:1.2;letter-spacing:-.03em}
+body.lang-en .ct-done{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.ct-done small{display:block;font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);letter-spacing:0;margin-top:14px}
+.ct-main.sent .ct-form{display:none}.ct-main.sent .ct-done{display:block}
+@media(max-width:900px){#ct{grid-template-columns:1fr;min-height:0}.ct-note{margin-top:8px!important}.ct-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ct-btn,.ct-f input,.ct-f textarea{transition:none}}
+</style>
+"""
+
+
+def _ct_field(name, he, en, typ="text", wide=False, auto="", area=False):
+    ctl = ('<textarea id="ct-%s" name="%s" rows="2" required maxlength="600"></textarea>' % (name, name) if area else
+           '<input id="ct-%s" name="%s" type="%s" required maxlength="120"%s>' % (name, name, typ, (' autocomplete="%s"' % auto) if auto else ""))
+    return '<div class="ct-f%s"><label for="ct-%s" data-he="%s" data-en="%s">%s</label>%s</div>' % (" ct-wide" if wide else "", name, he, en, he, ctl)
+
+
+def page_contact(name="contact-v3.html"):
+    form = (_ct_field("name", "שם מלא", "Full name", auto="name") + _ct_field("org", "שם הארגון", "Organization", auto="organization")
+            + _ct_field("phone", "טלפון", "Phone", typ="tel", auto="tel") + _ct_field("subject", "נושא", "Subject")
+            + '<div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>')
+    return (CONTACT_CSS + """<div id="ct">
+<section class="ct-side" id="top">
+  <h1>""" + T("span", "יצירת קשר", "Contact") + """</h1>
+  """ + T("p", "נשמח לשמוע מכם.", "We would be glad to hear from you.", "ct-sub") + _PEN_SVG % "ct-pen" + """
+  <p class="ct-note"><span data-he="בקשות לתמיכה ניתן להגיש רק באמצעות הקול הקורא, שייפתח במהלך חודש מרץ 2027." data-en="Requests for support can be submitted only through the call for proposals, which will open during March 2027.">בקשות לתמיכה ניתן להגיש רק באמצעות הקול הקורא, שייפתח במהלך חודש מרץ 2027.</span> <a href="call-v3.html" data-he="לקול הקורא" data-en="To the call for proposals">לקול הקורא</a></p>
+</section>
+<section class="ct-main" id="form">
+  <form class="ct-form" id="ct-form" novalidate>""" + form + """
+    <div class="ct-act"><button class="ct-btn" type="submit">""" + T("span", "שליחה", "Send") + ARROW + """</button>
+    <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p></div>
+  </form>
+  <p class="ct-done" id="ct-done" tabindex="-1">""" + T("span", "תודה, הפנייה התקבלה.", "Thank you, your message was received.") + T("small", "נחזור אליכם בהקדם.", "We will get back to you soon.") + """</p>
+</section>
+</div>
+<script>(function(){var f=document.getElementById('ct-form');if(!f)return;var URL_='""" + CONTACT_ENDPOINT + """';
+var m=document.getElementById('ct-msg'),b=f.querySelector('button');
+function en(){return document.body.classList.contains('lang-en')}
+function say(he,e,err){m.textContent=en()?e:he;m.className='ct-msg'+(err?' err':'')}
+f.addEventListener('submit',function(ev){ev.preventDefault();
+ var d=new FormData(f),miss=null;['name','org','phone','subject'].forEach(function(k){if(!miss&&!String(d.get(k)||'').trim())miss=k});
+ if(miss){say('נא למלא את כל השדות.','Please fill in all the fields.',1);f.elements[miss].focus();return}
+ if(String(d.get('phone')).replace(/[^0-9]/g,'').length<7){say('נא להזין מספר טלפון תקין.','Please enter a valid phone number.',1);f.elements.phone.focus();return}
+ if(d.get('website')){f.parentNode.classList.add('sent');return}
+ d.append('lang',en()?'en':'he');d.append('page',location.pathname.split('/').pop());
+ b.disabled=true;say('שולחים...','Sending...');
+ fetch(URL_,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){f.parentNode.classList.add('sent');document.getElementById('ct-done').focus()})
+ .catch(function(){b.disabled=false;say('השליחה לא הצליחה. נסו שוב בעוד רגע.','Sending failed. Please try again in a moment.',1)})})})();</script>
+""", "יצירת קשר", "Contact", name)
+
+
+if CONTACT_ENDPOINT:
+    PAGES["contact-v3.html"] = page_contact

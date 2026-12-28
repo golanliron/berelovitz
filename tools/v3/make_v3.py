@@ -336,7 +336,7 @@ out = out[:_n0b] + (
     _item(_lit("call-v3.html", "מענקים", "Grants"), [
         _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
         _lit("call-v3.html", "קולות קוראים", "Calls for proposals")]) +
-    _item(_cell("#contact", "footerContact", "יצירת קשר"), []) + """
+    _item(_cell("contact-v3.html" if SC.CONTACT_ENDPOINT else "#contact", "footerContact", "יצירת קשר"), []) + """
     """) + out[_n1:]
 
 out = out.replace("</style>", """
