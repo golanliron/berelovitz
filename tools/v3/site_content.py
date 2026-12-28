@@ -1139,8 +1139,7 @@ def page_impact_show(name="impact-v3.html"):
       <div class="im-schol"><strong>15</strong><p>""" + T("span", "מלגות אישיות", "personal scholarships") + T("small", "בנוסף למענקים", "in addition to the grants") + """</p></div>
     </div>
   </div>
-  <nav class="im-links"><a href="#stories">""" + T("span", "סיפורי עשייה", "Stories of impact") + """<i aria-hidden="true">↓</i></a><a href="#prize">"""
-            + T("span", "פרס ברי ברלוביץ׳", "The Barry Berelowitz Prize") + """<i aria-hidden="true">↓</i></a></nav>
+  <nav class="im-links"><a href="#stories">""" + T("span", "סיפורי עשייה", "Stories of impact") + """<i aria-hidden="true">↓</i></a></nav>
 </section>
 <section class="im-stories" id="stories">
   <div class="im-shead">
@@ -1153,16 +1152,6 @@ def page_impact_show(name="impact-v3.html"):
     </figure>
   </div>
   <div class="im-tabs" role="tablist">""" + tabs + """</div>""" + panels + """
-</section>
-<section class="im-prize" id="prize">
-  <div class="im-pintro"><h2>""" + T("span", "פרס", "Prize") + T("span", "ברי ברלוביץ׳ ז״ל", "in memory of Barry Berelowitz") + "</h2>"
-            + T("p", "לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים.",
-                "For strengthening impact in the social sector. The prize is awarded to nonprofits and social entrepreneurs.") + """<div class="im-ring" aria-hidden="true"></div></div>
-  <div class="im-hon">""" + T("h3", "בין הזוכים", "Among the winners") + """
-    <div class="im-group">""" + T("p", "מסלול העמותות", "Nonprofit track") + "<ul>" + lst(PRIZE_WINNERS[:3]) + """</ul></div>
-    <div class="im-group">""" + T("p", "מסלול המיזמים", "Initiatives track") + "<ul>" + lst(PRIZE_WINNERS[3:]) + """</ul></div>
-    <details class="im-commend"><summary>""" + T("span", "בין מקבלי ציון לשבח", "Among those commended") + "</summary><ul>" + lst(PRIZE_COMMEND) + """</ul></details>
-  </div>
 </section>
 </div>
 """ + _sec("measure", T("p", "תפיסת המדידה של הקרן", "How the foundation measures", "x-eyebrow"),
@@ -1660,3 +1649,91 @@ def page_call_show(name="call-v3.html"):
 
 PAGES["grants-v3.html"] = page_grants_show
 PAGES["call-v3.html"] = page_call_show
+
+
+# 28.12 (לפי לירון): עמוד תחומי המיקוד בלי סיפורים. רק שלושת התחומים והפירוט עליהם.
+# הסיפורים והנתונים של הארגונים נשארים ב-AREAS / FOCUS_MAG ובעמוד "ההשפעה שלנו".
+FOCUS_AREAS_CSS = """<style>
+#fa{direction:rtl;color:var(--purple);background:var(--ivory)}
+body.lang-en #fa{direction:ltr}
+#fa h1,#fa h2,#fa p,#fa figure{margin:0}
+#fa h1,#fa h2{font-family:var(--serif);letter-spacing:-.035em}
+body.lang-en #fa h1,body.lang-en #fa h2,body.lang-en #fa .fa-tab{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+.fa-mast{background:var(--purple);color:var(--ivory);padding:clamp(44px,5vw,96px) var(--gutter) 0!important;margin:0}
+.fa-intro{display:grid;grid-template-columns:1.22fr .78fr;gap:7%;align-items:end;padding-bottom:clamp(30px,3.4vw,60px)}
+.fa-kicker{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;margin-bottom:clamp(12px,1.2vw,20px)!important}
+.fa-intro h1{font-size:clamp(44px,6.2vw,120px);font-weight:300;line-height:1.1;color:var(--ivory)}
+.fa-intro h1 span{display:block}
+.fa-intro h1 .fa-em{color:#AAB19A}
+.fa-intro>p{font-size:clamp(17px,1.4vw,24px);line-height:1.7;max-width:24em;padding-bottom:8px}
+.fa-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fa-tab{--tt:#AAB19A;border-top:3px solid var(--tt);border-inline-end:1px solid #F3F0E8;color:var(--ivory);text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;font-family:var(--serif);font-weight:400;font-size:clamp(17px,2vw,36px);line-height:1.25;padding:clamp(16px,1.7vw,30px) clamp(12px,1.6vw,30px);min-height:64px;transition:background .35s ease,color .35s ease}
+.fa-tab:nth-child(2){--tt:#C68E74}
+.fa-tab:nth-child(3){--tt:#B79B67;border-inline-end:0}
+.fa-tab:hover{background:var(--tt);color:var(--purple)}
+.fa-tab:focus-visible{outline:2px solid var(--ivory);outline-offset:-5px}
+.fa-tab svg{width:clamp(18px,1.6vw,30px);height:auto;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;transform:rotate(-90deg)}
+.fa-area{--tone:#AAB19A;padding:0!important;margin:0;display:grid;grid-template-columns:39fr 61fr;min-height:min(62vh,640px);border-bottom:1px solid var(--tone);scroll-margin-top:70px}
+.fa-area:nth-of-type(odd){grid-template-columns:61fr 39fr}
+.fa-area:nth-of-type(odd) .fa-photo{order:2}
+.fa-photo{position:relative;min-height:300px;overflow:hidden;background:var(--tone)}
+.fa-photo img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.fa-copy{padding:clamp(32px,4.4vw,90px) clamp(22px,5vw,104px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,1.6vw,28px);min-width:0}
+.fa-no{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(40px,4.4vw,84px);line-height:1;letter-spacing:-.05em;color:var(--tone);direction:ltr;text-align:start;font-variant-numeric:lining-nums}
+body.lang-en .fa-no{text-align:left}
+.fa-copy h2{font-size:clamp(34px,4.4vw,84px);font-weight:400;line-height:1.1}
+.fa-goal{font-size:clamp(19px,1.7vw,30px);line-height:1.5;font-weight:400;max-width:26em}
+.fa-detail{border-top:1px solid var(--purple);padding-top:clamp(14px,1.4vw,24px);display:grid;gap:8px;max-width:38em}
+.fa-detail b{font-size:clamp(14px,1.05vw,18px);font-weight:700;letter-spacing:.04em}
+.fa-detail p{font-size:clamp(17px,1.45vw,25px);line-height:1.7}
+.fa-foot{padding:clamp(28px,3.2vw,58px) var(--gutter);background:var(--purple);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #B79B67}
+.fa-foot b{font-family:var(--serif);font-weight:300;font-size:clamp(23px,2.6vw,48px);letter-spacing:-.02em}
+body.lang-en .fa-foot b{font-family:'Cormorant Garamond',Georgia,serif}
+.fa-foot a{display:inline-flex;gap:14px;align-items:center;font-size:clamp(16px,1.25vw,21px);font-weight:600;padding:8px 0;border-bottom:1px solid #AAB19A;color:var(--ivory);text-decoration:none;transition:gap .35s ease}
+.fa-foot a:hover{gap:22px}
+.fa-foot a svg{width:20px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .fa-foot a svg{transform:scaleX(-1)}
+@media(max-width:900px){
+.fa-intro{grid-template-columns:1fr;gap:14px}
+.fa-tab{font-size:clamp(13px,3.6vw,19px);padding:12px 8px;gap:4px;min-height:58px}
+.fa-tab svg{width:14px}
+.fa-area,.fa-area:nth-of-type(odd){grid-template-columns:1fr;min-height:0}
+.fa-area:nth-of-type(odd) .fa-photo{order:0}
+.fa-photo{min-height:240px}
+}
+@media(prefers-reduced-motion:reduce){#fa *{transition:none!important}}
+</style>
+"""
+
+
+def page_focus_areas(name="focus-v3.html"):
+    tabs = "".join('<a class="fa-tab" href="#%s">%s%s</a>' % (d["id"], T("span", d["he"]["name"], d["en"]["name"]), ARROW)
+                   for d in FOCUS_MAG)
+    secs = ""
+    for i, d in enumerate(FOCUS_MAG):
+        g = HOME_GOALS[i]
+        secs += ('<section class="fa-area" id="%s" style="--tone:%s">' % (d["id"], d["tone"])
+                 + '<figure class="fa-photo"><img src="%s" alt="" style="object-position:%s"%s></figure>' % (
+                     d["photo"], d["pos"], "" if i == 0 else ' loading="lazy"')
+                 + '<div class="fa-copy"><span class="fa-no">0%d</span>' % (i + 1)
+                 + T("h2", d["he"]["name"], d["en"]["name"])
+                 + T("p", g[0], g[1], "fa-goal")
+                 + '<div class="fa-detail">' + T("b", "במה אנחנו תומכים", "What we support")
+                 + T("p", d["he"]["desc"], d["en"]["desc"]) + "</div></div></section>\n")
+    return (FOCUS_AREAS_CSS + """<div id="fa">
+<section class="fa-mast" id="top">
+  <div class="fa-intro">
+    <div>""" + T("p", "תחומי המיקוד", "Focus areas", "fa-kicker") + """
+      <h1>""" + T("span", "שינוי שמתחיל", "Change that begins") + T("span", "באנשים.", "with people.", "fa-em") + """</h1></div>
+    """ + T("p", "השקעה באנשים ובקהילות.", "Investing in people and communities.") + """
+  </div>
+  <nav class="fa-tabs" aria-label="תחומי המיקוד">""" + tabs + """</nav>
+</section>
+""" + secs + """<section class="fa-foot">""" + T("b", "מצמיחים השפעה לדורות.", "Growing impact for generations.")
+            + '<a href="impact-v3.html#stories">' + T("span", "לסיפורי העשייה", "Stories of impact") + ARROW + """</a></section>
+</div>
+""", "תחומי המיקוד", "Focus areas", name)
+
+
+PAGES["focus-v3.html"] = page_focus_areas
+PAGES["focus-preview.html"] = lambda: page_focus_areas("focus-preview.html")

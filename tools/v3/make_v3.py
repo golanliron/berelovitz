@@ -332,16 +332,14 @@ out = out[:_n0b] + (
         _lit("vision-v3.html", "החזון והערכים", "Vision and values")]) +
     _item(_lit("way-v3.html", "דרך הפעולה", "How We Work"), [
         _cell("way-v3.html#approach", "approachTitle", "הגישה שלנו"),
-        _lit("way-v3.html#channels", "אפיקי התמיכה", "Avenues of support"),
-        _cell("#partners", "partnersCardTitle", "השותפים שלנו")]) +
+        _lit("way-v3.html#channels", "אפיקי התמיכה", "Avenues of support")]) +
     _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
         _lit("focus-v3.html#edu", "חינוך ונוער", "Education and youth"),
         _lit("focus-v3.html#equal", "שוויון הזדמנויות", "Equal opportunity"),
         _lit("focus-v3.html#well", "רווחה וחוסן", "Well-being and resilience")]) +
     _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), [
         _lit("impact-v3.html#numbers", "העשייה במספרים", "Our work in numbers"),
-        _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact"),
-        _lit("impact-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize")]) +
+        _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact")]) +
     _item(_lit("grants-v3.html", "מענקים", "Grants"), [
         _lit("grants-v3.html#top", "מענקים לארגונים", "Grants for organizations"),
         _lit("call-v3.html", "קול קורא והגשת בקשה", "Call for proposals and applying")]) +
