@@ -1708,6 +1708,11 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-up:hover i{background:#B79B67;color:var(--purple);transform:translateY(-4px)}
 /* 28.12 (לירון: "מאוד גדול ורחב, נראה כמו חלק מהאתר"): פוטר קומפקטי */
 .ft2-w{max-width:1320px}
+/* החתימה בגדול ברקע (לירון, 28.12): זהב שקוף, נחתכת בקצוות, מאחורי הטקסט */
+.ft2::before{content:"";position:absolute;pointer-events:none;top:50%;inset-inline-end:clamp(40px,9vw,190px);height:112%;aspect-ratio:1/1;transform:translateY(-50%);background:#B79B67;opacity:.2;-webkit-mask:url(bff-mark-ink.png) center/contain no-repeat;mask:url(bff-mark-ink.png) center/contain no-repeat}
+.ft2-w{position:relative;z-index:1}
+@media(min-width:861px){.ft2 .ft2-top{padding-top:clamp(56px,5.4vw,96px);padding-bottom:clamp(44px,4.2vw,76px)}}
+@media(max-width:860px){.ft2::before{height:auto;width:115%;inset-inline-end:-30%;opacity:.16}}
 .ft2-top{padding-top:clamp(26px,2.6vw,40px)}
 .ft2-top{padding-bottom:20px;align-items:center}
 .ft2-name{font-size:14px;letter-spacing:.04em;margin:0 0 6px;color:rgba(243,240,232,.8)}
@@ -2138,6 +2143,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="a1f4b8894497";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="e1f408984804";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

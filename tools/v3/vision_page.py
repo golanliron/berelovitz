@@ -4,13 +4,14 @@
 
 שלושה מקטעים:
   פתיחה (סגול, החזון הקיים, רק "ולדורות הבאים" בזהב) ·
-  ארבעה עקרונות כמניפסט טיפוגרפי (שמנת, בלי קוביות, בלי מספור) ·
-  מורשת ברי כמקטע מסכם עם קישור לסיפור המשפחתי.
+  מורשת משפחתית (שמנת, א־סימטרי, קישור לסיפורו של ברי; מחליף את "מורשת ברי" שהיה בסוף) ·
+  ארבעה עקרונות כמניפסט טיפוגרפי (שמנת, בלי קוביות, בלי מספור).
 
 מקורות התוכן (לא ממציאים דבר):
   - החזון ומשפט המשנה: הנוסח שכבר בעמוד (page_vision_mag ב-site_content.py).
   - ארבעת העקרונות: הנוסח של לירון מ-28.12, מילה במילה (בלי המקף, לפי הכלל שלה).
-  - מורשת ברי: המשפט שכבר היה בעמוד ("שומרים על המורשת של ברי ברלוביץ׳").
+  - מורשת משפחתית: הנוסח של לירון מ-28.12, מילה במילה.
+    התמונה: ברי עם העניבה (בקשת לירון, 28.12). תמונה משותפת של ברי ומרלין אין במאגר.
 אין כאן חזון 2036 ואין יעדים מספריים.
 """
 
@@ -42,13 +43,19 @@ body.lang-en #vv h1,body.lang-en #vv h2,body.lang-en #vv h3,body.lang-en .vv-ser
 .vv-list p{grid-column:9 / span 4;font-family:var(--sans);font-size:clamp(16px,1.25vw,20px);line-height:1.6;padding-bottom:.5em;max-width:22em}
 .vv-list p::before{content:"";display:block;width:36px;height:2px;background:#B79B67;margin-bottom:clamp(10px,1vw,16px)}
 
-/* ---- מורשת ברי: מקטע מסכם ---- */
-.vv-legacy{position:relative;margin:0;padding:clamp(48px,5.4vw,100px) var(--gutter) clamp(56px,6.4vw,120px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:start}
-.vv-legacy::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
-.vv-legacy .vv-label{grid-column:1 / span 4;padding-top:.9em}
-.vv-legacy .vv-label::before{background:#B79B67;height:2px}
-.vv-legacy>div{grid-column:5 / span 8}
-.vv-say{font-size:clamp(28px,3.6vw,64px);line-height:1.15;max-width:16em}
+/* ---- מורשת משפחתית: כותרת גדולה בצד אחד, הטקסט מוסט לצד השני ---- */
+.vv-fam{margin:0;padding:clamp(60px,7vw,132px) var(--gutter) clamp(56px,6.4vw,120px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,4.4vw,84px);align-items:start;scroll-margin-top:70px}
+#vv .vv-fam h2{grid-column:1 / -1;font-size:clamp(38px,6vw,108px);line-height:1.12;color:var(--purple)}
+.vv-fam h2>span{display:block}
+.vv-fam h2>span+span{padding-inline-start:12.8vw}
+.vv-fam-text{grid-column:7 / span 6;font-family:var(--sans)}
+.vv-fam-text p{font-size:clamp(17px,1.3vw,21px);line-height:1.7;max-width:34em}
+#vv .vv-fam-text p+p{margin-top:1.1em}
+#vv .vv-fam-text .vv-lead{font-size:clamp(20px,1.85vw,32px);line-height:1.5;max-width:26em}
+.vv-fam-photo{grid-column:1 / span 5;margin:0}
+.vv-fam-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;filter:grayscale(1)}
+.vv-man{position:relative}
+.vv-man::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
 .vv-go{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(22px,2.4vw,40px);padding-bottom:8px;border-bottom:2px solid #B79B67;font-family:var(--sans);font-weight:600;font-size:clamp(17px,1.25vw,21px);color:var(--purple);text-decoration:none;transition:gap .25s ease}
 .vv-go:hover{gap:22px}
 .vv-go:focus-visible{outline:3px solid #C68E74;outline-offset:6px}
@@ -59,8 +66,10 @@ body.lang-en .vv-go svg{transform:scaleX(-1)}
 .vv-list li{display:block}
 #vv .vv-list h2{padding-inline-start:0;font-size:clamp(36px,10.5vw,60px);margin-bottom:14px!important}
 .vv-list p{padding-bottom:0;max-width:none}
-.vv-legacy{display:block}
-.vv-legacy .vv-label{padding-top:0;margin-bottom:22px!important}
+.vv-fam{display:block}
+.vv-fam h2>span+span{padding-inline-start:0}
+.vv-fam-text{margin-top:30px}
+.vv-fam-photo{margin:30px 0 0}
 }
 @media(prefers-reduced-motion:reduce){#vv *{animation:none!important;transition:none!important}}
 </style>
@@ -100,15 +109,23 @@ def install(g):
 </section>
 """)
 
-        legacy = ("""<section class="vv-legacy" id="legacy">
-  """ + T("p", "מורשת ברי", "Barry's legacy", "vv-label") + """
-  <div class="fu">
-    """ + T("p", "שומרים על המורשת של ברי ברלוביץ׳.", "We preserve the legacy of Barry Berelowitz.", "vv-say vv-serif") + """
-    <a class="vv-go" href="story-v3.html">""" + T("span", "לסיפור המשפחתי", "The family story") + ARROW + """</a>
+        photo = '<figure class="vv-fam-photo fu"><img src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל" loading="lazy" decoding="async"></figure>'
+        legacy = ("""<section class="vv-fam" id="legacy">
+  <h2 class="fu">""" + T("span", "מורשת משפחתית.", "A family legacy.")
+                  + T("span", "מחויבות לדורות.", "A commitment for generations.") + """</h2>
+  """ + photo + """
+  <div class="vv-fam-text fu">
+    """ + T("p", "שורשיה של קרן משפחת ברלוביץ׳ נטועים בשנים רבות של עשייה פילנתרופית של ברי ומרלין ברלוביץ׳, מתוך מחויבות לחינוך, לחברה הישראלית ולהרחבת הזדמנויות.",
+            "The Berelowitz Family Foundation is rooted in many years of philanthropy by Barry and Marlene Berelowitz, grounded in a commitment to education, to Israeli society and to expanding opportunity.", "vv-lead") + """
+    """ + T("p", "לאורך השנים תמכו בני הזוג ביוזמות חינוכיות וביצירת הזדמנויות לילדים ולבני נוער, מתוך אמונה בכוחו של החינוך לשנות מסלולי חיים.",
+            "Over the years, the couple supported educational initiatives and the creation of opportunities for children and teenagers, believing in the power of education to change the course of a life.") + """
+    """ + T("p", "כיום ממשיכה הקרן את מורשת הנתינה הזו באמצעות השקעה באנשים, בארגונים וביוזמות המבקשים ליצור שינוי חברתי לאורך זמן.",
+            "Today, the foundation carries this legacy of giving forward by investing in people, organizations and initiatives that seek to create lasting social change.") + """
+    <a class="vv-go" href="story-v3.html">""" + T("span", "לסיפורו של ברי", "Barry's story") + ARROW + """</a>
   </div>
 </section>
 """)
-        return (CSS + '<div id="vv">\n' + hero + man + legacy + "</div>\n", "החזון והערכים", "Vision and values", "story-v3.html")
+        return (CSS + '<div id="vv">\n' + hero + legacy + man + "</div>\n", "החזון והערכים", "Vision and values", "story-v3.html")
 
     g["page_vision_manifest"] = page_vision_manifest
     g["PAGES"]["vision-v3.html"] = page_vision_manifest

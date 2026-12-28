@@ -1510,13 +1510,19 @@ body.lang-en #vv h1,body.lang-en #vv h2,body.lang-en #vv h3,body.lang-en .vv-ser
 .vv-list p{grid-column:9 / span 4;font-family:var(--sans);font-size:clamp(16px,1.25vw,20px);line-height:1.6;padding-bottom:.5em;max-width:22em}
 .vv-list p::before{content:"";display:block;width:36px;height:2px;background:#B79B67;margin-bottom:clamp(10px,1vw,16px)}
 
-/* ---- מורשת ברי: מקטע מסכם ---- */
-.vv-legacy{position:relative;margin:0;padding:clamp(48px,5.4vw,100px) var(--gutter) clamp(56px,6.4vw,120px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:start}
-.vv-legacy::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
-.vv-legacy .vv-label{grid-column:1 / span 4;padding-top:.9em}
-.vv-legacy .vv-label::before{background:#B79B67;height:2px}
-.vv-legacy>div{grid-column:5 / span 8}
-.vv-say{font-size:clamp(28px,3.6vw,64px);line-height:1.15;max-width:16em}
+/* ---- מורשת משפחתית: כותרת גדולה בצד אחד, הטקסט מוסט לצד השני ---- */
+.vv-fam{margin:0;padding:clamp(60px,7vw,132px) var(--gutter) clamp(56px,6.4vw,120px)!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:clamp(36px,4.4vw,84px);align-items:start;scroll-margin-top:70px}
+#vv .vv-fam h2{grid-column:1 / -1;font-size:clamp(38px,6vw,108px);line-height:1.12;color:var(--purple)}
+.vv-fam h2>span{display:block}
+.vv-fam h2>span+span{padding-inline-start:12.8vw}
+.vv-fam-text{grid-column:7 / span 6;font-family:var(--sans)}
+.vv-fam-text p{font-size:clamp(17px,1.3vw,21px);line-height:1.7;max-width:34em}
+#vv .vv-fam-text p+p{margin-top:1.1em}
+#vv .vv-fam-text .vv-lead{font-size:clamp(20px,1.85vw,32px);line-height:1.5;max-width:26em}
+.vv-fam-photo{grid-column:1 / span 5;margin:0}
+.vv-fam-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;filter:grayscale(1)}
+.vv-man{position:relative}
+.vv-man::before{content:"";position:absolute;top:0;inset-inline:var(--gutter);height:1px;background:#B79B67}
 .vv-go{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(22px,2.4vw,40px);padding-bottom:8px;border-bottom:2px solid #B79B67;font-family:var(--sans);font-weight:600;font-size:clamp(17px,1.25vw,21px);color:var(--purple);text-decoration:none;transition:gap .25s ease}
 .vv-go:hover{gap:22px}
 .vv-go:focus-visible{outline:3px solid #C68E74;outline-offset:6px}
@@ -1527,8 +1533,10 @@ body.lang-en .vv-go svg{transform:scaleX(-1)}
 .vv-list li{display:block}
 #vv .vv-list h2{padding-inline-start:0;font-size:clamp(36px,10.5vw,60px);margin-bottom:14px!important}
 .vv-list p{padding-bottom:0;max-width:none}
-.vv-legacy{display:block}
-.vv-legacy .vv-label{padding-top:0;margin-bottom:22px!important}
+.vv-fam{display:block}
+.vv-fam h2>span+span{padding-inline-start:0}
+.vv-fam-text{margin-top:30px}
+.vv-fam-photo{margin:30px 0 0}
 }
 @media(prefers-reduced-motion:reduce){#vv *{animation:none!important;transition:none!important}}
 </style>
@@ -1538,16 +1546,19 @@ body.lang-en .vv-go svg{transform:scaleX(-1)}
   <h1 id="statement"><span data-he="אנו משקיעים באנשים וברעיונות היום," data-en="We invest in people and ideas today,">אנו משקיעים באנשים וברעיונות היום,</span><span data-he="כדי שקהילות יוכלו לפרוח מחר," data-en="so that communities can thrive tomorrow,">כדי שקהילות יוכלו לפרוח מחר,</span><span class="vv-gold" data-he="ולדורות הבאים." data-en="and for generations to come.">ולדורות הבאים.</span></h1>
   <p class="vv-sub" data-he="יחד עם שותפים, אנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן." data-en="Together with partners, we strengthen people and organizations to create social change that lasts.">יחד עם שותפים, אנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן.</p>
 </section>
+<section class="vv-fam" id="legacy">
+  <h2 class="fu"><span data-he="מורשת משפחתית." data-en="A family legacy.">מורשת משפחתית.</span><span data-he="מחויבות לדורות." data-en="A commitment for generations.">מחויבות לדורות.</span></h2>
+  <figure class="vv-fam-photo fu"><img src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל" loading="lazy" decoding="async"></figure>
+  <div class="vv-fam-text fu">
+    <p class="vv-lead" data-he="שורשיה של קרן משפחת ברלוביץ׳ נטועים בשנים רבות של עשייה פילנתרופית של ברי ומרלין ברלוביץ׳, מתוך מחויבות לחינוך, לחברה הישראלית ולהרחבת הזדמנויות." data-en="The Berelowitz Family Foundation is rooted in many years of philanthropy by Barry and Marlene Berelowitz, grounded in a commitment to education, to Israeli society and to expanding opportunity.">שורשיה של קרן משפחת ברלוביץ׳ נטועים בשנים רבות של עשייה פילנתרופית של ברי ומרלין ברלוביץ׳, מתוך מחויבות לחינוך, לחברה הישראלית ולהרחבת הזדמנויות.</p>
+    <p data-he="לאורך השנים תמכו בני הזוג ביוזמות חינוכיות וביצירת הזדמנויות לילדים ולבני נוער, מתוך אמונה בכוחו של החינוך לשנות מסלולי חיים." data-en="Over the years, the couple supported educational initiatives and the creation of opportunities for children and teenagers, believing in the power of education to change the course of a life.">לאורך השנים תמכו בני הזוג ביוזמות חינוכיות וביצירת הזדמנויות לילדים ולבני נוער, מתוך אמונה בכוחו של החינוך לשנות מסלולי חיים.</p>
+    <p data-he="כיום ממשיכה הקרן את מורשת הנתינה הזו באמצעות השקעה באנשים, בארגונים וביוזמות המבקשים ליצור שינוי חברתי לאורך זמן." data-en="Today, the foundation carries this legacy of giving forward by investing in people, organizations and initiatives that seek to create lasting social change.">כיום ממשיכה הקרן את מורשת הנתינה הזו באמצעות השקעה באנשים, בארגונים וביוזמות המבקשים ליצור שינוי חברתי לאורך זמן.</p>
+    <a class="vv-go" href="story-v3.html"><span data-he="לסיפורו של ברי" data-en="Barry's story">לסיפורו של ברי</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+  </div>
+</section>
 <section class="vv-man" id="unique">
   <p class="vv-label" data-he="מה מנחה אותנו בדרך" data-en="What guides us along the way">מה מנחה אותנו בדרך</p>
   <ol class="vv-list"><li class="fu" style="--i:0"><h2 data-he="חשיבה לטווח ארוך" data-en="Long-term thinking">חשיבה לטווח ארוך</h2><p data-he="קידום פתרונות מתמשכים לאתגרים חברתיים עמוקים." data-en="Advancing lasting solutions to deep social challenges.">קידום פתרונות מתמשכים לאתגרים חברתיים עמוקים.</p></li><li class="fu" style="--i:1"><h2 data-he="אמונה באנשים" data-en="Belief in people">אמונה באנשים</h2><p data-he="השקעה באנשים ובארגונים שמובילים שינוי." data-en="Investing in the people and organizations that lead change.">השקעה באנשים ובארגונים שמובילים שינוי.</p></li><li class="fu" style="--i:2"><h2 data-he="הרחבת הזדמנויות" data-en="Expanding opportunity">הרחבת הזדמנויות</h2><p data-he="הגעה לאוכלוסיות ולקהילות בפריפריה החברתית והגיאוגרפית." data-en="Reaching populations and communities on the social and geographic periphery.">הגעה לאוכלוסיות ולקהילות בפריפריה החברתית והגיאוגרפית.</p></li><li class="fu" style="--i:3"><h2 data-he="בניית תשתיות" data-en="Building infrastructure">בניית תשתיות</h2><p data-he="יצירת יכולות שממשיכות להשפיע גם לאחר סיום התמיכה." data-en="Creating capabilities that keep making an impact after the support ends.">יצירת יכולות שממשיכות להשפיע גם לאחר סיום התמיכה.</p></li></ol>
-</section>
-<section class="vv-legacy" id="legacy">
-  <p class="vv-label" data-he="מורשת ברי" data-en="Barry's legacy">מורשת ברי</p>
-  <div class="fu">
-    <p class="vv-say vv-serif" data-he="שומרים על המורשת של ברי ברלוביץ׳." data-en="We preserve the legacy of Barry Berelowitz.">שומרים על המורשת של ברי ברלוביץ׳.</p>
-    <a class="vv-go" href="story-v3.html"><span data-he="לסיפור המשפחתי" data-en="The family story">לסיפור המשפחתי</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
-  </div>
 </section>
 </div>
 
@@ -1587,6 +1598,11 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-up:hover i{background:#B79B67;color:var(--purple);transform:translateY(-4px)}
 /* 28.12 (לירון: "מאוד גדול ורחב, נראה כמו חלק מהאתר"): פוטר קומפקטי */
 .ft2-w{max-width:1320px}
+/* החתימה בגדול ברקע (לירון, 28.12): זהב שקוף, נחתכת בקצוות, מאחורי הטקסט */
+.ft2::before{content:"";position:absolute;pointer-events:none;top:50%;inset-inline-end:clamp(40px,9vw,190px);height:112%;aspect-ratio:1/1;transform:translateY(-50%);background:#B79B67;opacity:.2;-webkit-mask:url(bff-mark-ink.png) center/contain no-repeat;mask:url(bff-mark-ink.png) center/contain no-repeat}
+.ft2-w{position:relative;z-index:1}
+@media(min-width:861px){.ft2 .ft2-top{padding-top:clamp(56px,5.4vw,96px);padding-bottom:clamp(44px,4.2vw,76px)}}
+@media(max-width:860px){.ft2::before{height:auto;width:115%;inset-inline-end:-30%;opacity:.16}}
 .ft2-top{padding-top:clamp(26px,2.6vw,40px)}
 .ft2-top{padding-bottom:20px;align-items:center}
 .ft2-name{font-size:14px;letter-spacing:.04em;margin:0 0 6px;color:rgba(243,240,232,.8)}
@@ -2017,6 +2033,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="a1f4b8894497";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="e1f408984804";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
