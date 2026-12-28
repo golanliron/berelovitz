@@ -23,8 +23,8 @@ SLOTS = {
     "p_wayChange": "photos/way-change.jpg",
     "p_focusEdu": "photos/focus-1.jpg",
     "p_focusWar": "photos/focus-war.jpg",
-    "p_callEdu": "photos/call-edu-ai.jpg",
-    "p_callWar": "photos/call-war-ai.jpg",
+    "p_callEdu": "photos/call-edu-dafna.jpg",
+    "p_callWar": "photos/call-war-dialog.jpg",
     "p_contact": "photos/way-bg-2.jpg",
     # סרטון הרקע של עמוד הבית, והתמונה שמוצגת עד שהוא נטען (מגיעה מהמערכת יחד עם הסרטון)
     "p_heroVideo": "video/hero-nagaria-calm.mp4",
@@ -33,7 +33,7 @@ SLOTS = {
 
 
 # 28.12: לירון ביקשה תמונה אמיתית במקום הכלניות (AI). במערכת המקום עדיין רשום עם הקובץ הישן, ולכן הוא לא נחשב בחירה מהאדמין.
-RETIRED = {"p_homeWar": "photos/home-war-ai.jpg"}
+RETIRED = {"p_homeWar": "photos/home-war-ai.jpg", "p_callEdu": "photos/call-edu-ai.jpg", "p_callWar": "photos/call-war-ai.jpg"}
 
 
 def load_overrides():

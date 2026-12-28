@@ -1588,15 +1588,15 @@ CALL_CLOSED = ("הקול הקורא ייפתח במהלך חודש מרץ 2027."
 PEN_LINE = "M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"
 FOCUS2 = [
     # 28.12 (לירון: שלא יחזרו תמונות): לכל עמוד תמונה משלו. photo = עמוד תחומי המיקוד, home = עמוד הבית, call = הקול הקורא.
-    # focus-war-ai, home-war-ai, call-edu-ai, call-war-ai = תמונות AI מקנבה (אין צילום מאושר נוסף בנושא המלחמה).
+    # 28.12 (לירון): אין יותר תמונות AI כאן. הקול הקורא: call-edu-dafna (קיבוץ דפנה), call-war-dialog (דיאלוג לחיים), שתיהן מהשאלון עם אישור.
     # 28.12: home-war-ai הוחלפה מ"יד על כתף" (לירון: "תמונה מפחידה מאוד") לשדה כלניות, ואז (לירון: "תמונה אמיתית מהמאגר שלנו") לצילום של זק״א מהשאלון: מתנדב עם סוס, תוכנית החוסן, יש אישור פרסום.
     {"id": "edu", "tone": "#AAB19A", "photo": "photos/focus-1.jpg", "pos": "50% 30%",
-     "home": "photos/home-edu.jpg", "hpos": "50% 40%", "call": "photos/call-edu-ai.jpg", "cpos": "50% 50%",
+     "home": "photos/home-edu.jpg", "hpos": "50% 40%", "call": "photos/call-edu-dafna.jpg", "cpos": "50% 50%",
      "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
      "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
               "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
     {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war.jpg", "pos": "38% 50%",   # 28.12 (לירון: "עדיף תמונה אמיתית"): הצילום של שינוע חברתי במקום תמונת ה-AI
-     "home": "photos/home-war-zaka.jpg", "hpos": "50% 0%", "call": "photos/call-war-ai.jpg", "cpos": "50% 50%",
+     "home": "photos/home-war-zaka.jpg", "hpos": "50% 0%", "call": "photos/call-war-dialog.jpg", "cpos": "50% 50%",
      "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
      "goal": None},
 ]
