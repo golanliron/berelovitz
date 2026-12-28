@@ -49,10 +49,12 @@ function partnersBlock(partners, nl) {
   return partners
     .map((p) => {
       const title = esc(p.nameHe);
-      const img = `<img src="${esc(p.logoUrl)}" alt="${title}" loading="lazy">`;
+      // השם באנגלית מהאדמין. מוצג כשהאתר באנגלית (tools/v3/attr_en.py)
+      const en = (a) => (p.nameEn ? ` data-en-${a}="${esc(p.nameEn)}"` : "");
+      const img = `<img src="${esc(p.logoUrl)}" alt="${title}"${en("alt")} loading="lazy">`;
       return p.url
-        ? `      <a class="logo-cell" href="${esc(p.url)}" target="_blank" rel="noopener" title="${title}">${img}</a>`
-        : `      <span class="logo-cell" title="${title}">${img}</span>`;
+        ? `      <a class="logo-cell" href="${esc(p.url)}" target="_blank" rel="noopener" title="${title}"${en("title")}>${img}</a>`
+        : `      <span class="logo-cell" title="${title}"${en("title")}>${img}</span>`;
     })
     .join(nl);
 }

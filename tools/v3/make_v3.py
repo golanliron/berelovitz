@@ -263,6 +263,7 @@ out = out.replace(_nav.group(0), _nav.group(1) + """
 _lg = '<img class="brand-logo" src="bff-mark-ink.png" alt=""><img class="brand-name" src="bff-name-ink.png" alt="Berelowitz Family Foundation">'
 assert _lg in out
 out = out.replace(_lg, '<img class="brand-logo dk" src="bff-mark-ink.png" alt=""><img class="brand-name dk" src="bff-name-ink.png" alt="Berelowitz Family Foundation"><img class="brand-logo lt" src="bff-mark-light.png" alt=""><img class="brand-name lt" src="bff-name-light.png" alt="">', 1)
+import attr_en as AE   # תיאורי תמונות ותוויות באנגלית
 # script: remember the language between pages, fill data-t / data-he labels, keep #anchors working
 _cl = 'currentLang = "he";'
 assert _cl in out
@@ -275,7 +276,7 @@ assert _bt in out
 out = out.replace(_bt, _bt + """
   document.querySelectorAll("[data-t]").forEach(function(e){ var v=t[e.getAttribute("data-t")]; if(v) e.textContent=v; });
   document.querySelectorAll("[data-he]").forEach(function(e){ e.textContent=e.getAttribute(currentLang==="he"?"data-he":"data-en"); });
-  if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];""", 1)
+  if(document.body.classList.contains("page-story")) document.title=(currentLang==="he"?"הסיפור של ברי ברלוביץ׳":"The story of Barry Berelowitz")+" | "+t.title.split(" | ")[0];""" + AE.JS, 1)
 _ld = """    if(location.hash){
       history.replaceState(null,"",location.pathname + location.search);
     }
@@ -872,6 +873,7 @@ for _n in _LIVE_PAGES:
     # טקסטים שנערכו באדמין ופורסמו מחליפים את הנוסח שבקוד (tools/v3/admin_texts.py)
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
     _t = AC.apply(_n, AP.apply(_mail(AT.apply(AL.apply(_t, _admin), _admin_texts)), _admin_photos), _calls)
+    _t = AE.apply(_t, IL.STORIES)
     _bodies[_n] = PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls))
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
