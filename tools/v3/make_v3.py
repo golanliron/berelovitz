@@ -38,6 +38,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
 # 27.12.2026: גרסה 3 היא האתר החי. home-base.html = הבסיס שהמערכת (האדמין) מעדכנת, home.html = גרסה 3 שנבנית כאן.
 src = io.open(os.path.join(SITE, "home-base.html"), encoding="utf-8").read()
+# האדמין קובע: הבנייה רצה על הנוסח הקבוע, ומה שבאדמין נכנס בסוף (admin_legacy.py)
+import admin_legacy as AL
+src, _admin = AL.freeze(src)
 def _live(doc):
     """The live copy: links point to home.html and search engines may index it."""
     return doc.replace("home-v3-video3.html", "home.html").replace('<meta name="robots" content="noindex">\n', "")
@@ -96,17 +99,21 @@ body.lang-en .hero-media img{-webkit-mask-image:linear-gradient(to left,#000 38%
 </style>""", 1)
 # Partner logos: cleaned transparent copies (clean_logos.py), each sized to the same visual area.
 import json, math, re
-sizes = json.load(open(os.path.join(HERE, "logo-sizes.json")))
+sizes = json.load(io.open(os.path.join(HERE, "logo-sizes.json"), encoding="utf-8"))
 AREA, MAXW, MAXH = 7000.0, 150.0, 66.0
+import clean_logos as CL
 def _logo(m):
-    f = m.group(1)
-    if f not in sizes: return m.group(0)
-    out_name, w, h = sizes[f]
+    f = m.group(2)
+    key = f[len("partners/"):] if re.match(r"partners/[^/]+$", f) else f
+    if key not in sizes:   # לוגו שהועלה מהמערכת: מנקים רקע ומודדים פעם אחת, והתוצאה נשמרת
+        sizes[key] = CL.uploaded(f)
+        CL.save(sizes)
+    out_name, w, h = sizes[key]
     ar = w / h
     W = math.sqrt(AREA * ar); H = W / ar
     k = min(1, MAXW / W, MAXH / H); W *= k; H *= k
-    return 'src="partners/clean/%s" style="--w:%.0fpx;--h:%.0fpx"' % (out_name, W, H)
-out = re.sub(r'src="partners/([^"/]+)"', _logo, out)
+    return m.group(1) + 'src="partners/clean/%s" style="--w:%.0fpx;--h:%.0fpx"' % (out_name, W, H)
+out = re.sub(r'(class="logo-cell"[^>]*><img )src="([^"]+)"', _logo, out)
 out = out.replace("</style>", """.logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
@@ -824,7 +831,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   </nav>
   <div class="ft2-bottom">
     <div class="ft2-contact">
-      <a class="ft2-mail" href="mailto:info@berelovitz.org">info@berelovitz.org</a><i aria-hidden="true"></i>
+      <a class="ft2-mail" href="mailto:info@berelovitz.org"><span data-he="info@berelovitz.org" data-en="info@berelovitz.org">info@berelovitz.org</span></a><i aria-hidden="true"></i>
       """ + _fl("https://berelovitz-system.vercel.app/login", "כניסה למורשים", "Authorized access", ' target="_blank" rel="noopener"') + """
     </div>
     <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
@@ -849,9 +856,12 @@ import admin_texts as AT
 _admin_texts = AT.load_overrides()
 import admin_photos as AP
 import admin_stories as AS, impact_library as IL, impact_magazine as IM
-_admin_photos = AP.load_overrides()
+_admin_photos = AP.load_overrides(_admin["moved"])
 import admin_calls as AC, page_meta as PM   # קול קורא פתוח מהמערכת · כותרות ותיאורים לגוגל
 _calls = AC.load()
+def _mail(html):
+    """הכתובת בתחתית נערכת באדמין: הקישור הולך אחרי הטקסט."""
+    return re.sub(r'(<a class="ft2-mail" href="mailto:)[^"]*("><span data-he=")([^"]*)"', lambda m: m.group(1) + m.group(3).strip() + m.group(2) + m.group(3) + '"', html)
 _bodies, _sources = {}, {}
 for _n in _LIVE_PAGES:
     _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
@@ -861,7 +871,7 @@ for _n in _LIVE_PAGES:
     _sources[_n] = _t
     # טקסטים שנערכו באדמין ופורסמו מחליפים את הנוסח שבקוד (tools/v3/admin_texts.py)
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
-    _t = AC.apply(_n, AP.apply(AT.apply(_t, _admin_texts), _admin_photos), _calls)
+    _t = AC.apply(_n, AP.apply(_mail(AT.apply(AL.apply(_t, _admin), _admin_texts)), _admin_photos), _calls)
     _bodies[_n] = PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls))
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'

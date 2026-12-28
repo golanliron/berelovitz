@@ -348,6 +348,23 @@
    "section": "all"
   },
   {
+   "id": "37f67cf135",
+   "he": "info@berelovitz.org",
+   "en": "info@berelovitz.org",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
    "id": "7a0f90351a",
    "he": "כניסה למורשים",
    "en": "Authorized access",
@@ -391,6 +408,33 @@
    "section": "story"
   },
   {
+   "id": "bdf169388f",
+   "he": "1938",
+   "en": "1938",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "bdd60264ac",
+   "he": "1978",
+   "en": "1978",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "fa7a2abc4f",
+   "he": "LITB",
+   "en": "LITB",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
    "id": "1962de931a",
    "he": "חינוך",
    "en": "Education",
@@ -421,6 +465,15 @@
    "id": "72d9a34448",
    "he": "ברי ברלוביץ׳",
    "en": "Barry Berelowitz",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "ab512008f5",
+   "he": "1938–2022",
+   "en": "1938–2022",
    "pages": [
     "story"
    ],

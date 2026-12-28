@@ -26,6 +26,13 @@ SLOTS = {
     "p_callEdu": "photos/call-edu-dafna.jpg",
     "p_callWar": "photos/call-war-dialog.jpg",
     "p_contact": "photos/way-bg-2.jpg",
+    "p_barry": "beri-hero-wide-2026.jpg",
+    "p_storyBg": "beri-hero-wide.png",
+    # הלוגו בכותרת: סמל ה־B ושם הקרן, כל אחד לרקע בהיר ולרקע כהה. הסמל מופיע גם כעיטור עדין ברקע
+    "p_logoMark": "bff-mark-ink.png",
+    "p_logoMarkLight": "bff-mark-light.png",
+    "p_logoName": "bff-name-ink.png",
+    "p_logoNameLight": "bff-name-light.png",
     # סרטון הרקע של עמוד הבית, והתמונה שמוצגת עד שהוא נטען (מגיעה מהמערכת יחד עם הסרטון)
     "p_heroVideo": "video/hero-nagaria-calm.mp4",
     "p_heroPoster": "video/hero-nagaria-calm.jpg",
@@ -36,11 +43,12 @@ SLOTS = {
 RETIRED = {"p_homeWar": "photos/home-war-ai.jpg", "p_callEdu": "photos/call-edu-ai.jpg", "p_callWar": "photos/call-war-ai.jpg"}
 
 
-def load_overrides():
+def load_overrides(moved=True):
+    """moved: האדמין כבר יושר לאתר (admin_legacy.py), ומכאן כל בחירה בו קובעת, גם של תמונה ישנה."""
     if not os.path.exists(OVERRIDES):
         return {}
     data = json.load(io.open(OVERRIDES, encoding="utf-8"))
-    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k] and RETIRED.get(k) != v}
+    return {k: v for k, v in data.items() if k in SLOTS and isinstance(v, str) and v and v != SLOTS[k] and (moved or RETIRED.get(k) != v)}
 
 
 def apply(html, overrides):

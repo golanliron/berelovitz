@@ -28,13 +28,13 @@ CHAPTERS = [
     # (id, kicker key or None, title key, title he, text key, text he, token html for phones)
     ("row1", "time1", "תחילת הדרך ביוהנסבורג", "row1Title", "בסיס של אחריות והתמדה", "row1Text",
      "ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
-     '<span class="sc-tok sc-tok-num">1938</span>'),
+     '<span class="sc-tok sc-tok-num" data-he="1938" data-en="1938">1938</span>'),
     ("row2", None, "", "row2Title", "מחווה קטנה, חיים שלמים", "row2Text",
      "באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.",
      '<span class="sc-tok sc-tok-quote sc-quote-b">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</span>'),
     ("row3", "time2", "פרק חדש בלוס אנג׳לס", "row3Title", "מצוינות עם תעוזה", "row3Text",
      "כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס בשנת 1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
-     '<span class="sc-tok sc-tok-num">1978</span>'),
+     '<span class="sc-tok sc-tok-num" data-he="1978" data-en="1978">1978</span>'),
     ("row4", None, "", "row4Title", "נתינה שהולכת לשטח", "row4Text",
      "ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם, ובשותפות שמחזיקה לאורך זמן.",
      ""),
@@ -51,7 +51,7 @@ def _chapters():
     out = ""
     for i, (cid, kkey, khe, tkey, the, pkey, phe, tok) in enumerate(CHAPTERS):
         kick = K("span", kkey, khe, "sc-kick") if kkey else ""
-        title = K("h2", tkey, the, "sc-h") if tkey else '<h2 class="sc-h sc-h-en" dir="ltr">%s</h2>' % the
+        title = K("h2", tkey, the, "sc-h") if tkey else '<h2 class="sc-h sc-h-en" data-he="%s" data-en="%s" dir="ltr">%s</h2>' % (the, the, the)
         p = ('<p class="sc-p sc-p5">%s</p>' % phe) if pkey == "row5Text" else K("p", pkey, phe, "sc-p")
         extra = ""
         if cid == "final":
@@ -68,12 +68,12 @@ def _stage():
     words = "".join(T("span", he, en) for he, en in [("חינוך", "Education"), ("קהילה", "Community"), ("ציונות", "Zionism")])
     litb = "".join('<span><b>%s</b>%s</span>' % (w[0], w[1:]) for w in ["Leave", "It", "To", "Barry"])
     scenes = [
-        '<span class="sc-num">1938</span>' + K("span", "time1", "תחילת הדרך ביוהנסבורג", "sc-cap"),
+        '<span class="sc-num" data-he="1938" data-en="1938">1938</span>' + K("span", "time1", "תחילת הדרך ביוהנסבורג", "sc-cap"),
         '<span class="sc-quote sc-quote-a">הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.</span>',
-        '<span class="sc-num">1978</span>' + K("span", "time2", "פרק חדש בלוס אנג׳לס", "sc-cap"),
+        '<span class="sc-num" data-he="1978" data-en="1978">1978</span>' + K("span", "time2", "פרק חדש בלוס אנג׳לס", "sc-cap"),
         '<span class="sc-words">' + words + "</span>",
         '<span class="sc-litb" dir="ltr">' + litb + "</span>" + K("span", "time3", "רוח של פתרון ונתינה", "sc-cap") + '<img class="sc-sign" src="bff-mark-ink.png" alt="" loading="lazy" decoding="async">',
-        '<img class="sc-photo" src="beri-hero-wide-2026.jpg" alt="" loading="lazy" decoding="async"><span class="sc-veil"></span>' + '<span class="sc-living"><span data-he="ברי ברלוביץ׳" data-en="Barry Berelowitz">ברי ברלוביץ׳</span><small dir="ltr">1938–2022</small></span>',
+        '<img class="sc-photo" src="beri-hero-wide-2026.jpg" alt="" loading="lazy" decoding="async"><span class="sc-veil"></span>' + '<span class="sc-living"><span data-he="ברי ברלוביץ׳" data-en="Barry Berelowitz">ברי ברלוביץ׳</span><small data-he="1938–2022" data-en="1938–2022" dir="ltr">1938–2022</small></span>',
     ]
     return "".join('<div class="sc-scene s%d%s">%s</div>' % (i, " on" if i == 0 else "", s) for i, s in enumerate(scenes))
 
