@@ -1792,3 +1792,29 @@ def page_grants_prize(name="grants-v3.html"):
     assert mark in html
     return html.replace(mark, "</div>" + prize_block() + '<div id="gp">' + mark, 1), he, en, cur
 PAGES["grants-v3.html"] = page_grants_prize
+
+
+# 28.12 (לפי לירון): עמוד "ההשפעה שלנו" נפתח בפתיחה כללית, בלי מספרי המענקים של 2026.
+_impact_with_numbers = page_impact_show
+def page_impact_general(name="impact-v3.html"):
+    html, he, en, cur = _impact_with_numbers(name)
+    a = html.index('<div class="im-art">'); b = html.index('  </div>\n  <nav class="im-links">', a)
+    html = html[:a].rstrip() + "\n" + html[b:]
+    for old, new in [
+        ('<div class="im-year">2026</div>', ""),
+        ('<section class="im-hero" id="numbers">', '<section class="im-hero im-general" id="top">'),
+        (T("p", "מבט על היקף התמיכה של הקרן ועל השינוי שמתרחש בשטח.", "A look at the scope of the foundation's support and at the change happening on the ground."),
+         T("p", "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.", "A look at the change happening on the ground, in people's lives and in communities.")),
+        ('<nav class="im-links">', '<nav class="im-links"><a href="#measure">' + K("span", "successTitle", "כך אנחנו מודדים הצלחה") + '<i aria-hidden="true">↓</i></a>'),
+        ("if('IntersectionObserver' in window){var io", "if(!dots){}else if('IntersectionObserver' in window){var io"),
+    ]:
+        assert old in html, old[:60]
+        html = html.replace(old, new, 1)
+    css = """<style>
+.im-general .im-top{grid-template-columns:1fr;padding-bottom:clamp(44px,6vw,100px)}
+#im .im-general .im-title h1{max-width:none;font-size:clamp(64px,9.5vw,170px)}
+.im-general .im-title p{max-width:26em;font-size:clamp(20px,2vw,32px)}
+</style>
+"""
+    return css + html, he, en, cur
+PAGES["impact-v3.html"] = page_impact_general

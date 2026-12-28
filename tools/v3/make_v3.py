@@ -338,7 +338,7 @@ out = out[:_n0b] + (
         _lit("focus-v3.html#equal", "שוויון הזדמנויות", "Equal opportunity"),
         _lit("focus-v3.html#well", "רווחה וחוסן", "Well-being and resilience")]) +
     _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), [
-        _lit("impact-v3.html#numbers", "העשייה במספרים", "Our work in numbers"),
+        _cell("impact-v3.html#measure", "successTitle", "כך אנחנו מודדים הצלחה"),
         _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact")]) +
     _item(_lit("grants-v3.html", "מענקים", "Grants"), [
         _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
