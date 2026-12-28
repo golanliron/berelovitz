@@ -1,0 +1,1465 @@
+{
+ "texts": [
+  {
+   "id": "4f6a1bd935",
+   "he": "על הקרן",
+   "en": "About the Foundation",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "564343a32f",
+   "he": "הסיפור המשפחתי",
+   "en": "The family story",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "188bd9da0e",
+   "he": "החזון והערכים",
+   "en": "Vision and values",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "ce2dc9ad06",
+   "he": "דרך הפעולה",
+   "en": "How We Work",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "db772204af",
+   "he": "תחומי המיקוד",
+   "en": "Focus Areas",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "eacad7f195",
+   "he": "ההשפעה שלנו",
+   "en": "Our Impact",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "137ff70689",
+   "he": "מענקים",
+   "en": "Grants",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "6d7f3a5fc7",
+   "he": "דרך הפעולה",
+   "en": "How we work",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "f43fede541",
+   "he": "שותפות לטווח ארוך.",
+   "en": "Long-term partnership.",
+   "pages": [
+    "home"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "237ee005a9",
+   "he": "שינוי משמעותי.",
+   "en": "Meaningful change.",
+   "pages": [
+    "home"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "8a7ff1d440",
+   "he": "טיפוח יזמות חברתית",
+   "en": "Nurturing social entrepreneurship",
+   "pages": [
+    "home",
+    "way"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "5eb88da1fc",
+   "he": "חיזוק וצמיחת ארגונים",
+   "en": "Strengthening and growing organizations",
+   "pages": [
+    "home",
+    "way"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "a33dd8e77b",
+   "he": "קידום מהלכים אסטרטגיים",
+   "en": "Advancing strategic initiatives",
+   "pages": [
+    "home",
+    "way"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "09cbdd08a9",
+   "he": "לדרך הפעולה",
+   "en": "How we work",
+   "pages": [
+    "home"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "983ce2928f",
+   "he": "תחומי המיקוד",
+   "en": "Focus areas",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "aa5501f65e",
+   "he": "השקעה באנשים ובקהילות.",
+   "en": "Investment in people and communities.",
+   "pages": [
+    "home",
+    "focus"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "90fb050d86",
+   "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות",
+   "en": "Educational opportunities for disadvantaged populations",
+   "pages": [
+    "home",
+    "focus",
+    "call"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "3c06ad72d4",
+   "he": "לעמוד התחום",
+   "en": "Go to this area",
+   "pages": [
+    "home",
+    "call"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "5380c60e1b",
+   "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים",
+   "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
+   "pages": [
+    "home",
+    "focus",
+    "call"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "2279f38b62",
+   "he": "לסיפור המלא",
+   "en": "Read the full story",
+   "pages": [
+    "home",
+    "impact"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "ee6eeb092a",
+   "he": "משקיעים באנשים.",
+   "en": "Investing in people.",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "b7023679cc",
+   "he": "מצמיחים השפעה לדורות.",
+   "en": "Growing impact for generations.",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "7cade2e43c",
+   "he": "לזכר ברי ברלוביץ׳ ז״ל",
+   "en": "In memory of Barry Berelowitz",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "32643d862b",
+   "he": "ההשפעה שלנו",
+   "en": "Our impact",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "a7c5355f51",
+   "he": "מענקים וקולות קוראים",
+   "en": "Grants and calls for proposals",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "7a0f90351a",
+   "he": "כניסה למורשים",
+   "en": "Authorized access",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "21fb72b68b",
+   "he": "חזרה לראש העמוד",
+   "en": "Back to top",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
+   "id": "dd1864adde",
+   "he": "סיפורו של ברי ברלוביץ׳",
+   "en": "The story of Barry Berelowitz",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "1962de931a",
+   "he": "חינוך",
+   "en": "Education",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "0601efae0c",
+   "he": "קהילה",
+   "en": "Community",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "76c7573ed9",
+   "he": "ציונות",
+   "en": "Zionism",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "72d9a34448",
+   "he": "ברי ברלוביץ׳",
+   "en": "Barry Berelowitz",
+   "pages": [
+    "story"
+   ],
+   "section": "story"
+  },
+  {
+   "id": "5368547fa9",
+   "he": "אנו משקיעים באנשים וברעיונות היום,",
+   "en": "We invest in people and ideas today,",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "78d7e9277f",
+   "he": "כדי שקהילות יוכלו לפרוח מחר,",
+   "en": "so that communities can thrive tomorrow,",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "fe89f10605",
+   "he": "ולדורות הבאים.",
+   "en": "and for generations to come.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "b0dc1e4c7e",
+   "he": "יחד עם שותפים, אנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן.",
+   "en": "Together with partners, we strengthen people and organizations to create social change that lasts.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "de1d37f4f9",
+   "he": "מה מנחה אותנו בדרך",
+   "en": "What guides us along the way",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "4cdaa75f87",
+   "he": "חשיבה לטווח ארוך",
+   "en": "Long-term thinking",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "c4db46559d",
+   "he": "קידום פתרונות מתמשכים לאתגרים חברתיים עמוקים.",
+   "en": "Advancing lasting solutions to deep social challenges.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "78b09ec33e",
+   "he": "אמונה באנשים",
+   "en": "Belief in people",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "7ff9043f55",
+   "he": "השקעה באנשים ובארגונים שמובילים שינוי.",
+   "en": "Investing in the people and organizations that lead change.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "d52a123540",
+   "he": "הרחבת הזדמנויות",
+   "en": "Expanding opportunity",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "eb28fd3a61",
+   "he": "הגעה לאוכלוסיות ולקהילות בפריפריה החברתית והגיאוגרפית.",
+   "en": "Reaching populations and communities on the social and geographic periphery.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "0701a56084",
+   "he": "בניית תשתיות",
+   "en": "Building infrastructure",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "e9b9eb903d",
+   "he": "יצירת יכולות שממשיכות להשפיע גם לאחר סיום התמיכה.",
+   "en": "Creating capabilities that keep making an impact after the support ends.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "cd1b7dd1cf",
+   "he": "מורשת ברי",
+   "en": "Barry's legacy",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "d4127204d4",
+   "he": "שומרים על המורשת של ברי ברלוביץ׳.",
+   "en": "We preserve the legacy of Barry Berelowitz.",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "32627d75c2",
+   "he": "לסיפור המשפחתי",
+   "en": "The family story",
+   "pages": [
+    "vision"
+   ],
+   "section": "vision"
+  },
+  {
+   "id": "1cc5d3d4b4",
+   "he": "דרכי הפעולה",
+   "en": "How we work",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "518100f1b7",
+   "he": "לא רק לתמוך בעשייה.",
+   "en": "Not only supporting the work.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "4cabe35d40",
+   "he": "לחזק את מי שמוביל אותה.",
+   "en": "Strengthening those who lead it.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "b3e9a788ef",
+   "he": "ביחד עם שותפים, אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, באמצעות מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
+   "en": "Together with partners, we strengthen people and organizations to create social change that lasts, through strategic grants, partnerships, learning and measurement.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "4f12a700d7",
+   "he": "טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם.",
+   "en": "Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "0649b3e1dc",
+   "he": "הקרן תומכת ביוזמות כבר בתחילת דרכן ומאפשרת חדשנות וניסיונות. היא בונה תשתית לעשייה יזמית ולרעיונות שהיא מבקשת לקדם, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות ואנשים. אנחנו משקיעים במי שמוביל שינוי.",
+   "en": "The foundation supports initiatives from their very first steps and makes room for innovation and experimentation. It builds infrastructure for entrepreneurial work and for ideas it wants to advance, alongside mentoring grants meant to grow small organizations, initiatives, ideas and people. We invest in those who lead change.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "cbeb5e7dee",
+   "he": "פרס ברי ברלוביץ׳ ז״ל לחיזוק אימפקט בעולם החברתי הוא חלק מהאפיק הזה. הפרס מוענק לעמותות וליזמים חברתיים.",
+   "en": "The Prize in memory of Barry Berelowitz, for strengthening impact in the social sector, is part of this channel. It is awarded to nonprofits and social entrepreneurs.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "10bc4c5972",
+   "he": "תחילת הדרך",
+   "en": "The start of the journey",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "a16636e14a",
+   "he": "צמיחה",
+   "en": "Growth",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "b8ee801044",
+   "he": "תמיכה בעמותות בעלות פוטנציאל לצמיחה.",
+   "en": "Support for nonprofits with potential for growth.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "88a99fffe7",
+   "he": "הקרן מזהה עמותות שהיא רוצה לראות צומחות, ומחזקת אותן בכמה דרכים: מענקי צמיחה, מענקי ייעוץ לבניית היכולות של הארגון, ליווי וחונכות. לצד המענקים, הקרן מייצרת ידע וכלים לצמיחה. כך נבנות תשתיות שממשיכות להשפיע גם אחרי שהתמיכה מסתיימת.",
+   "en": "The foundation identifies nonprofits it wants to see grow and strengthens them in several ways: growth grants, consulting grants that build the organization's capacity, guidance and mentoring. Alongside the grants, the foundation creates knowledge and tools for growth. This is how infrastructure is built that keeps having impact after the support ends.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "1ca2b88f3f",
+   "he": "מדידה לאורך זמן",
+   "en": "Measurement over time",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "b1f9d507e8",
+   "he": "תוכנית לעתיד: הקרן מתכננת לבחון שנה ושלוש שנים מתום המענק, האם הייתה הצלחה למהלכים שביצענו.",
+   "en": "A plan for the future: the foundation plans to review, one year and three years after a grant ends, whether the moves we made were successful.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "446ad59851",
+   "he": "תום המענק",
+   "en": "Grant ends",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "303f76ad0c",
+   "he": "שנה אחרי",
+   "en": "One year on",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "fe1c2d6187",
+   "he": "שלוש שנים אחרי",
+   "en": "Three years on",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "135c40945d",
+   "he": "חתירה לשינוי מערכתי מתמשך, מעבר לתמיכה בפעילות נקודתית.",
+   "en": "Working toward lasting systemic change, beyond support for a single activity.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "174795ce8a",
+   "he": "במהלכים האסטרטגיים הקרן מבקשת פתרונות ברי קיימא וארוכי טווח לאתגרים חברתיים עמוקים. הם נשענים על מענקים מתמשכים ועל תוכנית עבודה בנויה, ומגובים בכנסים ארציים, במידע, במחקרים ובתקשורת.",
+   "en": "In its strategic initiatives the foundation seeks sustainable, long-term solutions to deep social challenges. They rest on sustained grants and a structured work plan, and are backed by national conferences, information, research and media.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "e08db7d4ad",
+   "he": "סיפור עשייה: נבט, תוכנית הזנה לאומית במערכת החינוך",
+   "en": "A story from the field: Nevet, a national school meals program",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "a3ff9a6571",
+   "he": "חקיקה",
+   "en": "Legislation",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "29f3c54c83",
+   "he": "תוכנית שהמדינה מאמצת",
+   "en": "A program the state adopts",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "964ece91f9",
+   "he": "תוכנית שמאמצים בעולם",
+   "en": "A program adopted worldwide",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "f21ea9fdcc",
+   "he": "שינוי מערכתי",
+   "en": "Systemic change",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "b5c95b4d5a",
+   "he": "שינוי שנשאר לאורך זמן",
+   "en": "Change that lasts",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "74747c894a",
+   "he": "כשהמציאות משתנה",
+   "en": "When reality changes",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "e7fee81db7",
+   "he": "לצד העבודה ארוכת הטווח, הקרן נותנת מענים מהירים לחירום: אסונות, מלחמות ומצבים לא צפויים. היכרות עמוקה עם השדה ומודל גמיש של מענקים מאפשרים לה להסתגל במהירות למצבי קיצון.",
+   "en": "Alongside its long-term work, the foundation responds quickly to emergencies: disasters, wars and unforeseen situations. Deep knowledge of the field and a flexible grants model allow it to adapt quickly to extreme situations.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "20d59fe6c2",
+   "he": "מהדרך אל העשייה.",
+   "en": "From the way to the work.",
+   "pages": [
+    "way"
+   ],
+   "section": "way"
+  },
+  {
+   "id": "2a37400290",
+   "he": "תחום מיקוד",
+   "en": "Focus area",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "81e33ff78d",
+   "he": "נקודת הפתיחה בחיים אינה צריכה לקבוע את עתידו של אדם.",
+   "en": "Where a person starts in life should not determine their future.",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "ac5eadcacf",
+   "he": "הקרן מבקשת להרחיב הזדמנויות חינוכיות עבור ילדים, בני נוער וצעירים המתמודדים עם חסמים חברתיים, כלכליים וגיאוגרפיים. באמצעות תמיכה בארגונים וביוזמות חינוכיות, אנו שואפים לצמצם פערים, לאפשר מימוש פוטנציאל וליצור בסיס לצמיחה אישית וחברתית לאורך זמן.",
+   "en": "The foundation seeks to expand educational opportunities for children, teenagers and young adults facing social, economic and geographic barriers. By supporting educational organizations and initiatives, we aim to narrow gaps, enable people to fulfil their potential and build a basis for personal and social growth over time.",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "e564dcf3b3",
+   "he": "עומדים לצד מי שנושאים את השלכות המלחמה.",
+   "en": "Standing beside those who carry the consequences of the war.",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "8583237510",
+   "he": "הקרן מבקשת לעמוד לצד נפגעי המלחמה, בדגש על לוחמים, ולתמוך ביוזמות המסייעות בהתמודדות עם השלכות המלחמה, בחיזוק החוסן ובתהליכי התאוששות.",
+   "en": "The foundation seeks to stand beside those affected by the war, with an emphasis on combat soldiers, and to support initiatives that help in coping with the consequences of the war, in strengthening resilience and in recovery.",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "6961c41e32",
+   "he": "לסיפורי העשייה",
+   "en": "To the stories of impact",
+   "pages": [
+    "focus"
+   ],
+   "section": "focus"
+  },
+  {
+   "id": "da789c88b5",
+   "he": "ההשפעה שלנו.",
+   "en": "Our impact.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "87f07175f5",
+   "he": "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.",
+   "en": "A look at the change happening on the ground, in people's lives and in communities.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "aec478e301",
+   "he": "סיפורי עשייה",
+   "en": "Stories of impact",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "369ed255d7",
+   "he": "השפעה שפוגשת אנשים",
+   "en": "Impact that reaches people",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "48afb30eb5",
+   "he": "סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם.",
+   "en": "Stories from the work of the organizations the foundation supports.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "2493c89739",
+   "he": "כפר הנוער הדסה נעורים",
+   "en": "Hadassah Neurim Youth Village",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "cc2ebc15af",
+   "he": "הכלבייה השיקומית",
+   "en": "The rehabilitation kennel",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "85df3cf0fb",
+   "he": "בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
+   "en": "In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "2b35d92202",
+   "he": "חניכות וחניכים בפרויקט השנה",
+   "en": "participants in the project this year",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "e563700979",
+   "he": "ג׳סטה",
+   "en": "Jesta",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "ac2b142077",
+   "he": "דורות",
+   "en": "Dorot",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "731fa403d1",
+   "he": "ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי.",
+   "en": "Jesta helps improve the quality and standard of life of disadvantaged older people.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "d0e05ff37c",
+   "he": "מוטבים בפרויקט השנה",
+   "en": "beneficiaries of the project this year",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "3f7ae425bb",
+   "he": "אגודת ניצן",
+   "en": "Nitzan Association",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "518b737a03",
+   "he": "שוויון הזדמנויות בחינוך העל יסודי",
+   "en": "Equal opportunity in secondary education",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "ed10a9e034",
+   "he": "תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי.",
+   "en": "Middle and high school students in Kiryat Shmona, who were affected emotionally and socially by the war, were supported through a group program that strengthens social skills and emotional resilience.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "6fc86afe73",
+   "he": "תלמידים בפרויקט השנה",
+   "en": "students in the project this year",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "654e724d48",
+   "he": "נבט",
+   "en": "Nevet",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "869e06ed01",
+   "he": "תוכנית הזנה לאומית במערכת החינוך",
+   "en": "A national school meals program",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "137a41f545",
+   "he": "ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות.",
+   "en": "Nutritious breakfasts every day for students from disadvantaged populations.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "4502638b9f",
+   "he": "היקף פעילות הארגון",
+   "en": "The organization's overall activity",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "c66b7822cd",
+   "he": "תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב",
+   "en": "students receive breakfast every day, approximately",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "96976d4edd",
+   "he": "שינוע חברתי",
+   "en": "Shinua Hevrati",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "2b3110f850",
+   "he": "שיקום קהילות בצפון",
+   "en": "Rebuilding communities in the north",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "731b3f9f3a",
+   "he": "שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום.",
+   "en": "Shinua Hevrati connects surplus production from Israeli businesses with communities and people who need it, in routine times and in emergencies.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "07b27689d0",
+   "he": "מגרש ביתי",
+   "en": "Migrash Beiti",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "b29a824985",
+   "he": "מגרש של תקווה",
+   "en": "A Field of Hope",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "92291d0a61",
+   "he": "בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.",
+   "en": "In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative football teams, and a team for young women has recently opened.",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "a100b06ddf",
+   "he": "צעירים וצעירות בפרויקט השנה",
+   "en": "young people in the project this year",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "5f7edebc95",
+   "he": "הסיפור הקודם",
+   "en": "Previous story",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "59a0572f7e",
+   "he": "הסיפור הבא",
+   "en": "Next story",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "ed2157102d",
+   "he": "תפיסת המדידה של הקרן",
+   "en": "How the foundation measures",
+   "pages": [
+    "impact"
+   ],
+   "section": "impact"
+  },
+  {
+   "id": "18bcc22dd4",
+   "he": "פרס",
+   "en": "Prize",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "e224cd64b0",
+   "he": "ברי ברלוביץ׳ ז״ל",
+   "en": "in memory of Barry Berelowitz",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "74c771199e",
+   "he": "לחיזוק אימפקט בעולם החברתי. הפרס מוענק לעמותות וליזמים חברתיים.",
+   "en": "For strengthening impact in the social sector. The prize is awarded to nonprofits and social entrepreneurs.",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "a634c6b27d",
+   "he": "בין הזוכים",
+   "en": "Among the winners",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "e5dd6da616",
+   "he": "מסלול העמותות",
+   "en": "Nonprofit track",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "316ee15d20",
+   "he": "עמותת גוונים",
+   "en": "Gvanim",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "2d6b85800e",
+   "he": "נט״ל",
+   "en": "NATAL",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "0397a49f52",
+   "he": "מרכז משאבים",
+   "en": "Community Stress Prevention Center",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "691bca2dd7",
+   "he": "מסלול המיזמים",
+   "en": "Initiatives track",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "6307a71992",
+   "he": "מדברים ביחד, הורים וילדים",
+   "en": "Medabrim Beyachad",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "68a68b66ac",
+   "he": "בין מקבלי ציון לשבח",
+   "en": "Among those commended",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "173b934370",
+   "he": "October 7: Justice Without Borders",
+   "en": "October 7: Justice Without Borders",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "19a48d8720",
+   "he": "בית דניאלה",
+   "en": "Beit Daniella",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "0d6942db5f",
+   "he": "First Line Med",
+   "en": "First Line Med",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "d3cb20ea32",
+   "he": "עמותת עדן",
+   "en": "Eden Association",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "d547d316c1",
+   "he": "בשביל המחר",
+   "en": "Bishvil Hamachar",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "49296f0f34",
+   "he": "הותיר אחריו חבר.ה",
+   "en": "Hotir Acharav Chavera",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "c2aabdf290",
+   "he": "מפרשים: ים, אדם, חברה",
+   "en": "Mifrasim",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "ae9dffb6d1",
+   "he": "Tut-a-Tet",
+   "en": "Tut-a-Tet",
+   "pages": [
+    "prize"
+   ],
+   "section": "prize"
+  },
+  {
+   "id": "9ab0d659f9",
+   "he": "קול קורא ייפתח",
+   "en": "A call for proposals opens",
+   "pages": [
+    "call"
+   ],
+   "section": "call"
+  },
+  {
+   "id": "ef46cbcd3d",
+   "he": "במהלך חודש מרץ 2027.",
+   "en": "during March 2027.",
+   "pages": [
+    "call"
+   ],
+   "section": "call"
+  },
+  {
+   "id": "f8f72e5804",
+   "he": "מועד ההגשה יפורסם כאן.",
+   "en": "The submission date will be published here.",
+   "pages": [
+    "call"
+   ],
+   "section": "call"
+  },
+  {
+   "id": "08fc2c1c00",
+   "he": "באילו נושאים",
+   "en": "Topics",
+   "pages": [
+    "call"
+   ],
+   "section": "call"
+  },
+  {
+   "id": "d7af189efb",
+   "he": "יצירת קשר",
+   "en": "Contact",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "1a57dc553e",
+   "he": "בקשות לתמיכה ניתן להגיש רק באמצעות הקול הקורא, שייפתח במהלך חודש מרץ 2027.",
+   "en": "Requests for support can be submitted only through the call for proposals, which will open during March 2027.",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "4a69b78d36",
+   "he": "לקול הקורא",
+   "en": "To the call for proposals",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "a167f336be",
+   "he": "שם מלא",
+   "en": "Full name",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "63a2bb9a99",
+   "he": "שם הארגון",
+   "en": "Organization",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "4cf993802f",
+   "he": "טלפון",
+   "en": "Phone",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "ae2c1d1a99",
+   "he": "מייל",
+   "en": "Email",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "fac83f6ce7",
+   "he": "נושא",
+   "en": "Subject",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "69482add82",
+   "he": "שליחה",
+   "en": "Send",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "16cf3b03b4",
+   "he": "תודה, הפנייה התקבלה.",
+   "en": "Thank you, your message was received.",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "c466902e16",
+   "he": "נחזור אליכם בהקדם.",
+   "en": "We will get back to you soon.",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  }
+ ]
+}

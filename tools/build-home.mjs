@@ -99,6 +99,19 @@ for (const sl of snap.slots ?? []) {
   if (/^https?:\/\//i.test(sl.src)) sl.src = await download(sl.src, "media", sl.key);
 }
 
+// טקסטים של העמודים הפנימיים ושל גרסה 3 (מפתח x_<עמוד>_<מזהה>) לא נכנסים לטבלת TEXT:
+// הם נשמרים ב-tools/v3/admin-texts.json, ו-tools/v3/make_v3.py מחליף אותם בעמודים.
+const PAGE_KEY = /^x_[a-z]+_([0-9a-f]{10})$/;
+const pageTexts = snap.texts.filter((t) => PAGE_KEY.test(t.key));
+snap.texts = snap.texts.filter((t) => !PAGE_KEY.test(t.key));
+const OV_FILE = path.join(ROOT, "tools", "v3", "admin-texts.json");
+const ovEntries = pageTexts.map((t) => [t.key.match(PAGE_KEY)[1], { he: t.he, en: t.en }]).sort(([a], [b]) => (a < b ? -1 : 1));
+const ovBody = ovEntries.length
+  ? "{\n" + ovEntries.map(([id, v]) => ` ${JSON.stringify(id)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n"
+  : "{}\n";
+const ovOriginal = fs.existsSync(OV_FILE) ? fs.readFileSync(OV_FILE, "utf8").replace(/\r\n/g, "\n") : "";
+const ovChanged = ovBody !== ovOriginal;
+
 const original = fs.readFileSync(FILE, "utf8");
 const nl = original.includes("\r\n") ? "\r\n" : "\n";
 let html = original;
@@ -126,13 +139,14 @@ for (const sl of snap.slots ?? []) {
 
 const changed = html !== original;
 if (check) {
-  console.log(changed ? "CHANGED" : "UNCHANGED");
-  process.exitCode = changed ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
+  console.log(changed || ovChanged ? "CHANGED" : "UNCHANGED");
+  process.exitCode = changed || ovChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
 } else {
   for (const [rel, buf] of toWrite) {
     fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, rel), buf);
   }
   if (changed) fs.writeFileSync(FILE, html);
-  console.log(JSON.stringify({ changed, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
+  if (ovChanged) fs.writeFileSync(OV_FILE, ovBody);
+  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
 }

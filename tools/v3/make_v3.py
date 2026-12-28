@@ -839,13 +839,17 @@ def _footer2(html):
 import hashlib
 _LIVE_PAGES = ["home.html", "story-v3.html"] + [n for n in SC.PAGES if "preview" not in n]
 _MARK = "<!--site-version-->"
-_bodies = {}
+import admin_texts as AT
+_admin_texts = AT.load_overrides()
+_bodies, _sources = {}, {}
 for _n in _LIVE_PAGES:
     _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
     if _MARK in _t:
         _t = _t[:_t.index(_MARK)] + _t[_t.index("</body>", _t.index(_MARK)):]
     _t = _footer2(_t)
-    _bodies[_n] = _t
+    _sources[_n] = _t
+    # טקסטים שנערכו באדמין ופורסמו מחליפים את הנוסח שבקוד (tools/v3/admin_texts.py)
+    _bodies[_n] = AT.apply(_t, _admin_texts)
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
          'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
@@ -857,4 +861,5 @@ for _n, _t in _bodies.items():
     _i = _t.rindex("</body>")
     io.open(os.path.join(SITE, _n), "w", encoding="utf-8", newline="\n").write(_t[:_i] + _snip + _t[_i:])
 io.open(os.path.join(SITE, "site-version.txt"), "w", encoding="utf-8", newline="\n").write(_ver + "\n")
+print("texts for the admin:", AT.write_manifest(_sources), "| edited in the admin:", len(_admin_texts))
 print("site-version", _ver, len(_bodies), "pages")
