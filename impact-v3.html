@@ -1461,7 +1461,7 @@ blockquote{white-space:pre-line}</style>
 /* טאבלט: הלוגו נמעך כי התפריט תפס את כל הרוחב */
 @media(min-width:761px){.hdr-in .brand,.hdr-in .brand img{flex-shrink:0}.hdr-in .brand .brand-logo{width:51px}.hdr-in .brand .brand-name{width:110px}}
 @media(min-width:761px) and (max-width:1100px){.hdr .nav-item>a{padding-inline:7px}.hdr-in .brand{padding-right:16px}.hdr-in .lang-toggle{margin-left:14px}}
-@media(min-width:761px) and (max-width:900px){.hdr-in .brand .brand-name{display:none}}
+@media(min-width:761px) and (max-width:900px){.hdr-in .brand .brand-name{display:none!important}}
 @media(max-width:760px){
 /* אנגלית: התפריט בטלפון נצמד לשמאל */
 body.lang-en .hdr .nav a{text-align:left}
@@ -1475,6 +1475,11 @@ body.lang-en .hero-film .hero-veil{background:linear-gradient(to top,rgba(53,45,
 /* אנגלית: כותרות ארוכות יותר בכרטיסי תחומי המיקוד */
 body.lang-en .f4-tile.has-ph::after{background:linear-gradient(to bottom,rgba(53,45,74,.95) 0%,rgba(53,45,74,.82) 44%,rgba(53,45,74,.12) 70%,rgba(53,45,74,.2) 78%,rgba(53,45,74,.8) 100%)}
 }
+/* שבירת שורות (לירון 28.12): לא נשארת מילה אחת לבד בשורה האחרונה. כותרות מתחלקות לשורות מאוזנות, פסקאות נסגרות יפה */
+body{text-wrap:pretty}
+h1,h2,h3,h4,.wx-lead,.fd-lead,.mg-t,.mg-cp,.f4-t,.w2-l,.w2-title,.sc-living,.sc-lead,.cl-em,.fa-tabs span,.im-links span,.wx-c li,.im-hero p,.hero-film .hl,.vv-hero span{text-wrap:balance}
+@media(min-width:1101px){body:not(.lang-en) #strategic h2{white-space:nowrap}}
+@media(min-width:761px){.im-stories .mg-head h2{white-space:nowrap!important;max-width:none!important}}
 </style>
 </head>
 <body class="page-inner">
@@ -1490,10 +1495,10 @@ body.lang-en .f4-tile.has-ph::after{background:linear-gradient(to bottom,rgba(53
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
-      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="על הקרן" data-en="About the Foundation">על הקרן</a>
-        <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
+      <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="על הקרן" data-en="About the Foundation">על הקרן</a>
+        <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
       </div>
-      <div class="nav-item"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a></div>
+      <div class="nav-item"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a></div>
       <div class="nav-item"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a></div>
       <div class="nav-item"><a href="impact-v3.html" aria-current="page" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a></div>
       <div class="nav-item"><a href="call-v3.html" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a></div>
@@ -1637,9 +1642,9 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
 <div id="im">
 <section class="im-hero im-general" id="top">
   <div class="im-top">
-    <div class="im-title"><h1 data-he="ההשפעה שלנו." data-en="Our impact.">ההשפעה שלנו.</h1><p data-he="מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות." data-en="A look at the change happening on the ground, in people's lives and in communities.">מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.</p></div>
+    <div class="im-title"><h1 data-he="ההשפעה שלנו." data-en="Our impact.">ההשפעה שלנו.</h1><p data-he="מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות." data-en="A look at the change happening on the ground, in people's lives and in communities.">מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.</p></div>
   </div>
-  <nav class="im-links"><a href="impact-v3.html#stories"><span data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</span><i aria-hidden="true">↓</i></a><a href="#measure"><span data-t="successTitle">כך אנחנו מודדים הצלחה</span><i aria-hidden="true">↓</i></a></nav>
+  <nav class="im-links"><a href="impact-v3.html#stories"><span data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</span><i aria-hidden="true">↓</i></a><a href="#measure"><span data-t="successTitle">כך אנחנו מודדים הצלחה</span><i aria-hidden="true">↓</i></a></nav>
 </section>
 <section class="im-stories" id="stories">
   <style>
@@ -1754,14 +1759,14 @@ body.lang-en .mg-next svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.mg *,.mg *::before,.mg-dlg,.mg-dlg *,.mg-dlg::backdrop{animation:none!important;transition:none!important}}
 </style>
 <div class="mg" id="mg">
-  <div class="mg-head"><h2 data-he="השפעה שפוגשת אנשים" data-en="Impact that reaches people">השפעה שפוגשת אנשים</h2><p data-he="סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם." data-en="Stories from the work of the organizations the foundation supports.">סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם.</p><svg class="mg-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg></div>
+  <div class="mg-head"><h2 data-he="השפעה שפוגשת אנשים" data-en="Impact that reaches people">השפעה שפוגשת אנשים</h2><p data-he="סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם." data-en="Stories from the work of the organizations the foundation supports.">סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם.</p><svg class="mg-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg></div>
   <ul class="mg-grid">
-<li class="mg-it mg-lead mg-p" style="--ar:0.7500;--f:0.7600"><button type="button" class="mg-card" data-i="0" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-neurim.jpg" alt="תצלום מפעילות כפר הנוער הדסה נעורים" data-en-alt="Photograph from the work of Hadassah Neurim Youth Village" width="900" height="1200" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="כפר הנוער הדסה נעורים" data-en="Hadassah Neurim Youth Village">כפר הנוער הדסה נעורים</span><span class="mg-t"><span data-he="הכלבייה השיקומית" data-en="The rehabilitation kennel">הכלבייה השיקומית</span></span><span class="mg-x" data-he="בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים." data-en="In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.">בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.</span><span class="mg-st"><span class="mg-n">70</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="חניכות וחניכים בפרויקט השנה" data-en="participants in the project this year">חניכות וחניכים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
-<li class="mg-it mg-side mg-p" style="--ar:0.7500;--f:0.2400"><button type="button" class="mg-card" data-i="1" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-jesta.jpg" alt="תצלום מפעילות ג׳סטה" data-en-alt="Photograph from the work of Jesta" width="600" height="800" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="ג׳סטה" data-en="Jesta">ג׳סטה</span><span class="mg-t"><span data-he="דורות" data-en="Dorot">דורות</span></span><span class="mg-x" data-he="ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי." data-en="Jesta helps improve the quality and standard of life of disadvantaged older people.">ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי.</span><span class="mg-st"><span class="mg-n">1,524</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="מוטבים בפרויקט השנה" data-en="beneficiaries of the project this year">מוטבים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
-<li class="mg-it mg-row mg-l" style="--ar:2.1390;--f:0.6160"><button type="button" class="mg-card" data-i="2" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-nitzan.jpg" alt="תצלום מפעילות אגודת ניצן" data-en-alt="Photograph from the work of Nitzan Association" width="900" height="421" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="אגודת ניצן" data-en="Nitzan Association">אגודת ניצן</span><span class="mg-t"><span data-he="שוויון הזדמנויות בחינוך העל יסודי" data-en="Equal opportunity in secondary education">שוויון הזדמנויות בחינוך העל יסודי</span></span><span class="mg-x" data-he="תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי." data-en="Middle and high school students in Kiryat Shmona, who were affected emotionally and socially by the war, were supported through a group program that strengthens social skills and emotional resilience.">תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי.</span><span class="mg-st"><span class="mg-n">205</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="תלמידים בפרויקט השנה" data-en="students in the project this year">תלמידים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
-<li class="mg-it mg-row mg-l" style="--ar:1.3333;--f:0.3840"><button type="button" class="mg-card" data-i="3" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-nevet.jpg" alt="תצלום מפעילות נבט" data-en-alt="Photograph from the work of Nevet" width="600" height="450" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="נבט" data-en="Nevet">נבט</span><span class="mg-t"><span data-he="תוכנית הזנה לאומית במערכת החינוך" data-en="A national school meals program">תוכנית הזנה לאומית במערכת החינוך</span></span><span class="mg-x" data-he="ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות." data-en="Nutritious breakfasts every day for students from disadvantaged populations.">ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות.</span><span class="mg-st"><span class="mg-n">20,000</span><span class="mg-cw"><span class="mg-sc" data-he="היקף פעילות הארגון" data-en="The organization's overall activity">היקף פעילות הארגון</span><span class="mg-cp" data-he="תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב" data-en="students (approx.) receive breakfast every day">תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
-<li class="mg-it mg-row mg-l" style="--ar:2.2191;--f:0.5190"><button type="button" class="mg-card" data-i="4" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-shinua.jpg" alt="תצלום מפעילות שינוע חברתי" data-en-alt="Photograph from the work of Social Delivery" width="900" height="406" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="שינוע חברתי" data-en="Social Delivery">שינוע חברתי</span><span class="mg-t"><span data-he="שיקום קהילות בצפון" data-en="Rebuilding communities in the north">שיקום קהילות בצפון</span></span><span class="mg-x" data-he="שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום." data-en="Social Delivery connects surplus production from Israeli businesses with communities and people who need it, in ordinary times and in emergencies.">שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום.</span><span class="mg-st"><span class="mg-n">25,000</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="מוטבים בפרויקט השנה" data-en="beneficiaries of the project this year">מוטבים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
-<li class="mg-it mg-row mg-l" style="--ar:2.0566;--f:0.4810"><button type="button" class="mg-card" data-i="5" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-migrash.jpg" alt="תצלום מפעילות מגרש ביתי" data-en-alt="Photograph from the work of Home Base" width="600" height="292" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="מגרש ביתי" data-en="Home Base">מגרש ביתי</span><span class="mg-t"><span data-he="מגרש של תקווה" data-en="A Field of Hope">מגרש של תקווה</span></span><span class="mg-x" data-he="בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות." data-en="In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative soccer teams, and a team for young women has recently opened.">בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.</span><span class="mg-st"><span class="mg-n">28</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="צעירים וצעירות בפרויקט השנה" data-en="young people in the project this year">צעירים וצעירות בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-lead mg-p" style="--ar:0.7500;--f:0.7600"><button type="button" class="mg-card" data-i="0" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-neurim.jpg" alt="תצלום מפעילות כפר הנוער הדסה נעורים" data-en-alt="Photograph from the work of Hadassah Neurim Youth Village" width="900" height="1200" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="כפר הנוער הדסה נעורים" data-en="Hadassah Neurim Youth Village">כפר הנוער הדסה נעורים</span><span class="mg-t"><span data-he="הכלבייה השיקומית" data-en="The rehabilitation kennel">הכלבייה השיקומית</span></span><span class="mg-x" data-he="בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים." data-en="In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.">בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.</span><span class="mg-st"><span class="mg-n">70</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="חניכות וחניכים בפרויקט השנה" data-en="participants in the project this year">חניכות וחניכים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-side mg-p" style="--ar:0.7500;--f:0.2400"><button type="button" class="mg-card" data-i="1" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-jesta.jpg" alt="תצלום מפעילות ג׳סטה" data-en-alt="Photograph from the work of Jesta" width="600" height="800" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="ג׳סטה" data-en="Jesta">ג׳סטה</span><span class="mg-t"><span data-he="דורות" data-en="Dorot">דורות</span></span><span class="mg-x" data-he="ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי." data-en="Jesta helps improve the quality and standard of life of disadvantaged older people.">ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי.</span><span class="mg-st"><span class="mg-n">1,524</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="מוטבים בפרויקט השנה" data-en="beneficiaries of the project this year">מוטבים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-row mg-l" style="--ar:2.1390;--f:0.6160"><button type="button" class="mg-card" data-i="2" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-nitzan.jpg" alt="תצלום מפעילות אגודת ניצן" data-en-alt="Photograph from the work of Nitzan Association" width="900" height="421" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="אגודת ניצן" data-en="Nitzan Association">אגודת ניצן</span><span class="mg-t"><span data-he="שוויון הזדמנויות בחינוך העל יסודי" data-en="Equal opportunity in secondary education">שוויון הזדמנויות בחינוך העל יסודי</span></span><span class="mg-x" data-he="תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי." data-en="Middle and high school students in Kiryat Shmona, who were affected emotionally and socially by the war, were supported through a group program that strengthens social skills and emotional resilience.">תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי.</span><span class="mg-st"><span class="mg-n">205</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="תלמידים בפרויקט השנה" data-en="students in the project this year">תלמידים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-row mg-l" style="--ar:1.3333;--f:0.3840"><button type="button" class="mg-card" data-i="3" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-nevet.jpg" alt="תצלום מפעילות נבט" data-en-alt="Photograph from the work of Nevet" width="600" height="450" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="נבט" data-en="Nevet">נבט</span><span class="mg-t"><span data-he="תוכנית הזנה לאומית במערכת החינוך" data-en="A national school meals program">תוכנית הזנה לאומית במערכת החינוך</span></span><span class="mg-x" data-he="ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות." data-en="Nutritious breakfasts every day for students from disadvantaged populations.">ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות.</span><span class="mg-st"><span class="mg-n">20,000</span><span class="mg-cw"><span class="mg-sc" data-he="היקף פעילות הארגון" data-en="The organization's overall activity">היקף פעילות הארגון</span><span class="mg-cp" data-he="תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב" data-en="students (approx.) receive breakfast every day">תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-row mg-l" style="--ar:2.2191;--f:0.5190"><button type="button" class="mg-card" data-i="4" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-shinua.jpg" alt="תצלום מפעילות שינוע חברתי" data-en-alt="Photograph from the work of Social Delivery" width="900" height="406" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="שינוע חברתי" data-en="Social Delivery">שינוע חברתי</span><span class="mg-t"><span data-he="שיקום קהילות בצפון" data-en="Rebuilding communities in the north">שיקום קהילות בצפון</span></span><span class="mg-x" data-he="שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום." data-en="Social Delivery connects surplus production from Israeli businesses with communities and people who need it, in ordinary times and in emergencies.">שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום.</span><span class="mg-st"><span class="mg-n">25,000</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="מוטבים בפרויקט השנה" data-en="beneficiaries of the project this year">מוטבים בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
+<li class="mg-it mg-row mg-l" style="--ar:2.0566;--f:0.4810"><button type="button" class="mg-card" data-i="5" aria-haspopup="dialog"><span class="mg-ph"><img src="photos/lib-migrash.jpg" alt="תצלום מפעילות מגרש ביתי" data-en-alt="Photograph from the work of Home Base" width="600" height="292" loading="lazy" decoding="async"></span><span class="mg-tx"><span class="mg-org" data-he="מגרש ביתי" data-en="Home Base">מגרש ביתי</span><span class="mg-t"><span data-he="מגרש של תקווה" data-en="A Field of Hope">מגרש של תקווה</span></span><span class="mg-x" data-he="בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות." data-en="In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative soccer teams, and a team for young women has recently opened.">בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.</span><span class="mg-st"><span class="mg-n">28</span><span class="mg-cw"><span class="mg-sc" data-he="הפעילות הנתמכת על ידי הקרן" data-en="Activity supported by the foundation">הפעילות הנתמכת על ידי הקרן</span><span class="mg-cp" data-he="צעירים וצעירות בפרויקט השנה" data-en="young people in the project this year">צעירים וצעירות בפרויקט השנה</span></span></span><span class="mg-go"><span data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></span></button></li>
   </ul>
   <dialog class="mg-dlg" id="mg-dlg" aria-labelledby="mg-d-title"><div class="mg-d"><button type="button" class="mg-close" aria-label="סגירה" data-en-aria-label="Close">×</button><figure class="mg-d-ph"><img src="" alt="" decoding="async"><figcaption class="mg-d-credit" hidden></figcaption></figure><div class="mg-d-body"><p class="mg-d-org"></p><h3 class="mg-d-title" id="mg-d-title"></h3><p class="mg-d-text"></p><div class="mg-d-stat"><strong class="mg-d-num"></strong><span class="mg-d-capw"><span class="mg-d-scope" hidden></span><span class="mg-d-cap"></span></span></div><p class="mg-d-more" hidden></p><p class="mg-d-src" hidden></p><div class="mg-d-nav"><button type="button" class="mg-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span data-he="הסיפור הקודם" data-en="Previous story">הסיפור הקודם</span></button><button type="button" class="mg-next"><span data-he="הסיפור הבא" data-en="Next story">הסיפור הבא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button></div></div></div></dialog>
 </div>
@@ -1854,10 +1859,10 @@ body.lang-en .mp-road .mp-prog{clip-path:inset(-30% 100% -30% 0)}
 body:not(.lang-en) .mp-stops li{padding-inline:clamp(6px,.8vw,16px)}}
 </style>
 <section class="mp" id="measure">
-  <div class="mp-head"><p class="mp-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div>
+  <div class="mp-head"><p class="mp-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div>
   <div class="mp-map">
     <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/><path class="mp-prog" d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
-    <ol class="mp-stops"><li style="--i:1"><span class="mp-pin" aria-hidden="true">01</span><h3 data-t="success1Title">שינוי בחיי אנשים וקהילות</h3><p data-t="success1Text">אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></li><li style="--i:2"><span class="mp-pin" aria-hidden="true">02</span><h3 data-t="success2Title">חיזוק ארגונים ותשתיות</h3><p data-t="success2Text">אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></li><li style="--i:3"><span class="mp-pin" aria-hidden="true">03</span><h3 data-t="success3Title">השפעה מערכתית</h3><p data-t="success3Text">אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></li><li style="--i:4"><span class="mp-pin" aria-hidden="true">04</span><h3 data-t="success4Title">למידה מתמדת ושינוי</h3><p data-t="success4Text">אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></li></ol>
+    <ol class="mp-stops"><li style="--i:1"><span class="mp-pin" aria-hidden="true">01</span><h3 data-t="success1Title">שינוי בחיי אנשים וקהילות</h3><p data-t="success1Text">אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></li><li style="--i:2"><span class="mp-pin" aria-hidden="true">02</span><h3 data-t="success2Title">חיזוק ארגונים ותשתיות</h3><p data-t="success2Text">אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></li><li style="--i:3"><span class="mp-pin" aria-hidden="true">03</span><h3 data-t="success3Title">השפעה מערכתית</h3><p data-t="success3Text">אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></li><li style="--i:4"><span class="mp-pin" aria-hidden="true">04</span><h3 data-t="success4Title">למידה מתמדת ושינוי</h3><p data-t="success4Text">אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></li></ol>
   </div>
   <script>(function(){var m=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){m.classList.add('go');return}
   var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.5});io.observe(m.querySelector('.mp-map'))})();</script>
@@ -1964,20 +1969,20 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
  <div class="ft2-w">
   <div class="ft2-top">
     <div>
-      <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span> <span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
-      <p class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</p>
+      <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span> <span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
+      <p class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</p>
     </div>
   </div>
   <nav class="ft2-nav" aria-label="ניווט" data-en-aria-label="Navigation">
-    <a href="vision-v3.html" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a><a href="story-v3.html" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="way-v3.html" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</a><a href="focus-v3.html" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</a><a href="impact-v3.html" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</a><a href="call-v3.html" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</a>
+    <a href="vision-v3.html" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a><a href="story-v3.html" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="way-v3.html" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</a><a href="focus-v3.html" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</a><a href="impact-v3.html" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</a><a href="call-v3.html" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</a>
   </nav>
   <div class="ft2-bottom">
     <div class="ft2-contact">
       <a class="ft2-mail" href="mailto:brachabach.impact@gmail.com"><span data-he="brachabach.impact@gmail.com" data-en="brachabach.impact@gmail.com">brachabach.impact@gmail.com</span></a><i aria-hidden="true"></i>
       <a href="https://berelovitz-system.vercel.app/login" target="_blank" rel="noopener" data-he="כניסה למורשים" data-en="Authorized access">כניסה למורשים</a>
     </div>
-    <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
-    <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
+    <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
+    <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
   </div>
  </div>
 </footer>
@@ -2008,208 +2013,208 @@ var currentLang = (function(){try{return localStorage.getItem("bffLang")==="en"?
 
 var TEXT = {
   he: {
-    title:"קרן משפחת ברלוביץ׳ | מצמיחים השפעה לדורות",
-    desc:"קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.",
+    title:"קרן משפחת ברלוביץ׳ | מצמיחים השפעה לדורות",
+    desc:"קרן משפחתית פילנתרופית לחיזוק אנשים וארגונים ליצירת שינוי חברתי שנשאר לאורך זמן. לזכר ברי ברלוביץ׳ ז״ל.",
     introAria:"טעינת האתר",
-    brandAria:"קרן משפחת ברלוביץ׳, לעמוד הבית",
+    brandAria:"קרן משפחת ברלוביץ׳, לעמוד הבית",
     menuAria:"פתיחת תפריט",
     navAria:"ניווט ראשי",
     closeAria:"סגירה",
     introTag:"מצמיחים <span>השפעה</span> לדורות",
-    tagline:"מצמיחים השפעה לדורות",
+    tagline:"מצמיחים השפעה לדורות",
     navStory:"אודות",
     navWork:"הפעילות שלנו",
     navImpact:"האימפקט שלנו",
     navPartners:"שותפים",
     heroTitle:"<span class=\"hl\">משקיעים באנשים.</span><span class=\"hl\">מצמיחים <span class=\"accent\">השפעה לדורות.</span></span>",
     heroLead:"<strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים הפועלים למתן הזדמנויות בחינוך לאוכלוסיות מוחלשות ולסיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים.",
-    heroBtn:"הכירו את העשייה שלנו",
-    heroCaption:"ברי ברלוביץ׳ ז״ל · 1938–2022",
-    heroAlt:"ברי ברלוביץ׳ ז״ל, מייסד הקרן",
+    heroBtn:"הכירו את העשייה שלנו",
+    heroCaption:"ברי ברלוביץ׳ ז״ל · 1938–2022",
+    heroAlt:"ברי ברלוביץ׳ ז״ל, מייסד הקרן",
     workEyebrow:"הפעילות שלנו",
-    workTitle:"שותפות לטווח ארוך.<br>שינוי משמעותי.",
+    workTitle:"שותפות לטווח ארוך.<br>שינוי משמעותי.",
     approachTitle:"הגישה שלנו",
-    approachText:"רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.",
+    approachText:"רעיונות שורשיים. קשרים ארוכים. התקדמות מדודה.",
     focusTitle:"המיקוד שלנו",
-    focusText:"חינוך. הזדמנות. רווחה. השקעה באנשים ובקהילות.",
+    focusText:"חינוך. הזדמנות. רווחה. השקעה באנשים ובקהילות.",
     partnersCardTitle:"השותפים שלנו",
-    partnersCardText:"לצד עמותות ואנשים שפועלים קרוב לשטח.",
+    partnersCardText:"לצד עמותות ואנשים שפועלים קרוב לשטח.",
     readMore:"קראו עוד",
     toPartners:"לשותפים שלנו",
     impactEyebrow:"האימפקט שלנו",
-    impactTitle:"מצמיחים השפעה לדורות",
-    impactLead:"אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
-    metric1:"ארגונים חזקים ומקצועיים",
-    metric2:"בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן",
-    metric3:"חזון עשר שנים קדימה",
-    successTitle:"כך אנחנו מודדים הצלחה",
-    success1Title:"שינוי בחיי אנשים וקהילות",
-    success1Text:"אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.",
-    success2Title:"חיזוק ארגונים ותשתיות",
-    success2Text:"אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.",
+    impactTitle:"מצמיחים השפעה לדורות",
+    impactLead:"אנחנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן, דרך מענקים אסטרטגיים, שותפויות, למידה ומדידה.",
+    metric1:"ארגונים חזקים ומקצועיים",
+    metric2:"בוגרים, צעירים וצעירות שחוו הזדמנות בזכות הקרן",
+    metric3:"חזון עשר שנים קדימה",
+    successTitle:"כך אנחנו מודדים הצלחה",
+    success1Title:"שינוי בחיי אנשים וקהילות",
+    success1Text:"אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.",
+    success2Title:"חיזוק ארגונים ותשתיות",
+    success2Text:"אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.",
     success3Title:"השפעה מערכתית",
-    success3Text:"אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.",
-    success4Title:"למידה מתמדת ושינוי",
-    success4Text:"אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.",
-    buildTitle:"מה אנחנו בונים",
-    build1Title:"תשתית ליזמות ורעיונות",
-    build1Text:"הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.",
-    build2Title:"תשתית לצמיחת עמותות",
-    build2Text:"מענקי צמיחה, ליווי ומדידה לאורך זמן.",
+    success3Text:"אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.",
+    success4Title:"למידה מתמדת ושינוי",
+    success4Text:"אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.",
+    buildTitle:"מה אנחנו בונים",
+    build1Title:"תשתית ליזמות ורעיונות",
+    build1Text:"הצמחת ארגונים קטנים, יוזמות, רעיונות ואנשים.",
+    build2Title:"תשתית לצמיחת עמותות",
+    build2Text:"מענקי צמיחה, ליווי ומדידה לאורך זמן.",
     build3Title:"אבנים גדולות",
-    build3Text:"פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.",
+    build3Text:"פרויקטים אסטרטגיים שמובילים לשינוי מערכתי.",
     lastingTitle:"השפעה שנשארת",
-    lasting1:"פתרונות בני קיימא",
-    lasting2:"אנשים שמובילים שינוי",
-    lasting3:"תשתיות שממשיכות להשפיע",
-    statement:"אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
+    lasting1:"פתרונות בני קיימא",
+    lasting2:"אנשים שמובילים שינוי",
+    lasting3:"תשתיות שממשיכות להשפיע",
+    statement:"אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
     storyEyebrow:"הסיפור שלנו",
-    storyTitle:"לזכר ברי ברלוביץ׳",
-    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
-    storyAlt:"איור של ברי ברלוביץ׳ ז״ל",
-    memory1Title:"רוח של פתרון",
-    memory1Text:"LITB, תשאירו את זה לברי, בגישה אנושית ומעשית.",
+    storyTitle:"לזכר ברי ברלוביץ׳",
+    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
+    storyAlt:"איור של ברי ברלוביץ׳ ז״ל",
+    memory1Title:"רוח של פתרון",
+    memory1Text:"LITB, תשאירו את זה לברי, בגישה אנושית ומעשית.",
     memory2Title:"נתינה פעילה",
-    memory2Text:"מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.",
+    memory2Text:"מחויבות עמוקה לחינוך, לקהילה ולפרויקטים בישראל.",
     memory3Title:"חוסן אישי",
-    memory3Text:"סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.",
-    storyQuote:"הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.",
-    time1:"תחילת הדרך ביוהנסבורג",
-    time2:"פרק חדש בלוס אנג׳לס",
-    time3:"רוח של פתרון ונתינה",
-    row1Title:"בסיס של אחריות והתמדה",
-    row1Text:"ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
-    row2Title:"מחווה קטנה, חיים שלמים",
-    row2Text:"באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.",
-    row3Title:"מצוינות עם תעוזה",
-    row3Text:"כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס בשנת 1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
-    row4Title:"נתינה שהולכת לשטח",
-    row4Text:"ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם, ובשותפות שמחזיקה לאורך זמן.",
+    memory3Text:"סיפור חיים של התמדה, מצוינות והזדמנות ששינתה מסלול.",
+    storyQuote:"הזדמנות אחת יכולה לשנות מסלול,<br>ואז להפוך לאחריות.",
+    time1:"תחילת הדרך ביוהנסבורג",
+    time2:"פרק חדש בלוס אנג׳לס",
+    time3:"רוח של פתרון ונתינה",
+    row1Title:"בסיס של אחריות והתמדה",
+    row1Text:"ברי נולד ביוהנסבורג למשפחה של מהגרים. אחרי שאיבד את אביו בילדות ואת אמו בגיל צעיר, גדל עם אחותו אצל דוד ודודה, ולמד מוקדם מהי אחריות, התמדה ומשפחה.",
+    row2Title:"מחווה קטנה, חיים שלמים",
+    row2Text:"באוניברסיטת ויטווטרסרנד כמעט נאלץ לפרוש כי לא יכול היה לרכוש ספרים. מלגה קטנה פתחה לו דלת, והוא סיים חשבונאות שני בהצטיינות. את הכוח של הזדמנות אחת הוא לא שכח.",
+    row3Title:"מצוינות עם תעוזה",
+    row3Text:"כישרונו החשבונאי בלט במהירות. הוא התקדם לשותפות ניהול, היגר ללוס אנג׳לס בשנת 1978, פעל באחד ממשרדי ראיית החשבון הגדולים בארה״ב, ובהמשך הקים משרד משלו בסן דייגו.",
+    row4Title:"נתינה שהולכת לשטח",
+    row4Text:"ברי תמך ביוזמות חינוך, קהילה וציונות, בעיקר בפרויקטים בישראל. הוא האמין בעזרה שמגיעה לאנשים עצמם, ובשותפות שמחזיקה לאורך זמן.",
     row5Text:"<em>Leave It To Barry</em>: תשאירו את זה לברי. כך זוכרים אותו: חד, סקרן, אוהב פתרונות, עם חוש הומור ואנרגיה של אדם שלא משאיר בעיה בלי תשובה.",
     finalTitle:"זיכרון חי",
-    finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
+    finalText:"ברי היה אב אוהב, מנטור נדיב ואדם רחב אופקים. הקרן ממשיכה את הרוח הזו: לתת לאנשים הזדמנות, ולגדל ממנה שינוי שנשאר.",
     partnersEyebrow:"שותפויות",
-    partnersTitle:"הארגונים שאנחנו גאים לתמוך בהם",
-    partnersLead:"אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
+    partnersTitle:"הארגונים שאנחנו גאים לתמוך בהם",
+    partnersLead:"אנו פועלים בשותפות, עם עמותות, קהילות, שותפים פילנתרופיים, מדינה ומובילי דעה ברחבי הארץ.",
     quote:"מחווה אחת יכולה לשנות מסלול חיים שלם.\nברי ברלוביץ׳ ידע זאת מניסיון חייו.\nהאמונה הזו מנחה את דרכנו עד היום.",
-    quoteCite:"מתוך רוח הקרן",
-    footerName:"קרן משפחת ברלוביץ׳",
-    footerTag:"מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל",
+    quoteCite:"מתוך רוח הקרן",
+    footerName:"קרן משפחת ברלוביץ׳",
+    footerTag:"מצמיחים השפעה לדורות · לזכר ברי ברלוביץ׳ ז״ל",
     footerNav:"ניווט",
     footerContact:"יצירת קשר",
     loginLink:"כניסה למורשים",
-    copyright:"© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות",
+    copyright:"© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות",
     loginTitle:"כניסה למורשים",
-    loginHint:"גישה למאגר העמותות ומדידת האימפקט, לחברי דירקטוריון וצוות הקרן",
+    loginHint:"גישה למאגר העמותות ומדידת האימפקט, לחברי דירקטוריון וצוות הקרן",
     idLabel:"תעודת זהות",
     loginBtn:"כניסה למערכת",
     checking:"בודק...",
-    emptyId:"נא להזין תעודת זהות",
-    denied:"תעודת זהות לא מורשית. פני למנהל הקרן.",
-    deniedShort:"תעודת זהות לא מורשית",
-    network:"שגיאת חיבור. נסי שוב."
+    emptyId:"נא להזין תעודת זהות",
+    denied:"תעודת זהות לא מורשית. פני למנהל הקרן.",
+    deniedShort:"תעודת זהות לא מורשית",
+    network:"שגיאת חיבור. נסי שוב."
   },
   en: {
-    title:"Berelowitz Family Foundation | Growing Impact for Generations",
-    desc:"A family foundation strengthening people and organizations to create lasting social change, in memory of Barry Berelowitz.",
-    introAria:"Loading the website",
-    brandAria:"Berelowitz Family Foundation, home",
+    title:"Berelowitz Family Foundation | Growing Impact for Generations",
+    desc:"A family foundation strengthening people and organizations to create lasting social change, in memory of Barry Berelowitz.",
+    introAria:"Loading the website",
+    brandAria:"Berelowitz Family Foundation, home",
     menuAria:"Open menu",
     navAria:"Main navigation",
     closeAria:"Close",
     introTag:"Growing <span>impact</span> for generations",
-    tagline:"Growing impact for generations",
+    tagline:"Growing impact for generations",
     navStory:"About",
     navWork:"Our Work",
     navImpact:"Our Impact",
     navPartners:"Partners",
-    heroTitle:"<span class=\"hl\">Investing in people.</span><span class=\"hl\">Growing <span class=\"accent\">impact for generations.</span></span>",
+    heroTitle:"<span class=\"hl\">Investing in people.</span><span class=\"hl\">Growing <span class=\"accent\">impact for generations.</span></span>",
     heroLead:"<strong>The Berelowitz Family Foundation</strong> supports initiatives and organizations that create educational opportunities for disadvantaged populations and assist those affected by the Swords of Iron war, with an emphasis on combat soldiers.",
-    heroBtn:"Explore our work",
-    heroCaption:"Barry Berelowitz, of blessed memory · 1938-2022",
-    heroAlt:"Barry Berelowitz, of blessed memory, founder of the foundation",
+    heroBtn:"Explore our work",
+    heroCaption:"Barry Berelowitz, of blessed memory · 1938-2022",
+    heroAlt:"Barry Berelowitz, of blessed memory, founder of the foundation",
     workEyebrow:"Our Work",
     workTitle:"Long-term partnership.<br>Meaningful change.",
     approachTitle:"Our Approach",
-    approachText:"Rooted ideas. Long relationships. Measured progress.",
+    approachText:"Rooted ideas. Long relationships. Measured progress.",
     focusTitle:"Our Focus",
-    focusText:"Education. Opportunity. Well-being. Investment in people and communities.",
+    focusText:"Education. Opportunity. Well-being. Investment in people and communities.",
     partnersCardTitle:"Our Partners",
-    partnersCardText:"Working alongside nonprofits and people close to the work.",
+    partnersCardText:"Working alongside nonprofits and people close to the work.",
     readMore:"Read more",
     toPartners:"Our partners",
     impactEyebrow:"Our Impact",
-    impactTitle:"Growing impact for generations",
-    impactLead:"We strengthen people and organizations to create lasting social change through strategic grants, partnerships, learning, and measurement.",
+    impactTitle:"Growing impact for generations",
+    impactLead:"We strengthen people and organizations to create lasting social change through strategic grants, partnerships, learning, and measurement.",
     metric1:"Strong, professional organizations",
-    metric2:"Graduates and young people who experienced opportunity through the foundation",
-    metric3:"A ten-year vision looking ahead",
-    successTitle:"How we measure success",
-    success1Title:"Change in the lives of people and communities",
-    success1Text:"We look at lasting change in people's lives and in the resilience of communities.",
-    success2Title:"Stronger organizations and infrastructure",
-    success2Text:"We strengthen organizations and infrastructure so they can grow, professionalize, and increase their impact.",
+    metric2:"Graduates and young people who experienced opportunity through the foundation",
+    metric3:"A ten-year vision looking ahead",
+    successTitle:"How we measure success",
+    success1Title:"Change in the lives of people and communities",
+    success1Text:"We look at lasting change in people's lives and in the resilience of communities.",
+    success2Title:"Stronger organizations and infrastructure",
+    success2Text:"We strengthen organizations and infrastructure so they can grow, professionalize, and increase their impact.",
     success3Title:"Systems-level impact",
-    success3Text:"We support changes in policy, programs, and systems that address the roots of social challenges.",
-    success4Title:"Continuous learning and adaptation",
-    success4Text:"We learn, adapt, and build knowledge to increase the impact of the foundation and its partners.",
-    buildTitle:"What we are building",
-    build1Title:"Infrastructure for initiatives and ideas",
-    build1Text:"Helping small organizations, initiatives, ideas, and people grow.",
-    build2Title:"Infrastructure for nonprofit growth",
-    build2Text:"Growth grants, guidance, and long-term measurement.",
+    success3Text:"We support changes in policy, programs, and systems that address the roots of social challenges.",
+    success4Title:"Continuous learning and adaptation",
+    success4Text:"We learn, adapt, and build knowledge to increase the impact of the foundation and its partners.",
+    buildTitle:"What we are building",
+    build1Title:"Infrastructure for initiatives and ideas",
+    build1Text:"Helping small organizations, initiatives, ideas, and people grow.",
+    build2Title:"Infrastructure for nonprofit growth",
+    build2Text:"Growth grants, guidance, and long-term measurement.",
     build3Title:"Big bets",
-    build3Text:"Strategic projects that can drive systemic change.",
-    lastingTitle:"Impact that lasts",
+    build3Text:"Strategic projects that can drive systemic change.",
+    lastingTitle:"Impact that lasts",
     lasting1:"Sustainable solutions",
-    lasting2:"People who lead change",
-    lasting3:"Infrastructure that keeps creating impact",
-    statement:"We invest in people and ideas today so communities can thrive tomorrow and for generations to come.",
+    lasting2:"People who lead change",
+    lasting3:"Infrastructure that keeps creating impact",
+    statement:"We invest in people and ideas today so communities can thrive tomorrow and for generations to come.",
     storyEyebrow:"Our Story",
-    storyTitle:"In memory of Barry Berelowitz",
-    storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
-    storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
-    memory1Title:"A spirit of solutions",
-    memory1Text:"LITB: Leave It To Barry, with a practical and deeply human approach.",
+    storyTitle:"In memory of Barry Berelowitz",
+    storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
+    storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
+    memory1Title:"A spirit of solutions",
+    memory1Text:"LITB: Leave It To Barry, with a practical and deeply human approach.",
     memory2Title:"Active giving",
-    memory2Text:"A deep commitment to education, community, and projects in Israel.",
+    memory2Text:"A deep commitment to education, community, and projects in Israel.",
     memory3Title:"Personal resilience",
-    memory3Text:"A life story of perseverance, excellence, and an opportunity that changed a path.",
-    storyQuote:"One opportunity can change a path,<br>and then become a responsibility.",
-    time1:"The journey begins in Johannesburg",
-    time2:"A new chapter in Los Angeles",
-    time3:"A spirit of solutions and giving",
-    row1Title:"A foundation of responsibility and perseverance",
-    row1Text:"Barry was born in Johannesburg to a family of immigrants. After losing his father in childhood and his mother at a young age, he grew up with his sister in the care of an aunt and uncle, learning early the meaning of responsibility, perseverance, and family.",
-    row2Title:"A small gesture, a whole life",
-    row2Text:"At the University of the Witwatersrand, Barry nearly had to leave because he could not afford books. A small scholarship opened a door, and he went on to graduate second in his class in accounting. He never forgot the power of one opportunity.",
-    row3Title:"Excellence with courage",
-    row3Text:"His talent in accounting quickly stood out. He rose to become a managing partner, moved to Los Angeles in 1978, worked at one of the largest accounting firms in the United States, and later founded his own firm in San Diego.",
-    row4Title:"Giving close to the ground",
-    row4Text:"Barry supported education, community, and Zionist initiatives, especially projects in Israel. He believed in help that reaches people directly and in partnerships that endure.",
+    memory3Text:"A life story of perseverance, excellence, and an opportunity that changed a path.",
+    storyQuote:"One opportunity can change a path,<br>and then become a responsibility.",
+    time1:"The journey begins in Johannesburg",
+    time2:"A new chapter in Los Angeles",
+    time3:"A spirit of solutions and giving",
+    row1Title:"A foundation of responsibility and perseverance",
+    row1Text:"Barry was born in Johannesburg to a family of immigrants. After losing his father in childhood and his mother at a young age, he grew up with his sister in the care of an aunt and uncle, learning early the meaning of responsibility, perseverance, and family.",
+    row2Title:"A small gesture, a whole life",
+    row2Text:"At the University of the Witwatersrand, Barry nearly had to leave because he could not afford books. A small scholarship opened a door, and he went on to graduate second in his class in accounting. He never forgot the power of one opportunity.",
+    row3Title:"Excellence with courage",
+    row3Text:"His talent in accounting quickly stood out. He rose to become a managing partner, moved to Los Angeles in 1978, worked at one of the largest accounting firms in the United States, and later founded his own firm in San Diego.",
+    row4Title:"Giving close to the ground",
+    row4Text:"Barry supported education, community, and Zionist initiatives, especially projects in Israel. He believed in help that reaches people directly and in partnerships that endure.",
     row5Text:"<em>Leave It To Barry</em>. That is how he is remembered: sharp, curious, solution-oriented, with humor and the energy of someone who would not leave a problem unanswered.",
-    finalTitle:"A living memory",
-    finalText:"Barry was a loving father, a generous mentor, and a person of wide horizons. The foundation carries that spirit forward: giving people an opportunity, and growing from it change that lasts.",
+    finalTitle:"A living memory",
+    finalText:"Barry was a loving father, a generous mentor, and a person of wide horizons. The foundation carries that spirit forward: giving people an opportunity, and growing from it change that lasts.",
     partnersEyebrow:"Partnerships",
-    partnersTitle:"The organizations we are proud to support",
-    partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
+    partnersTitle:"The organizations we are proud to support",
+    partnersLead:"We work in partnership with nonprofits, communities, philanthropic partners, government, and thought leaders across Israel.",
     quote:"A single gesture can change the course of an entire life.\nBarry Berelowitz knew this from his own life experience.\nThat belief guides our way to this day.",
-    quoteCite:"From the spirit of the foundation",
-    footerName:"Berelowitz Family Foundation",
-    footerTag:"Growing impact for generations · In memory of Barry Berelowitz",
+    quoteCite:"From the spirit of the foundation",
+    footerName:"Berelowitz Family Foundation",
+    footerTag:"Growing impact for generations · In memory of Barry Berelowitz",
     footerNav:"Navigation",
     footerContact:"Contact",
     loginLink:"Authorized access",
-    copyright:"© 2026 Berelowitz Family Foundation. All rights reserved",
+    copyright:"© 2026 Berelowitz Family Foundation. All rights reserved",
     loginTitle:"Authorized access",
-    loginHint:"Access to the partner database and impact measurement tools for board members and foundation staff.",
+    loginHint:"Access to the partner database and impact measurement tools for board members and foundation staff.",
     idLabel:"ID number",
     loginBtn:"Enter",
     checking:"Checking...",
-    emptyId:"Please enter an ID number",
-    denied:"This ID number is not authorized. Please contact the foundation administrator.",
-    deniedShort:"This ID number is not authorized",
-    network:"Connection error. Please try again."
+    emptyId:"Please enter an ID number",
+    denied:"This ID number is not authorized. Please contact the foundation administrator.",
+    deniedShort:"This ID number is not authorized",
+    network:"Connection error. Please try again."
   }
 };
 
@@ -2359,6 +2364,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["ההשפעה שלנו | קרן משפחת ברלוביץ׳", "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות. סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם."], "en": ["Our impact | Berelowitz Family Foundation", "A look at the change happening on the ground, in people's lives and in communities. Stories from the work of the organizations the foundation supports."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="62bf9d7ae685";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="f0787f7af1e5";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
