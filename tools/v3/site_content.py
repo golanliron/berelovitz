@@ -2231,3 +2231,51 @@ body.lang-en .mp-road .mp-prog{clip-path:inset(-30% 100% -30% 0)}
 WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-hero{display:block}
 .wy-hero .wy-lead{margin-top:clamp(14px,1.6vw,28px)!important;padding-bottom:0;max-width:none;font-size:clamp(18px,1.7vw,30px);line-height:1.5}
 </style>""")
+
+
+# 28.12 (לפי לירון): סיפורי העשייה נפתחים בבאנר תמונות מתחלף, עם עוד תמונות מהשאלון 2026 (רק ארגונים שאישרו שימוש בתמונות).
+STORY_BANNER = [("photos/story-1.jpg", "50% 38%"), ("photos/focus-1.jpg", "50% 72%"), ("photos/story-2.jpg", "50% 45%"),
+                ("photos/way-1.jpg", "50% 30%"), ("photos/story-4.jpg", "50% 55%"), ("photos/focus-2.jpg", "50% 60%"),
+                ("photos/story-3.jpg", "50% 45%"), ("photos/focus-3.jpg", "50% 35%"), ("photos/focus-war.jpg", "50% 50%")]
+STORY_BANNER_CSS = """<style>
+.sb{position:relative;height:clamp(340px,62vh,680px);overflow:hidden;background:#352D4A;isolation:isolate;margin-bottom:clamp(22px,2.6vw,44px)}
+.sb-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.3s ease,transform 7s linear}
+.sb-slides img.on{opacity:1;transform:scale(1)}
+.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,45,74,.08) 0%,rgba(53,45,74,.16) 45%,rgba(53,45,74,.86) 100%);z-index:1;pointer-events:none}
+.sb-text{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:clamp(22px,3vw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,3vw,60px);color:var(--ivory)}
+#im .sb-text h2{font-size:clamp(38px,5.4vw,96px);line-height:1.05;color:var(--ivory);margin:0;max-width:8em}
+.sb-text p{font-family:var(--sans);font-size:clamp(15px,1.25vw,20px);line-height:1.5;max-width:24em;margin:0 0 8px!important;color:var(--ivory)}
+.sb-dots{position:absolute;top:clamp(16px,1.8vw,28px);inset-inline-start:clamp(22px,3vw,56px);z-index:3;display:flex;gap:7px;direction:ltr}
+.sb-dots button{appearance:none;border:0;padding:0;width:clamp(18px,2.2vw,34px);height:3px;background:rgba(243,240,232,.42);cursor:pointer;transition:background .3s ease}
+.sb-dots button::before{content:"";position:absolute;margin-top:-10px;width:inherit;height:22px}
+.sb-dots button.on{background:#C68E74}
+.sb-dots button:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+.sb-pen{position:absolute;inset-inline:0;bottom:-1px;width:100%;height:clamp(30px,3.4vw,60px);z-index:2;overflow:visible;transform:scaleX(-1);opacity:.75;pointer-events:none}
+body.lang-en .sb-pen{transform:none}
+.sb-pen path{fill:none;stroke:#B79B67;stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media(max-width:760px){.sb{height:clamp(360px,64vh,520px)}.sb-text{flex-direction:column;align-items:flex-start;gap:8px}}
+@media(prefers-reduced-motion:reduce){.sb-slides img{transition:none;transform:none}}
+</style>
+"""
+STORY_BANNER_JS = """<script>(function(){var b=document.getElementById('sb');if(!b)return;var im=[].slice.call(b.querySelectorAll('.sb-slides img')),d=[].slice.call(b.querySelectorAll('.sb-dots button')),i=0,t=null;
+function go(n){i=(n+im.length)%im.length;im.forEach(function(x,k){x.classList.toggle('on',k===i)});d.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+function play(){stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},4200)}
+function stop(){if(t){clearInterval(t);t=null}}
+d.forEach(function(x,k){x.addEventListener('click',function(){go(k);play()})});
+b.addEventListener('mouseenter',stop);b.addEventListener('mouseleave',play);
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?play():stop()},{threshold:.2}).observe(b)}else play();})();</script>
+"""
+
+_impact_order_0 = page_impact_order
+def page_impact_banner(name="impact-v3.html"):
+    html, he, en, cur = _impact_order_0(name)
+    a = html.index('<div class="im-shead">'); b = html.index('<div class="im-tabs"', a)
+    slides = "".join('<img%s src="%s" alt="" %s style="object-position:%s">' % (' class="on"' if k == 0 else "", src, 'decoding="async"' if k == 0 else 'loading="lazy" decoding="async"', pos)
+                     for k, (src, pos) in enumerate(STORY_BANNER))
+    dots = "".join('<button type="button"%s aria-label="%d"></button>' % (' class="on"' if k == 0 else "", k + 1) for k in range(len(STORY_BANNER)))
+    banner = (STORY_BANNER_CSS + '<div class="sb" id="sb"><div class="sb-slides">' + slides + '</div><div class="sb-dots">' + dots + '</div>'
+              + '<div class="sb-text">' + T("h2", "השפעה שפוגשת אנשים.", "Impact that reaches people.")
+              + T("p", "סיפורים ותצלומים מתוך פעילות הארגונים שהקרן תומכת בהם.", "Stories and photographs from the work of the organizations the foundation supports.")
+              + '</div>' + _PEN_SVG % "sb-pen" + '</div>\n  ' + STORY_BANNER_JS)
+    return html[:a] + banner + html[b:], he, en, cur
+PAGES["impact-v3.html"] = page_impact_banner
