@@ -1552,7 +1552,7 @@ body.lang-en .wx-parts li:first-child{background-position:left bottom}
 #wx>.wx-d{padding-block:clamp(32px,3.4vw,54px)!important}
 .wx-d .wx-copy{grid-column:1 / span 6}
 #wx .wx-d h2{font-size:clamp(24px,2.3vw,38px)}
-.wx-d .wx-fig{grid-column:9 / span 4}
+.wx-d .wx-fig{grid-column:10 / span 3}
 
 /* ---- סיום: שורה אחת וקישור לעמוד ההשפעה ---- */
 #wx>.wx-end{display:flex;align-items:baseline;justify-content:space-between;gap:12px clamp(24px,4vw,64px);flex-wrap:wrap;padding-block:clamp(24px,2.4vw,38px)!important}
@@ -1572,6 +1572,7 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
 #wx>section{display:block}
 .wx-fig{margin-top:28px!important}
 .wx-a .wx-fig,.wx-b .wx-fig{width:72%;max-width:340px}
+.wx-d .wx-fig{width:56%;max-width:260px}
 #wx>.wx-b{display:flex;flex-direction:column;align-items:stretch}
 .wx-b .wx-fig{order:2}
 .wx-sys{margin-top:30px;--arm:16px;--tick:14px}
@@ -1596,10 +1597,10 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
     <p class="wx-lead wx-serif" data-he="טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם." data-en="Nurturing new initiatives, ideas and people at the start of their journey, and laying the groundwork for their growth.">טיפוח יוזמות חדשות, רעיונות ואנשים בתחילת דרכם, והנחת תשתית לצמיחתם.</p>
     <p class="wx-text" data-he="הקרן בונה תשתית לעשייה יזמית ולרעיונות שהיא מבקשת לקדם, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות ואנשים. אנחנו משקיעים במי שמוביל שינוי." data-en="The foundation builds infrastructure for entrepreneurial work and for ideas it wants to advance, alongside mentoring grants meant to grow small organizations, initiatives, ideas and people. We invest in those who lead change.">הקרן בונה תשתית לעשייה יזמית ולרעיונות שהיא מבקשת לקדם, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות ואנשים. אנחנו משקיעים במי שמוביל שינוי.</p>
   </div>
-  <figure class="wx-fig" data-rv><img src="photos/way-1.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+  <figure class="wx-fig" data-rv><img src="photos/way-ideas.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
 </section>
 <section class="wx-b" id="grow">
-  <figure class="wx-fig" data-rv><img src="photos/way-2.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+  <figure class="wx-fig" data-rv><img src="photos/way-grow.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
   <div class="wx-copy" data-rv>
     <h2 data-he="חיזוק וצמיחת ארגונים" data-en="Strengthening and growing organizations">חיזוק וצמיחת ארגונים</h2>
     <p class="wx-lead wx-serif" data-he="תמיכה בעמותות בעלות פוטנציאל לצמיחה." data-en="Support for nonprofits with potential for growth.">תמיכה בעמותות בעלות פוטנציאל לצמיחה.</p>
@@ -1627,7 +1628,7 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
     <h2 data-he="כשהמציאות משתנה" data-en="When reality changes">כשהמציאות משתנה</h2>
     <p class="wx-text" data-he="לצד העבודה ארוכת הטווח, הקרן נותנת מענים מהירים לחירום: אסונות, מלחמות ומצבים לא צפויים. היכרות עמוקה עם השדה ומודל גמיש של מענקים מאפשרים לה להסתגל במהירות למצבי קיצון." data-en="Alongside its long-term work, the foundation responds quickly to emergencies: disasters, wars and unforeseen situations. Deep knowledge of the field and a flexible grants model allow it to adapt quickly to extreme situations.">לצד העבודה ארוכת הטווח, הקרן נותנת מענים מהירים לחירום: אסונות, מלחמות ומצבים לא צפויים. היכרות עמוקה עם השדה ומודל גמיש של מענקים מאפשרים לה להסתגל במהירות למצבי קיצון.</p>
   </div>
-  <figure class="wx-fig" data-rv><img src="photos/focus-war.jpg" alt="" width="1600" height="721" loading="lazy" decoding="async"></figure>
+  <figure class="wx-fig" data-rv><img src="photos/way-bg-3.jpg" alt="" width="820" height="1028" loading="lazy" decoding="async"></figure>
 </section>
 <section class="wx-end">
   <p class="wx-serif" data-he="מהדרך אל העשייה." data-en="From the way to the work.">מהדרך אל העשייה.</p>
@@ -2109,6 +2110,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="fc3bf8dea93d";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="df91ee923181";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

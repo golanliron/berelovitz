@@ -15,7 +15,8 @@
   - הנוסחים הקצרים שכבר באתר (WAY_SIMPLE, WAY3_PATHS ב-site_content.py).
   - "חונכות" במקטע הצמיחה: מתוך ההנחיה של לירון למקטע.
 
-צילומים: רק מתמונות השאלון 2026 שיש להן אישור שימוש (photos/). כל תמונה מוצגת ביחס המקורי שלה, בלי חיתוך.
+צילומים: רק מתמונות השאלון 2026 שיש להן אישור שימוש (photos/), ורק כאלה שלא מופיעות בשום עמוד אחר באתר
+(לירון 28.12: בלי חזרה על אותן תמונות). way-ideas = ניצן, way-grow = הדסה נעורים. במקטע החירום: way-bg-3, תמונת AI (דרך מתפתלת).
 בלי מספור, בלי כרטיסים, בלי אייקונים.
 """
 
@@ -89,7 +90,7 @@ body.lang-en .wx-parts li:first-child{background-position:left bottom}
 #wx>.wx-d{padding-block:clamp(32px,3.4vw,54px)!important}
 .wx-d .wx-copy{grid-column:1 / span 6}
 #wx .wx-d h2{font-size:clamp(24px,2.3vw,38px)}
-.wx-d .wx-fig{grid-column:9 / span 4}
+.wx-d .wx-fig{grid-column:10 / span 3}
 
 /* ---- סיום: שורה אחת וקישור לעמוד ההשפעה ---- */
 #wx>.wx-end{display:flex;align-items:baseline;justify-content:space-between;gap:12px clamp(24px,4vw,64px);flex-wrap:wrap;padding-block:clamp(24px,2.4vw,38px)!important}
@@ -109,6 +110,7 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
 #wx>section{display:block}
 .wx-fig{margin-top:28px!important}
 .wx-a .wx-fig,.wx-b .wx-fig{width:72%;max-width:340px}
+.wx-d .wx-fig{width:56%;max-width:260px}
 #wx>.wx-b{display:flex;flex-direction:column;align-items:stretch}
 .wx-b .wx-fig{order:2}
 .wx-sys{margin-top:30px;--arm:16px;--tick:14px}
@@ -161,12 +163,12 @@ def install(g):
     """ + T("p", "הקרן בונה תשתית לעשייה יזמית ולרעיונות שהיא מבקשת לקדם, לצד מענקי ליווי שתפקידם להצמיח ארגונים קטנים, יוזמות, רעיונות ואנשים. אנחנו משקיעים במי שמוביל שינוי.",
             "The foundation builds infrastructure for entrepreneurial work and for ideas it wants to advance, alongside mentoring grants meant to grow small organizations, initiatives, ideas and people. We invest in those who lead change.", "wx-text") + """
   </div>
-  """ + fig("photos/way-1.jpg", 1000, 1250) + """
+  """ + fig("photos/way-ideas.jpg", 1000, 1250) + """
 </section>
 """)
 
         b = ("""<section class="wx-b" id="grow">
-  """ + fig("photos/way-2.jpg", 1000, 1250) + """
+  """ + fig("photos/way-grow.jpg", 1000, 1250) + """
   <div class="wx-copy" data-rv>
     """ + T("h2", "חיזוק וצמיחת ארגונים", "Strengthening and growing organizations") + """
     """ + T("p", "תמיכה בעמותות בעלות פוטנציאל לצמיחה.", "Support for nonprofits with potential for growth.", "wx-lead wx-serif") + """
@@ -203,7 +205,7 @@ def install(g):
     """ + T("p", "לצד העבודה ארוכת הטווח, הקרן נותנת מענים מהירים לחירום: אסונות, מלחמות ומצבים לא צפויים. היכרות עמוקה עם השדה ומודל גמיש של מענקים מאפשרים לה להסתגל במהירות למצבי קיצון.",
             "Alongside its long-term work, the foundation responds quickly to emergencies: disasters, wars and unforeseen situations. Deep knowledge of the field and a flexible grants model allow it to adapt quickly to extreme situations.", "wx-text") + """
   </div>
-  """ + fig("photos/focus-war.jpg", 1600, 721) + """
+  """ + fig("photos/way-bg-3.jpg", 820, 1028) + """
 </section>
 """)
 
