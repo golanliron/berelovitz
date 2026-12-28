@@ -2426,7 +2426,7 @@ body.lang-en .ct-side h1{font-family:'Cormorant Garamond',Georgia,serif;font-wei
 .ct-pen{display:block;width:100%;height:clamp(40px,4.4vw,78px);overflow:visible;opacity:.7;margin:clamp(22px,2.6vw,46px) 0;transform:scaleX(-1)}
 body.lang-en .ct-pen{transform:none}
 .ct-pen path{fill:none;stroke:#B79B67;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ct-note{margin-top:auto!important;border-inline-start:3px solid #C68E74;padding-inline-start:clamp(14px,1.4vw,24px);font-family:var(--sans);font-size:clamp(16px,1.25vw,21px);line-height:1.6;max-width:24em}
+.ct-note{margin-top:clamp(22px,2.6vw,46px)!important;border-inline-start:3px solid #C68E74;padding-inline-start:clamp(14px,1.4vw,24px);font-family:var(--sans);font-size:clamp(16px,1.25vw,21px);line-height:1.6;max-width:24em}
 .ct-note a{color:#C68E74;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 .ct-main{background:var(--ivory);padding:clamp(44px,5.4vw,104px) var(--gutter) clamp(44px,5vw,90px)!important;display:flex;align-items:center}
 .ct-form{width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,2.8vw,48px) clamp(22px,2.6vw,44px)}
@@ -2452,7 +2452,7 @@ body.lang-en .ct-btn svg{transform:scaleX(-1)}
 body.lang-en .ct-done{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
 .ct-done small{display:block;font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);letter-spacing:0;margin-top:14px}
 .ct-main.sent .ct-form{display:none}.ct-main.sent .ct-done{display:block}
-@media(max-width:900px){#ct{grid-template-columns:1fr;min-height:0}.ct-note{margin-top:8px!important}.ct-form{grid-template-columns:1fr}}
+@media(max-width:900px){#ct{grid-template-columns:1fr;min-height:0}.ct-form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ct-btn,.ct-f input,.ct-f textarea{transition:none}}
 </style>
 """
@@ -2472,8 +2472,8 @@ def page_contact(name="contact-v3.html"):
     return (CONTACT_CSS + """<div id="ct">
 <section class="ct-side" id="top">
   <h1>""" + T("span", "יצירת קשר", "Contact") + """</h1>
-  """ + T("p", "נשמח לשמוע מכם.", "We would be glad to hear from you.", "ct-sub") + _PEN_SVG % "ct-pen" + """
   <p class="ct-note"><span data-he="בקשות לתמיכה ניתן להגיש רק באמצעות הקול הקורא, שייפתח במהלך חודש מרץ 2027." data-en="Requests for support can be submitted only through the call for proposals, which will open during March 2027.">בקשות לתמיכה ניתן להגיש רק באמצעות הקול הקורא, שייפתח במהלך חודש מרץ 2027.</span> <a href="call-v3.html" data-he="לקול הקורא" data-en="To the call for proposals">לקול הקורא</a></p>
+  """ + _PEN_SVG % "ct-pen" + """
 </section>
 <section class="ct-main" id="form">
   <form class="ct-form" id="ct-form" novalidate>""" + form + """
@@ -2495,6 +2495,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  if(d.get('website')){f.parentNode.classList.add('sent');return}
  d.append('lang',en()?'en':'he');d.append('page',location.pathname.split('/').pop());
  b.disabled=true;say('שולחים...','Sending...');
+ try{fetch('https://berelovitz-system.vercel.app/api/public/contact',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(d)}).catch(function(){})}catch(e){}
  fetch(URL_,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){f.parentNode.classList.add('sent');document.getElementById('ct-done').focus()})
  .catch(function(){b.disabled=false;say('השליחה לא הצליחה. נסו שוב בעוד רגע.','Sending failed. Please try again in a moment.',1)})})})();</script>
 """, "יצירת קשר", "Contact", name)
