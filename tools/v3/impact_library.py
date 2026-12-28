@@ -79,6 +79,11 @@ for _s in STORIES:
     if _s["num"] and not _s["scope"]:
         _s["scope"] = PROJECT_SCOPE
 
+# סיפורים שפורסמו מהאדמין מחליפים את הרשימה שלמעלה (tools/v3/admin_stories.py)
+import admin_stories
+CODE_STORIES = STORIES
+STORIES = admin_stories.load(CODE_STORIES, ORG_SCOPE, PROJECT_SCOPE)
+
 CSS = """<style>
 .sl{--tone:#AAB19A;position:relative;margin-top:clamp(30px,3.6vw,64px)}
 .sl button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;padding:0;margin:0;font:inherit;color:inherit;text-align:start;cursor:pointer}

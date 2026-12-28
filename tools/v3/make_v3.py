@@ -850,6 +850,7 @@ _MARK = "<!--site-version-->"
 import admin_texts as AT
 _admin_texts = AT.load_overrides()
 import admin_photos as AP
+import admin_stories as AS, impact_library as IL, impact_magazine as IM
 _admin_photos = AP.load_overrides()
 _bodies, _sources = {}, {}
 for _n in _LIVE_PAGES:
@@ -873,5 +874,5 @@ for _n, _t in _bodies.items():
     io.open(os.path.join(SITE, _n), "w", encoding="utf-8", newline="\n").write(_t[:_i] + _snip + _t[_i:])
 io.open(os.path.join(SITE, "site-version.txt"), "w", encoding="utf-8", newline="\n").write(_ver + "\n")
 print("photo spots for the admin:", len(AP.SLOTS), "| replaced in the admin:", len(_admin_photos), "| not found on any page:", AP.missing(_sources))
-print("texts for the admin:", AT.write_manifest(_sources), "| edited in the admin:", len(_admin_texts))
+print("texts for the admin:", AT.write_manifest(_sources, AS.text_pairs(IL.STORIES, IM._teaser)), "| edited in the admin:", len(_admin_texts))
 print("site-version", _ver, len(_bodies), "pages")

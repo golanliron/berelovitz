@@ -859,36 +859,6 @@
    "section": "focus"
   },
   {
-   "id": "2493c89739",
-   "he": "כפר הנוער הדסה נעורים",
-   "en": "Hadassah Neurim Youth Village",
-   "pages": [
-    "focus",
-    "impact"
-   ],
-   "section": "focus"
-  },
-  {
-   "id": "3f7ae425bb",
-   "he": "אגודת ניצן",
-   "en": "Nitzan Association",
-   "pages": [
-    "focus",
-    "impact"
-   ],
-   "section": "focus"
-  },
-  {
-   "id": "654e724d48",
-   "he": "נבט",
-   "en": "Nevet",
-   "pages": [
-    "focus",
-    "impact"
-   ],
-   "section": "focus"
-  },
-  {
    "id": "e564dcf3b3",
    "he": "עומדים לצד מי שנושאים את השלכות המלחמה.",
    "en": "Standing beside those who carry the consequences of the war.",
@@ -903,16 +873,6 @@
    "en": "The foundation seeks to stand beside those affected by the war, with an emphasis on combat soldiers, and to support initiatives that help in coping with the consequences of the war, in strengthening resilience and in recovery.",
    "pages": [
     "focus"
-   ],
-   "section": "focus"
-  },
-  {
-   "id": "96976d4edd",
-   "he": "שינוע חברתי",
-   "en": "Shinua Hevrati",
-   "pages": [
-    "focus",
-    "impact"
    ],
    "section": "focus"
   },
@@ -971,24 +931,6 @@
    "section": "impact"
   },
   {
-   "id": "cc2ebc15af",
-   "he": "הכלבייה השיקומית",
-   "en": "The rehabilitation kennel",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "85df3cf0fb",
-   "he": "בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
-   "en": "In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
    "id": "f4e36c3e9f",
    "he": "הפעילות הנתמכת על ידי הקרן",
    "en": "Activity supported by the foundation",
@@ -998,162 +940,9 @@
    "section": "impact"
   },
   {
-   "id": "2b35d92202",
-   "he": "חניכות וחניכים בפרויקט השנה",
-   "en": "participants in the project this year",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "e563700979",
-   "he": "ג׳סטה",
-   "en": "Jesta",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "ac2b142077",
-   "he": "דורות",
-   "en": "Dorot",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "731fa403d1",
-   "he": "ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי.",
-   "en": "Jesta helps improve the quality and standard of life of disadvantaged older people.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "d0e05ff37c",
-   "he": "מוטבים בפרויקט השנה",
-   "en": "beneficiaries of the project this year",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "518b737a03",
-   "he": "שוויון הזדמנויות בחינוך העל יסודי",
-   "en": "Equal opportunity in secondary education",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "ed10a9e034",
-   "he": "תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי.",
-   "en": "Middle and high school students in Kiryat Shmona, who were affected emotionally and socially by the war, were supported through a group program that strengthens social skills and emotional resilience.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "6fc86afe73",
-   "he": "תלמידים בפרויקט השנה",
-   "en": "students in the project this year",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "869e06ed01",
-   "he": "תוכנית הזנה לאומית במערכת החינוך",
-   "en": "A national school meals program",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "137a41f545",
-   "he": "ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות.",
-   "en": "Nutritious breakfasts every day for students from disadvantaged populations.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
    "id": "4502638b9f",
    "he": "היקף פעילות הארגון",
    "en": "The organization's overall activity",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "c66b7822cd",
-   "he": "תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב",
-   "en": "students receive breakfast every day, approximately",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "2b3110f850",
-   "he": "שיקום קהילות בצפון",
-   "en": "Rebuilding communities in the north",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "731b3f9f3a",
-   "he": "שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום.",
-   "en": "Shinua Hevrati connects surplus production from Israeli businesses with communities and people who need it, in routine times and in emergencies.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "07b27689d0",
-   "he": "מגרש ביתי",
-   "en": "Migrash Beiti",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "b29a824985",
-   "he": "מגרש של תקווה",
-   "en": "A Field of Hope",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "92291d0a61",
-   "he": "בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.",
-   "en": "In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative football teams, and a team for young women has recently opened.",
-   "pages": [
-    "impact"
-   ],
-   "section": "impact"
-  },
-  {
-   "id": "a100b06ddf",
-   "he": "צעירים וצעירות בפרויקט השנה",
-   "en": "young people in the project this year",
    "pages": [
     "impact"
    ],

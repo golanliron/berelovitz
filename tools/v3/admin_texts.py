@@ -79,14 +79,17 @@ def apply(html, overrides):
     return "".join(out)
 
 
-def write_manifest(pages):
+def write_manifest(pages, skip=()):
     """pages: {שם קובץ: html מקורי}. כותב את רשימת הטקסטים, יציבה ומסודרת לפי עמוד ומיקום."""
     seen, order = {}, []
+    skip = {text_id(he, en) for he, en in skip}     # סיפורי העשייה: נערכים בלשונית משלהם
     for pid in ORDER:
         name = [n for n, p in PAGE_ID.items() if p == pid][0]
         if name not in pages:
             continue
         for tid, he, en in scan(pages[name]):
+            if tid in skip:
+                continue
             if tid not in seen:
                 seen[tid] = {"id": tid, "he": he, "en": en, "pages": []}
                 order.append(tid)

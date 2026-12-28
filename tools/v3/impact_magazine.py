@@ -182,7 +182,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 
 
 def _teaser(s):
-    if s["id"] in TEASER:
+    if s.get("teaser"):
+        return s["teaser"]
+    if "teaser" not in s and s["id"] in TEASER:
         return TEASER[s["id"]]
     out = []
     for t in s["text"]:

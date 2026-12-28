@@ -124,6 +124,25 @@ const phBody = phEntries.length
 const phOriginal = fs.existsSync(PH_FILE) ? fs.readFileSync(PH_FILE, "utf8").replace(/\r\n/g, "\n") : "";
 const phChanged = phBody !== phOriginal;
 
+// סיפורי העשייה: נשמרים ב-tools/v3/admin-stories.json, ו-make_v3.py בונה מהם את עמוד ההשפעה.
+// תמונה שהועלתה מהמערכת יורדת לריפו; נתיב בריפו חייב להיות קובץ קיים.
+const ST_FILE = path.join(ROOT, "tools", "v3", "admin-stories.json");
+const stories = snap.stories ?? [];
+for (const st of stories) {
+  const pairs = [st.org, st.title, st.text];
+  if (!/^[\w-]{1,40}$/.test(st.id ?? "") || !pairs.every((p) => Array.isArray(p) && p.length === 2 && p.every((x) => typeof x === "string" && x.trim())) || !(st.width > 0 && st.height > 0))
+    throw new Error(`bad story ${st.id}`);
+  if (st.num && !st.cap) throw new Error(`story ${st.id}: number without caption`);
+  if (/^https:\/\//i.test(st.photo)) st.photo = await download(st.photo, "media", `story ${st.id}`);
+  else if (!/^\w[\w./-]*\.(png|jpe?g|webp)$/i.test(st.photo) || st.photo.includes("..") || !fs.existsSync(path.join(ROOT, st.photo))) throw new Error(`story ${st.id}: bad photo ${st.photo}`);
+}
+if (new Set(stories.map((s) => s.id)).size !== stories.length) throw new Error("duplicate story ids");
+const STORY_KEYS = ["id", "focus", "org", "title", "text", "teaser", "num", "cap", "more", "credit", "source", "orgScope", "photo", "width", "height"];
+const stOriginal = fs.existsSync(ST_FILE) ? fs.readFileSync(ST_FILE, "utf8").replace(/\r\n/g, "\n") : "";
+// צילום מצב ישן, מלפני הסיפורים: לא נוגעים בקובץ
+const stBody = stories.length ? JSON.stringify(stories.map((s) => Object.fromEntries(STORY_KEYS.map((k) => [k, s[k] ?? null]))), null, 1) + "\n" : stOriginal;
+const stChanged = stBody !== stOriginal;
+
 const original = fs.readFileSync(FILE, "utf8");
 const nl = original.includes("\r\n") ? "\r\n" : "\n";
 let html = original;
@@ -151,8 +170,8 @@ for (const sl of snap.slots ?? []) {
 
 const changed = html !== original;
 if (check) {
-  console.log(changed || ovChanged || phChanged ? "CHANGED" : "UNCHANGED");
-  process.exitCode = changed || ovChanged || phChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
+  console.log(changed || ovChanged || phChanged || stChanged ? "CHANGED" : "UNCHANGED");
+  process.exitCode = changed || ovChanged || phChanged || stChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
 } else {
   for (const [rel, buf] of toWrite) {
     fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
@@ -161,5 +180,6 @@ if (check) {
   if (changed) fs.writeFileSync(FILE, html);
   if (ovChanged) fs.writeFileSync(OV_FILE, ovBody);
   if (phChanged) fs.writeFileSync(PH_FILE, phBody);
-  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, pagePhotosChanged: phChanged, pagePhotos: pagePhotos.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
+  if (stChanged) fs.writeFileSync(ST_FILE, stBody);
+  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, pagePhotosChanged: phChanged, pagePhotos: pagePhotos.length, storiesChanged: stChanged, stories: stories.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
 }
