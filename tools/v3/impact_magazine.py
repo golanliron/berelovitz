@@ -33,17 +33,17 @@ TEASER = {
 }
 
 CSS = """<style>
-.mg{--g:clamp(18px,2.4vw,44px);color:var(--purple)}
+.mg{--g:clamp(18px,2.2vw,40px);color:var(--purple)}
 .mg button{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;padding:0;margin:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .mg [hidden]{display:none!important}
-#im .mg-head{margin-bottom:clamp(40px,5.4vw,104px)}
+#im .mg-head{margin-bottom:clamp(28px,3.4vw,60px)}
 #im .mg-head h2{font-size:clamp(42px,7.4vw,150px);line-height:1;color:var(--purple);max-width:7em}
 #im .mg-head p{font-family:var(--sans);font-size:clamp(18px,1.7vw,30px);line-height:1.5;margin-top:clamp(14px,1.6vw,28px)!important;max-width:30em}
 .mg-pen{display:block;width:min(100%,760px);height:clamp(34px,3.8vw,66px);margin-top:clamp(12px,1.4vw,24px);overflow:visible;transform:scaleX(-1)}
 body.lang-en .mg-pen{transform:none}
 .mg-pen path{fill:none;stroke:#B79B67;stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
-#im .mg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(48px,6.4vw,120px);align-items:start;list-style:none;margin:0;padding:0}
-.mg-it{min-width:0}
+#im .mg-grid{display:flex;flex-wrap:wrap;column-gap:var(--g);row-gap:clamp(40px,4.6vw,84px);align-items:flex-start;list-style:none;margin:0;padding:0}
+.mg-it{min-width:0;flex:0 0 auto;width:calc((100% - var(--g)) * var(--f,1))}
 .mg-card{display:block!important;width:100%}
 .mg-ph{display:block;overflow:hidden;width:var(--w,100%);aspect-ratio:var(--ar)}
 .mg-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
@@ -60,19 +60,23 @@ body.lang-en .mg-t>span{background-position:0 100%}
 .mg-go svg{width:17px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
 body.lang-en .mg-go svg{transform:scaleX(-1)}
 .mg-card:focus-visible,.mg-d button:focus-visible{outline:3px solid #C68E74;outline-offset:6px}
-/* הסיפור המוביל */
-.mg-lead{grid-column:1 / span 9}
-.mg-lead.mg-p .mg-card{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,4fr);column-gap:var(--g);align-items:end}
-.mg-lead .mg-t{font-size:clamp(34px,4.6vw,88px);line-height:1.04;margin-top:10px}
+/* נתון ההשפעה בתצוגה הראשית (אותו נתון מאומת שמופיע בחלונית) */
+.mg-st{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 14px;margin-top:clamp(12px,1.3vw,22px)}
+.mg-n{position:relative;z-index:0;font-family:'Heebo',sans-serif;font-weight:200;font-size:clamp(38px,3.3vw,60px);line-height:.86;letter-spacing:-.05em;direction:ltr;white-space:nowrap;padding:0 .04em .06em}
+.mg-n::after{content:"";position:absolute;z-index:-1;inset-inline:0;bottom:.08em;height:.13em;background:#C68E74}
+.mg-cp{font-family:var(--sans);font-size:clamp(14px,1.05vw,17px);font-weight:500;line-height:1.3;max-width:12em;padding-bottom:.25em}
+/* הסיפור המוביל: שורה משלו עם הסיפור הצדדי, גדול בבירור מכל השאר */
+.mg-side{align-self:flex-end}
+.mg-lead.mg-p .mg-card{display:grid!important;grid-template-columns:minmax(0,5.5fr) minmax(0,4.5fr);column-gap:var(--g);align-items:end}
+.mg-lead .mg-t{font-size:clamp(36px,4.6vw,88px);line-height:1.04;margin-top:10px}
 .mg-lead .mg-x{font-size:clamp(17px,1.35vw,23px);line-height:1.65}
 .mg-lead.mg-p .mg-org{margin-top:0}
-/* המשבצות שאחריו: רוחב ומיקום משתנים, חלקן יורדות מעט */
-.mg-s1{grid-column:10 / span 3;margin-top:clamp(60px,10vw,200px)}
-.mg-a{grid-column:1 / span 7}
-.mg-b{grid-column:9 / span 4;margin-top:clamp(50px,8vw,160px)}
-.mg-c{grid-column:2 / span 4}
-.mg-d4{grid-column:7 / span 6;margin-top:clamp(40px,6vw,120px)}
-.mg-a.mg-p,.mg-d4.mg-p{--w:56%}
+.mg-lead .mg-st{gap:6px 20px;margin-top:clamp(18px,2vw,36px)}
+.mg-lead .mg-n{font-size:clamp(64px,6.4vw,124px)}
+.mg-lead .mg-cp{font-size:clamp(17px,1.4vw,24px);max-width:10em}
+/* שאר הסיפורים: זוגות בשורה, הרוחב לפי יחס התמונה כך שהתמונות באותו גובה. כותרת בגודל אחיד */
+.mg-it:not(.mg-lead) .mg-t{font-size:clamp(23px,2.05vw,37px)}
+.mg-it:not(.mg-lead) .mg-x{font-size:clamp(15px,1.05vw,17px);line-height:1.55}
 /* הופעה בגלילה */
 .mg.mg-anim .mg-it{opacity:0;transform:translateY(38px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .mg.mg-anim .mg-it .mg-ph img{transform:scale(1.07)}
@@ -119,8 +123,8 @@ body.lang-en .mg-next svg{transform:scaleX(-1)}
 .mg-d.mg-swap .mg-d-ph img{animation:mgFade .7s ease both}
 @media(max-width:900px){
 #im .mg-grid{display:block}
-.mg-it{margin-top:0!important}
-.mg-it+.mg-it{margin-top:clamp(46px,13vw,72px)!important}
+.mg-it{width:auto}
+.mg-it+.mg-it{margin-top:clamp(40px,11vw,60px)!important}
 .mg-lead.mg-p .mg-card{display:block!important}
 .mg-lead.mg-p .mg-org{margin-top:16px}
 .mg-it.mg-p{--w:82%}
@@ -180,18 +184,25 @@ def _teaser(s):
 
 
 def _arrange(stories):
-    """הראשון מוביל. לשאר: משבצות צרות מעדיפות תמונה לאורך, משבצות רחבות תמונה לרוחב. מחזיר [(סיפור, מחלקה)]."""
+    """הראשון מוביל, ולצידו סיפור צדדי (עדיף תמונה לאורך). השאר בזוגות, שורה לזוג:
+    הרוחב של כל אחד בזוג הוא החלק היחסי של יחס התמונה שלו, כך ששתי התמונות יוצאות בדיוק באותו גובה.
+    מחזיר [(סיפור, מחלקה, חלק מרוחב השורה)]."""
     rest = list(stories[1:])
-    out = [(stories[0], "mg-lead")]
-    cycle = ["mg-s1", "mg-a", "mg-b", "mg-c", "mg-d4"]
-    want = {"mg-s1": lambda a: a < 1, "mg-c": lambda a: a < 1, "mg-b": lambda a: a < 1.5, "mg-a": lambda a: a >= 1.5, "mg-d4": lambda a: a >= 1.5}
-    k = 0
+    if not rest:
+        return [(stories[0], "mg-lead", 1)]
+    out = [(stories[0], "mg-lead", .76)]
+    side = next((s for s in rest if s["ar"] < 1), rest[0])
+    rest.remove(side)
+    out.append((side, "mg-side", .24))
     while rest:
-        slot = cycle[k] if k < len(cycle) else cycle[1 + (k - 1) % 4]
-        pick = next((s for s in rest if want[slot](s["ar"])), rest[0])
-        rest.remove(pick)
-        out.append((pick, slot))
-        k += 1
+        pair, rest = rest[:2], rest[2:]
+        if len(pair) == 1:
+            out.append((pair[0], "mg-row", .58))
+            break
+        f = pair[0]["ar"] / (pair[0]["ar"] + pair[1]["ar"])
+        if not .34 <= f <= .66:          # יחסים קיצוניים: מגבילים את הרוחב, והגבהים כבר לא זהים
+            f = max(.34, min(.66, f))
+        out += [(pair[0], "mg-row", f), (pair[1], "mg-row", 1 - f)]
     return out
 
 
@@ -204,19 +215,20 @@ def build(g):
     placed = _arrange(stories)
 
     lis = ""
-    for i, (s, cls) in enumerate(placed):
+    for i, (s, cls, f) in enumerate(placed):
         tz = _teaser(s)
-        w = 900 if cls in ("mg-lead", "mg-a", "mg-d4") else 600
-        lis += ('<li class="mg-it %s %s" style="--ar:%.4f"><button type="button" class="mg-card" data-i="%d" aria-haspopup="dialog">'
+        w = 900 if f >= .5 else 600
+        lis += ('<li class="mg-it %s %s" style="--ar:%.4f;--f:%.4f"><button type="button" class="mg-card" data-i="%d" aria-haspopup="dialog">'
                 '<span class="mg-ph"><img src="%s" alt="%s" width="%d" height="%d"%s decoding="async"></span>'
-                '<span class="mg-tx">%s<span class="mg-t">%s</span>%s<span class="mg-go">%s%s</span></span></button></li>\n'
-                % (cls, "mg-p" if s["ar"] < 1 else "mg-l", s["ar"], i, s["photo"], esc("תצלום מפעילות " + s["org"][0]), w, round(w / s["ar"]),
+                '<span class="mg-tx">%s<span class="mg-t">%s</span>%s%s<span class="mg-go">%s%s</span></span></button></li>\n'
+                % (cls, "mg-p" if s["ar"] < 1 else "mg-l", s["ar"], f, i, s["photo"], esc("תצלום מפעילות " + s["org"][0]), w, round(w / s["ar"]),
                    "" if i == 0 else ' loading="lazy"',
                    T("span", s["org"][0], s["org"][1], "mg-org"), T("span", s["title"][0], s["title"][1]), T("span", tz[0], tz[1], "mg-x"),
+                   ('<span class="mg-st"><span class="mg-n">%s</span>%s</span>' % (s["num"], T("span", s["cap"][0], s["cap"][1], "mg-cp"))) if s["num"] else "",
                    T("span", "לסיפור המלא", "Read the full story"), ARROW))
 
     data = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items() if k in ("org", "title", "text", "num", "cap", "photo", "ar", "more", "credit", "src")}
-            for s, _ in placed]
+            for s, _, _ in placed]
     js = JS.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     dialog = ('<dialog class="mg-dlg" id="mg-dlg" aria-labelledby="mg-d-title"><div class="mg-d">'
               '<button type="button" class="mg-close" aria-label="סגירה">×</button>'
