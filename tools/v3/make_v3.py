@@ -719,7 +719,7 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
         vid = _hero_final(_after_film(vid))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
     if name == "home-v3-video3.html":
-        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(_live(_quote(_partners_bottom(vid))))
+        io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(IF.add(_live(_quote(_partners_bottom(vid)))))
     print(name, len(vid))
 
 # 28.12 (לפי לירון): רצועת הלוגואים של הארגונים יורדת לתחתית עמוד הבית, מעל הפוטר, בלי הכותרת הגדולה והפסקה.
@@ -741,6 +741,7 @@ def _partners_bottom(html):
 @media(max-width:760px){.partners .logo-cell{--ls:.5!important;flex-basis:100px!important;height:54px!important;padding:6px 10px!important}}
 </style>""", 1)
 
+import intro_film as IF   # סרטון הפתיחה (28.12)
 _film("home-v3-video.html", "hero-nagaria", "white")          # הריקוד
 _film("home-v3-video2.html", "hero-nagaria-calm", "white")    # הגרסה הרגועה, טקסט לבן על הסרטון
 _film("home-v3-video3.html", "hero-nagaria-calm", "cinema")   # הגרסה הרגועה, הסרטון על כל המסך הראשון וכותרת ענק בתחתית
