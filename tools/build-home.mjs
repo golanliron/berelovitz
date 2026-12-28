@@ -71,7 +71,7 @@ function validate(s) {
   for (const sl of s.slots ?? []) {
     if (!/^[A-Za-z]\w*$/.test(sl.key)) throw new Error("bad slot key " + sl.key);
     if (/^https?:\/\//i.test(sl.src)) continue;
-    if (!/^\w[\w./-]*\.(png|jpe?g|webp|svg)$/i.test(sl.src) || sl.src.includes("..")) throw new Error(`bad slot src ${sl.key}`);
+    if (!(sl.key === "p_heroVideo" ? /^\w[\w./-]*\.mp4$/i : /^\w[\w./-]*\.(png|jpe?g|webp|svg)$/i).test(sl.src) || sl.src.includes("..")) throw new Error(`bad slot src ${sl.key}`);
     if (!fs.existsSync(path.join(ROOT, sl.src))) throw new Error(`slot ${sl.key}: file not in repo: ${sl.src}`);
   }
 }
@@ -81,12 +81,12 @@ validate(snap);
 
 // קובץ שהועלה מהמערכת מגיע ככתובת מלאה: מורידים עותק לריפו כדי שהאתר לא יהיה תלוי במערכת.
 // שם הקובץ = טביעת התוכן, כך שאותו קובץ לא נשמר פעמיים
-const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "video/mp4": "mp4" };
 const toWrite = [];
 async function download(url, dir, what) {
   const res = await fetch(url);
   const ext = EXT[(res.headers.get("content-type") ?? "").split(";")[0]];
-  if (!res.ok || !ext) throw new Error(`download failed for ${what}: ${res.status}`);
+  if (!res.ok || !ext || (ext === "mp4") !== (what === "p_heroVideo")) throw new Error(`download failed for ${what}: ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
   const rel = `${dir}/${crypto.createHash("sha1").update(buf).digest("hex").slice(0, 16)}.${ext}`;
   if (!fs.existsSync(path.join(ROOT, rel)) && !toWrite.some(([r]) => r === rel)) toWrite.push([rel, buf]);
@@ -143,6 +143,24 @@ const stOriginal = fs.existsSync(ST_FILE) ? fs.readFileSync(ST_FILE, "utf8").rep
 const stBody = stories.length ? JSON.stringify(stories.map((s) => Object.fromEntries(STORY_KEYS.map((k) => [k, s[k] ?? null]))), null, 1) + "\n" : stOriginal;
 const stChanged = stBody !== stOriginal;
 
+// קולות קוראים פתוחים: תמיד לפי המצב במערכת עכשיו, גם בלי פרסום. tools/v3/admin_calls.py מציג אותם.
+const CL_FILE = path.join(ROOT, "tools", "v3", "admin-calls.json");
+const day = (iso, loc) => new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jerusalem" }).format(new Date(iso));
+const calls = (snap.openCalls ?? []).map((c) => {
+  if (!c.name || !/^https:\/\/[\w.-]+\/call\/[\w-]+$/.test(c.url ?? "") || (c.openUntil && Number.isNaN(Date.parse(c.openUntil)))) throw new Error("bad open call " + c.name);
+  return {
+    name: [c.name, c.nameEn || c.name],
+    desc: c.description ? [c.description, c.descriptionEn || ""] : null,
+    until: c.openUntil ?? null,
+    untilHe: c.openUntil ? day(c.openUntil, "he-IL") : null,
+    untilEn: c.openUntil ? day(c.openUntil, "en-US") : null,
+    url: c.url,
+  };
+});
+const clOriginal = fs.existsSync(CL_FILE) ? fs.readFileSync(CL_FILE, "utf8").replace(/\r\n/g, "\n") : "";
+const clBody = JSON.stringify(calls, null, 1) + "\n";
+const clChanged = clBody !== clOriginal;
+
 const original = fs.readFileSync(FILE, "utf8");
 const nl = original.includes("\r\n") ? "\r\n" : "\n";
 let html = original;
@@ -170,8 +188,8 @@ for (const sl of snap.slots ?? []) {
 
 const changed = html !== original;
 if (check) {
-  console.log(changed || ovChanged || phChanged || stChanged ? "CHANGED" : "UNCHANGED");
-  process.exitCode = changed || ovChanged || phChanged || stChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
+  console.log(changed || ovChanged || phChanged || stChanged || clChanged ? "CHANGED" : "UNCHANGED");
+  process.exitCode = changed || ovChanged || phChanged || stChanged || clChanged ? 1 : 0; // לא process.exit: בחלונות זה מפיל את node כשחיבור fetch עוד פתוח
 } else {
   for (const [rel, buf] of toWrite) {
     fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
@@ -181,5 +199,6 @@ if (check) {
   if (ovChanged) fs.writeFileSync(OV_FILE, ovBody);
   if (phChanged) fs.writeFileSync(PH_FILE, phBody);
   if (stChanged) fs.writeFileSync(ST_FILE, stBody);
-  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, pagePhotosChanged: phChanged, pagePhotos: pagePhotos.length, storiesChanged: stChanged, stories: stories.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
+  if (clChanged) fs.writeFileSync(CL_FILE, clBody);
+  console.log(JSON.stringify({ changed, pageTextsChanged: ovChanged, pageTexts: pageTexts.length, pagePhotosChanged: phChanged, pagePhotos: pagePhotos.length, storiesChanged: stChanged, stories: stories.length, openCalls: calls.length, texts: snap.texts.length, partners: snap.partners.length, slots: (snap.slots ?? []).length, publishId: snap.publishId ?? null }));
 }

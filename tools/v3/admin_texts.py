@@ -79,7 +79,7 @@ def apply(html, overrides):
     return "".join(out)
 
 
-def write_manifest(pages, skip=()):
+def write_manifest(pages, skip=(), extra=()):
     """pages: {שם קובץ: html מקורי}. כותב את רשימת הטקסטים, יציבה ומסודרת לפי עמוד ומיקום."""
     seen, order = {}, []
     skip = {text_id(he, en) for he, en in skip}     # סיפורי העשייה: נערכים בלשונית משלהם
@@ -100,6 +100,7 @@ def write_manifest(pages, skip=()):
         t = seen[tid]
         t["section"] = "all" if len(t["pages"]) >= SHARED_FROM else t["pages"][0]
         texts.append(t)
+    texts += list(extra)     # כותרות ותיאורים לגוגל (page_meta.py): לא מופיעים בגוף העמוד
     body = json.dumps({"texts": texts}, ensure_ascii=False, indent=1) + "\n"
     io.open(MANIFEST, "w", encoding="utf-8", newline="\n").write(body)
     return len(texts)

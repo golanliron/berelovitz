@@ -1963,13 +1963,5 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   });
 })();
 </script>
-<script>
-(function(){
-  var he='החזון והערכים', en='Vision and values';
-  function setT(){ var base=(typeof TEXT!=="undefined"&&TEXT[currentLang]&&TEXT[currentLang].title||"").split(" | ")[0]; document.title=(currentLang==="he"?he:en)+" | "+base; }
-  var _tl=window.toggleLang; window.toggleLang=function(){ _tl.apply(this,arguments); setT(); };
-  setT();
-})();
-</script>
 </body>
 </html>

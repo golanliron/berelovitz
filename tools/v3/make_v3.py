@@ -466,15 +466,7 @@ def _inner(name, main, title_he, title_en, current_href):
     pg = pg.replace(' aria-current="page"', "").replace('href="#stories"', 'href="home-v3-video3.html#stories"')
     pg = pg.replace('<a href="%s" onclick="closeNav()"' % current_href, '<a href="%s" aria-current="page" onclick="closeNav()"' % current_href, 1)
     pg = pg.replace("</style>", _INNER_CSS, 1)
-    pg = pg.replace("</body>", """<script>
-(function(){
-  var he=%r, en=%r;
-  function setT(){ var base=(typeof TEXT!=="undefined"&&TEXT[currentLang]&&TEXT[currentLang].title||"").split(" | ")[0]; document.title=(currentLang==="he"?he:en)+" | "+base; }
-  var _tl=window.toggleLang; window.toggleLang=function(){ _tl.apply(this,arguments); setT(); };
-  setT();
-})();
-</script>
-</body>""" % (title_he, title_en), 1)
+    # הכותרת והתיאור של כל עמוד: tools/v3/page_meta.py (נערכים באדמין, "כותרות לגוגל")
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_live(_quote(pg)) if "preview" not in name else _quote(pg).replace("home-v3-video3.html", "home.html"))
     print(name, len(pg))
 
@@ -858,6 +850,8 @@ _admin_texts = AT.load_overrides()
 import admin_photos as AP
 import admin_stories as AS, impact_library as IL, impact_magazine as IM
 _admin_photos = AP.load_overrides()
+import admin_calls as AC, page_meta as PM   # קול קורא פתוח מהמערכת · כותרות ותיאורים לגוגל
+_calls = AC.load()
 _bodies, _sources = {}, {}
 for _n in _LIVE_PAGES:
     _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
@@ -867,7 +861,8 @@ for _n in _LIVE_PAGES:
     _sources[_n] = _t
     # טקסטים שנערכו באדמין ופורסמו מחליפים את הנוסח שבקוד (tools/v3/admin_texts.py)
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
-    _bodies[_n] = AP.apply(AT.apply(_t, _admin_texts), _admin_photos)
+    _t = AC.apply(_n, AP.apply(AT.apply(_t, _admin_texts), _admin_photos), _calls)
+    _bodies[_n] = PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls))
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
          'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
@@ -880,5 +875,6 @@ for _n, _t in _bodies.items():
     io.open(os.path.join(SITE, _n), "w", encoding="utf-8", newline="\n").write(_t[:_i] + _snip + _t[_i:])
 io.open(os.path.join(SITE, "site-version.txt"), "w", encoding="utf-8", newline="\n").write(_ver + "\n")
 print("photo spots for the admin:", len(AP.SLOTS), "| replaced in the admin:", len(_admin_photos), "| not found on any page:", AP.missing(_sources))
-print("texts for the admin:", AT.write_manifest(_sources, AS.text_pairs(IL.STORIES, IM._teaser)), "| edited in the admin:", len(_admin_texts))
+print("texts for the admin:", AT.write_manifest(_sources, AS.text_pairs(IL.STORIES, IM._teaser), PM.manifest_rows()), "| edited in the admin:", len(_admin_texts))
+print("open calls on the site:", len(_calls))
 print("site-version", _ver, len(_bodies), "pages")
