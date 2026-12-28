@@ -106,7 +106,12 @@ out = re.sub(r'src="partners/([^"/]+)"', _logo, out)
 out = out.replace("</style>", """.logo-cell{--ls:1;flex-basis:190px;height:98px;padding:14px 20px}
 .logo-cell img{width:calc(var(--w)*var(--ls));height:calc(var(--h)*var(--ls));max-width:none;max-height:none;object-fit:contain;filter:none;opacity:1}
 @media(max-width:760px){.logo-cell{--ls:.74;flex-basis:140px;height:76px;padding:9px 14px}}
+.logo-wall{animation-duration:__LD__s}
+@media(max-width:760px){.logo-wall{animation-duration:__LM__s}}
 </style>""", 1)
+# The strip keeps one walking pace however many partners the admin holds (it was tuned at 42s for 26 logos).
+_n = max(26, out.count('class="logo-cell"'))
+out = out.replace("__LD__", "%.0f" % (_n * 42 / 26.0)).replace("__LM__", "%.0f" % (_n * 34 / 26.0))
 # --- שפת הקרן לאורך כל הדף (לירון, 26.12: "השפה של ברלוביץ עדיין לא באה לידי ביטוי") ---
 # 1. קו החתימה עובר כחוט בין האזורים, עם הלולאה של ה-B.
 # 2. לכל אזור צורה משלו: חרוזים על חוט, רשימה ממוספרת, מדרגות צמיחה.
