@@ -32,6 +32,7 @@ for f in sorted(os.listdir(SRC)):
     p = os.path.join(SRC, f)
     if os.path.isdir(p): continue
     name, ext = os.path.splitext(f)
+    if ext.lower() not in (".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"): continue  # README.md, logos.html
     if ext.lower() == ".svg":
         s = io.open(p, encoding="utf-8").read()
         if name in ("bnai-zion", "spca"):  # white artwork made for dark backgrounds: white becomes the brand plum
@@ -44,5 +45,7 @@ for f in sorted(os.listdir(SRC)):
     else:
         out = name + ".png"
         sizes[f] = (out,) + clean_raster(p, os.path.join(DST, out))
+# Hadassah Neurim: the .svg the admin points to is only a decorative line, the real logo is the .png beside it
+sizes["hadassah-neurim.svg"] = sizes["hadassah-neurim.png"]
 json.dump(sizes, open(os.path.join(os.path.dirname(__file__), "logo-sizes.json"), "w"), indent=0)
 for k, v in sizes.items(): print(k, "->", v)
