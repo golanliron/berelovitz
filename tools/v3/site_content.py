@@ -190,7 +190,7 @@ def card(o):
         T("h3", o[0], o[1]), T("p", o[2], o[3], "x-proj"), T("p", o[4], o[5]), T("span", o[6], o[7])))
 
 
-WAY_PHOTOS = ["photos/way-1.jpg", "photos/way-2.jpg", "photos/way-3-family.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ג׳סטה
+WAY_PHOTOS = ["photos/home-way-1.jpg", "photos/home-way-2.jpg", "photos/way-3-family.jpg"]   # מתוך תמונות השאלון 2026 (עם אישור שימוש): ג׳סטה, הדסה נעורים, ג׳סטה. 28.12: תמונות שלא מופיעות בשום עמוד אחר
 WAY_ACC = ["#C68E74", "#AAB19A", "#B79B67"]
 
 
@@ -1587,11 +1587,15 @@ CALL_CLOSED = ("הקול הקורא ייפתח במהלך חודש מרץ 2027."
 # 28.12 (הנוסח של לירון): לקרן שני תחומי מיקוד. אין עדיין תיאור ותמונה לתחום השני.
 PEN_LINE = "M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"
 FOCUS2 = [
+    # 28.12 (לירון: שלא יחזרו תמונות): לכל עמוד תמונה משלו. photo = עמוד תחומי המיקוד, home = עמוד הבית, call = הקול הקורא.
+    # focus-war-ai, home-war-ai, call-edu-ai, call-war-ai = תמונות AI מקנבה (אין צילום מאושר נוסף בנושא המלחמה).
     {"id": "edu", "tone": "#AAB19A", "photo": "photos/focus-1.jpg", "pos": "50% 30%",
+     "home": "photos/home-edu.jpg", "hpos": "50% 40%", "call": "photos/call-edu-ai.jpg", "cpos": "50% 50%",
      "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
      "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
               "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
-    {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war.jpg", "pos": "62% 50%",
+    {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war-ai.jpg", "pos": "50% 50%",
+     "home": "photos/home-war-ai.jpg", "hpos": "50% 50%", "call": "photos/call-war-ai.jpg", "cpos": "50% 50%",
      "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
      "goal": None},
 ]
@@ -1949,7 +1953,7 @@ def home_focus():
     tiles = ""
     for i, f in enumerate(FOCUS2):
         tiles += ('<a class="f4-tile%s" href="focus-v3.html#%s" style="--tone:%s">' % (" has-ph" if f["photo"] else "", f["id"], f["tone"])
-                  + ('<img src="%s" alt="" loading="lazy" decoding="async" style="object-position:%s">' % (f["photo"], f["pos"]) if f["photo"] else _PEN_SVG % "f4-pen")
+                  + ('<img src="%s" alt="" loading="lazy" decoding="async" style="object-position:%s">' % (f["home"], f["hpos"]) if f["photo"] else _PEN_SVG % "f4-pen")
                   + '<span class="f4-n" aria-hidden="true">0%d</span>' % (i + 1) + T("h3", f["he"], f["en"], "f4-t")
                   + '<span class="f4-go">' + T("span", "לעמוד התחום", "Go to this area") + ARROW + "</span></a>")
     return """
@@ -2098,7 +2102,7 @@ body.lang-en .cl-go svg,body.lang-en .cl-foot a svg{transform:scaleX(-1)}
 def page_call_two(name="call-v3.html"):
     topics = "".join(
         '<a class="cl-topic fu" href="focus-v3.html#%s" style="--tone:%s"><img class="cl-bg" src="%s" alt="" loading="lazy" style="object-position:%s"><span class="cl-n" aria-hidden="true">0%d</span>%s<span class="cl-go">%s%s</span></a>'
-        % (f["id"], f["tone"], f["photo"], f.get("pos", "50% 50%"), i + 1, T("h3", f["he"], f["en"]), T("span", "לעמוד התחום", "Go to this area"), ARROW)
+        % (f["id"], f["tone"], f["call"], f["cpos"], i + 1, T("h3", f["he"], f["en"]), T("span", "לעמוד התחום", "Go to this area"), ARROW)
         for i, f in enumerate(FOCUS2))
     return (CALL2_CSS + """<div id="cl">
 <section class="cl-hero" id="top">

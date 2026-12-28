@@ -258,7 +258,6 @@ def build(g):
             + T("p", "סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם.", "Stories from the work of the organizations the foundation supports.")
             + PEN % "mg-pen" + '</div>\n'
             + '  <ul class="mg-grid">\n' + lis + '  </ul>\n'
-            + '  ' + T("p", "הנתונים מבוססים על דיווחי הארגונים לקרן.", "Figures are based on the organizations' reports to the foundation.", "mg-note") + '\n'
             + '  ' + dialog + '\n</div>\n' + js)
 
 
