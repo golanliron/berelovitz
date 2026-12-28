@@ -1166,6 +1166,8 @@ body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px sol
 .x-note{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--purple);margin:18px 0 0}
 .x-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
 .x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
+.x-callnote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,52px);line-height:1.2;letter-spacing:-.03em;color:var(--purple);margin:0 0 clamp(16px,1.8vw,28px)!important;padding-bottom:clamp(14px,1.6vw,24px);border-bottom:1px solid rgba(53,45,74,.4)}
+body.lang-en .x-callnote{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
 .x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
 body.lang-en .x-big{font-weight:400}
 .x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ivory);background:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:19px 36px;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
@@ -1608,6 +1610,8 @@ body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500
   .cp-status .gp-pulse{margin-top:.55em}
 }
 @media(prefers-reduced-motion:reduce){.gp-pulse{animation:none}.gp-slip,.gp-item a::before,.cp-card{transition:none}}
+.cp-topics li>span{display:block;padding:14px 0;border-bottom:1px solid rgba(53,45,74,.3);font-family:var(--serif);font-weight:300;font-size:clamp(21px,1.8vw,30px);line-height:1.3;letter-spacing:-.03em;color:var(--purple)}
+body.lang-en .cp-topics li>span{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
 /* 28.12: ההודעה על מועד הקול הקורא גדולה ובולטת */
 #gp .cp-hero h1{font-size:clamp(40px,5.4vw,96px)}
 .cp-status{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,28px);max-width:15em;background:none;border:0;border-radius:0;padding:0;font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.2vw,118px);line-height:1.1;letter-spacing:-.035em;color:var(--ivory)}
@@ -1623,7 +1627,7 @@ body.lang-en .cp-status{font-family:'Cormorant Garamond',serif;font-weight:500;l
 <section class="cp-cards" id="details">
   <article class="cp-card fu" style="--tone:#AAB19A"><div class="cp-card-top"><h2 data-he="מתי נפתח הקול הקורא הבא" data-en="When the next call opens">מתי נפתח הקול הקורא הבא</h2><span class="cp-card-n" aria-hidden="true">01</span></div><p class="cp-val" data-he="במהלך חודש מרץ 2027" data-en="During March 2027">במהלך חודש מרץ 2027</p></article>
   <article class="cp-card fu" style="--tone:#C68E74"><div class="cp-card-top"><h2 data-he="מתי אפשר להגיש" data-en="When to submit">מתי אפשר להגיש</h2><span class="cp-card-n" aria-hidden="true">02</span></div><p class="cp-val" data-he="יפורסם כאן" data-en="To be published here">יפורסם כאן</p></article>
-  <article class="cp-card fu" style="--tone:#E4DFD2"><div class="cp-card-top"><h2 data-he="באילו נושאים" data-en="Topics">באילו נושאים</h2><span class="cp-card-n" aria-hidden="true">03</span></div><ul class="cp-topics"><li><a href="focus-v3.html#edu"><span data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></li><li><a href="focus-v3.html#equal"><span data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></li><li><a href="focus-v3.html#well"><span data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></li></ul></article>
+  <article class="cp-card fu" style="--tone:#E4DFD2"><div class="cp-card-top"><h2 data-he="באילו נושאים" data-en="Topics">באילו נושאים</h2><span class="cp-card-n" aria-hidden="true">03</span></div><ul class="cp-topics"><li><span data-he="מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות" data-en="Educational opportunities for disadvantaged populations">מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות</span></li><li><span data-he="סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים" data-en="Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers">סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים</span></li></ul></article>
 </section>
 <section class="cp-end">
   <p class="fu" data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת." data-en="The foundation supports organizations and nonprofits working in its focus areas: education and youth, equal opportunity, well-being and resilience. Requests are submitted through a call for proposals published by the foundation.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.</p>
@@ -2041,6 +2045,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="0aba35bc6e1f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="e19d7fb12a31";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

@@ -1166,6 +1166,8 @@ body.page-home .hdr:not(.stuck){--hl:rgba(243,240,232,.30);border-bottom:1px sol
 .x-note{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--purple);margin:18px 0 0}
 .x-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
 .x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
+.x-callnote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,52px);line-height:1.2;letter-spacing:-.03em;color:var(--purple);margin:0 0 clamp(16px,1.8vw,28px)!important;padding-bottom:clamp(14px,1.6vw,24px);border-bottom:1px solid rgba(53,45,74,.4)}
+body.lang-en .x-callnote{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
 .x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
 body.lang-en .x-big{font-weight:400}
 .x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ivory);background:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:19px 36px;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
@@ -1501,8 +1503,11 @@ body.lang-en #vz h1,body.lang-en #vz h2,body.lang-en #vz h3,body.lang-en .vz-end
 .vz-line{display:block}
 .vz-hero h1 em{font-style:normal;color:#AAB19A;font-weight:400}
 .vz-last{display:flex;align-items:center;gap:clamp(14px,2vw,36px);color:#B79B67;font-size:1.14em}
-.vz-last::after{content:"";flex:1;height:1px;background:#B79B67;transform-origin:right;animation:vzGrow 1.2s ease-out .3s both}
-body.lang-en .vz-last::after{transform-origin:left}
+.vz-pen{flex:1;min-width:0;height:.95em;overflow:visible;transform:scaleX(-1);animation:vzPen 1.8s cubic-bezier(.4,0,.2,1) .35s both}
+body.lang-en .vz-pen{transform:none}
+.vz-pen path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes vzPen{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@media(prefers-reduced-motion:reduce){.vz-pen{animation:none}}
 @keyframes vzGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .vz-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(28px,3vw,56px)}
 .vz-sub p{max-width:32em;font-size:clamp(17px,1.6vw,28px);line-height:1.55}
@@ -1556,7 +1561,7 @@ body.lang-en .vz-end a svg{transform:scaleX(-1)}
   <p class="vz-title" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</p>
   <h1 id="statement"><span class="vz-line"><span data-he="אנו משקיעים באנשים וברעיונות" data-en="We invest in people and ideas">אנו משקיעים באנשים וברעיונות</span> <em><span data-he="היום," data-en="today,">היום,</span></em></span>
   <span class="vz-line"><span data-he="כדי שקהילות יוכלו לפרוח" data-en="so that communities can thrive">כדי שקהילות יוכלו לפרוח</span> <em><span data-he="מחר," data-en="tomorrow,">מחר,</span></em></span>
-  <span class="vz-last" data-he="ולדורות הבאים." data-en="and for generations to come.">ולדורות הבאים.</span></h1>
+  <span class="vz-last"><span data-he="ולדורות הבאים." data-en="and for generations to come.">ולדורות הבאים.</span><svg class="vz-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg></span></h1>
   <div class="vz-sub"><p data-he="ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן." data-en="Together with partners, to strengthen people and organizations for long-lasting social change.">ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.</p><a href="#unique" class="vz-scroll" aria-label="מה ינחה אותנו בדרך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div>
 </section>
 <section class="vz-principles" id="unique">
@@ -1974,6 +1979,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="0aba35bc6e1f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="e19d7fb12a31";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

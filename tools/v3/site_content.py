@@ -384,7 +384,7 @@ def home_grants():
   <div class="wrap">
     <div class="x-head fu">
       <div>""" + T("p", "מענקים", "Grants", "x-eyebrow") + T("h2", "מענקים וקולות קוראים", "Grants and calls for proposals", "x-h2") + """</div>
-      <div>""" + T("p", GRANTS_HE, GRANTS_EN, "x-lead") + """
+      <div>""" + T("p", "קול קורא יפורסם במהלך חודש מרץ 2027.", "A call for proposals will be published during March 2027.", "x-callnote") + T("p", GRANTS_HE, GRANTS_EN, "x-lead") + """
         <div class="x-end">""" + link("grants-v3.html", "למענקים ולקולות הקוראים", "Grants and calls", "x-link x-fill") + """</div></div>
     </div>
   </div>
@@ -455,8 +455,11 @@ body.lang-en #vz h1,body.lang-en #vz h2,body.lang-en #vz h3,body.lang-en .vz-end
 .vz-line{display:block}
 .vz-hero h1 em{font-style:normal;color:#AAB19A;font-weight:400}
 .vz-last{display:flex;align-items:center;gap:clamp(14px,2vw,36px);color:#B79B67;font-size:1.14em}
-.vz-last::after{content:"";flex:1;height:1px;background:#B79B67;transform-origin:right;animation:vzGrow 1.2s ease-out .3s both}
-body.lang-en .vz-last::after{transform-origin:left}
+.vz-pen{flex:1;min-width:0;height:.95em;overflow:visible;transform:scaleX(-1);animation:vzPen 1.8s cubic-bezier(.4,0,.2,1) .35s both}
+body.lang-en .vz-pen{transform:none}
+.vz-pen path{fill:none;stroke:#B79B67;stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes vzPen{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@media(prefers-reduced-motion:reduce){.vz-pen{animation:none}}
 @keyframes vzGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .vz-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(28px,3vw,56px)}
 .vz-sub p{max-width:32em;font-size:clamp(17px,1.6vw,28px);line-height:1.55}
@@ -520,7 +523,7 @@ def page_vision_mag(name="vision-v3.html"):
   """ + T("p", "החזון והערכים", "Vision and values", "vz-title") + """
   <h1 id="statement"><span class="vz-line">""" + T("span", "אנו משקיעים באנשים וברעיונות", "We invest in people and ideas") + " <em>" + T("span", "היום,", "today,") + """</em></span>
   <span class="vz-line">""" + T("span", "כדי שקהילות יוכלו לפרוח", "so that communities can thrive") + " <em>" + T("span", "מחר,", "tomorrow,") + """</em></span>
-  """ + T("span", "ולדורות הבאים.", "and for generations to come.", "vz-last") + """</h1>
+  """ + '<span class="vz-last">' + T("span", "ולדורות הבאים.", "and for generations to come.") + '<svg class="vz-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg></span>' + """</h1>
   <div class="vz-sub">""" + T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
                                "Together with partners, to strengthen people and organizations for long-lasting social change.")
             + '<a href="#unique" class="vz-scroll" aria-label="מה ינחה אותנו בדרך">' + ARROW + """</a></div>
@@ -1166,6 +1169,8 @@ CSS = """
 .x-note{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--purple);margin:18px 0 0}
 .x-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(40px,5vw,84px)}
 .x-end{display:flex;margin-top:clamp(26px,3vw,44px)}
+.x-callnote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,52px);line-height:1.2;letter-spacing:-.03em;color:var(--purple);margin:0 0 clamp(16px,1.8vw,28px)!important;padding-bottom:clamp(14px,1.6vw,24px);border-bottom:1px solid rgba(53,45,74,.4)}
+body.lang-en .x-callnote{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
 .x-big{font-family:var(--serif);font-weight:200;font-size:clamp(30px,4.2vw,76px);line-height:1.16;letter-spacing:-.025em;color:var(--purple);margin:0;max-width:30ch}
 body.lang-en .x-big{font-weight:400}
 .x-link{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:19px;font-weight:600;color:var(--ivory);background:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:19px 36px;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
@@ -1558,6 +1563,8 @@ body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500
   .cp-status .gp-pulse{margin-top:.55em}
 }
 @media(prefers-reduced-motion:reduce){.gp-pulse{animation:none}.gp-slip,.gp-item a::before,.cp-card{transition:none}}
+.cp-topics li>span{display:block;padding:14px 0;border-bottom:1px solid rgba(53,45,74,.3);font-family:var(--serif);font-weight:300;font-size:clamp(21px,1.8vw,30px);line-height:1.3;letter-spacing:-.03em;color:var(--purple)}
+body.lang-en .cp-topics li>span{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
 /* 28.12: ההודעה על מועד הקול הקורא גדולה ובולטת */
 #gp .cp-hero h1{font-size:clamp(40px,5.4vw,96px)}
 .cp-status{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,28px);max-width:15em;background:none;border:0;border-radius:0;padding:0;font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.2vw,118px);line-height:1.1;letter-spacing:-.035em;color:var(--ivory)}
@@ -1568,6 +1575,8 @@ body.lang-en .cp-status{font-family:'Cormorant Garamond',serif;font-weight:500;l
 
 GRANT_TONES = ["#C68E74", "#AAB19A", "#B79B67"]
 CALL_CLOSED = ("הקול הקורא ייפתח במהלך חודש מרץ 2027.", "The call for proposals will open during March 2027.")   # 28.12, לפי לירון
+CALL_TOPICS = [("מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "Educational opportunities for disadvantaged populations"),
+               ("סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers")]   # הנוסח של לירון, 28.12
 CALL_NEXT = ("במהלך חודש מרץ 2027", "During March 2027")
 CALL_TBA = ("יפורסם כאן", "To be published here")
 
@@ -1633,7 +1642,7 @@ def page_call_show(name="call-v3.html"):
   <article class="cp-card fu" style="--tone:#C68E74"><div class="cp-card-top">""" + T("h2", "מתי אפשר להגיש", "When to submit")
             + '<span class="cp-card-n" aria-hidden="true">02</span></div>' + T("p", CALL_TBA[0], CALL_TBA[1], "cp-val") + """</article>
   <article class="cp-card fu" style="--tone:#E4DFD2"><div class="cp-card-top">""" + T("h2", "באילו נושאים", "Topics")
-            + '<span class="cp-card-n" aria-hidden="true">03</span></div><ul class="cp-topics">' + topics + """</ul></article>
+            + '<span class="cp-card-n" aria-hidden="true">03</span></div><ul class="cp-topics">' + "".join("<li>" + T("span", he, en) + "</li>" for he, en in CALL_TOPICS) + """</ul></article>
 </section>
 <section class="cp-end">
   """ + T("p", GRANTS_HE, GRANTS_EN, "fu") + """
