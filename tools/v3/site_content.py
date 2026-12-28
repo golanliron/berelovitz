@@ -2257,7 +2257,7 @@ body.lang-en .sb-pen{transform:none}
 @media(prefers-reduced-motion:reduce){.sb-slides img{transition:none;transform:none}}
 </style>
 """
-STORY_BANNER_JS = """<script>(function(){var b=document.getElementById('sb');if(!b)return;var im=[].slice.call(b.querySelectorAll('.sb-slides img')),d=[].slice.call(b.querySelectorAll('.sb-dots button')),i=0,t=null;
+STORY_BANNER_JS = """<script>(function(){var b=document.getElementById('sb');if(!b)return;var im=[].slice.call(b.querySelectorAll('.sb-slides .sb-s')),d=[].slice.call(b.querySelectorAll('.sb-dots button')),i=0,t=null;
 function go(n){i=(n+im.length)%im.length;im.forEach(function(x,k){x.classList.toggle('on',k===i)});d.forEach(function(x,k){x.classList.toggle('on',k===i)})}
 function play(){stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},4200)}
 function stop(){if(t){clearInterval(t);t=null}}
@@ -2270,7 +2270,9 @@ _impact_order_0 = page_impact_order
 def page_impact_banner(name="impact-v3.html"):
     html, he, en, cur = _impact_order_0(name)
     a = html.index('<div class="im-shead">'); b = html.index('<div class="im-tabs"', a)
-    slides = "".join('<img%s src="%s" alt="" %s style="object-position:%s">' % (' class="on"' if k == 0 else "", src, 'decoding="async"' if k == 0 else 'loading="lazy" decoding="async"', pos)
+    # כל תמונה מוצגת בשלמותה (בלי לחתוך פנים), ומאחוריה אותה תמונה מטושטשת שממלאת את הרוחב
+    slides = "".join('<div class="sb-s%s" style="background-image:url(%s)"><img src="%s" alt="" %s></div>'
+                     % (" on" if k == 0 else "", src, src, 'decoding="async"' if k == 0 else 'loading="lazy" decoding="async"')
                      for k, (src, pos) in enumerate(STORY_BANNER))
     dots = "".join('<button type="button"%s aria-label="%d"></button>' % (' class="on"' if k == 0 else "", k + 1) for k in range(len(STORY_BANNER)))
     banner = (STORY_BANNER_CSS + '<div class="sb" id="sb"><div class="sb-slides">' + slides + '</div><div class="sb-dots">' + dots + '</div>'
@@ -2279,3 +2281,14 @@ def page_impact_banner(name="impact-v3.html"):
               + '</div>' + _PEN_SVG % "sb-pen" + '</div>\n  ' + STORY_BANNER_JS)
     return html[:a] + banner + html[b:], he, en, cur
 PAGES["impact-v3.html"] = page_impact_banner
+
+
+STORY_BANNER_CSS = STORY_BANNER_CSS.replace("</style>", """.sb{height:clamp(380px,72vh,760px)}
+.sb-s{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.3s ease;overflow:hidden}
+.sb-s.on{opacity:1}
+.sb-s::before{content:"";position:absolute;inset:-40px;background:inherit;filter:blur(26px) brightness(.62) saturate(.8)}
+.sb-slides .sb-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;transform:none;transition:none}
+.sb::after{background:linear-gradient(180deg,rgba(53,45,74,0) 0%,rgba(53,45,74,0) 55%,rgba(53,45,74,.82) 100%)}
+#im .sb-text h2{font-size:clamp(30px,3.6vw,64px);max-width:none}
+.sb-text{padding-block:clamp(16px,1.8vw,30px)}
+</style>""")
