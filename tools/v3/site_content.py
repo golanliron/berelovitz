@@ -1863,11 +1863,11 @@ def page_impact_general(name="impact-v3.html"):
     html = html[:a] + MEASURE_MAP_CSS + """<section class="mp" id="measure">
   <div class="mp-head">""" + T("p", "תפיסת המדידה של הקרן", "How the foundation measures", "mp-eyebrow") + K("h2", "successTitle", "כך אנחנו מודדים הצלחה") + """</div>
   <div class="mp-map">
-    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
+    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/><path class="mp-prog" d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
     <ol class="mp-stops">""" + stops + """</ol>
   </div>
   <script>(function(){var m=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){m.classList.add('go');return}
-  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(m.querySelector('.mp-map'))})();</script>
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.5});io.observe(m.querySelector('.mp-map'))})();</script>
 </section>""" + html[b:]
     return css + html, he, en, cur
 
@@ -2037,8 +2037,8 @@ body.lang-en .wy-foot a svg{transform:scaleX(-1)}
 
 def page_way_simple(name="way-v3.html"):
     ways = "".join(
-        '<article class="wy-way fu" id="wy-%d"><span class="wy-n" aria-hidden="true">0%d</span>%s%s%s</article>'
-        % (i + 1, i + 1, _PEN_SVG % "wy-pen", T("h2", c[0], c[1]), T("p", w[0], w[1]))
+        '<article class="wy-way fu" id="wy-%d"><img class="wy-bg" src="photos/way-bg-%d.jpg" alt="" loading="lazy"><span class="wy-n" aria-hidden="true">0%d</span>%s%s%s</article>'
+        % (i + 1, i + 1, i + 1, _PEN_SVG % "wy-pen", T("h2", c[0], c[1]), T("p", w[0], w[1]))
         for i, (c, w) in enumerate(zip(CHANNELS, WAY_SIMPLE)))
     return (WAY_SIMPLE_CSS + """<div id="wy">
 <section class="wy-hero" id="top">
@@ -2187,4 +2187,47 @@ CALL2_CSS = CALL2_CSS.replace("</style>", """.cl-topic{position:relative;overflo
 
 # 28.12 (לפי לירון): במסלול "כך אנחנו מודדים הצלחה" הכותרות והטקסטים מתיישרים על אותו קו, גם כשכותרת אחת יורדת לשתי שורות.
 MEASURE_MAP_CSS = MEASURE_MAP_CSS.replace("</style>", """@media(min-width:901px){.mp-stops h3{display:flex;align-items:flex-end;justify-content:center;min-height:2.4em}}
+</style>""")
+
+
+# 28.12 (לפי לירון): בעמוד ההשפעה סיפורי העשייה באים ראשונים, ולכן גם בשורת הקישורים הם ראשונים (מימין). הקישור נשאר בתוך העמוד.
+_impact_general_0 = page_impact_general
+def page_impact_order(name="impact-v3.html"):
+    html, he, en, cur = _impact_general_0(name)
+    a = html.index('<nav class="im-links">'); b = html.index("</nav>", a)
+    nav = ('<nav class="im-links"><a href="impact-v3.html#stories">' + T("span", "סיפורי עשייה", "Stories of impact") + '<i aria-hidden="true">↓</i></a>'
+           + '<a href="#measure">' + K("span", "successTitle", "כך אנחנו מודדים הצלחה") + '<i aria-hidden="true">↓</i></a>')
+    return html[:a] + nav + html[b:], he, en, cur
+PAGES["impact-v3.html"] = page_impact_order
+
+
+# 28.12 (לפי לירון): בדרך הפעולה, תמונת רקע בשחור לבן (תמונות AI מקנבה) בכל אחת משלוש הדרכים.
+WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-way{isolation:isolate}
+.wy-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;opacity:.3;transition:opacity .6s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.wy-way:hover .wy-bg{opacity:.44;transform:scale(1.04)}
+</style>""")
+
+# 28.12 (לפי לירון): כשמגיעים למסלול "כך אנחנו מודדים הצלחה" רואים את התהליך מתקדם: קו שמתמלא, ותחנה אחרי תחנה נדלקת.
+MEASURE_MAP_CSS = MEASURE_MAP_CSS.replace("</style>", """.mp-road{clip-path:none!important;transition:none!important}
+.mp-road path{opacity:.45}
+.mp-road .mp-prog{opacity:1;stroke:#C68E74;stroke-width:3;stroke-dasharray:none;clip-path:inset(-30% 0 -30% 100%);transition:clip-path 3.4s linear}
+body.lang-en .mp-road .mp-prog{clip-path:inset(-30% 100% -30% 0)}
+.mp.go .mp-road .mp-prog{clip-path:inset(-30% 0 -30% 0)}
+.mp-stops li{opacity:1;transform:none;transition:none}
+.mp-stops li h3,.mp-stops li p{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i) * .8s - .25s)}
+.mp.go .mp-stops li h3,.mp.go .mp-stops li p{opacity:1;transform:none}
+.mp-pin{filter:grayscale(1);opacity:.35;transition:filter .5s ease,opacity .5s ease;transition-delay:calc(var(--i) * .8s - .5s)}
+.mp.go .mp-pin{filter:none;opacity:1}
+.mp-pin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--tone);opacity:0}
+.mp.go .mp-pin::after{animation:mpRing 1.1s ease-out both;animation-delay:calc(var(--i) * .8s - .5s)}
+@keyframes mpRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+@media(min-width:901px){.mp.go .mp-pin{animation:mpPop .75s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i) * .8s - .5s)}}
+@keyframes mpPop{0%{transform:translate(-50%,-50%) scale(.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mp-road .mp-prog,.mp-stops li h3,.mp-stops li p,.mp-pin{transition:none!important;animation:none!important}.mp-pin::after{animation:none!important}}
+</style>""")
+
+
+# 28.12 (לפי לירון): בדרך הפעולה הכותרת למעלה ותת הכותרת מתחתיה, לא זו מול זו.
+WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-hero{display:block}
+.wy-hero .wy-lead{margin-top:clamp(14px,1.6vw,28px)!important;padding-bottom:0;max-width:none;font-size:clamp(18px,1.7vw,30px);line-height:1.5}
 </style>""")

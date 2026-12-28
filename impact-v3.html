@@ -1469,9 +1469,7 @@ blockquote{white-space:pre-line}</style>
       <div class="nav-item has-panel"><a href="story-v3.html" onclick="closeNav()" data-he="על הקרן" data-en="About the Foundation">על הקרן</a>
         <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
       </div>
-      <div class="nav-item has-panel"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a>
-        <div class="nav-panel"><a href="way-v3.html#top" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="way-v3.html#channels" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a></div>
-      </div>
+      <div class="nav-item"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a></div>
       <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
         <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="הזדמנויות בחינוך" data-en="Opportunities in education">הזדמנויות בחינוך</a><a href="focus-v3.html#war" onclick="closeNav()" data-he="סיוע לנפגעי המלחמה" data-en="Support for those affected by the war">סיוע לנפגעי המלחמה</a></div>
       </div>
@@ -1621,7 +1619,7 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
   <div class="im-top">
     <div class="im-title"><h1 data-he="ההשפעה שלנו." data-en="Our impact.">ההשפעה שלנו.</h1><p data-he="מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות." data-en="A look at the change happening on the ground, in people's lives and in communities.">מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.</p></div>
   </div>
-  <nav class="im-links"><a href="#measure"><span data-t="successTitle">כך אנחנו מודדים הצלחה</span><i aria-hidden="true">↓</i></a><a href="home.html#stories"><span data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</span><i aria-hidden="true">↓</i></a></nav>
+  <nav class="im-links"><a href="impact-v3.html#stories"><span data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</span><i aria-hidden="true">↓</i></a><a href="#measure"><span data-t="successTitle">כך אנחנו מודדים הצלחה</span><i aria-hidden="true">↓</i></a></nav>
 </section>
 <section class="im-stories" id="stories">
   <div class="im-shead">
@@ -1686,15 +1684,31 @@ body.lang-en .mp-stops li:nth-child(even){--y:.3636}
 }
 @media(prefers-reduced-motion:reduce){.mp-road,.mp-stops li{transition:none!important}}
 @media(min-width:901px){.mp-stops h3{display:flex;align-items:flex-end;justify-content:center;min-height:2.4em}}
+.mp-road{clip-path:none!important;transition:none!important}
+.mp-road path{opacity:.45}
+.mp-road .mp-prog{opacity:1;stroke:#C68E74;stroke-width:3;stroke-dasharray:none;clip-path:inset(-30% 0 -30% 100%);transition:clip-path 3.4s linear}
+body.lang-en .mp-road .mp-prog{clip-path:inset(-30% 100% -30% 0)}
+.mp.go .mp-road .mp-prog{clip-path:inset(-30% 0 -30% 0)}
+.mp-stops li{opacity:1;transform:none;transition:none}
+.mp-stops li h3,.mp-stops li p{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i) * .8s - .25s)}
+.mp.go .mp-stops li h3,.mp.go .mp-stops li p{opacity:1;transform:none}
+.mp-pin{filter:grayscale(1);opacity:.35;transition:filter .5s ease,opacity .5s ease;transition-delay:calc(var(--i) * .8s - .5s)}
+.mp.go .mp-pin{filter:none;opacity:1}
+.mp-pin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--tone);opacity:0}
+.mp.go .mp-pin::after{animation:mpRing 1.1s ease-out both;animation-delay:calc(var(--i) * .8s - .5s)}
+@keyframes mpRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+@media(min-width:901px){.mp.go .mp-pin{animation:mpPop .75s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i) * .8s - .5s)}}
+@keyframes mpPop{0%{transform:translate(-50%,-50%) scale(.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mp-road .mp-prog,.mp-stops li h3,.mp-stops li p,.mp-pin{transition:none!important;animation:none!important}.mp-pin::after{animation:none!important}}
 </style>
 <section class="mp" id="measure">
   <div class="mp-head"><p class="mp-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div>
   <div class="mp-map">
-    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
+    <svg class="mp-road" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/><path class="mp-prog" d="M0,110 C50,140 100,140 150,140 C250,140 350,80 450,80 C550,80 650,140 750,140 C850,140 950,80 1050,80 C1100,80 1150,95 1200,110"/></svg>
     <ol class="mp-stops"><li style="--i:1"><span class="mp-pin" aria-hidden="true">01</span><h3 data-t="success1Title">שינוי בחיי אנשים וקהילות</h3><p data-t="success1Text">אנחנו בוחנים את השינוי בחייהם של אנשים ובחוסן של קהילות לאורך זמן.</p></li><li style="--i:2"><span class="mp-pin" aria-hidden="true">02</span><h3 data-t="success2Title">חיזוק ארגונים ותשתיות</h3><p data-t="success2Text">אנחנו מחזקים ארגונים ותשתיות כדי שיוכלו להתרחב, להתמקצע ולהשפיע יותר.</p></li><li style="--i:3"><span class="mp-pin" aria-hidden="true">03</span><h3 data-t="success3Title">השפעה מערכתית</h3><p data-t="success3Text">אנחנו פועלים לשינוי מדיניות, תוכניות ומערכות כדי לפתור את שורשי האתגרים החברתיים.</p></li><li style="--i:4"><span class="mp-pin" aria-hidden="true">04</span><h3 data-t="success4Title">למידה מתמדת ושינוי</h3><p data-t="success4Text">אנחנו לומדים, מתאימים ובונים ידע כדי להגדיל את ההשפעה שלנו ושל שותפינו.</p></li></ol>
   </div>
   <script>(function(){var m=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){m.classList.add('go');return}
-  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(m.querySelector('.mp-map'))})();</script>
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('go');io.disconnect()}},{threshold:.5});io.observe(m.querySelector('.mp-map'))})();</script>
 </section>
 <script>(function(){
   var root=document.getElementById('im');if(!root)return;
@@ -2134,6 +2148,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="2b7d949bb11d";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="77004c73486d";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
