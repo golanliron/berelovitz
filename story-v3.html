@@ -1688,59 +1688,71 @@ blockquote{white-space:pre-line}</style>
 
 <!-- ===================== FOOTER ===================== -->
 <style>
-.ft2{background:var(--purple);color:var(--ivory);position:relative;overflow:hidden;direction:rtl;font-family:var(--sans);border-top:1px solid rgba(183,155,103,.55)}
+/* 28.12 (לפי ההדמיה של לירון): סיסמה גדולה מול הלוגו, שורת ניווט אחת, שורה תחתונה */
+.ft2{background:var(--purple);color:var(--ivory);position:relative;overflow:hidden;direction:rtl;font-family:var(--sans)}
 body.lang-en .ft2{direction:ltr}
 .ft2 a{color:inherit;text-decoration:none}
-.ft2-pen{position:absolute;inset-inline:0;top:clamp(18px,2vw,34px);width:100%;height:clamp(40px,4.4vw,78px);overflow:visible;opacity:.5;pointer-events:none;transform:scaleX(-1)}
+.ft2-w{max-width:1600px;margin:0 auto;padding:0 var(--gutter)}
+.ft2-pen{display:block;width:100%;height:clamp(34px,3.6vw,62px);overflow:visible;opacity:.6;pointer-events:none;transform:scaleX(-1);margin:clamp(26px,2.8vw,46px) 0 clamp(6px,1vw,16px)}
 body.lang-en .ft2-pen{transform:none}
 .ft2-pen path{fill:none;stroke:#B79B67;stroke-width:1.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ft2-in{position:relative;max-width:1600px;margin:0 auto;padding:clamp(70px,7.4vw,132px) var(--gutter) clamp(34px,3.6vw,60px);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(30px,5vw,96px);align-items:start}
-.ft2-brand{display:flex;gap:clamp(18px,2vw,34px);align-items:flex-start}
-.ft2-logo{width:clamp(74px,6.4vw,112px);height:auto;flex-shrink:0;display:block}
-.ft2-name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0}
-body.lang-en .ft2-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:0}
-.ft2-line{font-size:clamp(16px,1.25vw,21px);line-height:1.55;margin:clamp(10px,1vw,16px) 0 0;color:rgba(243,240,232,.9);max-width:19em}
-.ft2-mem{display:inline-block;margin-top:clamp(12px,1.2vw,20px);padding-top:clamp(10px,1vw,16px);border-top:1px solid #B79B67;font-size:clamp(14px,1vw,17px);color:#B79B67;letter-spacing:.02em}
-.ft2-col h4{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.12em;color:#B79B67;margin:0 0 clamp(14px,1.4vw,22px)}
-.ft2-col a{display:block;width:fit-content;font-size:clamp(16px,1.15vw,19px);line-height:1.4;margin-bottom:clamp(10px,.95vw,15px);color:rgba(243,240,232,.9);background:linear-gradient(#B79B67,#B79B67) no-repeat 100% 100%/0 1px;transition:background-size .35s ease,color .25s ease;padding-bottom:3px}
-body.lang-en .ft2-col a{background-position:0 100%}
-.ft2-col a:hover,.ft2-col a:focus-visible{background-size:100% 1px;color:var(--ivory)}
-.ft2 a:focus-visible,.ft2 button:focus-visible{outline:2px solid #B79B67;outline-offset:4px}
+.ft2-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,80px);padding-bottom:clamp(30px,3.4vw,58px)}
+.ft2-name{font-family:var(--sans);font-weight:400;font-size:clamp(19px,1.75vw,31px);line-height:1.2;margin:0 0 clamp(12px,1.3vw,22px)}
+.ft2-slogan{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.7vw,88px);line-height:1.14;letter-spacing:-.03em;margin:0}
+.ft2-slogan span{display:block}
+.ft2-slogan .ft2-acc{color:#C68E74}
+body.lang-en .ft2-slogan{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.ft2-mem{margin:clamp(16px,1.8vw,30px) 0 0;font-size:clamp(17px,1.6vw,28px);color:#B79B67;letter-spacing:.01em}
+.ft2-logo{width:clamp(120px,14vw,250px);height:auto;flex-shrink:0;display:block}
+.ft2-nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2vw,34px);flex-wrap:wrap;border-block:1px solid rgba(183,155,103,.5);padding-block:clamp(24px,2.9vw,50px)}
+.ft2-nav a,.ft2-contact a{font-size:clamp(17px,1.5vw,26px);line-height:1.3;padding-bottom:4px;background:linear-gradient(#B79B67,#B79B67) no-repeat 100% 100%/0 1px;transition:background-size .35s ease}
+body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
+.ft2-nav a:hover,.ft2-nav a:focus-visible,.ft2-contact a:hover,.ft2-contact a:focus-visible{background-size:100% 1px}
+.ft2 a:focus-visible,.ft2 button:focus-visible{outline:2px solid #B79B67;outline-offset:5px}
+.ft2-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-block:clamp(20px,2.2vw,38px) clamp(24px,2.6vw,44px)}
+.ft2-contact{display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);white-space:nowrap}
+.ft2-contact i{width:7px;height:7px;border-radius:50%;background:#B79B67;flex-shrink:0}
 .ft2-mail{direction:ltr;unicode-bidi:embed}
-.ft2-bottom{position:relative;max-width:1600px;margin:0 auto;padding:clamp(18px,1.8vw,28px) var(--gutter) clamp(22px,2.2vw,34px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid rgba(243,240,232,.18);font-size:14px;color:rgba(243,240,232,.72)}
-.ft2-up{appearance:none;background:none;border:1px solid #B79B67;border-radius:999px;color:var(--ivory);font-family:inherit;font-size:14px;font-weight:600;padding:10px 20px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:background .3s ease,color .3s ease}
-.ft2-up:hover{background:#B79B67;color:var(--purple)}
-.ft2-up i{font-style:normal;font-size:16px;line-height:1;transition:transform .3s ease}
-.ft2-up:hover i{transform:translateY(-3px)}
-@media(max-width:900px){.ft2-in{grid-template-columns:1fr 1fr;gap:34px 24px}.ft2-brand{grid-column:1/-1}}
-@media(max-width:520px){.ft2-in{grid-template-columns:1fr}.ft2-bottom{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
+.ft2-copy{font-size:clamp(14px,1.2vw,20px);color:rgba(243,240,232,.82);text-align:center}
+.ft2-up{justify-self:end;appearance:none;background:none;border:0;color:#B79B67;font-family:inherit;font-size:clamp(15px,1.25vw,21px);padding:0;display:inline-flex;align-items:center;gap:clamp(12px,1.2vw,20px);cursor:pointer}
+.ft2-up i{font-style:normal;width:clamp(46px,4.2vw,68px);height:clamp(46px,4.2vw,68px);border:1.5px solid #B79B67;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,1.9vw,32px);line-height:1;transition:background .3s ease,color .3s ease,transform .3s ease}
+.ft2-up:hover i{background:#B79B67;color:var(--purple);transform:translateY(-4px)}
+@media(max-width:900px){
+.ft2-nav{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;gap:18px 20px}
+.ft2-bottom{grid-template-columns:1fr auto;row-gap:22px}
+.ft2-copy{grid-column:1/-1;grid-row:2;text-align:start}
+.ft2-contact{flex-direction:column;align-items:flex-start;gap:12px}.ft2-contact i{display:none}
+}
+@media(max-width:560px){
+.ft2-top{flex-direction:column-reverse;align-items:flex-start;gap:22px}
+.ft2-logo{width:96px}
+.ft2-up span{display:none}
+}
 @media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
 </style>
 <footer class="ft2" id="contact">
+ <div class="ft2-w">
   <svg class="ft2-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg>
-  <div class="ft2-in">
-    <div class="ft2-brand">
-      <img class="ft2-logo" src="bff-logo-light.png" alt="Berelowitz Family Foundation" width="775" height="852" loading="lazy">
-      <div>
-        <p class="ft2-name" data-t="footerName">קרן משפחת ברלוביץ׳</p>
-        <p class="ft2-line" data-he="משקיעים באנשים. מצמיחים השפעה לדורות." data-en="Investing in people. Growing impact for generations.">משקיעים באנשים. מצמיחים השפעה לדורות.</p>
-        <span class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</span>
-      </div>
+  <div class="ft2-top">
+    <div>
+      <p class="ft2-name" data-t="footerName">קרן משפחת ברלוביץ׳</p>
+      <p class="ft2-slogan"><span data-he="משקיעים באנשים." data-en="Investing in people.">משקיעים באנשים.</span><span class="ft2-acc" data-he="מצמיחים השפעה לדורות." data-en="Growing impact for generations.">מצמיחים השפעה לדורות.</span></p>
+      <p class="ft2-mem" data-he="לזכר ברי ברלוביץ׳ ז״ל" data-en="In memory of Barry Berelowitz">לזכר ברי ברלוביץ׳ ז״ל</p>
     </div>
-    <nav class="ft2-col" aria-label="ניווט">
-      <h4 data-he="ניווט" data-en="Navigation">ניווט</h4>
-      <a href="vision-v3.html" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a><a href="story-v3.html" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="way-v3.html" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</a><a href="focus-v3.html" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</a><a href="impact-v3.html" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</a><a href="call-v3.html" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</a>
-    </nav>
-    <div class="ft2-col">
-      <h4 data-he="יצירת קשר" data-en="Contact">יצירת קשר</h4>
-      <a class="ft2-mail" href="mailto:info@berelovitz.org">info@berelovitz.org</a>
+    <img class="ft2-logo" src="bff-logo-light.png" alt="Berelowitz Family Foundation" width="775" height="852" loading="lazy">
+  </div>
+  <nav class="ft2-nav" aria-label="ניווט">
+    <a href="vision-v3.html" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a><a href="story-v3.html" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="way-v3.html" data-he="דרך הפעולה" data-en="How we work">דרך הפעולה</a><a href="focus-v3.html" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</a><a href="impact-v3.html" data-he="ההשפעה שלנו" data-en="Our impact">ההשפעה שלנו</a><a href="call-v3.html" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</a>
+  </nav>
+  <div class="ft2-bottom">
+    <div class="ft2-contact">
+      <a class="ft2-mail" href="mailto:info@berelovitz.org">info@berelovitz.org</a><i aria-hidden="true"></i>
       <a href="#" onclick="openLogin();return false;" data-he="כניסה למורשים" data-en="Authorized access">כניסה למורשים</a>
     </div>
-  </div>
-  <div class="ft2-bottom">
-    <span data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
+    <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
     <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
   </div>
+ </div>
 </footer>
 
 <!-- ===================== LOGIN MODAL ===================== -->
@@ -2143,6 +2155,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   io.observe(bq);
 })();
 </script>
-<!--site-version--><script>(function(){var v="8cea8f46b5b4";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="389c38277e37";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
