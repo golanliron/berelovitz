@@ -1,1 +1,221 @@
-[]
+[
+ {
+  "id": "neurim",
+  "focus": [
+   "edu"
+  ],
+  "org": [
+   "כפר הנוער הדסה נעורים",
+   "Hadassah Neurim Youth Village"
+  ],
+  "title": [
+   "הכלבייה השיקומית",
+   "The rehabilitation kennel"
+  ],
+  "text": [
+   "כפר חינוכי הכולל פנימייה, תיכון ומשק חקלאי. בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
+   "An educational village with a boarding school, a high school and a farm. In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way."
+  ],
+  "teaser": [
+   "בכלבייה בני נוער לומדים לטפל, לאמן ולהוביל כלבים נטושים, ותוך כדי כך מפתחים אחריות, ביטחון עצמי ומיומנויות חיים.",
+   "In the kennel, teenagers learn to care for, train and lead abandoned dogs, building responsibility, self-confidence and life skills along the way."
+  ],
+  "num": "70",
+  "cap": [
+   "חניכות וחניכים בפרויקט השנה",
+   "participants in the project this year"
+  ],
+  "more": null,
+  "credit": null,
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": false,
+  "photo": "photos/lib-neurim.jpg",
+  "width": 1200,
+  "height": 1600
+ },
+ {
+  "id": "nitzan",
+  "focus": [
+   "edu",
+   "war"
+  ],
+  "org": [
+   "אגודת ניצן",
+   "Nitzan Association"
+  ],
+  "title": [
+   "שוויון הזדמנויות בחינוך העל יסודי",
+   "Equal opportunity in secondary education"
+  ],
+  "text": [
+   "תלמידי חטיבת הביניים והתיכון בקריית שמונה, שנפגעו רגשית וחברתית בעקבות המלחמה, קיבלו ליווי בתוכנית קבוצתית לחיזוק כישורים חברתיים וחוסן רגשי.",
+   "Middle and high school students in Kiryat Shmona, who were affected emotionally and socially by the war, were supported through a group program that strengthens social skills and emotional resilience."
+  ],
+  "teaser": null,
+  "num": "205",
+  "cap": [
+   "תלמידים בפרויקט השנה",
+   "students in the project this year"
+  ],
+  "more": null,
+  "credit": [
+   "צילום: storytime",
+   "Photo: storytime"
+  ],
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": false,
+  "photo": "photos/lib-nitzan.jpg",
+  "width": 1600,
+  "height": 748
+ },
+ {
+  "id": "nevet",
+  "focus": [
+   "edu"
+  ],
+  "org": [
+   "נבט",
+   "Nevet"
+  ],
+  "title": [
+   "תוכנית הזנה לאומית במערכת החינוך",
+   "A national school meals program"
+  ],
+  "text": [
+   "מיזם לאומי למתן מענה לאי ביטחון תזונתי במערכת החינוך: ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות. תמיכת הקרן אפשרה לנבט לפעול באופן אסטרטגי ושיטתי לקידום ביטחון תזונתי במערכת החינוך.",
+   "A national initiative addressing food insecurity in the education system: nutritious breakfasts every day for students from disadvantaged populations. The foundation's support enabled Nevet to work strategically and systematically to advance food security in schools."
+  ],
+  "teaser": [
+   "ארוחות בוקר מזינות מדי יום לתלמידים מאוכלוסיות מוחלשות.",
+   "Nutritious breakfasts every day for students from disadvantaged populations."
+  ],
+  "num": "20,000",
+  "cap": [
+   "תלמידים מקבלים ארוחת בוקר מדי יום, בקירוב",
+   "students receive breakfast every day, approximately"
+  ],
+  "more": [
+   "בכ-500 מסגרות חינוכיות · ב-180 רשויות מקומיות",
+   "In about 500 educational settings · in 180 local authorities"
+  ],
+  "credit": null,
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": true,
+  "photo": "photos/lib-nevet.jpg",
+  "width": 1600,
+  "height": 1200
+ },
+ {
+  "id": "shinua",
+  "focus": [
+   "war"
+  ],
+  "org": [
+   "שינוע חברתי",
+   "Shinua Hevrati"
+  ],
+  "title": [
+   "שיקום קהילות בצפון",
+   "Rebuilding communities in the north"
+  ],
+  "text": [
+   "שינוע חברתי מחבר בין עודפי ייצור של חברות עסקיות בישראל לבין קהילות ואנשים שזקוקים להם, בשגרה ובחירום. הפרויקט פעל ביישובים ברחבי הצפון.",
+   "Shinua Hevrati connects surplus production from Israeli businesses with communities and people who need it, in routine times and in emergencies. The project operated in communities across the north."
+  ],
+  "teaser": null,
+  "num": "25,000",
+  "cap": [
+   "מוטבים בפרויקט השנה",
+   "beneficiaries of the project this year"
+  ],
+  "more": null,
+  "credit": null,
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": false,
+  "photo": "photos/lib-shinua.jpg",
+  "width": 1600,
+  "height": 721
+ },
+ {
+  "id": "migrash",
+  "focus": [],
+  "org": [
+   "מגרש ביתי",
+   "Migrash Beiti"
+  ],
+  "title": [
+   "מגרש של תקווה",
+   "A Field of Hope"
+  ],
+  "text": [
+   "שילוב חברתי, שיקום והעצמה של אוכלוסיות במצבי סיכון והדרה באמצעות ספורט, תרבות וקהילה. בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.",
+   "Social inclusion, rehabilitation and empowerment of at-risk and excluded populations through sport, culture and community. In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative football teams, and a team for young women has recently opened."
+  ],
+  "teaser": [
+   "בירושלים משתלבים צעירים וצעירות בסיכון, בגילי 18 עד 26, בקבוצות כדורגל שיקומיות, ולאחרונה נפתחה גם קבוצה לצעירות.",
+   "In Jerusalem, at-risk young men and women aged 18 to 26 join rehabilitative football teams, and a team for young women has recently opened."
+  ],
+  "num": "28",
+  "cap": [
+   "צעירים וצעירות בפרויקט השנה",
+   "young people in the project this year"
+  ],
+  "more": null,
+  "credit": null,
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": false,
+  "photo": "photos/lib-migrash.jpg",
+  "width": 1600,
+  "height": 778
+ },
+ {
+  "id": "jesta",
+  "focus": [],
+  "org": [
+   "ג׳סטה",
+   "Jesta"
+  ],
+  "title": [
+   "דורות",
+   "Dorot"
+  ],
+  "text": [
+   "ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי: הפגת בדידות, תיקונים ושיפוצים, שינוע עבור תרופות ובדיקות, וסיוע טכנולוגי ודיגיטלי.",
+   "Jesta helps improve the quality and standard of life of disadvantaged older people: easing loneliness, repairs and renovations, transport for medication and tests, and technological and digital help."
+  ],
+  "teaser": [
+   "ג׳סטה מסייעת בשיפור איכות ורמת החיים של אוכלוסיות מוחלשות בגיל השלישי.",
+   "Jesta helps improve the quality and standard of life of disadvantaged older people."
+  ],
+  "num": "1,524",
+  "cap": [
+   "מוטבים בפרויקט השנה",
+   "beneficiaries of the project this year"
+  ],
+  "more": null,
+  "credit": null,
+  "source": [
+   "לפי דיווח הארגון בשאלון סיכום 2026",
+   "As reported by the organization in the 2026 year-end survey"
+  ],
+  "orgScope": false,
+  "photo": "photos/lib-jesta.jpg",
+  "width": 1200,
+  "height": 1600
+ }
+]
