@@ -832,7 +832,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   </nav>
   <div class="ft2-bottom">
     <div class="ft2-contact">
-      <a class="ft2-mail" href="mailto:info@berelovitz.org"><span data-he="info@berelovitz.org" data-en="info@berelovitz.org">info@berelovitz.org</span></a><i aria-hidden="true"></i>
+      <a class="ft2-mail" href="mailto:brachabach.impact@gmail.com"><span data-he="brachabach.impact@gmail.com" data-en="brachabach.impact@gmail.com">brachabach.impact@gmail.com</span></a><i aria-hidden="true"></i>
       """ + _fl("https://berelovitz-system.vercel.app/login", "כניסה למורשים", "Authorized access", ' target="_blank" rel="noopener"') + """
     </div>
     <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
