@@ -1537,7 +1537,7 @@ blockquote{white-space:pre-line}</style>
         <div class="nav-panel"><a href="way-v3.html#approach" onclick="closeNav()" data-t="approachTitle">הגישה שלנו</a><a href="way-v3.html#channels" onclick="closeNav()" data-he="אפיקי התמיכה" data-en="Avenues of support">אפיקי התמיכה</a></div>
       </div>
       <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
-        <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</a><a href="focus-v3.html#equal" onclick="closeNav()" data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</a><a href="focus-v3.html#well" onclick="closeNav()" data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</a></div>
+        <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="הזדמנויות בחינוך" data-en="Opportunities in education">הזדמנויות בחינוך</a><a href="focus-v3.html#war" onclick="closeNav()" data-he="סיוע לנפגעי המלחמה" data-en="Support for those affected by the war">סיוע לנפגעי המלחמה</a></div>
       </div>
       <div class="nav-item has-panel"><a href="impact-v3.html" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a>
         <div class="nav-panel"><a href="impact-v3.html#measure" onclick="closeNav()" data-t="successTitle">כך אנחנו מודדים הצלחה</a><a href="impact-v3.html#stories" onclick="closeNav()" data-he="סיפורי עשייה" data-en="Stories of impact">סיפורי עשייה</a></div>
@@ -1632,47 +1632,38 @@ blockquote{white-space:pre-line}</style>
 
 
 <!-- ===================== 2 · FOCUS AREAS ===================== -->
-<section class="x-sec x-focus3" id="focus" data-active="0">
+<style>
+.f4-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,28px);margin-top:clamp(26px,3vw,50px)}
+.f4-tile{--tone:#AAB19A;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(340px,34vw,560px);padding:clamp(22px,2.6vw,46px);overflow:hidden;background:var(--purple);color:var(--ivory);text-decoration:none;isolation:isolate}
+.f4-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.f4-tile:hover img{transform:scale(1.04)}
+.f4-tile.has-ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(53,45,74,.94) 0%,rgba(53,45,74,.55) 38%,rgba(53,45,74,0) 70%)}
+.f4-pen{position:absolute;inset-inline:8%;top:16%;width:84%;height:38%;z-index:-1;overflow:visible;transform:scaleX(-1)}
+body.lang-en .f4-pen{transform:none}
+.f4-pen path{fill:none;stroke:var(--tone);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.f4-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(30px,2.8vw,52px);line-height:1;color:var(--tone);direction:ltr;text-align:start;margin-bottom:10px}
+body.lang-en .f4-n{text-align:left}
+.f4-t{font-family:var(--serif);font-weight:300;font-size:clamp(27px,3vw,54px);line-height:1.14;letter-spacing:-.035em;margin:0;color:var(--ivory);max-width:13em}
+body.lang-en .f4-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.f4-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(14px,1.6vw,26px);font-family:var(--sans);font-size:clamp(15px,1.1vw,18px);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--tone);align-self:flex-start;transition:gap .35s ease}
+.f4-tile:hover .f4-go{gap:20px}
+.f4-go svg{width:18px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .f4-go svg{transform:scaleX(-1)}
+.f4-tile:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+@media(max-width:760px){.f4-grid{grid-template-columns:1fr}.f4-tile{min-height:320px}.f4-pen{top:7%;height:24%}}
+.fa-photo.fa-nophoto{background:var(--purple);display:grid;place-items:center}
+.fa-photo.fa-nophoto svg{width:76%;height:34%;overflow:visible;transform:scaleX(-1)}
+body.lang-en .fa-photo.fa-nophoto svg{transform:none}
+.fa-photo.fa-nophoto path{fill:none;stroke:var(--tone);stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#fa .fa-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fa .fa-tab:nth-child(2){border-inline-end:0}
+#fa .fa-tab{font-size:clamp(16px,1.7vw,30px)}
+</style>
+<section class="x-sec x-focus4" id="focus">
   <div class="wrap">
     <div class="fe-head fu"><p class="x-eyebrow" data-he="תחומי המיקוד" data-en="Focus areas">תחומי המיקוד</p><h2 class="x-h2" data-he="השקעה באנשים ובקהילות." data-en="Investment in people and communities.">השקעה באנשים ובקהילות.</h2></div>
-    <div class="fe-stage fu" role="group" data-he-label="בחירת תחום מיקוד" aria-label="בחירת תחום מיקוד">
-      <button type="button" class="fe-poster" data-i="0" data-slot="center" aria-pressed="true" aria-controls="fe-detail">
-        <span class="fe-photo"><img src="photos/focus-1.jpg" alt="" width="1100" height="1375" loading="lazy" decoding="async"></span>
-        <span class="fe-title" data-he="חינוך ונוער" data-en="Education and youth">חינוך ונוער</span>
-      </button>
-      <button type="button" class="fe-poster" data-i="1" data-slot="right" aria-pressed="false" aria-controls="fe-detail">
-        <span class="fe-photo"><img src="photos/focus-2.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
-        <span class="fe-title" data-he="שוויון הזדמנויות" data-en="Equal opportunity">שוויון הזדמנויות</span>
-      </button>
-      <button type="button" class="fe-poster" data-i="2" data-slot="left" aria-pressed="false" aria-controls="fe-detail">
-        <span class="fe-photo"><img src="photos/focus-3.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></span>
-        <span class="fe-title" data-he="רווחה וחוסן" data-en="Well-being and resilience">רווחה וחוסן</span>
-      </button>
-    </div>
-    <div class="fe-detail fu" id="fe-detail" aria-live="polite">
-      <p class="fe-copy" data-he="השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם." data-en="Investing in education and in children and young people, so they can fulfil their potential and shape their future.">השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.</p>
-      <a class="fe-more" href="focus-v3.html#edu"><span class="fe-more-t" data-he="לתחום החינוך" data-en="To education">לתחום החינוך</span><span class="fe-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a>
-    </div>
+    <div class="f4-grid fu"><a class="f4-tile has-ph" href="focus-v3.html#edu" style="--tone:#AAB19A"><img src="photos/focus-1.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="f4-n" aria-hidden="true">01</span><h3 class="f4-t" data-he="מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות" data-en="Educational opportunities for disadvantaged populations">מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות</h3><span class="f4-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a><a class="f4-tile" href="focus-v3.html#war" style="--tone:#C68E74"><svg class="f4-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg><span class="f4-n" aria-hidden="true">02</span><h3 class="f4-t" data-he="סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים" data-en="Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers">סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים</h3><span class="f4-go"><span data-he="לעמוד התחום" data-en="Go to this area">לעמוד התחום</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></a></div>
   </div>
-  <script>
-  (function(){
-    var sec=document.currentScript.parentNode,items=[{"he": "השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.", "en": "Investing in education and in children and young people, so they can fulfil their potential and shape their future.", "goHe": "לתחום החינוך", "goEn": "To education", "url": "focus-v3.html#edu"}, {"he": "צמצום פערים ופתיחת הזדמנויות להתפתחות ולהשתלבות, ללא תלות בנקודת הפתיחה בחיים.", "en": "Narrowing gaps and opening opportunities to grow and take part, regardless of one's starting point in life.", "goHe": "לתחום ההזדמנות", "goEn": "To equal opportunity", "url": "focus-v3.html#equal"}, {"he": "חיזוק הרווחה האישית והקהילתית והיכולת של אנשים וקהילות להתמודד עם אתגרי החיים.", "en": "Strengthening personal and community well-being, and the ability of people and communities to cope with life's challenges.", "goHe": "לתחום הרווחה", "goEn": "To well-being", "url": "focus-v3.html#well"}];
-    var posters=[].slice.call(sec.querySelectorAll('.fe-poster')),copy=sec.querySelector('.fe-copy'),more=sec.querySelector('.fe-more'),label=sec.querySelector('.fe-more-t'),active=0;
-    function en(){return document.body.classList.contains('lang-en');}
-    function select(i){
-      if(i===active)return;
-      var old=posters[active],next=posters[i],side=next.getAttribute('data-slot');
-      old.setAttribute('data-slot',side);next.setAttribute('data-slot','center');active=i;
-      for(var n=0;n<posters.length;n++)posters[n].setAttribute('aria-pressed',n===i?'true':'false');
-      sec.setAttribute('data-active',i);
-      var it=items[i];
-      copy.setAttribute('data-he',it.he);copy.setAttribute('data-en',it.en);copy.textContent=en()?it.en:it.he;
-      label.setAttribute('data-he',it.goHe);label.setAttribute('data-en',it.goEn);label.textContent=en()?it.goEn:it.goHe;
-      more.setAttribute('href',it.url);
-    }
-    posters.forEach(function(p,i){p.addEventListener('click',function(){select(i);});});
-  })();
-  </script>
 </section>
 
 
@@ -1840,7 +1831,7 @@ blockquote{white-space:pre-line}</style>
   <div class="wrap">
     <div class="x-head fu">
       <div><p class="x-eyebrow" data-he="מענקים" data-en="Grants">מענקים</p><h2 class="x-h2" data-he="מענקים וקולות קוראים" data-en="Grants and calls for proposals">מענקים וקולות קוראים</h2></div>
-      <div><p class="x-callnote" data-he="קול קורא יפורסם במהלך חודש מרץ 2027." data-en="A call for proposals will be published during March 2027.">קול קורא יפורסם במהלך חודש מרץ 2027.</p><p class="x-lead" data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת." data-en="The foundation supports organizations and nonprofits working in its focus areas: education and youth, equal opportunity, well-being and resilience. Requests are submitted through a call for proposals published by the foundation.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.</p>
+      <div><p class="x-callnote" data-he="קול קורא יפורסם במהלך חודש מרץ 2027." data-en="A call for proposals will be published during March 2027.">קול קורא יפורסם במהלך חודש מרץ 2027.</p><p class="x-lead" data-he="הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות, וסיוע לנפגעי מלחמת חרבות ברזל בדגש על לוחמים. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת." data-en="The foundation supports organizations and nonprofits working in its focus areas: educational opportunities for disadvantaged populations, and support for those affected by the Swords of Iron war, with an emphasis on combat soldiers. Requests are submitted through a call for proposals published by the foundation.">הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות, וסיוע לנפגעי מלחמת חרבות ברזל בדגש על לוחמים. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת.</p>
         <div class="x-end"><a class="x-link x-fill" href="grants-v3.html"><span data-he="למענקים ולקולות הקוראים" data-en="Grants and calls">למענקים ולקולות הקוראים</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a></div></div>
     </div>
   </div>
@@ -2246,6 +2237,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   });
 })();
 </script>
-<!--site-version--><script>(function(){var v="e19d7fb12a31";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="2b34fb74b830";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;try{if(sessionStorage.getItem("bfv")===t)return;sessionStorage.setItem("bfv",t)}catch(e){return}var go=function(){location.reload()};fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}).catch(function(){})})();</script>
 </body>
 </html>

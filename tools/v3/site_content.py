@@ -181,8 +181,8 @@ PRIZE_COMMEND = [("October 7: Justice Without Borders", "October 7: Justice With
                  ("First Line Med", "First Line Med"), ("עמותת עדן", "Eden Association"), ("בשביל המחר", "Bishvil Hamachar"),
                  ("הותיר אחריו חבר.ה", "Hotir Acharav Chavera"), ("מפרשים: ים, אדם, חברה", "Mifrasim"), ("Tut-a-Tet", "Tut-a-Tet")]
 
-GRANTS_HE = "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: חינוך ונוער, שוויון הזדמנויות, רווחה וחוסן. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת."
-GRANTS_EN = "The foundation supports organizations and nonprofits working in its focus areas: education and youth, equal opportunity, well-being and resilience. Requests are submitted through a call for proposals published by the foundation."
+GRANTS_HE = "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה: מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות, וסיוע לנפגעי מלחמת חרבות ברזל בדגש על לוחמים. הבקשות מוגשות במסגרת קול קורא שהקרן מפרסמת."
+GRANTS_EN = "The foundation supports organizations and nonprofits working in its focus areas: educational opportunities for disadvantaged populations, and support for those affected by the Swords of Iron war, with an emphasis on combat soldiers. Requests are submitted through a call for proposals published by the foundation."
 
 
 def card(o):
@@ -524,8 +524,8 @@ def page_vision_mag(name="vision-v3.html"):
   <h1 id="statement"><span class="vz-line">""" + T("span", "אנו משקיעים באנשים וברעיונות", "We invest in people and ideas") + " <em>" + T("span", "היום,", "today,") + """</em></span>
   <span class="vz-line">""" + T("span", "כדי שקהילות יוכלו לפרוח", "so that communities can thrive") + " <em>" + T("span", "מחר,", "tomorrow,") + """</em></span>
   """ + '<span class="vz-last">' + T("span", "ולדורות הבאים.", "and for generations to come.") + '<svg class="vz-pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"/></svg></span>' + """</h1>
-  <div class="vz-sub">""" + T("p", "ביחד עם שותפים, לחזק אנשים וארגונים ליצירת שינוי חברתי, למען שינוי שנשאר לאורך זמן.",
-                               "Together with partners, to strengthen people and organizations for long-lasting social change.")
+  <div class="vz-sub">""" + T("p", "יחד עם שותפים, אנו מחזקים אנשים וארגונים כדי ליצור שינוי חברתי שנשאר לאורך זמן.",
+                               "Together with partners, we strengthen people and organizations to create social change that lasts.")
             + '<a href="#unique" class="vz-scroll" aria-label="מה ינחה אותנו בדרך">' + ARROW + """</a></div>
 </section>
 <section class="vz-principles" id="unique">
@@ -1575,8 +1575,18 @@ body.lang-en .cp-status{font-family:'Cormorant Garamond',serif;font-weight:500;l
 
 GRANT_TONES = ["#C68E74", "#AAB19A", "#B79B67"]
 CALL_CLOSED = ("הקול הקורא ייפתח במהלך חודש מרץ 2027.", "The call for proposals will open during March 2027.")   # 28.12, לפי לירון
-CALL_TOPICS = [("מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "Educational opportunities for disadvantaged populations"),
-               ("סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers")]   # הנוסח של לירון, 28.12
+# 28.12 (הנוסח של לירון): לקרן שני תחומי מיקוד. אין עדיין תיאור ותמונה לתחום השני.
+PEN_LINE = "M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 284,78 C274,44 332,42 384,64 C452,92 522,44 596,62"
+FOCUS2 = [
+    {"id": "edu", "tone": "#AAB19A", "photo": "photos/focus-1.jpg", "pos": "50% 30%",
+     "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
+     "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
+              "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
+    {"id": "war", "tone": "#C68E74", "photo": "", "pos": "",
+     "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
+     "goal": None},
+]
+CALL_TOPICS = [(f["he"], f["en"]) for f in FOCUS2]
 CALL_NEXT = ("במהלך חודש מרץ 2027", "During March 2027")
 CALL_TBA = ("יפורסם כאן", "To be published here")
 
@@ -1584,9 +1594,10 @@ CALL_TBA = ("יפורסם כאן", "To be published here")
 def page_grants_show(name="grants-v3.html"):
     items = "".join(
         '<li class="gp-item fu" style="--tone:%s"><a href="focus-v3.html#%s"><span class="gp-n" aria-hidden="true">0%d</span>%s%s'
-        '<span class="gp-ph"><img src="%s" alt="" loading="lazy"></span><span class="gp-arrow" aria-hidden="true">%s</span></a></li>'
-        % (GRANT_TONES[i], AREAS[i][0], i + 1, T("h3", AREAS[i][1], AREAS[i][2]), T("p", HOME_GOALS[i][0], HOME_GOALS[i][1]),
-           FOCUS_PHOTOS[i], ARROW) for i in range(3))
+        '%s<span class="gp-arrow" aria-hidden="true">%s</span></a></li>'
+        % (f["tone"], f["id"], i + 1, T("h3", f["he"], f["en"]), T("p", *f["goal"]) if f["goal"] else "<p></p>",
+           ('<span class="gp-ph"><img src="%s" alt="" loading="lazy"></span>' % f["photo"]) if f["photo"] else '<span aria-hidden="true"></span>', ARROW)
+        for i, f in enumerate(FOCUS2))
     nums = [("97", "מענקים", "grants"), ("65", "מענקי פעילות", "activity grants"),
             ("32", "מענקי ייעוץ", "consulting grants"), ("15", "מלגות אישיות", "personal scholarships")]
     numbers = "".join('<div class="gp-num"><strong>%s</strong>%s</div>' % (n, T("span", he, en)) for n, he, en in nums)
@@ -1606,7 +1617,7 @@ def page_grants_show(name="grants-v3.html"):
   </div>
 </section>
 <section class="gp-areas" id="areas">
-  <div class="gp-head fu">""" + T("h2", "שלושה תחומי מיקוד.", "Three focus areas.")
+  <div class="gp-head fu">""" + T("h2", "שני תחומי מיקוד.", "Two focus areas.")
             + T("p", "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה.", "The foundation supports organizations and nonprofits working in its focus areas.") + """</div>
   <ul class="gp-list">""" + items + """</ul>
 </section>
@@ -1834,3 +1845,84 @@ def page_impact_general(name="impact-v3.html"):
 """
     return css + html, he, en, cur
 PAGES["impact-v3.html"] = page_impact_general
+
+
+# ───────── 28.12: שני תחומי מיקוד (הנוסח של לירון) ─────────
+FOCUS2_CSS = """<style>
+.f4-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,28px);margin-top:clamp(26px,3vw,50px)}
+.f4-tile{--tone:#AAB19A;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(340px,34vw,560px);padding:clamp(22px,2.6vw,46px);overflow:hidden;background:var(--purple);color:var(--ivory);text-decoration:none;isolation:isolate}
+.f4-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.f4-tile:hover img{transform:scale(1.04)}
+.f4-tile.has-ph::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(53,45,74,.94) 0%,rgba(53,45,74,.55) 38%,rgba(53,45,74,0) 70%)}
+.f4-pen{position:absolute;inset-inline:8%;top:16%;width:84%;height:38%;z-index:-1;overflow:visible;transform:scaleX(-1)}
+body.lang-en .f4-pen{transform:none}
+.f4-pen path{fill:none;stroke:var(--tone);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.f4-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(30px,2.8vw,52px);line-height:1;color:var(--tone);direction:ltr;text-align:start;margin-bottom:10px}
+body.lang-en .f4-n{text-align:left}
+.f4-t{font-family:var(--serif);font-weight:300;font-size:clamp(27px,3vw,54px);line-height:1.14;letter-spacing:-.035em;margin:0;color:var(--ivory);max-width:13em}
+body.lang-en .f4-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.f4-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(14px,1.6vw,26px);font-family:var(--sans);font-size:clamp(15px,1.1vw,18px);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--tone);align-self:flex-start;transition:gap .35s ease}
+.f4-tile:hover .f4-go{gap:20px}
+.f4-go svg{width:18px;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}
+body.lang-en .f4-go svg{transform:scaleX(-1)}
+.f4-tile:focus-visible{outline:3px solid #C68E74;outline-offset:4px}
+@media(max-width:760px){.f4-grid{grid-template-columns:1fr}.f4-tile{min-height:320px}.f4-pen{top:7%;height:24%}}
+.fa-photo.fa-nophoto{background:var(--purple);display:grid;place-items:center}
+.fa-photo.fa-nophoto svg{width:76%;height:34%;overflow:visible;transform:scaleX(-1)}
+body.lang-en .fa-photo.fa-nophoto svg{transform:none}
+.fa-photo.fa-nophoto path{fill:none;stroke:var(--tone);stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#fa .fa-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fa .fa-tab:nth-child(2){border-inline-end:0}
+#fa .fa-tab{font-size:clamp(16px,1.7vw,30px)}
+</style>
+"""
+_PEN_SVG = '<svg class="%s" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="' + PEN_LINE + '"/></svg>'
+
+
+def home_focus():
+    """תחומי המיקוד בעמוד הבית: שני אריחים גדולים זה לצד זה."""
+    tiles = ""
+    for i, f in enumerate(FOCUS2):
+        tiles += ('<a class="f4-tile%s" href="focus-v3.html#%s" style="--tone:%s">' % (" has-ph" if f["photo"] else "", f["id"], f["tone"])
+                  + ('<img src="%s" alt="" loading="lazy" decoding="async" style="object-position:%s">' % (f["photo"], f["pos"]) if f["photo"] else _PEN_SVG % "f4-pen")
+                  + '<span class="f4-n" aria-hidden="true">0%d</span>' % (i + 1) + T("h3", f["he"], f["en"], "f4-t")
+                  + '<span class="f4-go">' + T("span", "לעמוד התחום", "Go to this area") + ARROW + "</span></a>")
+    return """
+<!-- ===================== 2 · FOCUS AREAS ===================== -->
+""" + FOCUS2_CSS + """<section class="x-sec x-focus4" id="focus">
+  <div class="wrap">
+    <div class="fe-head fu">""" + T("p", "תחומי המיקוד", "Focus areas", "x-eyebrow") + T("h2", "השקעה באנשים ובקהילות.", "Investment in people and communities.", "x-h2") + """</div>
+    <div class="f4-grid fu">""" + tiles + """</div>
+  </div>
+</section>
+
+"""
+
+
+def page_focus_two(name="focus-v3.html"):
+    tabs = "".join('<a class="fa-tab" href="#%s">%s%s</a>' % (f["id"], T("span", f["he"], f["en"]), ARROW) for f in FOCUS2)
+    secs = ""
+    for i, f in enumerate(FOCUS2):
+        ph = ('<figure class="fa-photo"><img src="%s" alt="" style="object-position:%s"></figure>' % (f["photo"], f["pos"])) if f["photo"] \
+            else '<figure class="fa-photo fa-nophoto">' + _PEN_SVG % "fa-penline" + "</figure>"
+        secs += ('<section class="fa-area" id="%s" style="--tone:%s">' % (f["id"], f["tone"]) + ph
+                 + '<div class="fa-copy"><span class="fa-no">0%d</span>' % (i + 1) + T("h2", f["he"], f["en"])
+                 + (T("p", f["goal"][0], f["goal"][1], "fa-goal") if f["goal"] else "") + "</div></section>\n")
+    return (FOCUS_AREAS_CSS + FOCUS2_CSS + """<style>#fa .fa-copy h2{font-size:clamp(30px,3.6vw,68px);max-width:12em}</style>
+<div id="fa">
+<section class="fa-mast" id="top">
+  <div class="fa-intro">
+    <div>""" + T("p", "תחומי המיקוד", "Focus areas", "fa-kicker") + """
+      <h1>""" + T("span", "שינוי שמתחיל", "Change that begins") + T("span", "באנשים.", "with people.", "fa-em") + """</h1></div>
+    """ + T("p", "השקעה באנשים ובקהילות.", "Investment in people and communities.") + """
+  </div>
+  <nav class="fa-tabs" aria-label="תחומי המיקוד">""" + tabs + """</nav>
+</section>
+""" + secs + """<section class="fa-foot">""" + T("b", "מצמיחים השפעה לדורות.", "Growing impact for generations.")
+            + '<a href="impact-v3.html#stories">' + T("span", "לסיפורי העשייה", "Stories of impact") + ARROW + """</a></section>
+</div>
+""", "תחומי המיקוד", "Focus areas", name)
+
+
+PAGES["focus-v3.html"] = page_focus_two
+PAGES["focus-preview.html"] = lambda: page_focus_two("focus-preview.html")

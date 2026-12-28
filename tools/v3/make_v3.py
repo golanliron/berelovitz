@@ -334,9 +334,8 @@ out = out[:_n0b] + (
         _cell("way-v3.html#approach", "approachTitle", "הגישה שלנו"),
         _lit("way-v3.html#channels", "אפיקי התמיכה", "Avenues of support")]) +
     _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
-        _lit("focus-v3.html#edu", "חינוך ונוער", "Education and youth"),
-        _lit("focus-v3.html#equal", "שוויון הזדמנויות", "Equal opportunity"),
-        _lit("focus-v3.html#well", "רווחה וחוסן", "Well-being and resilience")]) +
+        _lit("focus-v3.html#edu", "הזדמנויות בחינוך", "Opportunities in education"),
+        _lit("focus-v3.html#war", "סיוע לנפגעי המלחמה", "Support for those affected by the war")]) +
     _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), [
         _cell("impact-v3.html#measure", "successTitle", "כך אנחנו מודדים הצלחה"),
         _lit("impact-v3.html#stories", "סיפורי עשייה", "Stories of impact")]) +
