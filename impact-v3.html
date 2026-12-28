@@ -1470,9 +1470,7 @@ blockquote{white-space:pre-line}</style>
         <div class="nav-panel"><a href="story-v3.html#top" onclick="closeNav()" data-he="הסיפור המשפחתי" data-en="The family story">הסיפור המשפחתי</a><a href="vision-v3.html" onclick="closeNav()" data-he="החזון והערכים" data-en="Vision and values">החזון והערכים</a></div>
       </div>
       <div class="nav-item"><a href="way-v3.html" onclick="closeNav()" data-he="דרך הפעולה" data-en="How We Work">דרך הפעולה</a></div>
-      <div class="nav-item has-panel"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a>
-        <div class="nav-panel"><a href="focus-v3.html#edu" onclick="closeNav()" data-he="הזדמנויות בחינוך" data-en="Opportunities in education">הזדמנויות בחינוך</a><a href="focus-v3.html#war" onclick="closeNav()" data-he="סיוע לנפגעי המלחמה" data-en="Support for those affected by the war">סיוע לנפגעי המלחמה</a></div>
-      </div>
+      <div class="nav-item"><a href="focus-v3.html" onclick="closeNav()" data-he="תחומי המיקוד" data-en="Focus Areas">תחומי המיקוד</a></div>
       <div class="nav-item"><a href="impact-v3.html" aria-current="page" onclick="closeNav()" data-he="ההשפעה שלנו" data-en="Our Impact">ההשפעה שלנו</a></div>
       <div class="nav-item has-panel"><a href="call-v3.html" onclick="closeNav()" data-he="מענקים" data-en="Grants">מענקים</a>
         <div class="nav-panel"><a href="grants-v3.html#prize" onclick="closeNav()" data-he="פרס ברלוביץ׳" data-en="The Berelowitz Prize">פרס ברלוביץ׳</a><a href="call-v3.html" onclick="closeNav()" data-he="קולות קוראים" data-en="Calls for proposals">קולות קוראים</a></div>
@@ -1728,6 +1726,8 @@ body.lang-en .mp-road .mp-prog{clip-path:inset(-30% 100% -30% 0)}
 @media(min-width:901px){.mp.go .mp-pin{animation:mpPop .75s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i) * .8s - .5s)}}
 @keyframes mpPop{0%{transform:translate(-50%,-50%) scale(.6)}100%{transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.mp-road .mp-prog,.mp-stops li h3,.mp-stops li p,.mp-pin{transition:none!important;animation:none!important}.mp-pin::after{animation:none!important}}
+@media(min-width:901px){body:not(.lang-en) .mp-stops h3{display:block;min-height:0;white-space:nowrap;font-size:clamp(17px,1.6vw,31px)}
+body:not(.lang-en) .mp-stops li{padding-inline:clamp(6px,.8vw,16px)}}
 </style>
 <section class="mp" id="measure">
   <div class="mp-head"><p class="mp-eyebrow" data-he="תפיסת המדידה של הקרן" data-en="How the foundation measures">תפיסת המדידה של הקרן</p><h2 data-t="successTitle">כך אנחנו מודדים הצלחה</h2></div>
@@ -2176,6 +2176,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="372087998f99";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="19eac5270dce";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

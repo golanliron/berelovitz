@@ -2290,3 +2290,9 @@ STORY_BANNER_CSS = STORY_BANNER_CSS.replace("</style>", """.sb{height:clamp(380p
 #im .sb-text h2{font-size:clamp(30px,3.6vw,64px);max-width:none}
 .sb-text{padding-block:clamp(16px,1.8vw,30px)}
 </style>""")
+
+
+# 28.12 (לפי לירון, "עדיין לא מיושר"): בעברית כל ארבע הכותרות בשורה אחת, ולכן הכותרות והטקסטים מתחילים באותו קו.
+MEASURE_MAP_CSS = MEASURE_MAP_CSS.replace("</style>", """@media(min-width:901px){body:not(.lang-en) .mp-stops h3{display:block;min-height:0;white-space:nowrap;font-size:clamp(17px,1.6vw,31px)}
+body:not(.lang-en) .mp-stops li{padding-inline:clamp(6px,.8vw,16px)}}
+</style>""")

@@ -331,9 +331,7 @@ out = out[:_n0b] + (
         _lit("story-v3.html#top", "הסיפור המשפחתי", "The family story"),
         _lit("vision-v3.html", "החזון והערכים", "Vision and values")]) +
     _item(_lit("way-v3.html", "דרך הפעולה", "How We Work"), []) +  # 28.12 (לפי לירון): שני הקישורים הובילו לאותו עמוד, אז בלי תפריט נפתח
-    _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), [
-        _lit("focus-v3.html#edu", "הזדמנויות בחינוך", "Opportunities in education"),
-        _lit("focus-v3.html#war", "סיוע לנפגעי המלחמה", "Support for those affected by the war")]) +
+    _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), []) +  # 28.12 (לפי לירון): בלי תפריט נפתח
     _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), []) +  # 28.12 (לפי לירון): בלי תפריט נפתח, רק העמוד
     _item(_lit("call-v3.html", "מענקים", "Grants"), [
         _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
