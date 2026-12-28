@@ -1589,13 +1589,14 @@ PEN_LINE = "M4,74 C70,38 130,104 210,70 C262,48 296,12 314,50 C330,86 294,112 28
 FOCUS2 = [
     # 28.12 (לירון: שלא יחזרו תמונות): לכל עמוד תמונה משלו. photo = עמוד תחומי המיקוד, home = עמוד הבית, call = הקול הקורא.
     # focus-war-ai, home-war-ai, call-edu-ai, call-war-ai = תמונות AI מקנבה (אין צילום מאושר נוסף בנושא המלחמה).
+    # 28.12: home-war-ai הוחלפה מ"יד על כתף" (לירון: "תמונה מפחידה מאוד") לשדה כלניות בנגב המערבי, בלי אנשים.
     {"id": "edu", "tone": "#AAB19A", "photo": "photos/focus-1.jpg", "pos": "50% 30%",
      "home": "photos/home-edu.jpg", "hpos": "50% 40%", "call": "photos/call-edu-ai.jpg", "cpos": "50% 50%",
      "he": "מתן הזדמנויות בחינוך לאוכלוסיות מוחלשות", "en": "Educational opportunities for disadvantaged populations",
      "goal": ("השקעה בחינוך ובילדים ובני נוער, כדי לאפשר להם לממש את יכולותיהם ולעצב את עתידם.",
               "Investing in education and in children and young people, so they can fulfil their potential and shape their future.")},
     {"id": "war", "tone": "#C68E74", "photo": "photos/focus-war-ai.jpg", "pos": "50% 50%",
-     "home": "photos/home-war-ai.jpg", "hpos": "50% 50%", "call": "photos/call-war-ai.jpg", "cpos": "50% 50%",
+     "home": "photos/home-war-ai.jpg", "hpos": "50% 60%", "call": "photos/call-war-ai.jpg", "cpos": "50% 50%",
      "he": "סיוע לנפגעי מלחמת חרבות ברזל, בדגש על לוחמים", "en": "Support for those affected by the Swords of Iron war, with an emphasis on combat soldiers",
      "goal": None},
 ]
