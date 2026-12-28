@@ -485,32 +485,7 @@ def _inner_new():
         _main, _he, _en, _cur = _fn()
         _inner(_name, _main, _he, _en, _cur)
 
-_DRAFT = _t("span", "טיוטה לאישור", "Draft for approval", "gr-draft")
-_inner("grants-v3.html", """<section class="gr" id="top">
-  <div class="wrap">
-    <p class="gr-eyebrow">""" + _t("span", "מענקים", "Grants") + _DRAFT + """</p>
-    """ + _t("h1", "מענקים לארגונים", "Grants for organizations") + """
-    <div class="gr-row">
-      """ + _t("p", SC.GRANTS_HE, SC.GRANTS_EN) + """
-      <div class="gr-cta"><a class="gr-btn" href="call-v3.html">""" + _t("span", "איך זה עובד", "How it works") + _ARROW + """</a></div>
-    </div>
-  </div>
-</section>""", "מענקים", "Grants", "grants-v3.html")
-
-_inner("call-v3.html", """<section class="gr" id="top">
-  <div class="wrap">
-    <p class="gr-eyebrow"><a href="grants-v3.html" data-he="מענקים" data-en="Grants">מענקים</a>""" + _DRAFT + """</p>
-    """ + _t("h1", "קול קורא", "Call for proposals") + """
-    """ + _t("p", "כרגע אין קול קורא פתוח.", "There is no open call at the moment.", "gr-status") + """
-    <div class="gr-cells">
-      <div class="gr-cell">""" + _t("h2", "מתי נפתח הקול הקורא הבא", "When the next call opens") + _t("p", "[תאריך הפתיחה]", "[opening date]") + """</div>
-      <div class="gr-cell">""" + _t("h2", "מתי אפשר להגיש", "When to submit") + _t("p", "[מועדי ההגשה]", "[submission dates]") + """</div>
-      <div class="gr-cell">""" + _t("h2", "באילו נושאים", "Topics") + _t("p", "חינוך, הזדמנות, רווחה", "Education, opportunity, well-being") + """</div>
-    </div>
-    <div class="gr-foot"><a href="#contact" data-t="footerContact">יצירת קשר</a></div>
-  </div>
-</section>""", "קול קורא", "Call for proposals", "grants-v3.html")
-
+# עמודי המענקים והקול הקורא נבנים מ-site_content.PAGES (28.12).
 print("story-v3.html", len(story))
 _inner_new()
 

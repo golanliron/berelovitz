@@ -1455,3 +1455,208 @@ body.page-home .story-hero{align-items:center}
 body.page-home .story-photo{max-width:none;width:min(49vw,84vh,880px);justify-self:end;margin:clamp(-60px,-3vw,-20px) 0}
 }
 """
+
+
+# ---- עמודי המענקים והקול הקורא (28.12): עיצוב חדש. רק תוכן קיים ומאושר, בלי תאריכים מומצאים. ----
+GRANTS_CSS = """<style>
+#gp{direction:rtl;color:var(--purple);--line:rgba(53,45,74,.22);--pad:var(--gutter)}
+body.lang-en #gp{direction:ltr}
+#gp h1,#gp h2,#gp h3,#gp p,#gp ul{margin:0}
+#gp h1,#gp h2,#gp h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.04em}
+body.lang-en #gp h1,body.lang-en #gp h2,body.lang-en #gp h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.015em}
+#gp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+body.lang-en #gp svg{transform:scaleX(-1)}
+.gp-crumb{font-family:var(--sans);font-size:17px;font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:26px!important}
+.gp-crumb::before{content:"";width:35px;height:1px;background:currentColor}
+.gp-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* פתיחה */
+.gp-hero{background:#AAB19A;padding:clamp(56px,7vw,120px) var(--pad) clamp(60px,7vw,116px)!important;position:relative;overflow:hidden}
+.gp-hero::after{content:"";position:absolute;inset-inline-end:-9vw;bottom:-18vw;width:46vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(53,45,74,.28);pointer-events:none}
+.gp-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(30px,7vw,130px);align-items:end;position:relative;z-index:1}
+#gp .gp-hero h1{font-size:clamp(56px,7.6vw,138px);max-width:7em}
+.gp-lead{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;max-width:27em;margin-top:clamp(24px,2.6vw,40px)!important}
+.gp-slip{display:block;background:var(--ivory);color:var(--purple);text-decoration:none;padding:clamp(26px,2.6vw,42px);border-radius:4px;transform:rotate(-2.2deg);box-shadow:0 26px 50px -28px rgba(53,45,74,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;position:relative}
+body.lang-en .gp-slip{transform:rotate(2.2deg)}
+.gp-slip.fu.in{transform:rotate(-2.2deg)}body.lang-en .gp-slip.fu.in{transform:rotate(2.2deg)}
+.gp-slip.fu.in:hover,.gp-slip.fu.in:focus-visible{transform:rotate(0) translateY(-6px)}
+.gp-slip:hover,.gp-slip:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 34px 60px -28px rgba(53,45,74,.6)}
+.gp-slip::before{content:"";position:absolute;top:0;inset-inline:clamp(26px,2.6vw,42px);height:5px;background:#C68E74}
+.gp-slip-k{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.04em;opacity:.7}
+.gp-slip-t{display:flex;align-items:flex-start;gap:14px;font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.7vw,46px);line-height:1.15;letter-spacing:-.03em;margin:16px 0 clamp(26px,3vw,46px)}
+body.lang-en .gp-slip-t{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.gp-pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#C68E74;margin-top:.5em;box-shadow:0 0 0 0 rgba(198,142,116,.55);animation:gpPulse 2.4s ease-out infinite}
+@keyframes gpPulse{0%{box-shadow:0 0 0 0 rgba(198,142,116,.55)}70%,100%{box-shadow:0 0 0 16px rgba(198,142,116,0)}}
+.gp-slip-go{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:18px;font-family:var(--sans);font-size:18px;font-weight:600}
+.gp-slip-go svg{transition:transform .3s ease}
+.gp-slip:hover .gp-slip-go svg{transform:translateX(-6px)}
+body.lang-en .gp-slip:hover .gp-slip-go svg{transform:scaleX(-1) translateX(-6px)}
+
+/* תחומי התמיכה */
+.gp-areas{padding:clamp(60px,7vw,120px) var(--pad) clamp(50px,6vw,100px)!important}
+.gp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,110px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+#gp .gp-head h2{font-size:clamp(40px,4.8vw,84px)}
+.gp-head p{font-family:var(--sans);font-size:clamp(18px,1.4vw,23px);line-height:1.55;max-width:28em}
+.gp-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.gp-item{border-bottom:1px solid var(--line)}
+.gp-item a{display:grid;grid-template-columns:clamp(54px,6vw,110px) minmax(0,.9fr) minmax(0,1.25fr) clamp(120px,14vw,230px) 54px;gap:clamp(16px,2.4vw,44px);align-items:center;padding:clamp(22px,2.4vw,38px) clamp(0px,1vw,18px);color:inherit;text-decoration:none;position:relative;transition:padding .4s ease}
+.gp-item a::before{content:"";position:absolute;inset:0;background:var(--tone);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:0}
+.gp-item a:hover::before,.gp-item a:focus-visible::before{transform:scaleY(1)}
+.gp-item a>*{position:relative;z-index:1}
+.gp-item a:hover,.gp-item a:focus-visible{padding-inline:clamp(14px,2vw,34px)}
+.gp-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(34px,3.6vw,64px);line-height:1;letter-spacing:-.05em;color:var(--tone);transition:color .3s ease;direction:ltr;text-align:start}
+.gp-item a:hover .gp-n,.gp-item a:focus-visible .gp-n{color:var(--purple)}
+#gp .gp-item h3{font-size:clamp(30px,3.3vw,58px)}
+.gp-item p{font-family:var(--sans);font-size:clamp(17px,1.3vw,22px);line-height:1.55}
+.gp-ph{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:var(--tone)}
+.gp-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);mix-blend-mode:multiply;transition:filter .5s ease,transform .7s ease}
+.gp-item a:hover .gp-ph img,.gp-item a:focus-visible .gp-ph img{filter:none;mix-blend-mode:normal;transform:scale(1.05)}
+.gp-arrow{width:54px;height:54px;border-radius:50%;border:1px solid var(--purple);display:grid;place-items:center;transition:background .3s ease,color .3s ease}
+.gp-item a:hover .gp-arrow,.gp-item a:focus-visible .gp-arrow{background:var(--purple);color:var(--ivory)}
+
+/* מספרי השנה */
+.gp-year{background:var(--purple);color:var(--ivory);padding:clamp(54px,6vw,104px) var(--pad)!important}
+.gp-year-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(30px,6vw,110px);align-items:start}
+#gp .gp-year h2{font-size:clamp(36px,4vw,70px);color:var(--ivory)}
+.gp-year-k{font-family:var(--sans);font-size:17px;font-weight:600;color:#B79B67;margin-bottom:18px!important}
+.gp-nums{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-top:1px solid rgba(243,240,232,.3)}
+.gp-num{padding:clamp(20px,2vw,34px) clamp(14px,1.6vw,28px) 0;border-inline-start:1px solid rgba(243,240,232,.3)}
+.gp-num:first-child{border-inline-start:0;padding-inline-start:0}
+.gp-num strong{display:block;font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(52px,5.4vw,100px);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+body.lang-en .gp-num strong{text-align:start}
+.gp-num:first-child strong{font-size:clamp(76px,8.6vw,160px);color:#AAB19A}
+.gp-num span{display:block;font-family:var(--sans);font-size:clamp(16px,1.25vw,21px);margin-top:14px;line-height:1.3}
+.gp-year-go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(30px,3.4vw,54px);font-family:var(--sans);font-size:18px;font-weight:600;color:var(--ivory);text-decoration:none;border:1px solid rgba(243,240,232,.55);border-radius:999px;padding:15px 28px;transition:background .3s ease,color .3s ease}
+.gp-year-go:hover,.gp-year-go:focus-visible{background:var(--ivory);color:var(--purple)}
+
+/* סיום */
+.gp-end{padding:clamp(56px,6.5vw,110px) var(--pad)!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,6vw,110px);align-items:center}
+#gp .gp-end h2{font-size:clamp(40px,5vw,90px)}
+.gp-end-links{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.gp-end-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:clamp(19px,1.5vw,24px);font-weight:600;color:var(--purple);text-decoration:none;transition:padding .3s ease,color .3s ease}
+.gp-end-links a:hover,.gp-end-links a:focus-visible{padding-inline:14px;color:#9a6248}
+
+/* עמוד הקול הקורא */
+.cp-hero{background:var(--purple);color:var(--ivory);padding:clamp(56px,7vw,120px) var(--pad) clamp(54px,6vw,100px)!important;position:relative;overflow:hidden}
+.cp-hero::after{content:"";position:absolute;inset-inline-end:-12vw;top:-20vw;width:52vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(243,240,232,.2);pointer-events:none}
+.cp-hero .gp-crumb{color:#B79B67}
+#gp .cp-hero h1{font-size:clamp(64px,10vw,180px);color:var(--ivory);position:relative;z-index:1}
+.cp-status{display:inline-flex;align-items:center;gap:16px;margin-top:clamp(28px,3.4vw,54px)!important;font-family:var(--sans);font-size:clamp(20px,1.9vw,31px);font-weight:500;background:rgba(243,240,232,.09);border:1px solid rgba(243,240,232,.3);border-radius:999px;padding:14px 28px;position:relative;z-index:1}
+.cp-status .gp-pulse{margin-top:0}
+.cp-cards{padding:0 var(--pad) clamp(40px,5vw,80px)!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,28px);margin-top:calc(-1*clamp(26px,3vw,48px));position:relative;z-index:2}
+.cp-card{background:var(--tone);padding:clamp(24px,2.5vw,42px);min-height:clamp(220px,19vw,330px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;border-radius:4px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cp-card:hover{transform:translateY(-8px)}
+.cp-card.fu{transition:opacity .9s ease,transform .9s ease}
+.cp-card.fu.in:nth-child(2){transition-delay:.12s}.cp-card.fu.in:nth-child(3){transition-delay:.24s}
+.cp-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#gp .cp-card h2,body.lang-en #gp .cp-card h2{font-family:var(--sans);font-size:clamp(17px,1.3vw,21px);font-weight:600;letter-spacing:0;line-height:1.3}
+.cp-card-n{font-family:'Heebo',sans-serif;font-weight:300;font-size:clamp(30px,3vw,52px);line-height:1;letter-spacing:-.05em;opacity:.55;direction:ltr}
+.cp-val{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,54px);line-height:1.1;letter-spacing:-.035em}
+body.lang-en .cp-val{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.cp-topics{list-style:none;padding:0;display:flex;flex-direction:column;border-top:1px solid rgba(53,45,74,.3)}
+.cp-topics a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(53,45,74,.3);font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,34px);letter-spacing:-.03em;color:var(--purple);text-decoration:none;transition:padding .3s ease}
+body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-.01em}
+.cp-topics a:hover,.cp-topics a:focus-visible{padding-inline:10px}
+.cp-end{padding:clamp(20px,3vw,50px) var(--pad) clamp(60px,7vw,116px)!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,6vw,110px);align-items:end}
+.cp-end p{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;max-width:27em}
+
+@media(max-width:900px){
+  .gp-hero-grid,.gp-head,.gp-year-grid,.gp-end,.cp-end{grid-template-columns:1fr}
+  .gp-slip{max-width:440px}
+  .gp-item a{grid-template-columns:44px minmax(0,1fr) 46px;row-gap:12px}
+  .gp-item p{grid-column:2/4}
+  .gp-ph{grid-column:2/4;grid-row:4}
+  .gp-ph img{filter:none;mix-blend-mode:normal}
+  .gp-arrow{grid-column:3;grid-row:1;width:46px;height:46px}
+  .gp-nums{grid-template-columns:1fr 1fr}
+  .gp-num{padding-bottom:22px}
+  .gp-num:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .gp-num:nth-child(n+3){border-top:1px solid rgba(243,240,232,.3)}
+  .cp-cards{grid-template-columns:1fr}
+  .cp-card{min-height:0}
+  .cp-status{border-radius:18px;align-items:flex-start}
+  .cp-status .gp-pulse{margin-top:.55em}
+}
+@media(prefers-reduced-motion:reduce){.gp-pulse{animation:none}.gp-slip,.gp-item a::before,.cp-card{transition:none}}
+</style>"""
+
+GRANT_TONES = ["#C68E74", "#AAB19A", "#B79B67"]
+CALL_CLOSED = ("כרגע אין קול קורא פתוח.", "There is no open call at the moment.")
+CALL_TBA = ("יפורסם כאן", "To be published here")
+
+
+def page_grants_show(name="grants-v3.html"):
+    items = "".join(
+        '<li class="gp-item fu" style="--tone:%s"><a href="focus-v3.html#%s"><span class="gp-n" aria-hidden="true">0%d</span>%s%s'
+        '<span class="gp-ph"><img src="%s" alt="" loading="lazy"></span><span class="gp-arrow" aria-hidden="true">%s</span></a></li>'
+        % (GRANT_TONES[i], AREAS[i][0], i + 1, T("h3", AREAS[i][1], AREAS[i][2]), T("p", HOME_GOALS[i][0], HOME_GOALS[i][1]),
+           FOCUS_PHOTOS[i], ARROW) for i in range(3))
+    nums = [("97", "מענקים", "grants"), ("65", "מענקי פעילות", "activity grants"),
+            ("32", "מענקי ייעוץ", "consulting grants"), ("15", "מלגות אישיות", "personal scholarships")]
+    numbers = "".join('<div class="gp-num"><strong>%s</strong>%s</div>' % (n, T("span", he, en)) for n, he, en in nums)
+    return (GRANTS_CSS + """<div id="gp">
+<section class="gp-hero" id="top">
+  <div class="gp-hero-grid">
+    <div>
+      """ + T("p", "מענקים", "Grants", "gp-crumb") + """
+      """ + T("h1", "מענקים לארגונים", "Grants for organizations") + """
+      """ + T("p", GRANTS_HE, GRANTS_EN, "gp-lead") + """
+    </div>
+    <a class="gp-slip fu" href="call-v3.html">
+      """ + T("span", "קול קורא", "Call for proposals", "gp-slip-k") + """
+      <span class="gp-slip-t"><i class="gp-pulse" aria-hidden="true"></i>""" + T("span", CALL_CLOSED[0], CALL_CLOSED[1]) + """</span>
+      <span class="gp-slip-go">""" + T("span", "לעמוד הקול הקורא", "To the call page") + ARROW + """</span>
+    </a>
+  </div>
+</section>
+<section class="gp-areas" id="areas">
+  <div class="gp-head fu">""" + T("h2", "שלושה תחומי מיקוד.", "Three focus areas.")
+            + T("p", "הקרן תומכת בארגונים ובעמותות הפועלים בתחומי המיקוד שלה.", "The foundation supports organizations and nonprofits working in its focus areas.") + """</div>
+  <ul class="gp-list">""" + items + """</ul>
+</section>
+<section class="gp-year" id="numbers">
+  <div class="gp-year-grid">
+    <div class="fu">""" + T("p", "2026", "2026", "gp-year-k") + T("h2", "שנה של מענקים.", "A year of grants.") + """</div>
+    <div class="fu"><div class="gp-nums">""" + numbers + """</div>
+      <a class="gp-year-go" href="impact-v3.html">""" + T("span", "ההשפעה שלנו", "Our impact") + ARROW + """</a></div>
+  </div>
+</section>
+<section class="gp-end">
+  <h2 class="fu">""" + T("span", "מענקים הם רק ", "Grants are only ") + T("span", "ההתחלה.", "the beginning.") + """</h2>
+  <div class="gp-end-links fu">
+    <a href="way-v3.html">""" + T("span", "דרך הפעולה", "How we work") + ARROW + """</a>
+    <a href="call-v3.html">""" + T("span", "קול קורא", "Call for proposals") + ARROW + """</a>
+    <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
+  </div>
+</section>
+</div>""", "מענקים", "Grants", "grants-v3.html")
+
+
+def page_call_show(name="call-v3.html"):
+    topics = "".join('<li><a href="focus-v3.html#%s">%s%s</a></li>' % (a[0], T("span", a[1], a[2]), ARROW) for a in AREAS[:3])
+    return (GRANTS_CSS + """<div id="gp">
+<section class="cp-hero" id="top">
+  <p class="gp-crumb"><a href="grants-v3.html" data-he="מענקים" data-en="Grants">מענקים</a></p>
+  """ + T("h1", "קול קורא", "Call for proposals") + """
+  <p class="cp-status"><i class="gp-pulse" aria-hidden="true"></i>""" + T("span", CALL_CLOSED[0], CALL_CLOSED[1]) + """</p>
+</section>
+<section class="cp-cards" id="details">
+  <article class="cp-card fu" style="--tone:#AAB19A"><div class="cp-card-top">""" + T("h2", "מתי נפתח הקול הקורא הבא", "When the next call opens")
+            + '<span class="cp-card-n" aria-hidden="true">01</span></div>' + T("p", CALL_TBA[0], CALL_TBA[1], "cp-val") + """</article>
+  <article class="cp-card fu" style="--tone:#C68E74"><div class="cp-card-top">""" + T("h2", "מתי אפשר להגיש", "When to submit")
+            + '<span class="cp-card-n" aria-hidden="true">02</span></div>' + T("p", CALL_TBA[0], CALL_TBA[1], "cp-val") + """</article>
+  <article class="cp-card fu" style="--tone:#E4DFD2"><div class="cp-card-top">""" + T("h2", "באילו נושאים", "Topics")
+            + '<span class="cp-card-n" aria-hidden="true">03</span></div><ul class="cp-topics">' + topics + """</ul></article>
+</section>
+<section class="cp-end">
+  """ + T("p", GRANTS_HE, GRANTS_EN, "fu") + """
+  <div class="gp-end-links fu">
+    <a href="grants-v3.html">""" + T("span", "מענקים לארגונים", "Grants for organizations") + ARROW + """</a>
+    <a href="#contact"><span data-t="footerContact">יצירת קשר</span>""" + ARROW + """</a>
+  </div>
+</section>
+</div>""", "קול קורא", "Call for proposals", "grants-v3.html")
+
+
+PAGES["grants-v3.html"] = page_grants_show
+PAGES["call-v3.html"] = page_call_show
