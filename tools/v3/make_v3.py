@@ -333,9 +333,7 @@ out = out[:_n0b] + (
     _item(_lit("way-v3.html", "דרך הפעולה", "How We Work"), []) +  # 28.12 (לפי לירון): שני הקישורים הובילו לאותו עמוד, אז בלי תפריט נפתח
     _item(_lit("focus-v3.html", "תחומי המיקוד", "Focus Areas"), []) +  # 28.12 (לפי לירון): בלי תפריט נפתח
     _item(_lit("impact-v3.html", "ההשפעה שלנו", "Our Impact"), []) +  # 28.12 (לפי לירון): בלי תפריט נפתח, רק העמוד
-    _item(_lit("call-v3.html", "מענקים", "Grants"), [
-        _lit("grants-v3.html#prize", "פרס ברלוביץ׳", "The Berelowitz Prize"),
-        _lit("call-v3.html", "קולות קוראים", "Calls for proposals")]) +
+    _item(_lit("call-v3.html", "מענקים", "Grants"), []) +  # 28.12 (לפי לירון: "בתפריט מענקים תוריד את פרס ברלוביץ"): נשאר רק עמוד הקולות הקוראים, אז בלי תפריט נפתח
     _item(_cell("contact-v3.html" if SC.CONTACT_ENDPOINT else "#contact", "footerContact", "יצירת קשר"), []) + """
     """) + out[_n1:]
 
