@@ -159,6 +159,25 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
 #wx>.wx-end{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.wx-idx a i,.wx-end a{transition:none}}
+
+/* 28.12 (לירון: "לא מעוצב נכון, לא לוגית ולא עיצובית"): קודם השאלה, אחריה ההסבר, ואז ציר זמן פשוט:
+   שלוש תחנות שוות, הנקודה מעל כל תחנה, ושתי נקודות המדידה מודגשות */
+.wx-q{margin:0!important;margin-inline-start:0!important;font-size:clamp(30px,4vw,76px);line-height:1.12;max-width:13em}
+.wx-time-cap{margin:clamp(14px,1.6vw,28px) 0 clamp(34px,4vw,72px)!important;font-weight:400;font-size:clamp(17px,1.4vw,24px);max-width:32em}
+@media(min-width:901px){
+.wx-stops{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;column-gap:0;padding:0!important}
+.wx-rule{bottom:auto;top:9px;inset-inline:0 14%;background:linear-gradient(to left,var(--purple) 72%,transparent)}
+body.lang-en .wx-rule{background:linear-gradient(to right,var(--purple) 72%,transparent)}
+.wx-stops li,.wx-stops li:nth-child(1),.wx-stops li:nth-child(2),.wx-stops li:nth-child(3){font-size:clamp(26px,3vw,56px);font-weight:300;letter-spacing:-.035em;padding-top:clamp(40px,3.6vw,64px);line-height:1.1}
+.wx-stops li::after{top:2px;bottom:auto;width:16px;height:16px;z-index:1}
+.wx-stops li:nth-child(n+2)::after{top:-3px;width:26px;height:26px;background:#C68E74;box-shadow:0 0 0 5px rgba(198,142,116,.28)}
+}
+@media(max-width:900px){
+.wx-stops li:nth-child(1),.wx-stops li:nth-child(2),.wx-stops li:nth-child(3){font-size:28px}
+.wx-stops li::after{z-index:2}
+.wx-stops li:nth-child(n+2)::after{background:#C68E74;box-shadow:0 0 0 4px #AAB19A,0 0 0 5px #C68E74}
+.wx-rule{top:24px;bottom:28px}
+}
 </style>
 """
 
@@ -229,10 +248,10 @@ def install(g):
     </div>
   </div>
   <div class="wx-time">
-    """ + rv(T("p", "הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.",
-               "The foundation plans to review the success of its moves one year and three years after the grant ends.", "wx-time-cap")) + """
-    <ol class="wx-stops">""" + T("li", "תום המענק", "Grant ends") + T("li", "שנה אחרי", "One year on") + T("li", "שלוש שנים אחרי", "Three years on") + """<span class="wx-rule" data-rv="rule" aria-hidden="true"></span></ol>
     """ + rv(T("p", "האם הייתה הצלחה למהלכים שביצענו?", "Were our moves successful?", "wx-q wx-serif")) + """
+    """ + rv(T("p", "הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.",
+               "The foundation plans to review the success of its moves one year and three years after the grant ends.", "wx-time-cap"), .1) + """
+    <ol class="wx-stops">""" + T("li", "תום המענק", "Grant ends") + T("li", "שנה אחרי", "One year on") + T("li", "שלוש שנים אחרי", "Three years on") + """<span class="wx-rule" data-rv="rule" aria-hidden="true"></span></ol>
   </div>
 </section>
 """)

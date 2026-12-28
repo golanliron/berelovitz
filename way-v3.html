@@ -1627,6 +1627,25 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
 #wx>.wx-end{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.wx-idx a i,.wx-end a{transition:none}}
+
+/* 28.12 (לירון: "לא מעוצב נכון, לא לוגית ולא עיצובית"): קודם השאלה, אחריה ההסבר, ואז ציר זמן פשוט:
+   שלוש תחנות שוות, הנקודה מעל כל תחנה, ושתי נקודות המדידה מודגשות */
+.wx-q{margin:0!important;margin-inline-start:0!important;font-size:clamp(30px,4vw,76px);line-height:1.12;max-width:13em}
+.wx-time-cap{margin:clamp(14px,1.6vw,28px) 0 clamp(34px,4vw,72px)!important;font-weight:400;font-size:clamp(17px,1.4vw,24px);max-width:32em}
+@media(min-width:901px){
+.wx-stops{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;column-gap:0;padding:0!important}
+.wx-rule{bottom:auto;top:9px;inset-inline:0 14%;background:linear-gradient(to left,var(--purple) 72%,transparent)}
+body.lang-en .wx-rule{background:linear-gradient(to right,var(--purple) 72%,transparent)}
+.wx-stops li,.wx-stops li:nth-child(1),.wx-stops li:nth-child(2),.wx-stops li:nth-child(3){font-size:clamp(26px,3vw,56px);font-weight:300;letter-spacing:-.035em;padding-top:clamp(40px,3.6vw,64px);line-height:1.1}
+.wx-stops li::after{top:2px;bottom:auto;width:16px;height:16px;z-index:1}
+.wx-stops li:nth-child(n+2)::after{top:-3px;width:26px;height:26px;background:#C68E74;box-shadow:0 0 0 5px rgba(198,142,116,.28)}
+}
+@media(max-width:900px){
+.wx-stops li:nth-child(1),.wx-stops li:nth-child(2),.wx-stops li:nth-child(3){font-size:28px}
+.wx-stops li::after{z-index:2}
+.wx-stops li:nth-child(n+2)::after{background:#C68E74;box-shadow:0 0 0 4px #AAB19A,0 0 0 5px #C68E74}
+.wx-rule{top:24px;bottom:28px}
+}
 </style>
 <div id="wx">
 <section class="wx-hero" id="top">
@@ -1655,9 +1674,9 @@ body.lang-en .wx-end svg{transform:scaleX(-1)}
     </div>
   </div>
   <div class="wx-time">
-    <p data-rv class="wx-time-cap" data-he="הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק." data-en="The foundation plans to review the success of its moves one year and three years after the grant ends.">הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.</p>
-    <ol class="wx-stops"><li data-he="תום המענק" data-en="Grant ends">תום המענק</li><li data-he="שנה אחרי" data-en="One year on">שנה אחרי</li><li data-he="שלוש שנים אחרי" data-en="Three years on">שלוש שנים אחרי</li><span class="wx-rule" data-rv="rule" aria-hidden="true"></span></ol>
     <p data-rv class="wx-q wx-serif" data-he="האם הייתה הצלחה למהלכים שביצענו?" data-en="Were our moves successful?">האם הייתה הצלחה למהלכים שביצענו?</p>
+    <p data-rv style="--d:0.10s" class="wx-time-cap" data-he="הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק." data-en="The foundation plans to review the success of its moves one year and three years after the grant ends.">הקרן מתכננת לבחון את הצלחת המהלכים שנה ושלוש שנים מתום המענק.</p>
+    <ol class="wx-stops"><li data-he="תום המענק" data-en="Grant ends">תום המענק</li><li data-he="שנה אחרי" data-en="One year on">שנה אחרי</li><li data-he="שלוש שנים אחרי" data-en="Three years on">שלוש שנים אחרי</li><span class="wx-rule" data-rv="rule" aria-hidden="true"></span></ol>
   </div>
 </section>
 <section class="wx-c" id="strategic">
@@ -2161,6 +2180,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
   setT();
 })();
 </script>
-<!--site-version--><script>(function(){var v="2cbde5cf3fd4";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="10efaf075b9f";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
