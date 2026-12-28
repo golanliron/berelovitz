@@ -1561,7 +1561,8 @@ body.lang-en .cp-topics a{font-family:'Cormorant Garamond',serif;font-weight:500
 </style>"""
 
 GRANT_TONES = ["#C68E74", "#AAB19A", "#B79B67"]
-CALL_CLOSED = ("כרגע אין קול קורא פתוח.", "There is no open call at the moment.")
+CALL_CLOSED = ("הקול הקורא הבא יעלה במרץ 2027.", "The next call for proposals will open in March 2027.")   # 28.12, לפי לירון
+CALL_NEXT = ("מרץ 2027", "March 2027")
 CALL_TBA = ("יפורסם כאן", "To be published here")
 
 
@@ -1622,7 +1623,7 @@ def page_call_show(name="call-v3.html"):
 </section>
 <section class="cp-cards" id="details">
   <article class="cp-card fu" style="--tone:#AAB19A"><div class="cp-card-top">""" + T("h2", "מתי נפתח הקול הקורא הבא", "When the next call opens")
-            + '<span class="cp-card-n" aria-hidden="true">01</span></div>' + T("p", CALL_TBA[0], CALL_TBA[1], "cp-val") + """</article>
+            + '<span class="cp-card-n" aria-hidden="true">01</span></div>' + T("p", CALL_NEXT[0], CALL_NEXT[1], "cp-val") + """</article>
   <article class="cp-card fu" style="--tone:#C68E74"><div class="cp-card-top">""" + T("h2", "מתי אפשר להגיש", "When to submit")
             + '<span class="cp-card-n" aria-hidden="true">02</span></div>' + T("p", CALL_TBA[0], CALL_TBA[1], "cp-val") + """</article>
   <article class="cp-card fu" style="--tone:#E4DFD2"><div class="cp-card-top">""" + T("h2", "באילו נושאים", "Topics")
