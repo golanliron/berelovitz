@@ -2512,3 +2512,10 @@ WAY_SIMPLE_CSS = WAY_SIMPLE_CSS.replace("</style>", """.wy-three{grid-template-r
 .wy-way p{align-self:start}
 @media(max-width:900px){.wy-three{grid-template-rows:none;min-height:0}.wy-way{grid-row:auto;display:flex}.wy-way h2{margin-top:clamp(40px,12vw,70px)!important}}
 </style>""")
+
+
+# 28.12 (לפי לירון: "תוריד את הקול קורא מהעמוד הראשי, אין צורך בזה שם"): פלח הקול הקורא ירד מעמוד הבית.
+# הקול הקורא נשאר בתפריט "מענקים" ובעמוד call-v3.html. הפלח הקודם שמור למעלה (home_grants הקודמת).
+_home_grants_callbar = home_grants
+def home_grants():
+    return "\n"
