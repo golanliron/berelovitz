@@ -41,6 +41,9 @@ META = {
          "The call for proposals of the Berelowitz Family Foundation: educational opportunities for disadvantaged populations, and support for those affected by the Swords of Iron war.")),
     "contact-v3.html": ("יצירת קשר", _t("יצירת קשר", "Contact"),
         ("יצירת קשר עם קרן משפחת ברלוביץ׳.", "Contact the Berelowitz Family Foundation.")),
+    "privacy-v3.html": ("מדיניות פרטיות ועוגיות", _t("מדיניות פרטיות ועוגיות", "Privacy and cookies policy"),
+        ("איזה מידע נאסף באתר של קרן משפחת ברלוביץ׳, למה, ומה הזכויות שלכם.",
+         "What information is collected on the Berelowitz Family Foundation website, why, and what your rights are.")),
 }
 
 

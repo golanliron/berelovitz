@@ -907,6 +907,9 @@ for _n in _LIVE_PAGES:
     _t = AC.apply(_n, AP.apply(_mail(AT.apply(AL.apply(_t, _admin), _admin_texts)), _admin_photos), _calls)
     _t = AE.apply(_t, IL.STORIES)
     _bodies[_n] = LC.apply(_n, TS.apply(_n, QF.apply(PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls)))))
+import privacy_page as PV   # כל עוד מדיניות הפרטיות בטיוטה, גוגל לא מאנדקס אותה
+if PV.DRAFT and 'name="robots"' not in _bodies["privacy-v3.html"]:
+    _bodies["privacy-v3.html"] = _bodies["privacy-v3.html"].replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
 _ver = hashlib.sha1("".join(_bodies[_n] for _n in sorted(_bodies)).encode("utf-8")).hexdigest()[:12]
 _snip = (_MARK + '<script>(function(){var v="%s";if(!window.fetch)return;'
          'fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){'
