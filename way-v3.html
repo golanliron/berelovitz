@@ -1808,6 +1808,17 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-top{padding-bottom:22px}
 .ft2-bottom{border-top:1px solid rgba(53,45,74,.14);padding-top:20px}
 }
+/* 29.12 (לירון: "לצמצם עוד קצת למשהו צר יותר"): פוטר נמוך. הסיסמה ו"לזכר" באותה שורה, ריווח קטן. */
+@media(min-width:861px){
+.ft2 .ft2-top{padding-top:34px;padding-bottom:22px}
+.ft2-top>div{display:flex;align-items:baseline;justify-content:flex-start;gap:30px;width:100%}
+.ft2-slogan{font-size:clamp(19px,1.45vw,23px)}
+.ft2-mem{margin:0}
+.ft2-nav{padding-block:14px}
+.ft2-bottom{padding-block:12px 14px}
+.ft2-up i{width:30px;height:30px;font-size:14px}
+.ft2::before{height:90%;opacity:.45}
+}
 @media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
 </style>
 <footer class="ft2" id="contact">
@@ -2209,6 +2220,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["דרכי הפעולה | קרן משפחת ברלוביץ׳", "ביחד עם שותפים, אנחנו מחזקים אנשים וארגונים באמצעות מענקים אסטרטגיים, שותפויות, למידה ומדידה."], "en": ["How we work | Berelowitz Family Foundation", "Together with partners, we strengthen people and organizations through strategic grants, partnerships, learning and measurement."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="e78e60ad7353";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="91536c968a41";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

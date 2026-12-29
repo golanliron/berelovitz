@@ -836,6 +836,17 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
 .ft2-top{padding-bottom:22px}
 .ft2-bottom{border-top:1px solid rgba(53,45,74,.14);padding-top:20px}
 }
+/* 29.12 (לירון: "לצמצם עוד קצת למשהו צר יותר"): פוטר נמוך. הסיסמה ו"לזכר" באותה שורה, ריווח קטן. */
+@media(min-width:861px){
+.ft2 .ft2-top{padding-top:34px;padding-bottom:22px}
+.ft2-top>div{display:flex;align-items:baseline;justify-content:flex-start;gap:30px;width:100%}
+.ft2-slogan{font-size:clamp(19px,1.45vw,23px)}
+.ft2-mem{margin:0}
+.ft2-nav{padding-block:14px}
+.ft2-bottom{padding-block:12px 14px}
+.ft2-up i{width:30px;height:30px;font-size:14px}
+.ft2::before{height:90%;opacity:.45}
+}
 @media(prefers-reduced-motion:reduce){.ft2 *{transition:none!important}}
 </style>
 <footer class="ft2" id="contact">
