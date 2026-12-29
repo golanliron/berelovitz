@@ -19,6 +19,8 @@ CSS = """<style>
 .lc-in h2{font-family:var(--serif);font-weight:300;font-size:var(--t-h2);line-height:1.12;margin:0 0 clamp(20px,2.4vw,40px);text-wrap:balance}
 .lc-lang{display:none;font-family:var(--sans);font-size:var(--t-body);margin:0 0 24px}
 body.lang-en .lc-lang{display:block}
+.lc-priv{font-family:var(--sans);font-size:clamp(14px,1vw,16px);line-height:1.6;color:rgba(53,45,74,.75);margin:0 0 24px}
+.lc-priv a{color:inherit;text-decoration:none;border-bottom:1px solid #B79B67;white-space:nowrap}
 .lc-in iframe{display:block;width:100%;height:900px;border:0;background:transparent}
 </style>
 """
@@ -56,6 +58,8 @@ fetch(O+"/api/public/calls",{cache:"no-store"}).then(function(r){return r.ok?r.j
       var sec=el("section","lc-apply"),w=el("div","lc-in"),f=el("iframe");sec.id=id;
       w.appendChild(many?tx("h2",c.name[0],c.name[1]):tx("h2","הגשת בקשה","Submit a request"));
       var l=el("p","lc-lang");l.textContent="The application form is in Hebrew.";w.appendChild(l);
+      var pr=el("p","lc-priv");pr.appendChild(tx("span","הפרטים והמסמכים ישמשו לבחינת הבקשה ולליווי המענק. אין חובה חוקית למסור אותם.","The details and documents will be used to review the application and to follow up on the grant. You are not legally required to provide them."));
+      pr.appendChild(document.createTextNode(" "));var pa=el("a");pa.href="privacy-v3.html";pa.appendChild(tx("span","מדיניות הפרטיות","Privacy policy"));pr.appendChild(pa);w.appendChild(pr);
       f.title=c.name[0];f.src=O+new URL(c.url).pathname+"?embed=1";w.appendChild(f);sec.appendChild(w);root.appendChild(sec);frames.push(f);
       a.addEventListener("click",function(e){e.preventDefault();sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
     }

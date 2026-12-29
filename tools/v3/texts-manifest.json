@@ -382,6 +382,23 @@
    "section": "all"
   },
   {
+   "id": "9da0d38213",
+   "he": "מדיניות פרטיות",
+   "en": "Privacy policy",
+   "pages": [
+    "home",
+    "story",
+    "vision",
+    "way",
+    "focus",
+    "impact",
+    "prize",
+    "call",
+    "contact"
+   ],
+   "section": "all"
+  },
+  {
    "id": "21fb72b68b",
    "he": "חזרה לראש העמוד",
    "en": "Back to top",
@@ -1365,6 +1382,24 @@
    "id": "167916a430",
    "he": "תוכן הפנייה",
    "en": "Your message",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "b8dc828758",
+   "he": "הפרטים ישמשו למענה לפנייתכם בלבד. אין חובה חוקית למסור אותם.",
+   "en": "Your details will be used only to answer your message. You are not legally required to provide them.",
+   "pages": [
+    "contact"
+   ],
+   "section": "contact"
+  },
+  {
+   "id": "1d8b829e55",
+   "he": "מדיניות הפרטיות",
+   "en": "Privacy policy",
    "pages": [
     "contact"
    ],

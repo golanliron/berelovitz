@@ -1566,6 +1566,9 @@ body.lang-en .cx-pen{transform:none}
 .ct-f input[type=tel],.ct-f input[type=email]{direction:ltr;text-align:right}
 body.lang-en .ct-f input[type=tel],body.lang-en .ct-f input[type=email]{text-align:left}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cx-priv{grid-column:1/-1;margin:0!important;font-family:var(--sans);font-size:clamp(14px,1vw,16px);line-height:1.6;color:rgba(53,45,74,.75)}
+.cx-priv a{color:inherit;text-decoration:none;border-bottom:1px solid #B79B67;white-space:nowrap}
+.cx-priv a:hover{border-bottom-color:var(--purple)}
 .cx-act{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex-wrap:wrap;margin-top:clamp(8px,1vw,18px)}
 .cx-btn{appearance:none;border:0;background:var(--purple);color:var(--ivory);font-family:var(--sans);font-size:clamp(18px,1.35vw,23px);font-weight:600;padding:clamp(16px,1.35vw,22px) clamp(40px,3.6vw,64px);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:14px;transition:background .3s ease,transform .3s ease}
 .cx-btn:hover{background:#C68E74;transform:translateY(-2px)}
@@ -1595,6 +1598,7 @@ body.lang-en .ct-done{font-family:'Cormorant Garamond',Georgia,serif;font-weight
 <section class="cx-wrap" id="form">
   <div class="cx-card">
     <form class="cx-form" id="ct-form" novalidate><div class="ct-f"><label for="ct-name" data-he="שם מלא" data-en="Full name">שם מלא</label><input id="ct-name" name="name" type="text" required maxlength="120" autocomplete="name"></div><div class="ct-f"><label for="ct-org" data-he="שם הארגון" data-en="Organization">שם הארגון</label><input id="ct-org" name="org" type="text" required maxlength="120" autocomplete="organization"></div><div class="ct-f"><label for="ct-phone" data-he="טלפון" data-en="Phone">טלפון</label><input id="ct-phone" name="phone" type="tel" required maxlength="120" autocomplete="tel"></div><div class="ct-f"><label for="ct-email" data-he="מייל" data-en="Email">מייל</label><input id="ct-email" name="email" type="email" required maxlength="120" autocomplete="email"></div><div class="ct-f ct-wide"><label for="ct-subject" data-he="נושא" data-en="Subject">נושא</label><input id="ct-subject" name="subject" type="text" required maxlength="120"></div><div class="ct-f ct-wide"><label for="ct-message" data-he="תוכן הפנייה" data-en="Your message">תוכן הפנייה</label><textarea id="ct-message" name="message" rows="4" required maxlength="1500"></textarea></div><div class="ct-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="cx-priv"><span data-he="הפרטים ישמשו למענה לפנייתכם בלבד. אין חובה חוקית למסור אותם." data-en="Your details will be used only to answer your message. You are not legally required to provide them.">הפרטים ישמשו למענה לפנייתכם בלבד. אין חובה חוקית למסור אותם.</span> <a href="privacy-v3.html"><span data-he="מדיניות הפרטיות" data-en="Privacy policy">מדיניות הפרטיות</span></a></p>
       <div class="cx-act"><button class="cx-btn" type="submit"><span data-he="שליחה" data-en="Send">שליחה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
       <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p></div>
     </form>
@@ -1730,7 +1734,8 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   <div class="ft2-bottom">
     <div class="ft2-contact">
       <a class="ft2-mail" href="mailto:brachabach.impact@gmail.com"><span data-he="brachabach.impact@gmail.com" data-en="brachabach.impact@gmail.com">brachabach.impact@gmail.com</span></a><i aria-hidden="true"></i>
-      <a href="https://berelovitz-system.vercel.app/login" target="_blank" rel="noopener" data-he="כניסה למורשים" data-en="Authorized access">כניסה למורשים</a>
+      <a href="https://berelovitz-system.vercel.app/login" target="_blank" rel="noopener" data-he="כניסה למורשים" data-en="Authorized access">כניסה למורשים</a><i aria-hidden="true"></i>
+      <a href="privacy-v3.html" data-he="מדיניות פרטיות" data-en="Privacy policy">מדיניות פרטיות</a>
     </div>
     <span class="ft2-copy" data-t="copyright">© 2026 קרן משפחת ברלוביץ׳. כל הזכויות שמורות</span>
     <button type="button" class="ft2-up" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span data-he="חזרה לראש העמוד" data-en="Back to top">חזרה לראש העמוד</span><i aria-hidden="true">↑</i></button>
@@ -2148,6 +2153,8 @@ fetch(O+"/api/public/calls",{cache:"no-store"}).then(function(r){return r.ok?r.j
       var sec=el("section","lc-apply"),w=el("div","lc-in"),f=el("iframe");sec.id=id;
       w.appendChild(many?tx("h2",c.name[0],c.name[1]):tx("h2","הגשת בקשה","Submit a request"));
       var l=el("p","lc-lang");l.textContent="The application form is in Hebrew.";w.appendChild(l);
+      var pr=el("p","lc-priv");pr.appendChild(tx("span","הפרטים והמסמכים ישמשו לבחינת הבקשה ולליווי המענק. אין חובה חוקית למסור אותם.","The details and documents will be used to review the application and to follow up on the grant. You are not legally required to provide them."));
+      pr.appendChild(document.createTextNode(" "));var pa=el("a");pa.href="privacy-v3.html";pa.appendChild(tx("span","מדיניות הפרטיות","Privacy policy"));pr.appendChild(pa);w.appendChild(pr);
       f.title=c.name[0];f.src=O+new URL(c.url).pathname+"?embed=1";w.appendChild(f);sec.appendChild(w);root.appendChild(sec);frames.push(f);
       a.addEventListener("click",function(e){e.preventDefault();sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
     }
@@ -2158,6 +2165,6 @@ fetch(O+"/api/public/calls",{cache:"no-store"}).then(function(r){return r.ok?r.j
     if(e.data.type==="bff-call-scroll"&&isFinite(e.data.top))window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.scrollY+Number(e.data.top)-innerHeight/3)})});
 }).catch(function(){})})();</script>
 <!--/live-call-->
-<!--site-version--><script>(function(){var v="d4148faee2f2";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="ca1b502b97cd";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

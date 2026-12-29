@@ -38,6 +38,9 @@ body.lang-en .cx-pen{transform:none}
 .ct-f input[type=tel],.ct-f input[type=email]{direction:ltr;text-align:right}
 body.lang-en .ct-f input[type=tel],body.lang-en .ct-f input[type=email]{text-align:left}
 .ct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cx-priv{grid-column:1/-1;margin:0!important;font-family:var(--sans);font-size:clamp(14px,1vw,16px);line-height:1.6;color:rgba(53,45,74,.75)}
+.cx-priv a{color:inherit;text-decoration:none;border-bottom:1px solid #B79B67;white-space:nowrap}
+.cx-priv a:hover{border-bottom-color:var(--purple)}
 .cx-act{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex-wrap:wrap;margin-top:clamp(8px,1vw,18px)}
 .cx-btn{appearance:none;border:0;background:var(--purple);color:var(--ivory);font-family:var(--sans);font-size:clamp(18px,1.35vw,23px);font-weight:600;padding:clamp(16px,1.35vw,22px) clamp(40px,3.6vw,64px);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:14px;transition:background .3s ease,transform .3s ease}
 .cx-btn:hover{background:#C68E74;transform:translateY(-2px)}
@@ -87,6 +90,7 @@ def install(g):
 <section class="cx-wrap" id="form">
   <div class="cx-card">
     <form class="cx-form" id="ct-form" novalidate>""" + form + """
+      <p class="cx-priv">""" + T("span", "הפרטים ישמשו למענה לפנייתכם בלבד. אין חובה חוקית למסור אותם.", "Your details will be used only to answer your message. You are not legally required to provide them.") + """ <a href="privacy-v3.html">""" + T("span", "מדיניות הפרטיות", "Privacy policy") + """</a></p>
       <div class="cx-act"><button class="cx-btn" type="submit">""" + T("span", "שליחה", "Send") + ARROW + """</button>
       <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p></div>
     </form>
