@@ -120,26 +120,6 @@
    "section": "all"
   },
   {
-   "id": "d3e48c3e4d",
-   "he": "מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.",
-   "en": "His legacy and values continue to lead the foundation's work today.",
-   "pages": [
-    "home",
-    "story"
-   ],
-   "section": "home"
-  },
-  {
-   "id": "2279f38b62",
-   "he": "לסיפור המלא",
-   "en": "Read the full story",
-   "pages": [
-    "home",
-    "impact"
-   ],
-   "section": "home"
-  },
-  {
    "id": "6d7f3a5fc7",
    "he": "דרך הפעולה",
    "en": "How we work",
@@ -269,6 +249,26 @@
     "home",
     "focus",
     "call"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "d3e48c3e4d",
+   "he": "מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.",
+   "en": "His legacy and values continue to lead the foundation's work today.",
+   "pages": [
+    "home",
+    "story"
+   ],
+   "section": "home"
+  },
+  {
+   "id": "2279f38b62",
+   "he": "לסיפור המלא",
+   "en": "Read the full story",
+   "pages": [
+    "home",
+    "impact"
    ],
    "section": "home"
   },

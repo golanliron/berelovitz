@@ -1453,6 +1453,21 @@ body.lang-en .gr-btn svg{transform:scaleX(-1)}
 @media(max-width:760px){.gr-row{grid-template-columns:1fr;align-items:start}.gr-cta{justify-content:flex-start}
 .gr-cells{grid-template-columns:1fr}.gr-cell{border-inline-start:0;border-top:1px solid rgba(53,45,74,.2);padding-inline:0}.gr-cell:first-child{border-top:0}}
 blockquote{white-space:pre-line}</style>
+
+<style id="impact-film">
+.im-hero.im-general{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:flex-end}
+.im-hero .im-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.05) brightness(1.08);z-index:0}
+.im-hero .im-film-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top,rgba(53,45,74,.95) 0%,rgba(53,45,74,.74) 40%,rgba(53,45,74,.22) 76%),
+  rgba(53,45,74,.34)}
+.im-hero>.im-top,.im-hero>.im-links{position:relative;z-index:2}
+.im-hero .im-title h1,.im-hero .im-title p{text-shadow:0 2px 22px rgba(53,45,74,.8),0 1px 3px rgba(53,45,74,.55)}
+#im .im-general .im-title h1,.im-general .im-title h1{font-weight:400!important;color:#fff}
+.im-general .im-title p{font-weight:500;color:#fff}
+.im-hero .im-links a{font-weight:600;color:#fff}
+@media(max-width:760px){.im-hero.im-general{min-height:76svh}}
+@media(prefers-reduced-motion:reduce){.im-hero .im-film{display:none}.im-hero.im-general{background:var(--purple) url(video/hero-nagaria-calm.jpg) center/cover}}
+</style>
 <!--qa-fixes--><style>
 /* חזון, אנגלית בטלפון (30.12): השורה המוזהבת נשברת אחרי generations ולא אחרי and for */
 @media(max-width:700px){body.lang-en #vv .vv-hero h1 .vv-gold{text-wrap:wrap}}
@@ -1666,6 +1681,8 @@ body.lang-en .im-tab[aria-selected=true] svg{transform:scaleX(-1)}
 </style>
 <div id="im">
 <section class="im-hero im-general" id="top">
+  <video class="im-film" autoplay muted loop playsinline preload="metadata" poster="video/hero-nagaria-calm.jpg" aria-hidden="true"><source src="video/hero-nagaria-calm.mp4" type="video/mp4"></video>
+  <div class="im-film-veil" aria-hidden="true"></div>
   <div class="im-top">
     <div class="im-title"><h1 data-he="ההשפעה שלנו." data-en="Our impact.">ההשפעה שלנו.</h1><p data-he="מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות." data-en="A look at the change happening on the ground, in people's lives and in communities.">מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות.</p></div>
   </div>
@@ -2420,6 +2437,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["ההשפעה שלנו | קרן משפחת ברלוביץ׳", "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות. סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם."], "en": ["Our impact | Berelowitz Family Foundation", "A look at the change happening on the ground, in people's lives and in communities. Stories from the work of the organizations the foundation supports."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="d083463ca65b";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="b23dc8d5f04d";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

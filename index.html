@@ -1518,6 +1518,36 @@ body .hero-film .hero-cta .btn{font-size:17px;padding:17px 28px}
 .partners .logo-cell{--ls:.66!important;flex-basis:132px!important;height:68px!important;padding:8px 14px!important}
 @media(max-width:760px){.partners .logo-cell{--ls:.5!important;flex-basis:100px!important;height:54px!important;padding:6px 10px!important}}
 blockquote{white-space:pre-line}</style>
+
+<style id="beri-banner">
+.hero-film{background:var(--purple)!important}
+header.hero.hero-film>.hero-media{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;position:absolute!important;z-index:0!important;top:76px!important;bottom:0!important;left:0!important;width:min(48%,calc(100svh * .74))!important;margin:0!important;padding:0!important;max-width:none!important}
+body.lang-en header.hero.hero-film>.hero-media{left:auto!important;right:0!important;width:min(42%,calc(100svh * .66))!important}
+header.hero.hero-film>.hero-media::before,header.hero.hero-film>.hero-media::after,header.hero.hero-film>.hero-media figure::before,header.hero.hero-film>.hero-media figure::after{display:none!important}
+header.hero.hero-film>.hero-media figure{position:absolute!important;inset:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;box-shadow:none!important;background:none!important;aspect-ratio:auto!important;width:auto!important;height:auto!important;max-width:none!important;opacity:.9!important;transform:none!important;-webkit-mask-image:linear-gradient(to right,#000 40%,rgba(0,0,0,.3) 72%,transparent 94%),linear-gradient(to top,transparent 0,#000 34%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(to right,#000 40%,rgba(0,0,0,.3) 72%,transparent 94%),linear-gradient(to top,transparent 0,#000 34%)!important;mask-composite:intersect!important}
+body.lang-en header.hero.hero-film>.hero-media figure{-webkit-mask-image:linear-gradient(to left,#000 40%,rgba(0,0,0,.3) 72%,transparent 94%),linear-gradient(to top,transparent 0,#000 34%)!important;mask-image:linear-gradient(to left,#000 40%,rgba(0,0,0,.3) 72%,transparent 94%),linear-gradient(to top,transparent 0,#000 34%)!important}
+/* the photo is a little wider than its frame, so the dark smudge on its far edge stays outside */
+header.hero.hero-film>.hero-media img{position:absolute!important;top:0!important;left:0!important;width:121.5%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:50% 0!important;filter:grayscale(1) contrast(1.08)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;-webkit-mask:none!important;mask:none!important;opacity:1!important}
+header.hero.hero-film>.hero-media figcaption{display:block!important;position:absolute!important;z-index:2!important;bottom:clamp(86px,10vw,170px)!important;left:clamp(20px,3vw,56px)!important;right:auto!important;margin:0!important;padding:0!important;direction:rtl!important;text-align:left!important;font-family:'Assistant',system-ui,sans-serif!important;font-size:15px!important;font-weight:400!important;letter-spacing:.04em!important;color:rgba(243,240,232,.86)!important;background:none!important;white-space:nowrap!important}
+body.lang-en header.hero.hero-film>.hero-media figcaption{left:auto!important;right:clamp(20px,3vw,56px)!important;direction:ltr!important;text-align:right!important}
+.hero-film .hero-veil,body.lang-en .hero-film .hero-veil{background:linear-gradient(to bottom,rgba(53,45,74,.5) 0,rgba(53,45,74,0) 20%),rgba(53,45,74,.12)!important}
+body .hero-film .lead{color:#fff;font-weight:500}
+body .hero-film .lead strong{font-weight:700}
+/* a hairline showed on the fading edge at fractional widths */
+header.hero.hero-film>.hero-media figure{clip-path:inset(0 3px 0 0)!important}
+body.lang-en header.hero.hero-film>.hero-media figure{clip-path:inset(0 0 0 3px)!important}
+@media(max-width:760px){
+header.hero.hero-film>.hero-media figure,body.lang-en header.hero.hero-film>.hero-media figure{clip-path:none!important}
+header.hero.hero-film>.hero-media,body.lang-en header.hero.hero-film>.hero-media{left:0!important;right:0!important;width:100%!important;top:0!important;bottom:auto!important;height:58svh!important}
+header.hero.hero-film>.hero-media figure,body.lang-en header.hero.hero-film>.hero-media figure{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 42%)!important;mask-image:linear-gradient(to top,transparent 0,#000 42%)!important}
+header.hero.hero-film>.hero-media img{width:100%!important;object-position:50% 12%!important}
+header.hero.hero-film>.hero-media figcaption{display:none!important}}
+</style>
+<script>/* the years stay in reading order (1938 to 2022) inside the right-to-left caption, also after a language switch */
+document.addEventListener("DOMContentLoaded",function(){var c=document.querySelector(".hero-film>.hero-media figcaption");if(!c)return;
+function fix(){var t=c.textContent,m=t.match(/\d{4}\s*[–-]\s*\d{4}/);if(!m||c.querySelector("bdi"))return;
+var i=t.indexOf(m[0]);c.textContent="";c.appendChild(document.createTextNode(t.slice(0,i)));var d=document.createElement("bdi");d.dir="ltr";d.textContent=m[0];c.appendChild(d);c.appendChild(document.createTextNode(t.slice(i+m[0].length)))}
+fix();new MutationObserver(fix).observe(c,{childList:true,characterData:true,subtree:true})});</script>
 <!--qa-fixes--><style>
 /* חזון, אנגלית בטלפון (30.12): השורה המוזהבת נשברת אחרי generations ולא אחרי and for */
 @media(max-width:700px){body.lang-en #vv .vv-hero h1 .vv-gold{text-wrap:wrap}}
@@ -1627,7 +1657,12 @@ var p=v.play();if(p&&p.catch)p.catch(function(){if(done)return;v.muted=true;s.hi
 
 <!-- ===================== HERO ===================== -->
 <header class="hero hero-film" id="top">
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-nagaria-calm.jpg" aria-hidden="true"><source src="video/hero-nagaria-calm.mp4" type="video/mp4"></video>
+      <div class="hero-media fu">
+      <figure>
+        <img data-slot="heroPhoto" src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
+      </figure>
+      <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
+    </div>
       <div class="hero-veil" aria-hidden="true"></div>
   <div class="monogram" aria-hidden="true"></div>
   <div class="hero-grid">
@@ -1635,16 +1670,10 @@ var p=v.play();if(p&&p.catch)p.catch(function(){if(done)return;v.muted=true;s.hi
       <h1><span class="hl">משקיעים באנשים.</span><span class="hl">מצמיחים <span class="accent">השפעה לדורות.</span></span></h1>
       <p class="lead"><strong>קרן משפחת ברלוביץ׳</strong> תומכת ביוזמות ובארגונים הפועלים למתן הזדמנויות בחינוך לאוכלוסיות מוחלשות ולסיוע לנפגעי המלחמה.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="impact-v3.html#stories">האימפקט שלנו
+        <a class="btn btn-primary" href="story-v3.html?draw=1">האימפקט שלנו
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
         </a>
       </div>
-    </div>
-    <div class="hero-media fu">
-      <figure>
-        <img data-slot="heroPhoto" src="beri-hero-wide-2026.jpg" alt="ברי ברלוביץ׳ ז״ל, מייסד הקרן">
-      </figure>
-      <figcaption>ברי ברלוביץ׳ ז״ל · 1938–2022</figcaption>
     </div>
   </div>
   <svg class="brand-line" style="--len:1500;margin-top:-30px;height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -1654,29 +1683,6 @@ var p=v.play();if(p&&p.catch)p.catch(function(){if(done)return;v.muted=true;s.hi
     </header>
 
 
-
-<!-- ===================== STORY ===================== -->
-<section class="story" id="story">
-  <div class="monogram" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="story-grid">
-      <div class="story-hero fu">
-        <figure class="story-photo">
-          <img data-slot="storyPortrait" src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל">
-        </figure>
-        <div class="story-hero-copy">
-          <span class="eyebrow">הסיפור שלנו</span>
-          <h2>לזכר ברי ברלוביץ׳</h2>
-          <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ שראה בנתינה דרך חיים. סיפור חייו האישי עיצב את אמונתו בכוחו של החינוך לשנות מציאות ואת מחויבותו לקידום שוויון הזדמנויות, ליציאה ממעגל העוני, לחיזוק הקהילה היהודית ולציונות.</p>
-          <p class="story-lead2" data-he="מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום." data-en="His legacy and values continue to lead the foundation's work today.">מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.</p>
-          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>
-        </div>
-      </div>
-
-      </div>
-  </div>
-</section>
-<svg class="thread t-plum" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 C560,80 722,78 852,82 C966,86 1010,98 1080,80 C1106,72 1116,54 1102,46 C1084,34 1062,58 1082,75 C1108,98 1214,78 1440,82"/></svg>
 
 <!-- ===================== 1 · HOW WE WORK ===================== -->
 <section class="x-sec x-way2" id="way" data-acc="0">
@@ -1764,6 +1770,29 @@ body.lang-en .fa-photo.fa-nophoto svg{transform:none}
 </section>
 
 
+
+<svg class="thread t-plum" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 C560,80 722,78 852,82 C966,86 1010,98 1080,80 C1106,72 1116,54 1102,46 C1084,34 1062,58 1082,75 C1108,98 1214,78 1440,82"/></svg>
+<!-- ===================== STORY ===================== -->
+<section class="story" id="story">
+  <div class="monogram" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-hero fu">
+        <figure class="story-photo">
+          <img data-slot="storyPortrait" src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל">
+        </figure>
+        <div class="story-hero-copy">
+          <span class="eyebrow">הסיפור שלנו</span>
+          <h2>לזכר ברי ברלוביץ׳</h2>
+          <p>ברי ברלוביץ׳ ז״ל היה פילנתרופ שראה בנתינה דרך חיים. סיפור חייו האישי עיצב את אמונתו בכוחו של החינוך לשנות מציאות ואת מחויבותו לקידום שוויון הזדמנויות, ליציאה ממעגל העוני, לחיזוק הקהילה היהודית ולציונות.</p>
+          <p class="story-lead2" data-he="מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום." data-en="His legacy and values continue to lead the foundation's work today.">מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.</p>
+          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>
+        </div>
+      </div>
+
+      </div>
+  </div>
+</section>
 
 <!-- ===================== PARTNERS ===================== -->
 <svg class="thread t-mustard" viewBox="0 20 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,86 C135,62 250,72 396,82 C520,90 610,88 650,66 C688,45 720,52 718,82 C716,116 652,112 655,84 C662,52 738,78 850,76 C1050,72 1180,84 1440,82"/></svg>
@@ -2395,6 +2424,6 @@ sk.onload=function(){
  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();f.classList.add('pd-go')}},{threshold:.35}).observe(f)};
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();sk.src='beri-sketch.webp'}},{rootMargin:'1200px'}).observe(f);
 })();</script>
-<!--site-version--><script>(function(){var v="d083463ca65b";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="b23dc8d5f04d";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

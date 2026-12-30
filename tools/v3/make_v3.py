@@ -913,12 +913,13 @@ _calls = AC.load()
 def _mail(html):
     """הכתובת בתחתית נערכת באדמין: הקישור הולך אחרי הטקסט."""
     return re.sub(r'(<a class="ft2-mail" href="mailto:)[^"]*("><span data-he=")([^"]*)"', lambda m: m.group(1) + m.group(3).strip() + m.group(2) + m.group(3) + '"', html)
+import beri_banner as BB
 _bodies, _sources = {}, {}
 for _n in _LIVE_PAGES:
     _t = io.open(os.path.join(SITE, _n), encoding="utf-8").read()
     if _MARK in _t:
         _t = _t[:_t.index(_MARK)] + _t[_t.index("</body>", _t.index(_MARK)):]
-    _t = _footer2(_t)
+    _t = _footer2(BB.apply(_n, _t))   # 30.12: ברי בבאנר, הסרטון בעמוד ההשפעה, העיפרון בעמוד הסיפור (beri_banner.py)
     _sources[_n] = _t
     # טקסטים שנערכו באדמין ופורסמו מחליפים את הנוסח שבקוד (tools/v3/admin_texts.py)
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
