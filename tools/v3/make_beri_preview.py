@@ -27,6 +27,8 @@ body.lang-en .hero-film .hero-beri{left:auto;right:0;transform:scaleX(1);
   -webkit-mask-image:linear-gradient(to left,#000 46%,transparent 100%),linear-gradient(to top,transparent 0,#000 34%);
   mask-image:linear-gradient(to left,#000 46%,transparent 100%),linear-gradient(to top,transparent 0,#000 34%)}
 .hero-film .hero-veil,body.lang-en .hero-film .hero-veil{background:linear-gradient(to bottom,rgba(53,45,74,.5) 0,rgba(53,45,74,0) 20%),rgba(53,45,74,.12)!important}
+body .hero-film .lead{color:#fff;font-weight:500}
+body .hero-film .lead strong{font-weight:700}
 .hero-film .hero-beri-cap{position:absolute;z-index:2;bottom:clamp(86px,10vw,170px);left:clamp(20px,3vw,56px);margin:0;font-family:'Assistant',system-ui,sans-serif;font-size:15px;letter-spacing:.04em;color:rgba(243,240,232,.86)}
 body.lang-en .hero-film .hero-beri-cap{left:auto;right:clamp(20px,3vw,56px)}
 
@@ -57,6 +59,12 @@ def main():
     assert m
     block = m.group(0).rstrip() + "\n" + block[:m.start()].rstrip() + "\n\n"   # the pen line opens the story again
     doc = doc[:a] + doc[w:b] + block + doc[b:]
+    # the banner button now leads to Barry's page, with the menu's own label (Liron 30.12)
+    doc, n1 = re.subn(r'heroBtn:"הכירו[^"]*"', 'heroBtn:"הסיפור\u00a0המשפחתי"', doc)
+    doc, n2 = re.subn(r'heroBtn:"Explore[^"]*"', 'heroBtn:"The family\u00a0story"', doc)
+    a_ = '<a class="btn btn-primary" href="impact-v3.html#stories">האימפקט שלנו'
+    assert n1 == 1 and n2 == 1 and doc.count(a_) == 1
+    doc = doc.replace(a_, '<a class="btn btn-primary" href="story-v3.html">הסיפור המשפחתי')
     doc = doc.replace('href="impact-v3.html', 'href="impact-video-preview.html')   # so the preview pair can be clicked through
     doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n' + CSS + "</head>", 1)
     io.open(os.path.join(SITE, OUT), "w", encoding="utf-8", newline="\n").write(doc)
@@ -70,10 +78,13 @@ IMP_CSS = """
 .im-hero.im-general{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:flex-end}
 .im-hero .im-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.05) brightness(1.08);z-index:0}
 .im-hero .im-film-veil{position:absolute;inset:0;z-index:1;background:
-  linear-gradient(to top,rgba(53,45,74,.92) 0%,rgba(53,45,74,.55) 38%,rgba(53,45,74,.12) 72%),
-  rgba(53,45,74,.30)}
+  linear-gradient(to top,rgba(53,45,74,.95) 0%,rgba(53,45,74,.74) 40%,rgba(53,45,74,.22) 76%),
+  rgba(53,45,74,.34)}
 .im-hero>.im-top,.im-hero>.im-links{position:relative;z-index:2}
-.im-hero .im-title h1,.im-hero .im-title p{text-shadow:0 2px 24px rgba(53,45,74,.55)}
+.im-hero .im-title h1,.im-hero .im-title p{text-shadow:0 2px 22px rgba(53,45,74,.8),0 1px 3px rgba(53,45,74,.55)}
+#im .im-general .im-title h1,.im-general .im-title h1{font-weight:400!important;color:#fff}
+.im-general .im-title p{font-weight:500;color:#fff}
+.im-hero .im-links a{font-weight:600;color:#fff}
 @media(max-width:760px){.im-hero.im-general{min-height:76svh}}
 @media(prefers-reduced-motion:reduce){.im-hero .im-film{display:none}.im-hero.im-general{background:var(--purple) url(video/hero-nagaria-calm.jpg) center/cover}}
 </style>
