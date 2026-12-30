@@ -52,5 +52,36 @@ def main():
     io.open(os.path.join(SITE, OUT), "w", encoding="utf-8", newline="\n").write(doc)
     print("wrote", OUT)
 
+# ---- second preview: the Nagaria film moves to the top of the impact page ----
+IMP_SRC, IMP_OUT = "impact-v3.html", "impact-video-preview.html"
+IMP_CSS = """
+<style id="impact-film">
+/* preview: the film that used to open the home page, behind the impact page title */
+.im-hero.im-general{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:flex-end}
+.im-hero .im-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(1) contrast(1.05) brightness(1.08);z-index:0}
+.im-hero .im-film-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top,rgba(53,45,74,.92) 0%,rgba(53,45,74,.55) 38%,rgba(53,45,74,.12) 72%),
+  rgba(53,45,74,.30)}
+.im-hero>.im-top,.im-hero>.im-links{position:relative;z-index:2}
+.im-hero .im-title h1,.im-hero .im-title p{text-shadow:0 2px 24px rgba(53,45,74,.55)}
+@media(max-width:760px){.im-hero.im-general{min-height:76svh}}
+@media(prefers-reduced-motion:reduce){.im-hero .im-film{display:none}.im-hero.im-general{background:var(--purple) url(video/hero-nagaria-calm.jpg) center/cover}}
+</style>
+"""
+
+def impact():
+    doc = io.open(os.path.join(SITE, IMP_SRC), encoding="utf-8").read()
+    tag = '<section class="im-hero im-general" id="top">'
+    assert doc.count(tag) == 1, "impact hero not found"
+    doc = doc.replace(tag, tag +
+        '\n  <video class="im-film" autoplay muted loop playsinline preload="metadata" poster="video/hero-nagaria-calm.jpg" aria-hidden="true"><source src="video/hero-nagaria-calm.mp4" type="video/mp4"></video>'
+        '\n  <div class="im-film-veil" aria-hidden="true"></div>', 1)
+    if 'content="noindex"' not in doc:
+        doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    doc = doc.replace("</head>", IMP_CSS + "</head>", 1)
+    io.open(os.path.join(SITE, IMP_OUT), "w", encoding="utf-8", newline="\n").write(doc)
+    print("wrote", IMP_OUT)
+
 if __name__ == "__main__":
     main()
+    impact()
