@@ -5,6 +5,8 @@ import re
 
 _OPEN = "<!--qa-fixes-->"
 CSS = _OPEN + """<style>
+/* חזון, אנגלית בטלפון (30.12): השורה המוזהבת נשברת אחרי generations ולא אחרי and for */
+@media(max-width:700px){body.lang-en #vv .vv-hero h1 .vv-gold{text-wrap:wrap}}
 /* תחומי המיקוד: כותרת התחום השני הייתה סגולה על סגול ולא נראתה */
 #fa .fd-war h2{color:var(--ivory)}
 /* פרס: הנקודה המפרידה נשארת בסוף השורה ולא פותחת שורה חדשה */

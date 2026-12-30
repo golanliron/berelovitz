@@ -1453,6 +1453,8 @@ body.lang-en .gr-btn svg{transform:scaleX(-1)}
 .gr-cells{grid-template-columns:1fr}.gr-cell{border-inline-start:0;border-top:1px solid rgba(53,45,74,.2);padding-inline:0}.gr-cell:first-child{border-top:0}}
 blockquote{white-space:pre-line}</style>
 <!--qa-fixes--><style>
+/* חזון, אנגלית בטלפון (30.12): השורה המוזהבת נשברת אחרי generations ולא אחרי and for */
+@media(max-width:700px){body.lang-en #vv .vv-hero h1 .vv-gold{text-wrap:wrap}}
 /* תחומי המיקוד: כותרת התחום השני הייתה סגולה על סגול ולא נראתה */
 #fa .fd-war h2{color:var(--ivory)}
 /* פרס: הנקודה המפרידה נשארת בסוף השורה ולא פותחת שורה חדשה */
@@ -2223,7 +2225,7 @@ var TEXT = {
     lasting2:"People who lead change",
     lasting3:"Infrastructure that keeps creating impact",
     statement:"We invest in people and ideas today so communities can thrive tomorrow and for generations to come.",
-    storyEyebrow:"Our Story",
+    storyEyebrow:"Our story",
     storyTitle:"In memory of Barry Berelowitz",
     storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
     storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
@@ -2417,6 +2419,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLogin
 })();
 </script>
 <script>(function(){var M={"he": ["ההשפעה שלנו | קרן משפחת ברלוביץ׳", "מבט על השינוי שמתרחש בשטח, בחיי אנשים ובקהילות. סיפורים מתוך פעילות הארגונים שהקרן תומכת בהם."], "en": ["Our impact | Berelowitz Family Foundation", "A look at the change happening on the ground, in people's lives and in communities. Stories from the work of the organizations the foundation supports."]};function set(){var v=M[currentLang]||M.he;document.title=v[0];var d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content",v[1])}var tl=window.toggleLang;window.toggleLang=function(){tl.apply(this,arguments);set()};set()})();</script>
-<!--site-version--><script>(function(){var v="2743edb85bd2";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="8d199d3737d7";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>
