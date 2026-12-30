@@ -1,5 +1,6 @@
 # סרטון הפתיחה של עמוד הבית (28.12.2026, לבקשת לירון): החתימה נכתבת, ברי, הסלוגן. 5 שניות.
 # קול: מנסים לנגן עם קול; דפדפן שחוסם קול אוטומטי מקבל ניגון שקט וכפתור "הפעלה עם קול" שמתחיל מההתחלה.
+# הכפתורים באנגלית בשתי השפות (לירון, 30.12).
 # מוצג פעם אחת בכל ביקור (sessionStorage). כפתור דילוג, מקש או גלילה מדלגים; לחיצה בכל מקום אחר מפעילה קול אם הוא חסום. לא מוצג בקישור לאזור מסוים בעמוד (#...),
 # ולא למי שביקש פחות תנועה. אם הסרטון לא מתחיל תוך 3.5 שניות, האתר נפתח בלעדיו.
 # הקבצים: video/intro-sound-{wide,tall}-{he,en}.mp4. מקור: C:/dev/berelovitz-logo-intro
@@ -23,8 +24,8 @@ box.id="introFilm";box.dir=en?"ltr":"rtl";
 if(tall?r<.64:(r>1.55&&r<2.05))box.className="fill";
 v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.preload="auto";
 v.src="video/intro-sound-"+(tall?"tall":"wide")+"-"+(en?"en":"he")+".mp4";
-b.type="button";b.textContent=en?"Skip":"דילוג";
-s.type="button";s.className="snd";s.hidden=true;s.textContent=en?"Play with sound":"הפעלה עם קול";
+b.type="button";b.textContent="Skip";
+s.type="button";s.className="snd";s.hidden=true;s.textContent="Play with sound";
 bar.appendChild(b);bar.appendChild(s);box.appendChild(v);box.appendChild(bar);document.body.insertBefore(box,document.body.firstChild);
 var evs=["keydown","wheel","touchmove"];
 function mark(){try{sessionStorage.setItem("bffIntro","1")}catch(e){}}

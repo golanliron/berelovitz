@@ -2372,6 +2372,7 @@ body.lang-en .fd-go svg{transform:scaleX(-1)}
 .fd-war .fd-copy{padding:26px 0 0;margin:0}
 .fd-war .fd-fig::before{display:none}
 .fd-no{font-size:clamp(110px,34vw,190px)}
+#fa .fd.fd-war{padding-top:calc(clamp(110px,34vw,190px)*.8 + 34px)!important}
 .fd-go{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.fd-go a{transition:none}}
@@ -2408,7 +2409,7 @@ def page_focus_deep(name="focus-v3.html"):
         lead_he, lead_en, txt_he, txt_en = FOCUS_DEEP[f["id"]]
         fig = '<figure class="fd-fig fu"><img src="%s" alt="" %s style="object-position:%s"></figure>' % (f["photo"], "" if i == 0 else 'loading="lazy"', f["pos"])
         copy = ('<div class="fd-copy fu">' + T("p", "תחום מיקוד", "Focus area", "fd-k") + T("h2", f["he"], f["en"])
-                + T("p", lead_he, lead_en, "fd-lead") + T("p", txt_he, txt_en, "fd-text") + _focus_story_links(f["id"]) + "</div>")
+                + T("p", lead_he, lead_en, "fd-lead") + T("p", txt_he, txt_en, "fd-text") + "</div>")  # לירון 30.12: בלי רשימת סיפורים בתחומי המיקוד, הסיפורים רק בעמוד ההשפעה
         secs += ('<section class="fd fd-%s" id="%s" style="--tone:%s"><span class="fd-no" aria-hidden="true">0%d</span>' % (f["id"], f["id"], f["tone"], i + 1)
                  + (copy + fig if i == 0 else fig + copy) + (_PEN_SVG % "fd-pen" if i == 1 else "") + "</section>\n")
     return (FOCUS_AREAS_CSS + FOCUS2_CSS + FOCUS_DEEP_CSS + """<div id="fa">
