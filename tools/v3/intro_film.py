@@ -3,7 +3,7 @@
 # הכפתורים באנגלית בשתי השפות (לירון, 30.12).
 # מוצג פעם אחת בכל ביקור (sessionStorage). כפתור דילוג, מקש או גלילה מדלגים; לחיצה בכל מקום אחר מפעילה קול אם הוא חסום. לא מוצג בקישור לאזור מסוים בעמוד (#...),
 # ולא למי שביקש פחות תנועה. אם הסרטון לא מתחיל תוך 3.5 שניות, האתר נפתח בלעדיו.
-# הקבצים: video/intro-sound-{wide,tall}-{he,en}.mp4. מקור: C:/dev/berelovitz-logo-intro
+# הקבצים: video/intro-sound-{wide,tall}-{he-bi,en}.mp4 (he-bi = עברית ומתחתיה הסלוגן באנגלית, לירון 30.12). מקור: C:/dev/berelovitz-logo-intro
 _HTML = """<!--intro-film--><style>
 #introFilm{position:fixed;inset:0;z-index:6000;background:#352D4A;cursor:pointer;transition:opacity .6s ease}
 #introFilm.off{opacity:0;pointer-events:none}
@@ -23,7 +23,7 @@ var r=innerWidth/innerHeight,tall=r<1,box=document.createElement("div"),v=docume
 box.id="introFilm";box.dir=en?"ltr":"rtl";
 if(tall?r<.64:(r>1.55&&r<2.05))box.className="fill";
 v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.preload="auto";
-v.src="video/intro-sound-"+(tall?"tall":"wide")+"-"+(en?"en":"he")+".mp4";
+v.src="video/intro-sound-"+(tall?"tall":"wide")+"-"+(en?"en":"he-bi")+".mp4";
 b.type="button";b.textContent="Skip";
 s.type="button";s.className="snd";s.hidden=true;s.textContent="Play with sound";
 bar.appendChild(b);bar.appendChild(s);box.appendChild(v);box.appendChild(bar);document.body.insertBefore(box,document.body.firstChild);
