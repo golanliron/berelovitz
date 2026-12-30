@@ -657,6 +657,7 @@ body:not(.loading) .hero-film .hero-cta{animation-delay:.70s}
 .hero-film .hero-copy{padding-bottom:clamp(48px,9vh,90px)}
 body:not(.lang-en) .hero-film h1,body.lang-en .hero-film h1{font-size:clamp(38px,10.4vw,66px);line-height:1.12}
 .hero-film h1 .hl{white-space:normal}
+body.lang-en .hero-film h1{max-width:none}
 body .hero-film .lead{font-size:17.5px;max-width:none}
 body .hero-film .hero-cta .btn{font-size:17px;padding:17px 28px}
 }
