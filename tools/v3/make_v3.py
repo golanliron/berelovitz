@@ -943,3 +943,8 @@ print("photo spots for the admin:", len(AP.SLOTS), "| replaced in the admin:", l
 print("texts for the admin:", AT.write_manifest(_sources, AS.text_pairs(IL.STORIES, IM._teaser), PM.manifest_rows()), "| edited in the admin:", len(_admin_texts))
 print("open calls on the site:", len(_calls))
 print("site-version", _ver, len(_bodies), "pages")
+
+# 30.12.2026: האתר יושב על הדומיין berelowitz.org.il. הכתובת הראשית (index.html) = עמוד הבית, עותק זהה של home.html.
+# עמוד "כניסה למורשים" הישן נמצא ב-login.html.
+import shutil
+shutil.copyfile(os.path.join(SITE, "home.html"), os.path.join(SITE, "index.html"))
