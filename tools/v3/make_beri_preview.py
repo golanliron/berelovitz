@@ -3,7 +3,8 @@
 Reads the built home.html and writes home-beri-preview.html (noindex, not linked from anywhere).
 Run after make_v3.py:  python tools/v3/make_beri_preview.py
 """
-import io, os, re
+import io, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageOps
 
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -64,7 +65,7 @@ def main():
     doc, n2 = re.subn(r'heroBtn:"Explore[^"]*"', 'heroBtn:"The family\u00a0story"', doc)
     a_ = '<a class="btn btn-primary" href="impact-v3.html#stories">האימפקט שלנו'
     assert n1 == 1 and n2 == 1 and doc.count(a_) == 1
-    doc = doc.replace(a_, '<a class="btn btn-primary" href="story-v3.html">הסיפור המשפחתי')
+    doc = doc.replace(a_, '<a class="btn btn-primary" href="%s?draw=1">הסיפור המשפחתי' % ST_OUT)
     doc = doc.replace('href="impact-v3.html', 'href="impact-video-preview.html')   # so the preview pair can be clicked through
     doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n' + CSS + "</head>", 1)
     io.open(os.path.join(SITE, OUT), "w", encoding="utf-8", newline="\n").write(doc)
@@ -103,6 +104,23 @@ def impact():
     io.open(os.path.join(SITE, IMP_OUT), "w", encoding="utf-8", newline="\n").write(doc)
     print("wrote", IMP_OUT)
 
+# ---- third preview: the pencil draws Barry on the story page, only when arriving from the banner button (?draw=1) ----
+ST_SRC, ST_OUT = "story-v3.html", "story-draw-preview.html"
+
+def story():
+    import story_pencil as SP
+    add = SP.ADD.replace(".story-photo.pd", ".sc-figure.pd").replace("querySelector('.story-photo')", "querySelector('.sc-figure')")
+    assert ".story-photo" not in add
+    add = add.replace("<script>(function(){", "<script>(function(){\nif(!/[?&]draw=1/.test(location.search))return;", 1)
+    doc = io.open(os.path.join(SITE, ST_SRC), encoding="utf-8").read()
+    assert doc.count('<figure class="sc-figure') == 1
+    if 'content="noindex"' not in doc:
+        doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    i = doc.rindex("</body>")
+    io.open(os.path.join(SITE, ST_OUT), "w", encoding="utf-8", newline="\n").write(doc[:i] + add + doc[i:])
+    print("wrote", ST_OUT)
+
 if __name__ == "__main__":
     main()
     impact()
+    story()
