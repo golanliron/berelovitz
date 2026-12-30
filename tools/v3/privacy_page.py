@@ -16,7 +16,7 @@
 
 DRAFT = False
 UPDATED = ("29 בדצמבר 2026", "December 29, 2026")
-MAIL = "brachabach.impact@gmail.com"   # אותה כתובת שבתחתית האתר; להחליף יחד איתה
+MAIL = "info@berelowitz.org.il"   # אותה כתובת שבתחתית האתר; להחליף יחד איתה
 
 CSS = """<style>
 #pv{direction:rtl;color:var(--purple);background:var(--ivory)}

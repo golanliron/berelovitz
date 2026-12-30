@@ -879,7 +879,7 @@ body.lang-en .ft2-nav a,body.lang-en .ft2-contact a{background-position:0 100%}
   </nav>
   <div class="ft2-bottom">
     <div class="ft2-contact">
-      <a class="ft2-mail" href="mailto:brachabach.impact@gmail.com"><span data-he="brachabach.impact@gmail.com" data-en="brachabach.impact@gmail.com">brachabach.impact@gmail.com</span></a><i aria-hidden="true"></i>
+      <a class="ft2-mail" href="mailto:info@berelowitz.org.il"><span data-he="info@berelowitz.org.il" data-en="info@berelowitz.org.il">info@berelowitz.org.il</span></a><i aria-hidden="true"></i>
       """ + _fl("https://berelovitz-system.vercel.app/login", "כניסה למורשים", "Authorized access", ' target="_blank" rel="noopener"') + """<i aria-hidden="true"></i>
       """ + _fl("privacy-v3.html", "מדיניות פרטיות", "Privacy policy") + """
     </div>
