@@ -497,6 +497,18 @@ print("home-v3.html", len(out))
 # ---------- ניסיון: עמוד הבית עם סרטון הנגרייה בפתיחה (home-v3-video.html) ----------
 # אותו עמוד בית, רק שברקע הפתיחה רץ קטע שקט מהנגרייה במקום התמונה של ברי.
 # הסרטון: video/hero-nagaria.mp4 (16 שנ', בלי קול, נחתך מעל הכתוביות), תמונת פתיחה: video/hero-nagaria.jpg
+def _story_first(doc):
+    """עמוד הבית (לירון 30.12): "הסיפור שלנו, לזכר ברי" עולה לפני "דרך הפעולה". קו העט שפתח את הסיפור סוגר אותו עכשיו."""
+    import re as _re
+    a = doc.index('<!-- ===================== STORY'); b = doc.index('<!-- ===================== PARTNERS')
+    w = doc.index('<!-- ===================== 1 \u00b7 HOW WE WORK')
+    assert w < a < b
+    block = doc[a:b]
+    m = _re.search(r'<svg class="thread[^>]*>.*?</svg>\s*', block, _re.S)
+    assert m
+    block = block[:m.start()] + block[m.end():].rstrip() + "\n" + m.group(0).rstrip() + "\n\n"
+    return doc[:w] + block + doc[w:a] + doc[b:]
+
 _FILM_CSS = {
 # "white": the film fills the whole opening, bright; the text is plain white straight on it (no boxes)
 "white": """
@@ -718,7 +730,7 @@ body .hero-film .hero-cta .btn svg{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){.hero-film .hero-video{display:none}.hero-film{background:var(--purple) url(video/CLIP.jpg) center/cover}}
 """.replace("CLIP", clip) + _FILM_CSS[style] + "</style>", 1)
     if style == "cinema":
-        vid = _hero_final(_after_film(vid))
+        vid = _story_first(_hero_final(_after_film(vid)))
     io.open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n").write(_quote(vid))
     if name == "home-v3-video3.html":
         io.open(os.path.join(SITE, "home.html"), "w", encoding="utf-8", newline="\n").write(SP.add(IF.add(_live(_quote(_partners_bottom(vid))))))

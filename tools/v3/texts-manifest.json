@@ -120,6 +120,16 @@
    "section": "all"
   },
   {
+   "id": "2279f38b62",
+   "he": "לסיפור המלא",
+   "en": "Read the full story",
+   "pages": [
+    "home",
+    "impact"
+   ],
+   "section": "home"
+  },
+  {
    "id": "6d7f3a5fc7",
    "he": "דרך הפעולה",
    "en": "How we work",
@@ -249,16 +259,6 @@
     "home",
     "focus",
     "call"
-   ],
-   "section": "home"
-  },
-  {
-   "id": "2279f38b62",
-   "he": "לסיפור המלא",
-   "en": "Read the full story",
-   "pages": [
-    "home",
-    "impact"
    ],
    "section": "home"
   },
