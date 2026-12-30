@@ -222,7 +222,6 @@ for _old, _new in [
      "משקיעים באנשים, ביוזמות ובארגונים הפועלים לקידום חברה שוויונית, חזקה ומכילה יותר."),
     ("Partnering with people and organizations to grow lasting change.",
      "Investing in people, initiatives and organizations working toward a more equal, stronger and more inclusive society."),
-    ("Our Story", "Our story"),   # 30.12: תוויות באנגלית באות קטנה, כמו "How we work"
 ]:
     print("text bridge:", out.count(_old), "x", _old[:28])
     out = out.replace(_old, _new)
@@ -921,7 +920,6 @@ for _n in _LIVE_PAGES:
     # ותמונות שהוחלפו באדמין מחליפות את הקובץ שבקוד (tools/v3/admin_photos.py)
     _t = AC.apply(_n, AP.apply(_mail(AT.apply(AL.apply(_t, _admin), _admin_texts)), _admin_photos), _calls)
     _t = AE.apply(_t, IL.STORIES)
-    _t = _t.replace("Our Story", "Our story")   # 30.12: גם כשהנוסח מגיע מהאדמין; לתקן שם (storyEyebrow) כשנכנסים למערכת
     _bodies[_n] = LC.apply(_n, TS.apply(_n, QF.apply(PM.apply(_n, _t, _admin_texts, AC.meta_desc(_n, _calls)))))
 import privacy_page as PV   # כל עוד מדיניות הפרטיות בטיוטה, גוגל לא מאנדקס אותה
 if PV.DRAFT and 'name="robots"' not in _bodies["privacy-v3.html"]:
