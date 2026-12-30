@@ -88,8 +88,9 @@ def main_html():
     <div class="sc-open-grid">
       <div class="sc-open-copy fu">
         """ + K("p", "storyEyebrow", "הסיפור שלנו", "sc-eyebrow") + """
-        """ + T("h1", "סיפורו של ברי ברלוביץ׳", "The story of Barry Berelowitz", "sc-title") + """
-        """ + K("p", "storyLead", "ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.", "sc-lead") + """
+        """ + T("h1", "הסיפור של ברי ברלוביץ׳", "The story of Barry Berelowitz", "sc-title") + """
+        """ + T("p", "ברי ברלוביץ׳ ז״ל היה פילנתרופ שראה בנתינה דרך חיים. סיפור חייו האישי עיצב את אמונתו בכוחו של החינוך לשנות מציאות ואת מחויבותו לקידום שוויון הזדמנויות, ליציאה ממעגל העוני, לחיזוק הקהילה היהודית ולציונות.", "Barry Berelowitz was a philanthropist who saw giving as a way of life. His own life story shaped his belief in the power of education to change reality, and his commitment to advancing equal opportunity, breaking the cycle of poverty, strengthening the Jewish community and Zionism.", "sc-lead") + """
+        """ + T("p", "מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.", "His legacy and values continue to lead the foundation's work today.", "sc-lead sc-lead2") + """
       </div>
       <figure class="sc-figure fu"><img class="sc-portrait" data-slot="storyPortrait" src="beri-memorial-illustration.png" alt="איור של ברי ברלוביץ׳ ז״ל"></figure>
     </div>
@@ -156,6 +157,7 @@ body.lang-en .sc-open,body.lang-en .sc-story{direction:ltr}
 .sc-open-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,60px);align-items:center}
 .sc-eyebrow{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--purple);margin:0 0 22px}
 .sc-title{font-size:clamp(40px,4.2vw,84px);white-space:nowrap;line-height:1.02;letter-spacing:-.035em;margin:0 0 clamp(22px,2.6vw,44px);color:var(--purple)}
+.sc-lead2{margin-top:clamp(14px,1.2vw,22px)!important}
 .sc-lead{font-family:var(--sans);font-size:clamp(19px,1.6vw,27px);line-height:1.55;margin:0;max-width:30em;color:var(--purple)}
 body.lang-en .sc-title{font-size:clamp(36px,3.5vw,70px)}
 .sc-figure{margin:clamp(-50px,-2.5vw,-16px) 0;justify-self:end;width:min(46vw,80vh,840px);max-width:none}
