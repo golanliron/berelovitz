@@ -23,7 +23,7 @@ var r=innerWidth/innerHeight,tall=r<1,box=document.createElement("div"),v=docume
 box.id="introFilm";box.dir=en?"ltr":"rtl";
 if(tall?r<.64:(r>1.55&&r<2.05))box.className="fill";
 v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.preload="auto";
-v.src="video/intro-sound-"+(tall?"tall":"wide")+"-"+(en?"en":"he-bi")+".mp4";
+v.src="video/intro-sound-"+(tall?"tall":"wide")+"-"+(en?"en.mp4":"he-bi.mp4?2");
 b.type="button";b.textContent="Skip";
 s.type="button";s.className="snd";s.hidden=true;s.textContent="Play with sound";
 bar.appendChild(b);bar.appendChild(s);box.appendChild(v);box.appendChild(bar);document.body.insertBefore(box,document.body.firstChild);
