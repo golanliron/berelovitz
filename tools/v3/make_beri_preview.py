@@ -48,6 +48,16 @@ def main():
         '<p class="hero-beri-cap"><span class="he">ברי ברלוביץ׳ ז״ל · <bdi dir="ltr">1938–2022</bdi></span><span class="en" dir="ltr">Barry Berelowitz · 1938–2022</span></p>',
         doc, count=1, flags=re.S)
     assert n == 1, "hero video not found"
+    # Barry already opens the page, so "In memory of Barry" moves to the end, just before the partners strip
+    a = doc.index('<!-- ===================== STORY'); w = doc.index('<!-- ===================== 1 \u00b7 HOW WE WORK')
+    b = doc.index('<!-- ===================== PARTNERS')
+    assert a < w < b
+    block = doc[a:w]
+    m = re.search(r'<svg class="thread[^>]*>.*?</svg>\s*', block, re.S)
+    assert m
+    block = m.group(0).rstrip() + "\n" + block[:m.start()].rstrip() + "\n\n"   # the pen line opens the story again
+    doc = doc[:a] + doc[w:b] + block + doc[b:]
+    doc = doc.replace('href="impact-v3.html', 'href="impact-video-preview.html')   # so the preview pair can be clicked through
     doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n' + CSS + "</head>", 1)
     io.open(os.path.join(SITE, OUT), "w", encoding="utf-8", newline="\n").write(doc)
     print("wrote", OUT)
