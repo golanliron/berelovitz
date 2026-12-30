@@ -2372,7 +2372,15 @@ body.lang-en .fd-go svg{transform:scaleX(-1)}
 .fd-war .fd-copy{padding:26px 0 0;margin:0}
 .fd-war .fd-fig::before{display:none}
 .fd-no{font-size:clamp(110px,34vw,190px)}
-#fa .fd.fd-war{padding-top:calc(clamp(110px,34vw,190px)*.8 + 34px)!important}
+/* בטלפון שני התחומים באותו מבנה (לירון 30.12): הספרה למעלה באותו צד, מתחתיה הכותרת והטקסט, ואז התמונה */
+#fa .fd{display:flex;flex-direction:column;padding-top:calc(clamp(110px,34vw,190px)*.8 + 34px)!important}
+#fa .fd .fd-copy{order:1}
+#fa .fd .fd-fig{order:2}
+.fd-war .fd-no{inset-inline-start:var(--gutter);inset-inline-end:auto}
+.fd-no{opacity:.5}
+#fa .fd-edu .fd-fig{margin-top:38px!important;width:calc(100% - 14px);align-self:flex-end}
+#fa .fd-war .fd-fig{margin:38px 0 0!important;width:100%}
+.fd-war .fd-copy{padding:0}
 .fd-go{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.fd-go a{transition:none}}
