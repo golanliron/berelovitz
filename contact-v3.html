@@ -1103,6 +1103,7 @@ body.lang-en .hero h1{letter-spacing:-.02em}
 .hdr-tagline{display:none}
 .brand .lt{display:none}
 .story-more{margin-top:30px}
+.story-hero-copy p.story-lead2{margin-top:14px}
 body.page-home .hdr{position:fixed;inset:0 0 auto 0}
 body.page-home .hdr:not(.stuck){background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.page-home .hdr:not(.stuck) .brand .dk{display:none}
@@ -1828,7 +1829,7 @@ var TEXT = {
     statement:"אנו משקיעים באנשים וברעיונות היום, כדי שקהילות יוכלו לפרוח מחר, ולדורות הבאים.",
     storyEyebrow:"הסיפור שלנו",
     storyTitle:"לזכר ברי ברלוביץ׳",
-    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ נלהב שהתמסר למטרות רבות, ביניהן חינוך, חיי הקהילה היהודית וציונות. מסירותו לחילוץ אנשים מעוני התבססה על סיפור חייו האישי.",
+    storyLead:"ברי ברלוביץ׳ ז״ל היה פילנתרופ שראה בנתינה דרך חיים. סיפור חייו האישי עיצב את אמונתו בכוחו של החינוך לשנות מציאות ואת מחויבותו לקידום שוויון הזדמנויות, ליציאה ממעגל העוני, לחיזוק הקהילה היהודית ולציונות.",
     storyAlt:"איור של ברי ברלוביץ׳ ז״ל",
     memory1Title:"רוח של פתרון",
     memory1Text:"LITB, תשאירו את זה לברי, בגישה אנושית ומעשית.",
@@ -1930,7 +1931,7 @@ var TEXT = {
     statement:"We invest in people and ideas today so communities can thrive tomorrow and for generations to come.",
     storyEyebrow:"Our story",
     storyTitle:"In memory of Barry Berelowitz",
-    storyLead:"Barry Berelowitz was a passionate philanthropist devoted to many causes, including education, Jewish communal life, and Zionism. His commitment to helping people rise out of poverty was grounded in his own life story.",
+    storyLead:"Barry Berelowitz was a philanthropist who saw giving as a way of life. His own life story shaped his belief in the power of education to change reality, and his commitment to advancing equal opportunity, breaking the cycle of poverty, strengthening the Jewish community and Zionism.",
     storyAlt:"Illustration of Barry Berelowitz, of blessed memory",
     memory1Title:"A spirit of solutions",
     memory1Text:"LITB: Leave It To Barry, with a practical and deeply human approach.",
@@ -2167,6 +2168,6 @@ fetch(O+"/api/public/calls",{cache:"no-store"}).then(function(r){return r.ok?r.j
     if(e.data.type==="bff-call-scroll"&&isFinite(e.data.top))window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.scrollY+Number(e.data.top)-innerHeight/3)})});
 }).catch(function(){})})();</script>
 <!--/live-call-->
-<!--site-version--><script>(function(){var v="a74d09f5aeaf";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
+<!--site-version--><script>(function(){var v="9239aa421b61";if(!window.fetch)return;fetch("site-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();if(!t||t===v)return;var u=new URL(location.href);if(u.searchParams.get("v")===t)return;u.searchParams.set("v",t);location.replace(u.toString())}).catch(function(){})})();</script>
 </body>
 </html>

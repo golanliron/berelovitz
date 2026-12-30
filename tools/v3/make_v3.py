@@ -289,6 +289,7 @@ out = out.replace("},4200);", '},(document.getElementById("introLoader")&&locati
 out = out.replace("</style>", """.hdr-tagline{display:none}
 .brand .lt{display:none}
 .story-more{margin-top:30px}
+.story-hero-copy p.story-lead2{margin-top:14px}
 body.page-home .hdr{position:fixed;inset:0 0 auto 0}
 body.page-home .hdr:not(.stuck){background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.page-home .hdr:not(.stuck) .brand .dk{display:none}
@@ -415,6 +416,9 @@ _c2 = out.rfind("</div>", _sec_i, _sec_j); _c1 = out.rfind("</div>", _sec_i, _c2
 # ---------- עמוד הבית ----------
 home = out[:_ms] + out[_c1:]
 _p_end = home.index("</p>", home.index('class="story-hero-copy"')) + 4
+# לירון 30.12: הפסקה השנייה של הפתיחה מעמוד הסיפור מופיעה גם כאן (אותו טקסט, אותה רשומה באדמין)
+home = home[:_p_end] + '\n          ' + SC.T("p", "מורשתו וערכיו ממשיכים להוביל את עשיית הקרן גם היום.", "His legacy and values continue to lead the foundation's work today.", "story-lead2") + home[_p_end:]
+_p_end = home.index("</p>", _p_end) + 4
 home = home[:_p_end] + '\n          <a class="btn btn-primary story-more" href="story-v3.html" data-he="לסיפור המלא" data-en="Read the full story">לסיפור המלא</a>' + home[_p_end:]
 home = home.replace('href="#story"', 'href="story-v3.html"')
 home = home.replace('<body class="loading">', '<body class="loading page-home">', 1)
